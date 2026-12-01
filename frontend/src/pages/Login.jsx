@@ -91,7 +91,16 @@ export default function Login() {
   async function kirildi(data) {
     tokenlarniSaqla(data);
     await yangila();
-    navigate("/");
+    // Matn-TZ 797: QR davomat havolasidan kelgan xodim kirgach o'sha skan sahifasiga qaytadi
+    // (`pages/DavomatSkan.jsx` saqlaydi). Faqat shu ichki yo'l — boshqa manzilga yo'naltirilmaydi.
+    let qaytish = null;
+    try {
+      qaytish = sessionStorage.getItem("kirgach_qaytish");
+      sessionStorage.removeItem("kirgach_qaytish");
+    } catch {
+      // sessionStorage yopiq — bosh sahifaga
+    }
+    navigate(qaytish && qaytish.startsWith("/attendance/scan?") ? qaytish : "/");
   }
 
   async function xodimKirish(e) {

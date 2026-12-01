@@ -8,13 +8,14 @@ from decimal import Decimal
 from django.db.models import Sum
 from django.test import TransactionTestCase, override_settings
 from django.urls import reverse
+from django.utils import timezone
 
 from academics.models import Guruh, GuruhAzoligi
 from accounts.models import Markaz, User
 from crm import urls as crm_urls
 from crm.models import (
     AzolikMoliya, Chegirma, CrmRol, DarsOzgarish, Eslatma, Filial, GuruhMoliya, Hisob, KursNarxi, Lid, LidBolim,
-    LidDoska, Tolov, XodimProfil, Xona,
+    LidDoska, Tolov, XodimKelishi, XodimProfil, Xona,
 )
 from crm.test_api import ApiAsos
 from crm.tests import SENTABR
@@ -143,6 +144,11 @@ class IdBoyichaTest(FilialAsos):
             "lid_bolim": LidBolim.objects.create(nomi="B ustun", filial=self.fb).id,
             "lid_doska": LidDoska.objects.create(nomi="B doska", filial=self.fb).id,
             "xodim": self.xodim("kassir_b", [self.fb], lavozim="kassir", role=User.Role.ODDIY).id,
+            # Matn-TZ 797: xodimlar davomati.
+            "filial": self.fb.id,
+            "xodim_kelishi": XodimKelishi.objects.create(
+                xodim=self.xodim("oqituvchi_b", [self.fb], lavozim="oqituvchi", role=User.Role.TEACHER),
+                filial=self.fb, sana=date(2026, 9, 14), kelgan=timezone.now()).id,
         }
 
     def test_har_bir_pk_url(self):

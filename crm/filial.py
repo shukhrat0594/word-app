@@ -301,5 +301,13 @@ def obyekt_tekshir(user, turi, pk, oqish=False):
         xodim = User.objects.filter(pk=pk).first()
         if xodim is not None and not xodim_korinadimi(user, xodim):
             raise Http404
+    # Matn-TZ 797: xodimlar davomati (QR + GPS).
+    elif turi == "filial":
+        if not filial_korinadimi(user, pk):
+            raise Http404
+    elif turi == "xodim_kelishi":
+        k = m.XodimKelishi.objects.select_related("xodim").filter(pk=pk).first()
+        if k is not None and not (filial_korinadimi(user, k.filial_id) and xodim_korinadimi(user, k.xodim)):
+            raise Http404
     else:
         raise ValueError(f"Noma'lum pk_turi: {turi}")

@@ -7,7 +7,7 @@ aralashmaydi, ya'ni CRM olib tashlanganda LMS marshrutlariga tegilmaydi
 
 from django.urls import path
 
-from . import boshqaruv, qoshimcha, views
+from . import boshqaruv, qoshimcha, views, xodim_davomati
 
 app_name = "crm"
 
@@ -107,4 +107,20 @@ urlpatterns = [
     path("hisobot/tolovlar/", qoshimcha.TolovlarHisobotiView.as_view(), name="hisobot_tolovlar"),
     path("hisobot/bitiruvchilar/", qoshimcha.BitiruvchilarHisobotiView.as_view(), name="hisobot_bitiruvchilar"),
     path("hisobot/eksport/", qoshimcha.HisobotlarDavrView.as_view(), name="hisobot_davr_eksport"),
+
+    # ── Xodimlar davomati: QR + geolokatsiya (Matn-TZ 797) ───────────
+    path("xodim-davomati/skan/", xodim_davomati.SkanView.as_view(), name="xd_skan"),
+    path("xodim-davomati/men/", xodim_davomati.MeningDavomatimView.as_view(), name="xd_men"),
+    path("xodim-davomati/men/<int:pk>/sabab/", xodim_davomati.MeningSababimView.as_view(), name="xd_men_sabab"),
+    path("xodim-davomati/", xodim_davomati.KunlikDavomatView.as_view(), name="xd_kunlik"),
+    path("xodim-davomati/urinishlar/", xodim_davomati.UrinishlarView.as_view(), name="xd_urinishlar"),
+    path("xodim-davomati/eksport/", xodim_davomati.DavomatEksportView.as_view(), name="xd_eksport"),
+    path("xodim-davomati/<int:pk>/sabab/", xodim_davomati.SababQarorView.as_view(), name="xd_sabab_qaror"),
+    path("filiallar/<int:pk>/davomat-sozlama/", xodim_davomati.FilialDavomatSozlamaView.as_view(),
+         name="xd_filial_sozlama"),
+    path("filiallar/<int:pk>/qr/", xodim_davomati.QrKodView.as_view(), name="xd_qr"),
+    path("filiallar/<int:pk>/qr-yangilash/", xodim_davomati.QrYangilashView.as_view(), name="xd_qr_yangilash"),
+    path("xodimlar/<int:pk>/davomat-sozlama/", xodim_davomati.XodimDavomatSozlamaView.as_view(),
+         name="xd_xodim_sozlama"),
+    path("xodimlar/<int:pk>/qurilma-uzish/", xodim_davomati.QurilmaUzishView.as_view(), name="xd_qurilma_uzish"),
 ]

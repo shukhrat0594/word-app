@@ -634,6 +634,7 @@ const SATRLAR = {
     hammasi_keldi: "Hammasi keldi",
     harakat: "Harakat",
     harakatlar_tarixi: "Harakatlar tarixi",
+    xodim_davomati: "Xodimlar davomati",
     obyekt: "Obyekt",
     ozgarishlar: "O'zgarishlar",
     vaqt: "Vaqt",
@@ -1329,6 +1330,7 @@ const SATRLAR = {
     hammasi_keldi: "Все пришли",
     harakat: "Действие",
     harakatlar_tarixi: "История действий",
+    xodim_davomati: "Посещаемость сотрудников",
     obyekt: "Объект",
     ozgarishlar: "Изменения",
     vaqt: "Время",
@@ -1407,6 +1409,7 @@ const SATRLAR = {
 
   en: {
     oquvchi_bolganlar: "Became students",
+    xodim_davomati: "Staff attendance",
     kursni_ochirish: "Delete course",
     kursni_ochirish_izoh: "The course and its price are deleted permanently, including from the site's Courses section. This cannot be undone.",
     kurs_ochirilmaydi: "Cannot delete: the course has lessons on the site or is used by a group",

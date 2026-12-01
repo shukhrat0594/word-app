@@ -24,6 +24,7 @@ import Sozlamalar from "./sahifalar/Sozlamalar.jsx";
 import ParentsBot from "./sahifalar/ParentsBot.jsx";
 import Talabalar from "./sahifalar/Talabalar.jsx";
 import Xodimlar from "./sahifalar/Xodimlar.jsx";
+import XodimDavomati from "./sahifalar/XodimDavomati.jsx";
 
 /** CRM'ga kira oladimi — backend bergan ruxsatlar ro'yxatiga qarab
  *  (2026-09-23: admin/owner'dan tashqari kassir, marketolog va maxsus
@@ -126,6 +127,7 @@ export default function App() {
           <Route path="narxlar" element={<Narxlar />} />
           <Route path="hisobotlar" element={<Hisobotlar />} />
           <Route path="xodimlar" element={<Xodimlar />} />
+          <Route path="xodim-davomati" element={<XodimDavomati />} />
           <Route path="sozlamalar" element={<Sozlamalar />} />
           <Route path="parentsbot" element={<ParentsBot />} />
           <Route path="harakatlar" element={<Harakatlar />} />

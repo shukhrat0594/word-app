@@ -35,6 +35,16 @@ class Filial(models.Model):
     )
     created_at = models.DateTimeField(auto_now_add=True)
 
+    # Xodimlar davomati: QR + geolokatsiya (Matn-TZ 797, TZ 4.1 `branches`).
+    # Koordinata bo'sh bo'lsa GPS bilan tekshirib bo'lmaydi — faqat Wi-Fi IP zaxirasi ishlaydi.
+    kenglik = models.DecimalField(max_digits=10, decimal_places=8, null=True, blank=True, help_text="latitude")
+    uzunlik = models.DecimalField(max_digits=11, decimal_places=8, null=True, blank=True, help_text="longitude")
+    ruxsat_radius_m = models.PositiveIntegerField(default=40, help_text="allowed_radius_meters")
+    max_aniqlik_m = models.PositiveIntegerField(default=100, help_text="max_accuracy_meters")
+    ruxsat_ip = models.JSONField(default=list, blank=True, help_text="allowed_ips — filial Wi-Fi statik IP'lari")
+    # QR havoladagi maxfiy kalit. «QR-kodni yangilash» yangisini yozadi — eski QR darhol ishlamaydi.
+    qr_token = models.CharField(max_length=64, unique=True, null=True, blank=True)
+
     class Meta:
         ordering = ["nomi"]
         verbose_name_plural = "Filiallar"
@@ -1048,3 +1058,129 @@ class GuruhdanChiqish(models.Model):
 
     class Meta:
         ordering = ["-sana", "-id"]
+
+
+# ── Xodimlar davomati: QR-kod + geolokatsiya (Matn-TZ 797) ─────────────
+#
+# Qo'lda belgilanadigan `XodimDavomat` (keldi/kelmadi) o'zgarmaydi — bu esa xodimning
+# o'zi telefonda QR skanerlab qo'yadigan, soniya aniqligidagi kelish/ketish vaqti.
+# Mantiq: `crm/xodim_davomati.py`.
+
+
+class XodimIshJadvali(models.Model):
+    """Xodimning haftalik ish grafigi (TZ 4.2 `employee_shifts`): hafta kuniga bitta qator."""
+
+    xodim = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="crm_ish_jadvali")
+    filial = models.ForeignKey(Filial, on_delete=models.SET_NULL, null=True, blank=True, related_name="+")
+    hafta_kuni = models.PositiveSmallIntegerField(help_text="1 — Dushanba ... 7 — Yakshanba")
+    boshlanish = models.TimeField()
+    tugash = models.TimeField()
+    kechirim_soniya = models.PositiveIntegerField(default=0, help_text="grace_period_seconds")
+
+    class Meta:
+        ordering = ["xodim_id", "hafta_kuni"]
+        constraints = [
+            models.UniqueConstraint(fields=["xodim", "hafta_kuni"], name="crm_ish_jadvali_kun_unikal"),
+        ]
+
+
+class XodimQurilmasi(models.Model):
+    """Xodimga biriktirilgan telefon (TZ 4.3 `employee_devices`). Tokenning o'zi
+    saqlanmaydi — faqat SHA-256 xeshi. «Qurilmani uzish» `faol=False` qiladi."""
+
+    xodim = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="crm_qurilmalar")
+    token_hash = models.CharField(max_length=64)
+    user_agent = models.TextField(blank=True)
+    faol = models.BooleanField(default=True)
+    biriktirilgan = models.DateTimeField(auto_now_add=True)
+    uzilgan = models.DateTimeField(null=True, blank=True)
+
+    class Meta:
+        ordering = ["-biriktirilgan"]
+        constraints = [
+            # Bitta telefon bir vaqtda faqat bitta xodimga; xodimda ham faqat bitta faol telefon.
+            models.UniqueConstraint(fields=["token_hash"], condition=models.Q(faol=True),
+                                    name="crm_qurilma_hash_faol_unikal"),
+            models.UniqueConstraint(fields=["xodim"], condition=models.Q(faol=True),
+                                    name="crm_qurilma_xodim_faol_unikal"),
+        ]
+
+
+class XodimKelishi(models.Model):
+    """Tasdiqlangan kelish/ketish yozuvi (TZ 4.4 `attendance_records`): kuniga bitta."""
+
+    class Usul(models.TextChoices):
+        GPS = "gps", "GPS"
+        IP = "ip_fallback", "Wi-Fi IP"
+
+    class Holat(models.TextChoices):
+        OZ_VAQTIDA = "on_time", "O'z vaqtida"
+        KECHIKDI = "late", "Kechikkan"
+        ERTA_KETDI = "early_leave", "Erta ketgan"
+        IKKALASI = "late_and_early", "Kechikkan va erta ketgan"
+        KETISH_YOQ = "missing_checkout", "Ketish belgilanmagan"
+
+    class SababHolati(models.TextChoices):
+        YOQ = "none", "Yo'q"
+        KUTILMOQDA = "pending", "Ko'rib chiqilmoqda"
+        TASDIQLANDI = "approved", "Tasdiqlangan"
+        RAD = "rejected", "Rad etilgan"
+
+    xodim = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="crm_kelishlar")
+    filial = models.ForeignKey(Filial, on_delete=models.SET_NULL, null=True, related_name="+")
+    sana = models.DateField(db_index=True)
+    kelgan = models.DateTimeField()
+    ketgan = models.DateTimeField(null=True, blank=True)
+    kelish_lat = models.DecimalField(max_digits=10, decimal_places=8, null=True, blank=True)
+    kelish_lng = models.DecimalField(max_digits=11, decimal_places=8, null=True, blank=True)
+    kelish_masofa = models.DecimalField(max_digits=10, decimal_places=2, null=True, blank=True)
+    ketish_lat = models.DecimalField(max_digits=10, decimal_places=8, null=True, blank=True)
+    ketish_lng = models.DecimalField(max_digits=11, decimal_places=8, null=True, blank=True)
+    ketish_masofa = models.DecimalField(max_digits=10, decimal_places=2, null=True, blank=True)
+    usul = models.CharField(max_length=12, choices=Usul.choices, default=Usul.GPS)
+    ketish_usuli = models.CharField(max_length=12, choices=Usul.choices, blank=True)
+    kechikish_soniya = models.PositiveIntegerField(default=0)
+    erta_ketish_soniya = models.PositiveIntegerField(default=0)
+    holat = models.CharField(max_length=20, choices=Holat.choices, default=Holat.OZ_VAQTIDA)
+    sabab_izoh = models.TextField(blank=True)
+    sabab_holati = models.CharField(max_length=10, choices=SababHolati.choices, default=SababHolati.YOQ)
+    sabab_kim = models.ForeignKey(
+        settings.AUTH_USER_MODEL, on_delete=models.SET_NULL, null=True, blank=True, related_name="+"
+    )
+
+    class Meta:
+        ordering = ["-sana", "kelgan"]
+        constraints = [models.UniqueConstraint(fields=["xodim", "sana"], name="crm_xodim_kelishi_kun_unikal")]
+
+
+class DavomatUrinishi(models.Model):
+    """Har bir skanerlash urinishi — muvaffaqiyatli ham, rad etilgan ham
+    (TZ 4.5 `attendance_logs`, audit jurnali)."""
+
+    class RadSababi(models.TextChoices):
+        RADIUSDAN_TASHQARI = "out_of_radius", "Filialdan uzoqda"
+        BEGONA_QURILMA = "device_mismatch", "Begona qurilma"
+        GPS_YOQ = "gps_denied", "GPS o'chirilgan / ruxsat berilmagan"
+        PAST_ANIQLIK = "low_accuracy", "GPS aniqligi past"
+        QR_NOTOGRI = "invalid_qr", "QR-kod yaroqsiz"
+        TEZ_TAKROR = "too_soon", "Oxirgi belgidan 5 daqiqa o'tmagan"
+        KUN_YOPIQ = "already_done", "Bugungi kelish va ketish allaqachon qayd etilgan"
+        XODIM_EMAS = "not_employee", "Xodim emas"
+
+    xodim = models.ForeignKey(
+        settings.AUTH_USER_MODEL, on_delete=models.SET_NULL, null=True, blank=True, related_name="+"
+    )
+    filial = models.ForeignKey(Filial, on_delete=models.SET_NULL, null=True, blank=True, related_name="+")
+    vaqt = models.DateTimeField(auto_now_add=True, db_index=True)
+    muvaffaqiyatli = models.BooleanField(default=False)
+    rad_sababi = models.CharField(max_length=20, choices=RadSababi.choices, blank=True)
+    amal = models.CharField(max_length=10, blank=True, help_text="check_in / check_out")
+    usul = models.CharField(max_length=12, blank=True)
+    lat = models.DecimalField(max_digits=10, decimal_places=8, null=True, blank=True)
+    lng = models.DecimalField(max_digits=11, decimal_places=8, null=True, blank=True)
+    aniqlik_m = models.DecimalField(max_digits=10, decimal_places=2, null=True, blank=True)
+    masofa_m = models.DecimalField(max_digits=10, decimal_places=2, null=True, blank=True)
+    ip = models.CharField(max_length=45, blank=True)
+
+    class Meta:
+        ordering = ["-vaqt", "-id"]
