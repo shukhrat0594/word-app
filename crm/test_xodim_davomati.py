@@ -111,6 +111,14 @@ class SkanTest(SkanAsos):
         u = DavomatUrinishi.objects.filter(muvaffaqiyatli=False).first()
         self.assertEqual(u.filial_id, self.filial.id)
 
+    def test_qr_buzilgan_qiymatlar_500_bermaydi(self):
+        """Lotin bo'lmagan harfli kalit, matnli yoki juda katta filial raqami — 400 va jurnalda."""
+        for qiymat in ({"token": "ёзув-калит"}, {"branch_id": "abc"}, {"branch_id": 10 ** 20}):
+            j = self.skan(**qiymat)
+            self.assertEqual(j.status_code, 400, (qiymat, j.content))
+            self.assertEqual(j.data["sabab"], "invalid_qr")
+        self.assertEqual(DavomatUrinishi.objects.filter(rad_sababi="invalid_qr").count(), 3)
+
     def test_radiusdan_tashqari_bloklanadi(self):
         j = self.skan(lat=LAT + 0.001)  # ~111 m
         self.assertEqual(j.status_code, 400)

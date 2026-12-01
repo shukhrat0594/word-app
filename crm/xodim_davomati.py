@@ -257,7 +257,9 @@ class SkanView(_XodimView):
         filial = Filial.objects.filter(pk=filial_id, faol=True).first() if filial_id else None
         jurnal["filial"] = filial
         token = str(d.get("token") or "")
-        if not filial or not filial.qr_token or not hmac.compare_digest(filial.qr_token, token):
+        # Baytlar bilan: `compare_digest` lotin bo'lmagan harfli matnda TypeError (500) beradi
+        # va urinish jurnalga tushmay qolardi.
+        if not filial or not filial.qr_token or not hmac.compare_digest(filial.qr_token.encode(), token.encode()):
             raise _Rad(R.QR_NOTOGRI, "QR-kod yaroqsiz yoki eskirgan. Filial kirishidagi amaldagi QR-kodni skanerlang.")
 
         # 2. Faqat xodim (o'qituvchi, administrator, CRM xodimi).
