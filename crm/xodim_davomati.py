@@ -1,0 +1,802 @@
+"""Xodimlar davomati: QR-kod + geolokatsiya (Matn-TZ 797, «O'quv markazi CRM davomat moduli»).
+
+Ish tartibi (TZ 2-bo'lim):
+  1. Filial kirishida statik QR: `/attendance/scan?branch_id=<id>&token=<qr_token>`.
+  2. Sahifa (LMS frontend, `pages/DavomatSkan.jsx`) kirgan xodimdan GPS oladi va shu
+     yerdagi `SkanView`ga yuboradi: filial, token, koordinata, aniqlik, qurilma kaliti.
+  3. Server tekshiradi: QR kaliti → xodimmi → qurilma → GPS (Haversine, radius, aniqlik)
+     yoki filial Wi-Fi IP zaxirasi → kelish/ketish. Vaqt — FAQAT server vaqti.
+  4. Har urinish (rad etilgani ham) `DavomatUrinishi` jurnaliga yoziladi.
+
+Qo'lda belgilanadigan `XodimDavomat` (keldi/kelmadi jadvali) bunga tegilmagan — u alohida.
+"""
+
+import csv
+import hashlib
+import hmac
+import ipaddress
+import math
+import re
+import secrets
+from datetime import datetime, timedelta
+from decimal import Decimal, InvalidOperation
+from io import StringIO
+from urllib.parse import quote
+
+from django.conf import settings
+from django.db import IntegrityError, transaction
+from django.db.models import Q
+from django.http import Http404, HttpResponse
+from django.shortcuts import get_object_or_404
+from django.utils import timezone
+from openpyxl import Workbook
+from rest_framework.permissions import IsAuthenticated
+from rest_framework.response import Response
+from rest_framework.throttling import BaseThrottle
+from rest_framework.views import APIView
+
+from accounts.models import Bildirishnoma, User
+
+from .boshqaruv import _ism, _xodimlar_qs
+from .eksport import _varaq_yoz, javob_qil
+from .filial import filial_korinadimi, xodim_korinadimi
+from .models import DavomatUrinishi, Filial, XodimIshJadvali, XodimKelishi, XodimQurilmasi
+from .permissions import CrmView
+from .qrkod import qr_svg
+from .ruxsatlar import _lavozim
+from .views import _ruxsatsiz, _sana, _xato
+
+QAYTA_BELGI_ORALIGI = timedelta(minutes=5)  # TZ 2.6: check-out oxirgi belgidan kamida 5 daqiqa keyin
+YER_RADIUSI_M = 6371008.8
+GPS_XABARI = "Davomatdan o'tish uchun telefon joylashuvini (GPS) yoqing va brauzerga ruxsat bering"
+R = DavomatUrinishi.RadSababi
+H = XodimKelishi.Holat
+
+
+# ── Yordamchi hisoblar ───────────────────────────────────────────────
+
+
+def masofa_m(lat1, lng1, lat2, lng2):
+    """Ikki nuqta orasidagi masofa, metrda (Haversine formulasi, TZ 2.5)."""
+    f1, f2 = math.radians(float(lat1)), math.radians(float(lat2))
+    df = f2 - f1
+    dl = math.radians(float(lng2) - float(lng1))
+    a = math.sin(df / 2) ** 2 + math.cos(f1) * math.cos(f2) * math.sin(dl / 2) ** 2
+    return 2 * YER_RADIUSI_M * math.asin(min(1.0, math.sqrt(a)))
+
+
+def ip_mosmi(ip, royxat):
+    """IP filialning Wi-Fi ro'yxatidami. Ro'yxatda alohida IP ham, tarmoq ham
+    (`84.54.70.0/24`) bo'lishi mumkin; noto'g'ri yozuv shunchaki o'tkazib yuboriladi."""
+    if not ip or not royxat:
+        return False
+    try:
+        manzil = ipaddress.ip_address(ip)
+    except ValueError:
+        return False
+    for yozuv in royxat:
+        try:
+            if manzil in ipaddress.ip_network(str(yozuv).strip(), strict=False):
+                return True
+        except ValueError:
+            continue
+    return False
+
+
+def ip_royxatini_tozala(qiymat):
+    """Admin kiritgan IP ro'yxati (vergul/qator bilan matn yoki ro'yxat) -> toza ro'yxat.
+    Noto'g'ri yozuv bo'lsa ValueError."""
+    if isinstance(qiymat, str):
+        qismlar = qiymat.replace(",", "\n").split()
+    elif isinstance(qiymat, (list, tuple)):
+        qismlar = [str(x).strip() for x in qiymat]
+    elif qiymat is None:
+        qismlar = []
+    else:
+        raise ValueError("IP ro'yxati noto'g'ri")
+    natija = []
+    for q in qismlar:
+        if not q:
+            continue
+        try:
+            ipaddress.ip_network(q, strict=False)
+        except ValueError:
+            raise ValueError(f"Noto'g'ri IP-manzil: {q}")
+        if q not in natija:
+            natija.append(q)
+    return natija
+
+
+def _son(qiymat, chegara=None, musbat=False):
+    """So'rovdagi raqam -> Decimal yoki None (bo'sh, matn, NaN, chegaradan tashqari)."""
+    if qiymat in (None, ""):
+        return None
+    try:
+        d = Decimal(str(qiymat))
+    except (InvalidOperation, ValueError, TypeError):
+        return None
+    if not d.is_finite():
+        return None
+    if chegara is not None and abs(d) > chegara:
+        return None
+    if musbat and d < 0:
+        return None
+    return d
+
+
+def qurilma_hash(token):
+    return hashlib.sha256(str(token).encode()).hexdigest()
+
+
+def hms(soniya):
+    """Soniya -> «soat:daqiqa:soniya» (TZ 5: masalan 00:02:14)."""
+    soniya = int(soniya or 0)
+    return f"{soniya // 3600:02d}:{soniya % 3600 // 60:02d}:{soniya % 60:02d}"
+
+
+def _mahalliy(vaqt):
+    return timezone.localtime(vaqt).strftime("%Y-%m-%d %H:%M:%S") if vaqt else None
+
+
+def _soat(vaqt):
+    return timezone.localtime(vaqt).strftime("%H:%M:%S") if vaqt else None
+
+
+def jadval_ol(xodim_id, sana):
+    return XodimIshJadvali.objects.filter(xodim_id=xodim_id, hafta_kuni=sana.isoweekday()).first()
+
+
+def kechikishni_hisobla(yozuv, jadval=None):
+    """TZ 2.7: kelgan > boshlanish — kechikish, ketgan < tugash — erta ketish (soniyada).
+
+    Kechirimli vaqt (`kechirim_soniya`) ichida kelgan xodim kechikkan sanalmaydi; undan
+    oshsa — kechikish boshlanish vaqtidan to'liq hisoblanadi. Grafigi yo'q kun — 0."""
+    jadval = jadval if jadval is not None else jadval_ol(yozuv.xodim_id, yozuv.sana)
+    kech = erta = 0
+    if jadval:
+        tz = timezone.get_current_timezone()
+        bosh = timezone.make_aware(datetime.combine(yozuv.sana, jadval.boshlanish), tz)
+        tug = timezone.make_aware(datetime.combine(yozuv.sana, jadval.tugash), tz)
+        if tug <= bosh:  # tungi smena — ertasi kuni tugaydi
+            tug += timedelta(days=1)
+        if yozuv.kelgan > bosh + timedelta(seconds=jadval.kechirim_soniya):
+            kech = int((yozuv.kelgan - bosh).total_seconds())
+        if yozuv.ketgan and yozuv.ketgan < tug:
+            erta = int((tug - yozuv.ketgan).total_seconds())
+    yozuv.kechikish_soniya = kech
+    yozuv.erta_ketish_soniya = erta
+    if kech and erta:
+        yozuv.holat = H.IKKALASI
+    elif kech:
+        yozuv.holat = H.KECHIKDI
+    elif erta:
+        yozuv.holat = H.ERTA_KETDI
+    else:
+        yozuv.holat = H.OZ_VAQTIDA
+
+
+def korinish_holati(yozuv, bugun=None):
+    """Ko'rsatiladigan holat: o'tgan kunda ketish belgilanmagan bo'lsa — `missing_checkout`."""
+    bugun = bugun or timezone.localdate()
+    if yozuv.ketgan is None and yozuv.sana < bugun:
+        return H.KETISH_YOQ
+    return yozuv.holat
+
+
+def _adminlarga_ogohlantir(xodim, filial, matn):
+    """TZ 2.3: begona qurilmadan urinish — administratorga ogohlantirish (sayt ichidagi
+    bildirishnoma; owner va administratorlarga)."""
+    hozir = timezone.now()
+    qabul = User.objects.filter(is_active=True).filter(Q(is_superuser=True) | Q(role=User.Role.ADMIN))
+    Bildirishnoma.objects.bulk_create(
+        [
+            Bildirishnoma(
+                foydalanuvchi=u,
+                turi=Bildirishnoma.Turi.OGOHLANTIRISH,
+                kalit=f"xodim-davomati-qurilma:{xodim.id}:{hozir.isoformat()}",
+                sarlavha=f"Davomat: begona qurilma — {_ism(xodim)}"[:300],
+                matn=f"{matn}\nFilial: {filial.nomi if filial else '—'}\nVaqt: {_mahalliy(hozir)}",
+                havola="/crm/xodim-davomati?tab=urinishlar",
+            )
+            for u in qabul
+        ],
+        ignore_conflicts=True,
+    )
+
+
+class _Rad(Exception):
+    def __init__(self, sabab, matn, kod=400):
+        super().__init__(matn)
+        self.sabab, self.matn, self.kod = sabab, matn, kod
+
+
+# ── Xodim tomoni: QR skanerlash ──────────────────────────────────────
+
+
+class _XodimView(APIView):
+    """Xodimning o'zi uchun (CRM ruxsati shart emas — o'qituvchi CRM'ga kirmaydi).
+    Javob hech qachon keshlanmaydi (TZ 3: No-Cache)."""
+
+    permission_classes = [IsAuthenticated]
+
+    def initial(self, request, *args, **kwargs):
+        if not getattr(settings, "CRM_YOQILGAN", False):
+            raise Http404("CRM yoqilmagan")
+        super().initial(request, *args, **kwargs)
+
+    def finalize_response(self, request, response, *args, **kwargs):
+        response = super().finalize_response(request, response, *args, **kwargs)
+        response["Cache-Control"] = "no-store, no-cache, must-revalidate, max-age=0"
+        response["Pragma"] = "no-cache"
+        response["Expires"] = "0"
+        return response
+
+
+class SkanView(_XodimView):
+    """POST: {branch_id, token, lat, lng, accuracy, device_token, gps_xato?}."""
+
+    def post(self, request):
+        d = request.data
+        user = request.user
+        jurnal = {"xodim": user, "ip": (BaseThrottle().get_ident(request) or "")[:45]}
+        try:
+            natija = self._tekshir(request, d, jurnal)
+        except _Rad as r:
+            DavomatUrinishi.objects.create(**jurnal, muvaffaqiyatli=False, rad_sababi=r.sabab)
+            return Response({"natija": "rad", "sabab": r.sabab, "detail": r.matn}, status=r.kod)
+        DavomatUrinishi.objects.create(**jurnal, muvaffaqiyatli=True, amal=natija["amal"], usul=natija["usul"])
+        return Response(natija)
+
+    def _tekshir(self, request, d, jurnal):
+        user = request.user
+        # 1. QR kaliti (eski — yangilangan — QR darhol ishlamaydi).
+        try:
+            filial_id = int(d.get("branch_id"))
+        except (TypeError, ValueError):
+            filial_id = None
+        filial = Filial.objects.filter(pk=filial_id, faol=True).first() if filial_id else None
+        jurnal["filial"] = filial
+        token = str(d.get("token") or "")
+        if not filial or not filial.qr_token or not hmac.compare_digest(filial.qr_token, token):
+            raise _Rad(R.QR_NOTOGRI, "QR-kod yaroqsiz yoki eskirgan. Filial kirishidagi amaldagi QR-kodni skanerlang.")
+
+        # 2. Faqat xodim (o'qituvchi, administrator, CRM xodimi).
+        if not _xodimlar_qs().filter(pk=user.pk, is_active=True).exists():
+            raise _Rad(R.XODIM_EMAS, "Bu davomat faqat markaz xodimlari uchun.", kod=403)
+
+        # 3. Qurilma: xodimga bitta telefon, telefonga bitta xodim.
+        qt = str(d.get("device_token") or "").strip()
+        if not 16 <= len(qt) <= 200:
+            raise _Rad(R.BEGONA_QURILMA, "Qurilmani aniqlab bo'lmadi. Sahifani oddiy brauzerda (Chrome/Safari) oching.")
+        h = qurilma_hash(qt)
+        meniki = XodimQurilmasi.objects.filter(xodim=user, faol=True).first()
+        boshqaniki = XodimQurilmasi.objects.filter(token_hash=h, faol=True).exclude(xodim=user).select_related("xodim").first()
+        if boshqaniki or (meniki and meniki.token_hash != h):
+            if boshqaniki:
+                matn = f"{_ism(user)} {_ism(boshqaniki.xodim)}ga biriktirilgan telefondan davomat qilmoqchi bo'ldi."
+            else:
+                matn = f"{_ism(user)} o'ziga biriktirilmagan boshqa qurilmadan davomat qilmoqchi bo'ldi."
+            _adminlarga_ogohlantir(user, jurnal["filial"], matn)
+            raise _Rad(
+                R.BEGONA_QURILMA,
+                "Bu telefon sizning akkauntingizga biriktirilmagan. Davomat faqat biriktirilgan telefondan "
+                "qilinadi — telefon almashgan bo'lsa, administratorga «Qurilmani uzish»ni so'rang.",
+                kod=403,
+            )
+
+        # 4. GPS.
+        lat, lng = _son(d.get("lat"), 90), _son(d.get("lng"), 180)
+        aniqlik = _son(d.get("accuracy"), musbat=True)
+        if aniqlik is not None:
+            aniqlik = min(aniqlik, Decimal("99999999")).quantize(Decimal("0.01"))
+        if d.get("gps_xato") or lat is None or lng is None:
+            raise _Rad(R.GPS_YOQ, GPS_XABARI)
+        jurnal.update(lat=lat.quantize(Decimal("1e-8")), lng=lng.quantize(Decimal("1e-8")), aniqlik_m=aniqlik)
+
+        # 5. Masofa + aniqlik, aks holda filial Wi-Fi IP zaxirasi.
+        masofa = None
+        if filial.kenglik is not None and filial.uzunlik is not None:
+            masofa = Decimal(str(round(masofa_m(lat, lng, filial.kenglik, filial.uzunlik), 2)))
+            jurnal["masofa_m"] = masofa
+        aniq_yaxshi = aniqlik is not None and aniqlik <= filial.max_aniqlik_m
+        if masofa is not None and masofa <= filial.ruxsat_radius_m and aniq_yaxshi:
+            usul = XodimKelishi.Usul.GPS
+        elif ip_mosmi(jurnal["ip"], filial.ruxsat_ip):
+            usul = XodimKelishi.Usul.IP
+        elif masofa is None:
+            raise _Rad(R.RADIUSDAN_TASHQARI, "Filial joylashuvi hali sozlanmagan — administratorga murojaat qiling.")
+        elif not aniq_yaxshi:
+            raise _Rad(
+                R.PAST_ANIQLIK,
+                f"GPS aniqligi past ({aniqlik or '?'} m, ruxsat: {filial.max_aniqlik_m} m). "
+                "Bir necha soniya kutib, qayta urinib ko'ring.",
+            )
+        else:
+            raise _Rad(
+                R.RADIUSDAN_TASHQARI,
+                f"Siz filialdan {masofa:.0f} m uzoqdasiz (ruxsat etilgan: {filial.ruxsat_radius_m} m).",
+            )
+
+        # 6. Kelish / ketish — server vaqti bilan, soniya aniqligida.
+        hozir = timezone.now().replace(microsecond=0)
+        bugun = timezone.localtime(hozir).date()
+        with transaction.atomic():
+            yozuv = XodimKelishi.objects.select_for_update().filter(xodim=user, sana=bugun).first()
+            if yozuv is None:
+                yozuv = XodimKelishi(
+                    xodim=user, filial=filial, sana=bugun, kelgan=hozir, usul=usul,
+                    kelish_lat=jurnal["lat"], kelish_lng=jurnal["lng"], kelish_masofa=masofa,
+                )
+                amal = "check_in"
+            elif yozuv.ketgan is None:
+                if hozir - yozuv.kelgan < QAYTA_BELGI_ORALIGI:
+                    raise _Rad(R.TEZ_TAKROR, f"Kelishingiz {_soat(yozuv.kelgan)} da qayd etilgan. "
+                                             "Ketishni kamida 5 daqiqadan keyin belgilash mumkin.", kod=409)
+                yozuv.ketgan = hozir
+                yozuv.ketish_usuli = usul
+                yozuv.ketish_lat, yozuv.ketish_lng, yozuv.ketish_masofa = jurnal["lat"], jurnal["lng"], masofa
+                amal = "check_out"
+            else:
+                raise _Rad(R.KUN_YOPIQ, f"Bugun kelish ({_soat(yozuv.kelgan)}) va ketish ({_soat(yozuv.ketgan)}) "
+                                        "allaqachon qayd etilgan.", kod=409)
+            kechikishni_hisobla(yozuv)
+            try:
+                with transaction.atomic():
+                    yozuv.save()
+                    if meniki is None:  # birinchi davomat — telefon avtomatik biriktiriladi
+                        XodimQurilmasi.objects.create(
+                            xodim=user, token_hash=h, user_agent=request.META.get("HTTP_USER_AGENT", "")[:1000]
+                        )
+            except IntegrityError:
+                # Parallel ikkinchi so'rov (ikki marta bosildi) — birinchisi allaqachon yozdi.
+                raise _Rad(R.TEZ_TAKROR, "Belgi allaqachon qayd etildi — sahifani yangilamang.", kod=409)
+        return {
+            "natija": "ok",
+            "amal": amal,
+            "usul": usul,
+            "vaqt": _mahalliy(hozir),
+            "filial": filial.nomi,
+            "masofa_m": float(masofa) if masofa is not None else None,
+            "yozuv": _yozuv_dict(yozuv, bugun),
+        }
+
+
+def _yozuv_dict(y, bugun=None, xodim_bilan=False):
+    ishlangan = int((y.ketgan - y.kelgan).total_seconds()) if y.ketgan else None
+    d = {
+        "id": y.id,
+        "sana": y.sana,
+        "filial": y.filial.nomi if y.filial_id else None,
+        "filial_id": y.filial_id,
+        "kelgan": _mahalliy(y.kelgan),
+        "ketgan": _mahalliy(y.ketgan),
+        "usul": y.usul,
+        "ketish_usuli": y.ketish_usuli,
+        "kelish_masofa": float(y.kelish_masofa) if y.kelish_masofa is not None else None,
+        "ketish_masofa": float(y.ketish_masofa) if y.ketish_masofa is not None else None,
+        "kechikish_soniya": y.kechikish_soniya,
+        "kechikish": hms(y.kechikish_soniya),
+        "erta_ketish_soniya": y.erta_ketish_soniya,
+        "erta_ketish": hms(y.erta_ketish_soniya),
+        "ishlangan": hms(ishlangan) if ishlangan is not None else None,
+        "holat": korinish_holati(y, bugun),
+        "sabab_izoh": y.sabab_izoh,
+        "sabab_holati": y.sabab_holati,
+    }
+    if xodim_bilan:
+        profil = getattr(y.xodim, "crm_xodim", None)
+        d.update(xodim_id=y.xodim_id, ism=_ism(y.xodim), lavozim=_lavozim(y.xodim, profil))
+    return d
+
+
+class MeningDavomatimView(_XodimView):
+    """Xodimning o'z yozuvlari (oxirgi 31 kun) — skan sahifasida ko'rsatiladi."""
+
+    def get(self, request):
+        bugun = timezone.localdate()
+        qs = XodimKelishi.objects.filter(xodim=request.user).select_related("filial")[:31]
+        return Response([_yozuv_dict(y, bugun) for y in qs])
+
+
+class MeningSababimView(_XodimView):
+    """Kechikish / erta ketish sababini yozish (TZ 4.4 `excuse_note`) — faqat o'z yozuviga."""
+
+    # CrmView emas — filial tekshiruvi o'rniga yozuv `xodim=request.user` bilan olinadi
+    # (begonasi 404). E'lon `crm.test_filial` qo'riqchi testi uchun.
+    pk_turi = "xodim_kelishi"
+
+    def post(self, request, pk):
+        yozuv = get_object_or_404(XodimKelishi, pk=pk, xodim=request.user)
+        if not (yozuv.kechikish_soniya or yozuv.erta_ketish_soniya or korinish_holati(yozuv) == H.KETISH_YOQ):
+            return _xato("Bu kunda kechikish yoki erta ketish yo'q")
+        if yozuv.sabab_holati in (XodimKelishi.SababHolati.TASDIQLANDI, XodimKelishi.SababHolati.RAD):
+            return _xato("Sabab allaqachon ko'rib chiqilgan")
+        izoh = (request.data.get("izoh") or "").strip()
+        if not izoh:
+            return _xato("Sababni yozing")
+        yozuv.sabab_izoh = izoh[:2000]
+        yozuv.sabab_holati = XodimKelishi.SababHolati.KUTILMOQDA
+        yozuv.save(update_fields=["sabab_izoh", "sabab_holati"])
+        return Response(_yozuv_dict(yozuv))
+
+
+# ── Boshqaruv paneli (CRM, «Xodimlar» bo'limi) ───────────────────────
+
+
+def _filial_param(request):
+    f = request.query_params.get("filial")
+    return int(f) if f not in (None, "") else None
+
+
+class KunlikDavomatView(CrmView):
+    """Kunlik jadval (TZ 5): ?sana=&filial=&lavozim=&holat=. Grafigi bor-u, kelmagan
+    xodim ham ko'rinadi (`holat: "kelmagan"`)."""
+
+    bolim = "xodimlar"
+
+    def get(self, request):
+        try:
+            sana = _sana(request.query_params.get("sana"), "sana", majburiy=False) or timezone.localdate()
+            filial_id = _filial_param(request)
+        except ValueError as e:
+            return _xato(str(e))
+        bugun = timezone.localdate()
+        lavozim_f = request.query_params.get("lavozim") or ""
+        holat_f = request.query_params.get("holat") or ""
+        qatorlar = []
+        # Boshqa filialda belgi qo'ygan xodim «kelmagan» bo'lib chiqmasin — filtrsiz.
+        bor = set(XodimKelishi.objects.filter(sana=sana).values_list("xodim_id", flat=True))
+        qs = XodimKelishi.objects.filter(sana=sana).select_related(
+            "xodim", "xodim__crm_xodim", "filial").prefetch_related("xodim__crm_xodim__filiallar")
+        if filial_id:
+            qs = qs.filter(filial_id=filial_id)
+        for y in qs.order_by("kelgan"):
+            if not (filial_korinadimi(request.user, y.filial_id) and xodim_korinadimi(request.user, y.xodim)):
+                continue
+            qatorlar.append(_yozuv_dict(y, bugun, xodim_bilan=True))
+        if sana <= bugun:
+            jadvallar = XodimIshJadvali.objects.filter(hafta_kuni=sana.isoweekday()).exclude(xodim_id__in=bor)
+            if filial_id:
+                jadvallar = jadvallar.filter(filial_id=filial_id)
+            xodimlar = {u.id: u for u in _xodimlar_qs().filter(is_active=True, id__in=jadvallar.values("xodim_id"))}
+            for j in jadvallar.select_related("filial"):
+                u = xodimlar.get(j.xodim_id)
+                if u is None or not xodim_korinadimi(request.user, u) or not filial_korinadimi(request.user, j.filial_id):
+                    continue
+                qatorlar.append({
+                    "id": None, "xodim_id": u.id, "ism": _ism(u), "lavozim": _lavozim(u, getattr(u, "crm_xodim", None)),
+                    "sana": sana, "filial": j.filial.nomi if j.filial_id else None, "filial_id": j.filial_id,
+                    "kelgan": None, "ketgan": None, "holat": "kelmagan",
+                    "jadval": f"{j.boshlanish:%H:%M}–{j.tugash:%H:%M}",
+                })
+        if lavozim_f:
+            qatorlar = [q for q in qatorlar if q["lavozim"] == lavozim_f]
+        if holat_f:
+            qatorlar = [q for q in qatorlar if q["holat"] == holat_f]
+        return Response({"sana": sana, "qatorlar": qatorlar})
+
+
+class UrinishlarView(CrmView):
+    """Barcha urinishlar jurnali (TZ 3 / 4.5): ?dan=&gacha=&filial=&faqat_rad=1."""
+
+    bolim = "xodimlar"
+
+    def get(self, request):
+        p = request.query_params
+        try:
+            bugun = timezone.localdate()
+            dan = _sana(p.get("dan"), "dan", majburiy=False) or bugun
+            gacha = _sana(p.get("gacha"), "gacha", majburiy=False) or bugun
+            filial_id = _filial_param(request)
+        except ValueError as e:
+            return _xato(str(e))
+        qs = DavomatUrinishi.objects.filter(vaqt__date__range=(dan, gacha)).select_related(
+            "xodim", "xodim__crm_xodim", "filial").prefetch_related("xodim__crm_xodim__filiallar")
+        if filial_id:
+            qs = qs.filter(filial_id=filial_id)
+        if p.get("faqat_rad") == "1":
+            qs = qs.filter(muvaffaqiyatli=False)
+        natija = []
+        for u in qs[:500]:
+            if not filial_korinadimi(request.user, u.filial_id):
+                continue
+            if u.xodim_id and not xodim_korinadimi(request.user, u.xodim):
+                continue
+            natija.append({
+                "id": u.id, "vaqt": _mahalliy(u.vaqt), "xodim": _ism(u.xodim) if u.xodim_id else None,
+                "filial": u.filial.nomi if u.filial_id else None, "muvaffaqiyatli": u.muvaffaqiyatli,
+                "rad_sababi": u.rad_sababi, "rad_sababi_nomi": u.get_rad_sababi_display() if u.rad_sababi else "",
+                "amal": u.amal, "usul": u.usul,
+                "lat": float(u.lat) if u.lat is not None else None,
+                "lng": float(u.lng) if u.lng is not None else None,
+                "aniqlik_m": float(u.aniqlik_m) if u.aniqlik_m is not None else None,
+                "masofa_m": float(u.masofa_m) if u.masofa_m is not None else None,
+                "ip": u.ip,
+            })
+        return Response(natija)
+
+
+class SababQarorView(CrmView):
+    """«Tasdiqlash» / «Rad etish» (TZ 5): {qaror: "approved" | "rejected"}."""
+
+    bolim = "xodimlar"
+    pk_turi = "xodim_kelishi"
+
+    def post(self, request, pk):
+        if xato := _ruxsatsiz(request, "xodimlar.tahrirlash"):
+            return xato
+        yozuv = get_object_or_404(XodimKelishi.objects.select_related("xodim", "filial"), pk=pk)
+        if not (filial_korinadimi(request.user, yozuv.filial_id) and xodim_korinadimi(request.user, yozuv.xodim)):
+            raise Http404
+        qaror = request.data.get("qaror")
+        if qaror not in (XodimKelishi.SababHolati.TASDIQLANDI, XodimKelishi.SababHolati.RAD):
+            return _xato("Qaror noto'g'ri")
+        if not yozuv.sabab_izoh:
+            return _xato("Xodim sabab yozmagan")
+        yozuv.sabab_holati = qaror
+        yozuv.sabab_kim = request.user
+        yozuv.save(update_fields=["sabab_holati", "sabab_kim"])
+        return Response(_yozuv_dict(yozuv, xodim_bilan=True))
+
+
+class DavomatEksportView(CrmView):
+    """Davr bo'yicha jamlanma (TZ 5): ?dan=&gacha=&tur=xlsx|csv&filial=."""
+
+    bolim = "xodimlar"
+
+    def get(self, request):
+        p = request.query_params
+        try:
+            bugun = timezone.localdate()
+            dan = _sana(p.get("dan"), "dan", majburiy=False) or bugun.replace(day=1)
+            gacha = _sana(p.get("gacha"), "gacha", majburiy=False) or bugun
+            filial_id = _filial_param(request)
+        except ValueError as e:
+            return _xato(str(e))
+        if dan > gacha:
+            return _xato("Davr noto'g'ri: «dan» «gacha»dan keyin")
+        qs = XodimKelishi.objects.filter(sana__range=(dan, gacha)).select_related(
+            "xodim", "xodim__crm_xodim").prefetch_related("xodim__crm_xodim__filiallar")
+        if filial_id:
+            qs = qs.filter(filial_id=filial_id)
+        jam = {}
+        for y in qs:
+            if not (filial_korinadimi(request.user, y.filial_id) and xodim_korinadimi(request.user, y.xodim)):
+                continue
+            j = jam.setdefault(y.xodim_id, {"ism": _ism(y.xodim), "lavozim": _lavozim(y.xodim, getattr(y.xodim, "crm_xodim", None)),
+                                            "kun": 0, "kech_kun": 0, "kech": 0, "erta": 0, "ish": 0, "ketish_yoq": 0, "sababli": 0})
+            j["kun"] += 1
+            j["kech_kun"] += 1 if y.kechikish_soniya else 0
+            j["kech"] += y.kechikish_soniya
+            j["erta"] += y.erta_ketish_soniya
+            if y.ketgan:
+                j["ish"] += int((y.ketgan - y.kelgan).total_seconds())
+            elif y.sana < bugun:
+                j["ketish_yoq"] += 1
+            if y.sabab_holati == XodimKelishi.SababHolati.TASDIQLANDI:
+                j["sababli"] += 1
+        sarlavhalar = ["Xodim", "Lavozim", "Kelgan kunlar", "Kechikkan kunlar", "Jami kechikish",
+                       "Jami erta ketish", "Ishlangan vaqt", "Ketish belgilanmagan", "Sababi tasdiqlangan"]
+        qatorlar = [
+            [j["ism"], j["lavozim"] or "", j["kun"], j["kech_kun"], hms(j["kech"]), hms(j["erta"]), hms(j["ish"]),
+             j["ketish_yoq"], j["sababli"]]
+            for j in sorted(jam.values(), key=lambda x: x["ism"].lower())
+        ]
+        fayl = f"xodimlar_davomati_{dan:%Y-%m-%d}_{gacha:%Y-%m-%d}"
+        # `?format=` emas — DRF uni renderer tanlash uchun ushlaydi (404 beradi).
+        if p.get("tur") == "csv":
+            oqim = StringIO()
+            yozgich = csv.writer(oqim, delimiter=";")
+            yozgich.writerow(sarlavhalar)
+            yozgich.writerows(qatorlar)
+            javob = HttpResponse("﻿" + oqim.getvalue(), content_type="text/csv; charset=utf-8")
+            javob["Content-Disposition"] = f"attachment; filename=\"davomat.csv\"; filename*=UTF-8''{quote(fayl + '.csv')}"
+            return javob
+        kitob = Workbook()
+        ws = kitob.active
+        ws.title = "Xodimlar davomati"
+        _varaq_yoz(ws, sarlavhalar, qatorlar)
+        return javob_qil(kitob, fayl + ".xlsx")
+
+
+# ── Filial: joylashuv, radius, Wi-Fi IP, QR ─────────────────────────
+
+
+def _filial_sozlama_dict(f):
+    return {
+        "id": f.id, "nomi": f.nomi,
+        "kenglik": float(f.kenglik) if f.kenglik is not None else None,
+        "uzunlik": float(f.uzunlik) if f.uzunlik is not None else None,
+        "ruxsat_radius_m": f.ruxsat_radius_m, "max_aniqlik_m": f.max_aniqlik_m,
+        "ruxsat_ip": f.ruxsat_ip or [], "qr_token": f.qr_token,
+    }
+
+
+def yangi_qr_token():
+    return secrets.token_urlsafe(24)
+
+
+class FilialDavomatSozlamaView(CrmView):
+    """GET/PATCH filialning davomat sozlamalari. QR kaliti maxfiy — ko'rish ham faqat
+    «Filiallar va xonalar» ruxsati bilan."""
+
+    bolim = "sozlamalar"
+    pk_turi = "filial"
+
+    def _filial(self, request, pk):
+        if xato := _ruxsatsiz(request, "sozlamalar.filiallar"):
+            return None, xato
+        filial = get_object_or_404(Filial, pk=pk)
+        if not filial_korinadimi(request.user, filial.id):
+            raise Http404
+        return filial, None
+
+    def get(self, request, pk):
+        filial, xato = self._filial(request, pk)
+        if xato:
+            return xato
+        if not filial.qr_token:
+            filial.qr_token = yangi_qr_token()
+            filial.save(update_fields=["qr_token"])
+        return Response(_filial_sozlama_dict(filial))
+
+    def patch(self, request, pk):
+        filial, xato = self._filial(request, pk)
+        if xato:
+            return xato
+        d = request.data
+        for maydon, chegara in (("kenglik", 90), ("uzunlik", 180)):
+            if maydon in d:
+                if d[maydon] in (None, ""):
+                    setattr(filial, maydon, None)
+                    continue
+                q = _son(d[maydon], chegara)
+                if q is None:
+                    return _xato(f"{maydon}: koordinata noto'g'ri")
+                setattr(filial, maydon, q.quantize(Decimal("1e-8")))
+        for maydon, eng_kam, eng_kop in (("ruxsat_radius_m", 5, 5000), ("max_aniqlik_m", 5, 5000)):
+            if maydon in d:
+                try:
+                    q = int(d[maydon])
+                except (TypeError, ValueError):
+                    return _xato(f"{maydon}: butun son kerak")
+                if not eng_kam <= q <= eng_kop:
+                    return _xato(f"{maydon}: {eng_kam}–{eng_kop} metr oralig'ida bo'lsin")
+                setattr(filial, maydon, q)
+        if "ruxsat_ip" in d:
+            try:
+                filial.ruxsat_ip = ip_royxatini_tozala(d["ruxsat_ip"])
+            except ValueError as e:
+                return _xato(str(e))
+        filial.save()
+        return Response(_filial_sozlama_dict(filial))
+
+
+class QrYangilashView(FilialDavomatSozlamaView):
+    """«QR-kodni yangilash»: yangi kalit, eski QR darhol bekor (TZ 3)."""
+
+    http_method_names = ["post", "options"]
+
+    def post(self, request, pk):
+        filial, xato = self._filial(request, pk)
+        if xato:
+            return xato
+        filial.qr_token = yangi_qr_token()
+        filial.save(update_fields=["qr_token"])
+        return Response(_filial_sozlama_dict(filial))
+
+
+_BAZA_QOLIPI = re.compile(r"^https?://[A-Za-z0-9.\-]+(:\d{1,5})?$")
+
+
+class QrKodView(FilialDavomatSozlamaView):
+    """GET ?baza=<sayt manzili> -> {havola, svg}: chop etiladigan QR.
+
+    Sayt (frontend) manzili backendga ma'lum emas (prod'da alohida domen) — uni
+    sahifa o'zi (`window.location.origin`) yuboradi; faqat «sxema://host[:port]»."""
+
+    http_method_names = ["get", "options"]
+
+    def get(self, request, pk):
+        filial, xato = self._filial(request, pk)
+        if xato:
+            return xato
+        baza = (request.query_params.get("baza") or "").rstrip("/")
+        if not _BAZA_QOLIPI.match(baza):
+            return _xato("baza: sayt manzili noto'g'ri")
+        if not filial.qr_token:
+            filial.qr_token = yangi_qr_token()
+            filial.save(update_fields=["qr_token"])
+        havola = f"{baza}/attendance/scan?branch_id={filial.id}&token={filial.qr_token}"
+        return Response({"havola": havola, "svg": qr_svg(havola)})
+
+
+# ── Xodim: ish grafigi va qurilma ────────────────────────────────────
+
+
+def _xodim_ol(request, pk):
+    xodim = get_object_or_404(_xodimlar_qs(), pk=pk)
+    if not xodim_korinadimi(request.user, xodim):
+        raise Http404
+    return xodim
+
+
+def _xodim_sozlama_dict(xodim):
+    qurilma = XodimQurilmasi.objects.filter(xodim=xodim, faol=True).first()
+    return {
+        "id": xodim.id,
+        "ism": _ism(xodim),
+        "jadval": [
+            {"hafta_kuni": j.hafta_kuni, "boshlanish": j.boshlanish.strftime("%H:%M:%S"),
+             "tugash": j.tugash.strftime("%H:%M:%S"), "kechirim_soniya": j.kechirim_soniya, "filial_id": j.filial_id}
+            for j in XodimIshJadvali.objects.filter(xodim=xodim)
+        ],
+        "qurilma": {"user_agent": qurilma.user_agent, "biriktirilgan": _mahalliy(qurilma.biriktirilgan)} if qurilma else None,
+    }
+
+
+def _vaqt_ol(qiymat):
+    from datetime import time
+
+    try:
+        return time.fromisoformat(str(qiymat))
+    except ValueError:
+        raise ValueError(f"Vaqt noto'g'ri: {qiymat} (HH:MM yoki HH:MM:SS)")
+
+
+class XodimDavomatSozlamaView(CrmView):
+    """GET — grafik va biriktirilgan qurilma; PUT {jadval: [...]} — grafikni almashtiradi."""
+
+    bolim = "xodimlar"
+    pk_turi = "xodim"
+
+    def get(self, request, pk):
+        return Response(_xodim_sozlama_dict(_xodim_ol(request, pk)))
+
+    def put(self, request, pk):
+        if xato := _ruxsatsiz(request, "xodimlar.tahrirlash"):
+            return xato
+        xodim = _xodim_ol(request, pk)
+        royxat = request.data.get("jadval")
+        if not isinstance(royxat, list):
+            return _xato("jadval: ro'yxat kerak")
+        yangilar, kunlar = [], set()
+        try:
+            for q in royxat:
+                kun = int(q.get("hafta_kuni"))
+                if not 1 <= kun <= 7 or kun in kunlar:
+                    raise ValueError("Hafta kuni noto'g'ri yoki takrorlangan")
+                kunlar.add(kun)
+                bosh, tug = _vaqt_ol(q.get("boshlanish")), _vaqt_ol(q.get("tugash"))
+                if bosh == tug:
+                    raise ValueError("Boshlanish va tugash vaqti bir xil bo'lmasin")
+                kechirim = int(q.get("kechirim_soniya") or 0)
+                if not 0 <= kechirim <= 4 * 3600:
+                    raise ValueError("Kechirimli vaqt 0–4 soat oralig'ida bo'lsin")
+                filial_id = q.get("filial_id") or None
+                if filial_id is not None:
+                    filial_id = int(filial_id)
+                    if not Filial.objects.filter(pk=filial_id).exists() or not filial_korinadimi(request.user, filial_id):
+                        raise ValueError("Filial topilmadi")
+                yangilar.append(XodimIshJadvali(xodim=xodim, hafta_kuni=kun, boshlanish=bosh, tugash=tug,
+                                                kechirim_soniya=kechirim, filial_id=filial_id))
+        except (TypeError, ValueError, AttributeError) as e:
+            return _xato(str(e) or "Grafik noto'g'ri")
+        with transaction.atomic():
+            XodimIshJadvali.objects.filter(xodim=xodim).delete()
+            XodimIshJadvali.objects.bulk_create(yangilar)
+        return Response(_xodim_sozlama_dict(xodim))
+
+
+class QurilmaUzishView(CrmView):
+    """«Qurilmani uzish (Reset Device)» — keyingi skanerlashdagi telefon biriktiriladi."""
+
+    bolim = "xodimlar"
+    pk_turi = "xodim"
+
+    def post(self, request, pk):
+        if xato := _ruxsatsiz(request, "xodimlar.tahrirlash"):
+            return xato
+        xodim = _xodim_ol(request, pk)
+        XodimQurilmasi.objects.filter(xodim=xodim, faol=True).update(faol=False, uzilgan=timezone.now())
+        return Response(_xodim_sozlama_dict(xodim))

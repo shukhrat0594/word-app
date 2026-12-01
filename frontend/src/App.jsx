@@ -3,6 +3,7 @@ import { tokenOl } from "./api";
 import ErrorBoundary from "./components/ErrorBoundary";
 import Layout, { NAMUNAVIY_MASHQLAR_OCHIQ } from "./components/Layout";
 import BoshSahifa from "./pages/BoshSahifa";
+import DavomatSkan from "./pages/DavomatSkan";
 import Foydalanuvchilar from "./pages/Foydalanuvchilar";
 import Qurilmalar from "./pages/Qurilmalar";
 import Guruhlar from "./pages/Guruhlar";
@@ -39,6 +40,9 @@ export default function App() {
       <BrowserRouter>
         <Routes>
           <Route path="/login" element={<Login />} />
+          {/* Matn-TZ 797: filial QR-kodi — xodim davomati. Menyusiz, telefon uchun alohida
+              sahifa; kirilmagan bo'lsa o'zi /login'ga yuboradi va kirgach qaytaradi. */}
+          <Route path="/attendance/scan" element={<DavomatSkan />} />
           <Route
             path="/"
             element={
