@@ -223,6 +223,36 @@ class PanelTest(SkanAsos):
         r = self.mijoz(self.admin).post(f"/api/crm/xodim-davomati/men/{yid}/sabab/", {"izoh": "x"}, format="json")
         self.assertEqual(r.status_code, 404)
 
+    def test_kechikkan_filtri_ikkalasini_ham_korsatadi(self):
+        XodimIshJadvali.objects.create(xodim=self.xodim, hafta_kuni=1, boshlanish=time(9), tugash=time(18))
+        self.skan(hozir=vaqt(9, 5))
+        self.skan(hozir=vaqt(17))
+        with patch("django.utils.timezone.now", return_value=vaqt(19)):
+            r = self.mijoz(self.owner).get("/api/crm/xodim-davomati/?sana=2026-12-07&holat=late")
+        self.assertEqual([q["holat"] for q in r.data["qatorlar"]], ["late_and_early"])
+
+    def test_oylik_jadval(self):
+        """Matn-TZ 816: oylik jadval QR yozuvlaridan; grafik bo'yicha kelmagan kun — «kelmagan»."""
+        XodimIshJadvali.objects.create(xodim=self.xodim, hafta_kuni=1, boshlanish=time(9), tugash=time(18))
+        XodimIshJadvali.objects.create(xodim=self.xodim, hafta_kuni=2, boshlanish=time(9), tugash=time(18))
+        self.skan(hozir=vaqt(9, 2, 14))  # dushanba 07.12, kechikdi, ketish yo'q
+        with patch("django.utils.timezone.now", return_value=vaqt(12, kun=9)):
+            r = self.mijoz(self.owner).get("/api/crm/xodim-davomati/oylik/?oy=2026-12")
+        self.assertEqual(r.status_code, 200, r.content)
+        self.assertEqual(len(r.data["kunlar"]), 31)
+        q = next(x for x in r.data["xodimlar"] if x["id"] == self.xodim.id)
+        self.assertEqual(q["kunlar"][6]["holat"], "missing_checkout")  # 07.12
+        self.assertEqual(q["kunlar"][6]["kechikish"], "00:02:14")
+        self.assertEqual(q["kunlar"][7]["holat"], "kelmagan")  # 08.12 seshanba, grafik bor
+        self.assertEqual(q["kunlar"][0]["holat"], "kelmagan")  # 01.12 seshanba
+        self.assertIsNone(q["kunlar"][2])  # 03.12 payshanba — grafik yo'q
+        self.assertIsNone(q["kunlar"][14])  # 15.12 dushanba — kelajak
+        self.assertEqual((q["jami"]["keldi"], q["jami"]["kechikdi"], q["jami"]["kech"]), (1, 1, "00:02:14"))
+        self.assertEqual(q["jami"]["kelmadi"], 2)  # 01.12 va 08.12
+        self.assertEqual(self.mijoz(self.owner).get("/api/crm/xodim-davomati/oylik/?oy=xato").status_code, 400)
+        # O'qituvchi CRM paneliga kira olmaydi.
+        self.assertEqual(self.m.get("/api/crm/xodim-davomati/oylik/").status_code, 403)
+
     def test_urinishlar_jurnali(self):
         self.skan(lat=LAT + 0.01)
         r = self.mijoz(self.owner).get("/api/crm/xodim-davomati/urinishlar/?dan=2026-12-01&gacha=2026-12-31&faqat_rad=1")

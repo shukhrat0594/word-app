@@ -1,6 +1,8 @@
 // Xodimlar davomati: QR-kod + geolokatsiya (Matn-TZ 797, TZ 5-bo'lim — boshqaruv paneli).
+// Matn-TZ 816: yagona «Xodimlar davomati» bo'limi — «Xodimlar» sahifasidagi eski qo'lda
+// belgilanadigan jadval shu yerga (oylik jadval tabi) almashtirildi.
 //
-// Tablar: kunlik jadval (filtr, sabablarni tasdiqlash, eksport), urinishlar jurnali,
+// Tablar: kunlik jadval (filtr, sabablarni tasdiqlash, eksport), oylik jadval, urinishlar jurnali,
 // filial joylashuvi va QR-kodi, xodim ish grafigi va qurilmasi. Xodimning o'zi belgini
 // telefonda qo'yadi: LMS'dagi `/attendance/scan` sahifasi.
 
@@ -43,6 +45,13 @@ function KunlikJadval() {
   const { malumot, yuklanmoqda, xato, yangila } = useSorov("/api/crm/xodim-davomati/" + sorovSatri(f));
   const qatorlar = malumot?.qatorlar || [];
   const ozgartir = (k) => (e) => setF({ ...f, [k]: e.target.value });
+
+  // Real-time (TZ 5): bugungi jadval har 30 soniyada o'zi yangilanadi.
+  useEffect(() => {
+    if (f.sana !== bugun()) return undefined;
+    const t = setInterval(yangila, 30000);
+    return () => clearInterval(t);
+  }, [f.sana, yangila]);
 
   async function qaror(id, q) {
     setXabar("");
@@ -132,6 +141,93 @@ function KunlikJadval() {
         <label className="yonma">gacha<input type="date" value={davr.gacha} onChange={(e) => setDavr({ ...davr, gacha: e.target.value })} /></label>
         <button className="tugma" type="button" onClick={() => eksport("xlsx")}>Excel</button>
         <button className="tugma tugma-sokin" type="button" onClick={() => eksport("csv")}>CSV</button>
+      </div>
+    </>
+  );
+}
+
+// Oylik jadval (Matn-TZ 816): «Xodimlar» sahifasidagi eski qo'lda belgilanadigan
+// jadval o'rniga — har katak QR + GPS yozuvidan, qo'lda o'zgartirilmaydi.
+const OY_BELGI = {
+  on_time: ["✓", "davomat-keldi"],
+  late: ["⏰", "davomat-kechikdi"],
+  early_leave: ["↩", "davomat-kechikdi"],
+  late_and_early: ["⏰↩", "davomat-kechikdi"],
+  missing_checkout: ["✓?", "davomat-sababli"],
+  kelmagan: ["✕", "davomat-kelmadi"],
+};
+
+function OylikJadval() {
+  const filiallar = useFiliallar();
+  const [f, setF] = useState({ oy: bugun().slice(0, 7), filial: "" });
+  const { malumot, yuklanmoqda, xato } = useSorov("/api/crm/xodim-davomati/oylik/" + sorovSatri(f));
+  const kunlar = malumot?.kunlar || [];
+  const xodimlar = malumot?.xodimlar || [];
+
+  function siljit(qadam) {
+    const [y, o] = f.oy.split("-").map(Number);
+    const d = new Date(y, o - 1 + qadam, 1);
+    setF({ ...f, oy: `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}` });
+  }
+
+  function izoh(q) {
+    if (!q || q.holat === "kelmagan") return HOLATLAR[q?.holat] || "";
+    let s = `${HOLATLAR[q.holat] || q.holat}: ${q.kelgan} – ${q.ketgan || "?"}`;
+    if (q.kechikish !== "00:00:00") s += `, kechikish ${q.kechikish}`;
+    if (q.erta_ketish !== "00:00:00") s += `, erta ketish ${q.erta_ketish}`;
+    return s;
+  }
+
+  return (
+    <>
+      <div className="filtrlar">
+        <button className="tugma tugma-sokin" type="button" onClick={() => siljit(-1)}>‹</button>
+        <input type="month" value={f.oy} onChange={(e) => e.target.value && setF({ ...f, oy: e.target.value })} />
+        <button className="tugma tugma-sokin" type="button" onClick={() => siljit(1)}>›</button>
+        <select value={f.filial} onChange={(e) => setF({ ...f, filial: e.target.value })}>
+          <option value="">Barcha filiallar</option>
+          {filiallar.map((x) => <option key={x.id} value={x.id}>{x.nomi}</option>)}
+        </select>
+      </div>
+      <p className="kichik">
+        ✓ o'z vaqtida · ⏰ kechikkan · ↩ erta ketgan · ✓? ketish belgilanmagan · ✕ kelmagan (grafik bo'yicha).
+        Katak ustiga olib boring — kelish/ketish vaqti. Belgini faqat xodim QR-kod orqali qo'yadi.
+      </p>
+      {xato && <div className="xato">{xato}</div>}
+      {yuklanmoqda && !malumot && <p className="kichik">Yuklanmoqda…</p>}
+      <div className="karta jadval-oram">
+        <table className="davomat-jadval">
+          <thead>
+            <tr>
+              <th>№</th><th>Xodim</th>
+              {kunlar.map((k) => <th key={k} className="markazga">{String(k).slice(8, 10)}</th>)}
+              <th className="ongga" title="Kelgan kunlar">✓</th>
+              <th className="ongga" title="Kechikkan kunlar">⏰</th>
+              <th className="ongga" title="Kelmagan kunlar">✕</th>
+              <th className="ongga">Jami kechikish</th>
+            </tr>
+          </thead>
+          <tbody>
+            {xodimlar.map((x, i) => (
+              <tr key={x.id}>
+                <td>{i + 1}</td>
+                <td className="nowrap">{x.ism}<div className="kichik">{LAVOZIMLAR[x.lavozim] || x.lavozim || ""}</div></td>
+                {x.kunlar.map((q, j) => (
+                  <td key={kunlar[j]} className={`markazga ${q ? OY_BELGI[q.holat]?.[1] || "" : "davomat-yoq"}`} title={izoh(q)}>
+                    {q ? OY_BELGI[q.holat]?.[0] || "?" : "·"}
+                  </td>
+                ))}
+                <td className="ongga rang-tolandi">{x.jami.keldi}</td>
+                <td className="ongga rang-qisman">{x.jami.kechikdi}</td>
+                <td className="ongga rang-qarzdor">{x.jami.kelmadi}</td>
+                <td className="ongga nowrap">{x.jami.kech}</td>
+              </tr>
+            ))}
+            {!yuklanmoqda && xodimlar.length === 0 && (
+              <tr><td colSpan={kunlar.length + 6} className="bosh">Bu oyda yozuv yo'q</td></tr>
+            )}
+          </tbody>
+        </table>
       </div>
     </>
   );
@@ -374,7 +470,9 @@ function XodimSozlama() {
   // chaqirilib sahifa oq bo'lib qolardi (Matn-TZ 809).
   const { malumot } = useSorov("/api/crm/xodimlar/");
   const xodimlar = Array.isArray(malumot) ? malumot : malumot?.xodimlar || [];
-  const [xodimId, setXodimId] = useState("");
+  // «Xodimlar» sahifasidagi xodim oynasidan `?tab=xodimlar&xodim=<id>` bilan keladi.
+  const [params] = useSearchParams();
+  const [xodimId, setXodimId] = useState(() => params.get("xodim") || "");
   const [qatorlar, setQatorlar] = useState(null);
   const [qurilma, setQurilma] = useState(null);
   const [xabar, setXabar] = useState("");
@@ -485,6 +583,7 @@ function XodimSozlama() {
 
 const TABLAR = [
   ["kunlik", "Kunlik jadval", KunlikJadval],
+  ["oylik", "Oylik jadval", OylikJadval],
   ["urinishlar", "Urinishlar jurnali", Urinishlar],
   ["filiallar", "Filial va QR-kod", FilialSozlama],
   ["xodimlar", "Ish grafigi va qurilma", XodimSozlama],

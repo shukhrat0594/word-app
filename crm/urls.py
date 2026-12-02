@@ -113,6 +113,7 @@ urlpatterns = [
     path("xodim-davomati/men/", xodim_davomati.MeningDavomatimView.as_view(), name="xd_men"),
     path("xodim-davomati/men/<int:pk>/sabab/", xodim_davomati.MeningSababimView.as_view(), name="xd_men_sabab"),
     path("xodim-davomati/", xodim_davomati.KunlikDavomatView.as_view(), name="xd_kunlik"),
+    path("xodim-davomati/oylik/", xodim_davomati.OylikDavomatView.as_view(), name="xd_oylik"),
     path("xodim-davomati/urinishlar/", xodim_davomati.UrinishlarView.as_view(), name="xd_urinishlar"),
     path("xodim-davomati/eksport/", xodim_davomati.DavomatEksportView.as_view(), name="xd_eksport"),
     path("xodim-davomati/<int:pk>/sabab/", xodim_davomati.SababQarorView.as_view(), name="xd_sabab_qaror"),
