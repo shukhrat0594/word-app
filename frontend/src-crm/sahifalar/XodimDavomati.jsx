@@ -370,7 +370,10 @@ function FilialSozlama() {
 function XodimSozlama() {
   const ruxsat = useRuxsat();
   const filiallar = useFiliallar();
-  const { malumot: xodimlar } = useSorov("/api/crm/xodimlar/");
+  // API `{xodimlar: [...], soni, jami}` qaytaradi (massiv emas) — avval `.filter` obyektga
+  // chaqirilib sahifa oq bo'lib qolardi (Matn-TZ 809).
+  const { malumot } = useSorov("/api/crm/xodimlar/");
+  const xodimlar = Array.isArray(malumot) ? malumot : malumot?.xodimlar || [];
   const [xodimId, setXodimId] = useState("");
   const [qatorlar, setQatorlar] = useState(null);
   const [qurilma, setQurilma] = useState(null);
@@ -433,7 +436,7 @@ function XodimSozlama() {
       <div className="filtrlar">
         <select value={xodimId} onChange={(e) => { setXodimId(e.target.value); setQatorlar(null); }}>
           <option value="">Xodimni tanlang</option>
-          {(xodimlar || []).filter((x) => x.lavozim !== "ceo").map((x) => <option key={x.id} value={x.id}>{x.ism}</option>)}
+          {xodimlar.filter((x) => x.lavozim !== "ceo").map((x) => <option key={x.id} value={x.id}>{x.ism}</option>)}
         </select>
       </div>
       {xabar && <div className={["Saqlandi", "Qurilma uzildi"].includes(xabar) ? "kichik" : "xato"}>{xabar}</div>}
