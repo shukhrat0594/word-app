@@ -3,10 +3,11 @@
 // foiz ulushi, oylik) va "Yangi rol yaratish" (ruxsatlar daraxti).
 
 import { useState } from "react";
+import { Link } from "react-router-dom";
 
 import { api, apiFayluniYuklab } from "../api.js";
 import { useFilial } from "../filialContext.jsx";
-import { oyNomi, pul, sana } from "../format.js";
+import { pul, sana } from "../format.js";
 import { useI18n } from "../i18n.jsx";
 import { useProfil, useRuxsat } from "../profilContext.jsx";
 import { sorovSatri, useSorov } from "../soragich.js";
@@ -168,6 +169,7 @@ function XodimOynasi({ xodim, rollar, onYopish, onSaqlandi, onYangiRol }) {
         {xodim && (
           <label>{t("yangi_parol")}<input {...qiymat("parol")} placeholder={t("ozgarmasin_bosh")} /></label>
         )}
+        {xodim && <DavomatQurilmasi xodimId={xodim.id} />}
         {xato && <div className="xato">{xato}</div>}
         <div className="oyna-tugmalar">
           <button className="tugma tugma-sokin" type="button" onClick={onYopish}>{t("bekor")}</button>
@@ -325,80 +327,41 @@ function RolOynasi({ rol, onYopish, onSaqlandi }) {
   );
 }
 
-// ── Xodimlar davomati (SoffCRM "XODIMLAR DAVOMATI") ────────────────
+// ── Davomat telefoni (Matn-TZ 816, TZ 5: «Xodim profilida Qurilmani uzish») ──
+// Eski qo'lda belgilanadigan «Xodimlar davomati» jadvali olib tashlandi: davomat endi
+// faqat QR + GPS orqali, «Xodimlar davomati» bo'limida (`/xodim-davomati`).
 
-const XD_HOLATLAR = [null, "keldi", "kechikdi", "kelmadi", "sababli"];
-const XD_BELGI = { keldi: "✓", kechikdi: "⏰", kelmadi: "✕", sababli: "◐" };
-
-function XodimlarDavomati() {
-  const { t, til } = useI18n();
+function DavomatQurilmasi({ xodimId }) {
   const ruxsat = useRuxsat();
-  const [oy, setOy] = useState(() => new Date().toISOString().slice(0, 7));
-  const { malumot, xato, yangila } = useSorov("/api/crm/xodimlar/davomat/" + sorovSatri({ oy }));
-  const [xatoQ, setXatoQ] = useState("");
-  const bugun = new Date().toISOString().slice(0, 10);
-  const tahrirlaydi = ruxsat("xodimlar.tahrirlash");
+  const { malumot, xato, yangila } = useSorov(`/api/crm/xodimlar/${xodimId}/davomat-sozlama/`);
+  const [xabar, setXabar] = useState("");
+  const qurilma = malumot?.qurilma;
 
-  function siljit(qadam) {
-    const [y, o] = oy.split("-").map(Number);
-    const d = new Date(y, o - 1 + qadam, 1);
-    setOy(`${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`);
-  }
-
-  async function belgila(xodimId, kun, joriy) {
-    const keyingi = XD_HOLATLAR[(XD_HOLATLAR.indexOf(joriy?.holat ?? null) + 1) % XD_HOLATLAR.length];
-    setXatoQ("");
+  async function uzish() {
+    if (!window.confirm("Telefon bog'lamasi bekor qilinadi. Xodim keyingi skanerlashda qaysi telefondan kirsa, o'sha biriktiriladi. Davom etasizmi?")) return;
+    setXabar("");
     try {
-      await api("/api/crm/xodimlar/davomat/", { method: "POST", body: { xodim_id: xodimId, sana: kun, holat: keyingi } });
-      yangila();
+      await api(`/api/crm/xodimlar/${xodimId}/qurilma-uzish/`, { method: "POST" });
+      await yangila();
+      setXabar("Qurilma uzildi");
     } catch (e) {
-      setXatoQ(e.message);
+      setXabar(e.message);
     }
   }
 
-  const kunlar = malumot?.kunlar || [];
   return (
-    <div className="karta">
-      <div className="karta-sarlavha">
-        <h2>{t("xodimlar_davomati")}</h2>
-        <div className="oy-tanlash">
-          <button className="tugma tugma-sokin" type="button" onClick={() => siljit(-1)}>‹</button>
-          <b>{oyNomi(oy, til)}</b>
-          <button className="tugma tugma-sokin" type="button" onClick={() => siljit(1)}>›</button>
-        </div>
-      </div>
-      <p className="kichik">✓ {t("xd_keldi")} · ⏰ {t("xd_kechikdi")} · ✕ {t("xd_kelmadi")} · ◐ {t("xd_sababli")}</p>
-      {(xato || xatoQ) && <div className="xato">{xato || xatoQ}</div>}
-      <div className="jadval-oram">
-        <table className="davomat-jadval">
-          <thead>
-            <tr>
-              <th>{t("ism_familiya")}</th>
-              {kunlar.map((k) => <th key={k} className="markazga">{String(k).slice(8, 10)}</th>)}
-              <th className="ongga">✓</th><th className="ongga">⏰</th><th className="ongga">✕</th>
-            </tr>
-          </thead>
-          <tbody>
-            {(malumot?.xodimlar || []).map((x) => (
-              <tr key={x.id}>
-                <td className="nowrap">{x.ism}</td>
-                {x.kunlar.map((q, i) => (
-                  <td key={kunlar[i]} className="markazga">
-                    <button type="button" className={`davomat-katak davomat-${q?.holat === "kechikdi" ? "sababli" : q?.holat || "yoq"}`}
-                            disabled={!tahrirlaydi || kunlar[i] > bugun} onClick={() => belgila(x.id, kunlar[i], q)}>
-                      {XD_BELGI[q?.holat] || "·"}
-                    </button>
-                  </td>
-                ))}
-                <td className="ongga rang-tolandi">{x.jami.keldi || 0}</td>
-                <td className="ongga rang-qisman">{x.jami.kechikdi || 0}</td>
-                <td className="ongga rang-qarzdor">{x.jami.kelmadi || 0}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-    </div>
+    <fieldset className="radio-qator">
+      <legend className="kichik">Davomat (QR + GPS): biriktirilgan telefon</legend>
+      {xato && <span className="xato">{xato}</span>}
+      {malumot && (qurilma
+        ? <span className="kichik">{qurilma.biriktirilgan} dan · {qurilma.user_agent || "—"}</span>
+        : <span className="kichik">Biriktirilmagan — birinchi davomatdagi telefon avtomatik biriktiriladi.</span>)}
+      {qurilma && ruxsat("xodimlar.tahrirlash") && (
+        <button className="tugma tugma-sokin" type="button" onClick={uzish}>Qurilmani uzish (Reset Device)</button>
+      )}
+      <Link className="havola" to={`/xodim-davomati?tab=xodimlar&xodim=${xodimId}`}>Ish grafigi →</Link>
+      {xabar && <span className={xabar === "Qurilma uzildi" ? "kichik" : "xato"}>{xabar}</span>}
+    </fieldset>
   );
 }
 
@@ -413,7 +376,6 @@ export default function Xodimlar() {
   const [tahrir, setTahrir] = useState(undefined); // undefined yopiq, null yangi, obyekt tahrir
   const [rolOyna, setRolOyna] = useState(undefined);
   const [parol, setParol] = useState(null);
-  const [davomatKorsin, setDavomatKorsin] = useState(false);
   const [amalXato, setAmalXato] = useState("");
   const profil = useProfil();
   // Boshqa xodimning parolini tiklash va xodim qo'shish — faqat owner yoki
@@ -455,9 +417,8 @@ export default function Xodimlar() {
                   onClick={() => apiFayluniYuklab("/api/crm/xodimlar/eksport/" + sorovSatri({ arxiv: arxiv ? 1 : "" }))}>
             ⬇ Excel
           </button>
-          <button className={davomatKorsin ? "tugma" : "tugma tugma-sokin"} type="button" onClick={() => setDavomatKorsin(!davomatKorsin)}>
-            📅 {t("xodimlar_davomati")}
-          </button>
+          {/* Matn-TZ 816: yagona «Xodimlar davomati» bo'limi (QR + GPS). */}
+          <Link className="tugma tugma-sokin" to="/xodim-davomati">📍 {t("xodimlar_davomati")}</Link>
           {ruxsat("sozlamalar.rollar") && (
             <button className="tugma tugma-sokin" type="button" onClick={() => setRolOyna(null)}>+ {t("yangi_rol_yaratish")}</button>
           )}
@@ -535,8 +496,6 @@ export default function Xodimlar() {
           </tbody>
         </table>
       </div>
-
-      {davomatKorsin && <XodimlarDavomati />}
 
       <div className="karta">
         <h2>{t("rollar")}</h2>

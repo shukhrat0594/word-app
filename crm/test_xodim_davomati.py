@@ -7,7 +7,7 @@ from zoneinfo import ZoneInfo
 from django.test import TestCase
 
 from accounts.models import Bildirishnoma
-from crm.models import DavomatUrinishi, XodimIshJadvali, XodimKelishi, XodimQurilmasi
+from crm.models import DavomatUrinishi, Filial, XodimIshJadvali, XodimKelishi, XodimQurilmasi
 from crm.qrkod import qr_matritsa
 from crm.test_api import ApiAsos
 from crm.xodim_davomati import hms, ip_mosmi, ip_royxatini_tozala, masofa_m
@@ -222,6 +222,51 @@ class PanelTest(SkanAsos):
         # Boshqa xodim birovning yozuviga sabab yoza olmaydi.
         r = self.mijoz(self.admin).post(f"/api/crm/xodim-davomati/men/{yid}/sabab/", {"izoh": "x"}, format="json")
         self.assertEqual(r.status_code, 404)
+
+    def test_kechikkan_filtri_ikkalasini_ham_korsatadi(self):
+        XodimIshJadvali.objects.create(xodim=self.xodim, hafta_kuni=1, boshlanish=time(9), tugash=time(18))
+        self.skan(hozir=vaqt(9, 5))
+        self.skan(hozir=vaqt(17))
+        with patch("django.utils.timezone.now", return_value=vaqt(19)):
+            r = self.mijoz(self.owner).get("/api/crm/xodim-davomati/?sana=2026-12-07&holat=late")
+        self.assertEqual([q["holat"] for q in r.data["qatorlar"]], ["late_and_early"])
+
+    def test_oylik_jadval(self):
+        """Matn-TZ 816: oylik jadval QR yozuvlaridan; grafik bo'yicha kelmagan kun — «kelmagan»."""
+        XodimIshJadvali.objects.create(xodim=self.xodim, hafta_kuni=1, boshlanish=time(9), tugash=time(18))
+        XodimIshJadvali.objects.create(xodim=self.xodim, hafta_kuni=2, boshlanish=time(9), tugash=time(18))
+        self.skan(hozir=vaqt(9, 2, 14))  # dushanba 07.12, kechikdi, ketish yo'q
+        with patch("django.utils.timezone.now", return_value=vaqt(12, kun=9)):
+            r = self.mijoz(self.owner).get("/api/crm/xodim-davomati/oylik/?oy=2026-12")
+        self.assertEqual(r.status_code, 200, r.content)
+        self.assertEqual(len(r.data["kunlar"]), 31)
+        q = next(x for x in r.data["xodimlar"] if x["id"] == self.xodim.id)
+        self.assertEqual(q["kunlar"][6]["holat"], "missing_checkout")  # 07.12
+        self.assertEqual(q["kunlar"][6]["kechikish"], "00:02:14")
+        self.assertEqual(q["kunlar"][7]["holat"], "kelmagan")  # 08.12 seshanba, grafik bor
+        self.assertEqual(q["kunlar"][0]["holat"], "kelmagan")  # 01.12 seshanba
+        self.assertIsNone(q["kunlar"][2])  # 03.12 payshanba — grafik yo'q
+        self.assertIsNone(q["kunlar"][14])  # 15.12 dushanba — kelajak
+        self.assertEqual((q["jami"]["keldi"], q["jami"]["kechikdi"], q["jami"]["kech"]), (1, 1, "00:02:14"))
+        self.assertEqual(q["jami"]["kelmadi"], 2)  # 01.12 va 08.12
+        self.assertEqual(self.mijoz(self.owner).get("/api/crm/xodim-davomati/oylik/?oy=xato").status_code, 400)
+        # O'qituvchi CRM paneliga kira olmaydi.
+        self.assertEqual(self.m.get("/api/crm/xodim-davomati/oylik/").status_code, 403)
+
+    def test_oylik_boshqa_filialda_kelgan_kelmagan_emas(self):
+        """Grafik shu filialda, belgi boshqa filialda qo'yilgan — filial filtrida «kelmagan» emas."""
+        XodimIshJadvali.objects.create(xodim=self.xodim, filial=self.filial, hafta_kuni=2,
+                                       boshlanish=time(9), tugash=time(18))
+        boshqa = Filial.objects.create(markaz_id=self.filial.markaz_id, nomi="Ikkinchi filial")
+        XodimKelishi.objects.create(xodim=self.xodim, filial=boshqa, sana=vaqt(9, kun=8).date(),
+                                    kelgan=vaqt(9, kun=8), ketgan=vaqt(18, kun=8))
+        with patch("django.utils.timezone.now", return_value=vaqt(12, kun=9)):
+            r = self.mijoz(self.owner).get(f"/api/crm/xodim-davomati/oylik/?oy=2026-12&filial={self.filial.id}")
+        self.assertEqual(r.status_code, 200, r.content)
+        q = next(x for x in r.data["xodimlar"] if x["id"] == self.xodim.id)
+        self.assertIsNone(q["kunlar"][7])  # 08.12 — boshqa filialda kelgan
+        self.assertEqual(q["kunlar"][0]["holat"], "kelmagan")  # 01.12 — hech qayerda belgi yo'q
+        self.assertEqual(q["jami"]["kelmadi"], 1)
 
     def test_urinishlar_jurnali(self):
         self.skan(lat=LAT + 0.01)

@@ -11,6 +11,7 @@ Ish tartibi (TZ 2-bo'lim):
 Qo'lda belgilanadigan `XodimDavomat` (keldi/kelmadi jadvali) bunga tegilmagan — u alohida.
 """
 
+import calendar
 import csv
 import hashlib
 import hmac
@@ -474,8 +475,78 @@ class KunlikDavomatView(CrmView):
         if lavozim_f:
             qatorlar = [q for q in qatorlar if q["lavozim"] == lavozim_f]
         if holat_f:
-            qatorlar = [q for q in qatorlar if q["holat"] == holat_f]
+            # «Kechikkan» / «Erta ketgan» filtri ikkalasi birga bo'lgan kunni ham ko'rsatadi.
+            mos = {holat_f, H.IKKALASI} if holat_f in (H.KECHIKDI, H.ERTA_KETDI) else {holat_f}
+            qatorlar = [q for q in qatorlar if q["holat"] in mos]
         return Response({"sana": sana, "qatorlar": qatorlar})
+
+
+class OylikDavomatView(CrmView):
+    """Oylik jadval (Matn-TZ 816): ?oy=YYYY-MM&filial= — har xodim, har kun QR + GPS
+    yozuvidan holat. Grafigi bor-u, o'tgan kunda belgi qo'ymagan — «kelmagan».
+    Qo'lda belgilash yo'q: vaqtni faqat server qayd etadi (TZ 2.6)."""
+
+    bolim = "xodimlar"
+
+    def get(self, request):
+        try:
+            oy = datetime.strptime(request.query_params.get("oy") or timezone.localdate().strftime("%Y-%m"), "%Y-%m").date()
+            filial_id = _filial_param(request)
+        except ValueError:
+            return _xato("oy: YYYY-MM ko'rinishida bo'lsin")
+        oxiri = oy.replace(day=calendar.monthrange(oy.year, oy.month)[1])
+        kunlar = [oy + timedelta(days=i) for i in range((oxiri - oy).days + 1)]
+        bugun = timezone.localdate()
+
+        yozuvlar = XodimKelishi.objects.filter(sana__range=(oy, oxiri))
+        # Boshqa filialda belgi qo'ygan kun «kelmagan» bo'lib chiqmasin — filtrsiz
+        # (kunlik jadvaldagi kabi).
+        belgili = set(yozuvlar.values_list("xodim_id", "sana"))
+        jadvallar = XodimIshJadvali.objects.all()
+        if filial_id:
+            yozuvlar = yozuvlar.filter(filial_id=filial_id)
+            jadvallar = jadvallar.filter(filial_id=filial_id)
+        kunlik = {}
+        for y in yozuvlar:
+            if filial_korinadimi(request.user, y.filial_id):
+                kunlik[(y.xodim_id, y.sana)] = y
+        grafik = {}
+        for j in jadvallar:
+            if filial_korinadimi(request.user, j.filial_id):
+                grafik.setdefault(j.xodim_id, set()).add(j.hafta_kuni)
+        idlar = {x for x, _ in kunlik} | set(grafik)
+        yozuvi_bor = {x for x, _ in kunlik}
+
+        natija = []
+        for u in _xodimlar_qs().filter(id__in=idlar):
+            if not xodim_korinadimi(request.user, u):
+                continue
+            # Arxivdagi xodim — faqat shu oyda yozuvi bo'lsa ko'rinadi.
+            if not u.is_active and u.id not in yozuvi_bor:
+                continue
+            jami = {"keldi": 0, "kechikdi": 0, "kelmadi": 0, "ketish_yoq": 0, "kech_soniya": 0}
+            qator = []
+            for k in kunlar:
+                y = kunlik.get((u.id, k))
+                if y is not None:
+                    holat = korinish_holati(y, bugun)
+                    jami["keldi"] += 1
+                    jami["kechikdi"] += 1 if y.kechikish_soniya else 0
+                    jami["ketish_yoq"] += 1 if holat == H.KETISH_YOQ else 0
+                    jami["kech_soniya"] += y.kechikish_soniya
+                    qator.append({"holat": holat, "kelgan": _soat(y.kelgan), "ketgan": _soat(y.ketgan),
+                                  "kechikish": hms(y.kechikish_soniya), "erta_ketish": hms(y.erta_ketish_soniya)})
+                elif (u.is_active and k < bugun and (u.id, k) not in belgili
+                      and k.isoweekday() in grafik.get(u.id, ())):
+                    jami["kelmadi"] += 1
+                    qator.append({"holat": "kelmagan"})
+                else:
+                    qator.append(None)
+            jami["kech"] = hms(jami["kech_soniya"])
+            natija.append({"id": u.id, "ism": _ism(u), "lavozim": _lavozim(u, getattr(u, "crm_xodim", None)),
+                           "kunlar": qator, "jami": jami})
+        natija.sort(key=lambda x: x["ism"].lower())
+        return Response({"oy": oy.strftime("%Y-%m"), "kunlar": kunlar, "xodimlar": natija})
 
 
 class UrinishlarView(CrmView):
