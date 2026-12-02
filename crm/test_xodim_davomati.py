@@ -261,6 +261,16 @@ class PanelTest(SkanAsos):
         self.assertEqual(r.status_code, 400)
         self.assertEqual(XodimIshJadvali.objects.filter(xodim=self.xodim).count(), 2)
 
+    def test_grafik_tabi_xodimlar_royxati_shakli(self):
+        """«Ish grafigi va qurilma» tabi `/api/crm/xodimlar/` dan `{xodimlar: [...]}` oladi
+        (massiv emas) — sahifa shu kalitni o'qiydi (Matn-TZ 809: oq ekran)."""
+        r = self.mijoz(self.owner).get("/api/crm/xodimlar/")
+        self.assertEqual(r.status_code, 200, r.content)
+        self.assertIsInstance(r.data, dict)
+        self.assertIsInstance(r.data["xodimlar"], list)
+        qator = next(x for x in r.data["xodimlar"] if x["id"] == self.xodim.id)
+        self.assertTrue({"id", "ism", "lavozim"} <= set(qator))
+
     def test_qr_havola(self):
         admin = self.mijoz(self.owner)
         r = admin.get(f"/api/crm/filiallar/{self.filial.id}/qr/?baza=https://lms.utmost.uz")
