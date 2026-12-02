@@ -62,12 +62,19 @@ export default function XaritaTanlagich({ kenglik, uzunlik, radius, onTanla }) {
     setMarkaz({ lat, lng });
   }, [bor, lat, lng]);
 
-  // G'ildirak bilan kattalashtirish (sahifa aylanmasligi uchun passive: false)
+  // G'ildirak bilan kattalashtirish (sahifa aylanmasligi uchun passive: false).
+  // Noutbukning sensorli paneli bitta surishda o'nlab hodisa yuboradi — har 250 ms da
+  // ko'pi bilan bir pog'ona; gorizontal surish (deltaY = 0) masshtabga tegmaydi.
   useEffect(() => {
     const el = quti.current;
     if (!el) return undefined;
+    let oxirgi = 0;
     const g = (e) => {
       e.preventDefault();
+      if (!e.deltaY) return;
+      const hozir = Date.now();
+      if (hozir - oxirgi < 250) return;
+      oxirgi = hozir;
       setZ((x) => Math.max(MIN_Z, Math.min(MAX_Z, x + (e.deltaY < 0 ? 1 : -1))));
     };
     el.addEventListener("wheel", g, { passive: false });
