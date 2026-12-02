@@ -10,6 +10,8 @@ import { useSearchParams } from "react-router-dom";
 import { api, apiFayluniYuklab } from "../api.js";
 import { useRuxsat } from "../profilContext.jsx";
 import { sorovSatri, useSorov } from "../soragich.js";
+import XaritaTanlagich from "../XaritaTanlagich.jsx";
+import { googleHavola, koordinataAjrat, qisqaHavolami, yandexHavola } from "../xaritaKoordinata.js";
 
 const HOLATLAR = {
   on_time: "O'z vaqtida",
@@ -210,12 +212,16 @@ function FilialSozlama() {
   const [qr, setQr] = useState(null);
   const [xabar, setXabar] = useState("");
   const [band, setBand] = useState(false);
+  const [havola, setHavola] = useState("");
+  const [havolaXato, setHavolaXato] = useState("");
   const tanlangan = filialId || filiallar[0]?.id || "";
 
   useEffect(() => {
     if (!tanlangan) return undefined;
     let bekor = false;
     setXabar("");
+    setHavola("");
+    setHavolaXato("");
     (async () => {
       try {
         const d = await api(`/api/crm/filiallar/${tanlangan}/davomat-sozlama/`);
@@ -266,6 +272,20 @@ function FilialSozlama() {
     );
   }
 
+  function havolaQoy(matn) {
+    setHavola(matn);
+    if (!matn.trim()) return setHavolaXato("");
+    const k = koordinataAjrat(matn);
+    if (k) {
+      setHavolaXato("");
+      setForma((x) => ({ ...x, kenglik: k.kenglik.toFixed(8), uzunlik: k.uzunlik.toFixed(8) }));
+    } else if (qisqaHavolami(matn)) {
+      setHavolaXato("Qisqa havolada koordinata yo'q: uni brauzerda oching va manzil satridagi to'liq havolani qo'ying yoki koordinatani nusxalang.");
+    } else {
+      setHavolaXato("Havoladan koordinata topilmadi.");
+    }
+  }
+
   async function qrYangila() {
     if (!window.confirm("Eski QR-kod darhol ishlamay qoladi — yangisini chop etib ilish kerak bo'ladi. Davom etasizmi?")) return;
     try {
@@ -288,18 +308,41 @@ function FilialSozlama() {
       {xabar && <div className={xabar === "Saqlandi" || xabar === "QR-kod yangilandi" ? "kichik" : "xato"}>{xabar}</div>}
       {forma && (
         <div style={{ display: "flex", gap: 24, flexWrap: "wrap", alignItems: "flex-start" }}>
-          <form className="karta" onSubmit={saqla} style={{ display: "grid", gap: 10, minWidth: 320, padding: 16 }}>
+          <form className="karta" onSubmit={saqla} style={{ display: "grid", gap: 10, minWidth: 320, width: "min(560px, 100%)", padding: 16 }}>
             <strong>Filial joylashuvi</strong>
             <label>Kenglik (latitude)<input value={forma.kenglik} onChange={ozgartir("kenglik")} placeholder="41.31108100" /></label>
             <label>Uzunlik (longitude)<input value={forma.uzunlik} onChange={ozgartir("uzunlik")} placeholder="69.24056200" /></label>
             <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
               <button className="tugma tugma-sokin" type="button" onClick={joylashuvim}>Hozirgi joylashuvim</button>
               {forma.kenglik !== "" && forma.uzunlik !== "" && (
-                <a className="tugma tugma-sokin" target="_blank" rel="noreferrer"
-                  href={`https://maps.google.com/?q=${forma.kenglik},${forma.uzunlik}`}>Xaritada ko'rish</a>
+                <>
+                  <a className="tugma tugma-sokin" target="_blank" rel="noreferrer"
+                    href={googleHavola(forma.kenglik, forma.uzunlik)}>Google xaritada</a>
+                  <a className="tugma tugma-sokin" target="_blank" rel="noreferrer"
+                    href={yandexHavola(forma.kenglik, forma.uzunlik)}>Yandex xaritada</a>
+                </>
               )}
             </div>
-            <span className="kichik">Koordinatani Google/Yandex xaritada nuqtani bosib nusxalash ham mumkin.</span>
+            <span className="kichik">Xaritada filial binosini bosing — nuqta va radius shu yerga qo'yiladi (sudrab suring, +/− bilan kattalashtiring).</span>
+            <XaritaTanlagich
+              kenglik={forma.kenglik}
+              uzunlik={forma.uzunlik}
+              radius={forma.ruxsat_radius_m}
+              onTanla={(kenglik, uzunlik) => setForma((x) => ({ ...x, kenglik, uzunlik }))}
+            />
+            <label>
+              Google yoki Yandex xaritadan havola / koordinata
+              <input
+                value={havola}
+                onChange={(e) => havolaQoy(e.target.value)}
+                placeholder="https://www.google.com/maps/... yoki 41.311081, 69.240562"
+              />
+            </label>
+            {havolaXato && <span className="xato">{havolaXato}</span>}
+            <span className="kichik">
+              Google xaritada nuqtani o'ng tugma bilan bosib koordinatani nusxalang (Yandex'da — nuqtani bosib
+              «Поделиться»/koordinata) va shu yerga qo'ying.
+            </span>
             <label>Ruxsat etilgan radius, metr<input type="number" min={5} max={5000} value={forma.ruxsat_radius_m} onChange={ozgartir("ruxsat_radius_m")} /></label>
             <label>GPS aniqligi chegarasi, metr<input type="number" min={5} max={5000} value={forma.max_aniqlik_m} onChange={ozgartir("max_aniqlik_m")} /></label>
             <label>
