@@ -490,7 +490,7 @@ class OylikDavomatView(CrmView):
 
     def get(self, request):
         try:
-            oy =datetime.strptime(request.query_params.get("oy") or timezone.localdate().strftime("%Y-%m"), "%Y-%m").date()
+            oy = datetime.strptime(request.query_params.get("oy") or timezone.localdate().strftime("%Y-%m"), "%Y-%m").date()
             filial_id = _filial_param(request)
         except ValueError:
             return _xato("oy: YYYY-MM ko'rinishida bo'lsin")
@@ -499,6 +499,9 @@ class OylikDavomatView(CrmView):
         bugun = timezone.localdate()
 
         yozuvlar = XodimKelishi.objects.filter(sana__range=(oy, oxiri))
+        # Boshqa filialda belgi qo'ygan kun «kelmagan» bo'lib chiqmasin — filtrsiz
+        # (kunlik jadvaldagi kabi).
+        belgili = set(yozuvlar.values_list("xodim_id", "sana"))
         jadvallar = XodimIshJadvali.objects.all()
         if filial_id:
             yozuvlar = yozuvlar.filter(filial_id=filial_id)
@@ -533,7 +536,8 @@ class OylikDavomatView(CrmView):
                     jami["kech_soniya"] += y.kechikish_soniya
                     qator.append({"holat": holat, "kelgan": _soat(y.kelgan), "ketgan": _soat(y.ketgan),
                                   "kechikish": hms(y.kechikish_soniya), "erta_ketish": hms(y.erta_ketish_soniya)})
-                elif k < bugun and k.isoweekday() in grafik.get(u.id, ()):
+                elif (u.is_active and k < bugun and (u.id, k) not in belgili
+                      and k.isoweekday() in grafik.get(u.id, ())):
                     jami["kelmadi"] += 1
                     qator.append({"holat": "kelmagan"})
                 else:

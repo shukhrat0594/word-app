@@ -7,7 +7,7 @@ from zoneinfo import ZoneInfo
 from django.test import TestCase
 
 from accounts.models import Bildirishnoma
-from crm.models import DavomatUrinishi, XodimIshJadvali, XodimKelishi, XodimQurilmasi
+from crm.models import DavomatUrinishi, Filial, XodimIshJadvali, XodimKelishi, XodimQurilmasi
 from crm.qrkod import qr_matritsa
 from crm.test_api import ApiAsos
 from crm.xodim_davomati import hms, ip_mosmi, ip_royxatini_tozala, masofa_m
@@ -252,6 +252,21 @@ class PanelTest(SkanAsos):
         self.assertEqual(self.mijoz(self.owner).get("/api/crm/xodim-davomati/oylik/?oy=xato").status_code, 400)
         # O'qituvchi CRM paneliga kira olmaydi.
         self.assertEqual(self.m.get("/api/crm/xodim-davomati/oylik/").status_code, 403)
+
+    def test_oylik_boshqa_filialda_kelgan_kelmagan_emas(self):
+        """Grafik shu filialda, belgi boshqa filialda qo'yilgan — filial filtrida «kelmagan» emas."""
+        XodimIshJadvali.objects.create(xodim=self.xodim, filial=self.filial, hafta_kuni=2,
+                                       boshlanish=time(9), tugash=time(18))
+        boshqa = Filial.objects.create(markaz_id=self.filial.markaz_id, nomi="Ikkinchi filial")
+        XodimKelishi.objects.create(xodim=self.xodim, filial=boshqa, sana=vaqt(9, kun=8).date(),
+                                    kelgan=vaqt(9, kun=8), ketgan=vaqt(18, kun=8))
+        with patch("django.utils.timezone.now", return_value=vaqt(12, kun=9)):
+            r = self.mijoz(self.owner).get(f"/api/crm/xodim-davomati/oylik/?oy=2026-12&filial={self.filial.id}")
+        self.assertEqual(r.status_code, 200, r.content)
+        q = next(x for x in r.data["xodimlar"] if x["id"] == self.xodim.id)
+        self.assertIsNone(q["kunlar"][7])  # 08.12 — boshqa filialda kelgan
+        self.assertEqual(q["kunlar"][0]["holat"], "kelmagan")  # 01.12 — hech qayerda belgi yo'q
+        self.assertEqual(q["jami"]["kelmadi"], 1)
 
     def test_urinishlar_jurnali(self):
         self.skan(lat=LAT + 0.01)
