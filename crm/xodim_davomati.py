@@ -419,7 +419,8 @@ class SkanView(_XodimView):
             _adminlarga_ogohlantir(
                 user, jurnal["filial"],
                 f"{_ism(user)}ning PIN-kodi yangi telefondan terildi, lekin telefon biriktirish muddati (24 soat) "
-                "o'tgan — davomat rad etildi. Xodimga yangi PIN bering yoki «Qurilmani uzish»ni bosing.",
+                "o'tgan — davomat rad etildi. Xodimga yangi PIN bering yoki uning sozlamasida "
+                "«Yangi telefonga ruxsat (24 soat)» tugmasini bosing.",
                 sabab=R.OYNA_YOPIQ, sarlavha=f"Davomat: telefon biriktirish muddati o'tgan — {_ism(user)}",
             )
             raise _Rad(R.OYNA_YOPIQ, NOTANISH_RAD_MATNI, tashqi=R.PIN_NOTOGRI)
@@ -1055,6 +1056,9 @@ def _xodim_ol(request, pk):
 def _xodim_sozlama_dict(xodim):
     qurilma = XodimQurilmasi.objects.filter(xodim=xodim, faol=True).first()
     pin = XodimDavomatPin.objects.filter(xodim=xodim).first()
+    # Matn-TZ 834: telefon biriktirilmagan bo'lsa — yangi telefonni qachongacha biriktirish mumkin.
+    # None — oyna yopiq: admin yangi PIN beradi yoki «Qurilmani uzish» bilan oynani qayta ochadi.
+    oyna = pin.oyna_boshi + BIRIKTIRISH_OYNASI if pin and pin.oyna_boshi and not qurilma else None
     return {
         "id": xodim.id,
         "ism": _ism(xodim),
@@ -1066,6 +1070,7 @@ def _xodim_sozlama_dict(xodim):
         "qurilma": {"user_agent": qurilma.user_agent, "biriktirilgan": _mahalliy(qurilma.biriktirilgan)} if qurilma else None,
         # PIN o'zi ko'rsatilmaydi (xesh saqlanadi) — faqat bor-yo'qligi; yangisi o'rnatilganda bir marta.
         "pin": {"ozgartirilgan": _mahalliy(pin.ozgartirilgan)} if pin else None,
+        "oyna_gacha": _mahalliy(oyna) if oyna and oyna > timezone.now() else None,
     }
 
 
@@ -1123,7 +1128,8 @@ class XodimDavomatSozlamaView(_OwnerView):
 
 
 class QurilmaUzishView(_OwnerView):
-    """«Qurilmani uzish (Reset Device)» — keyingi skanerlashdagi telefon biriktiriladi."""
+    """«Qurilmani uzish (Reset Device)» — 24 soat ichidagi keyingi skanerlashdagi telefon biriktiriladi.
+    Matn-TZ 834: telefoni biriktirilmagan xodimga ham ishlaydi — biriktirish oynasini qayta ochadi."""
 
     bolim = "xodimlar"
     pk_turi = "xodim"

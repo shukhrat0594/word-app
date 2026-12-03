@@ -627,3 +627,19 @@ class PinHimoyaTest(SkanAsos):
             self.assertEqual(j.status_code, 400, (tana, j.content))
         r = self.mijoz().post("/api/crm/xodim-davomati/men/1/sabab/", [], format="json")
         self.assertEqual(r.status_code, 400, r.content)
+
+    def test_sozlamada_biriktirish_oynasi(self):
+        """Admin xodim sozlamasida oyna muddatini ko'radi; oyna yopilgach telefoni yo'q xodimga
+        «Qurilmani uzish» (CRM'da «Yangi telefonga ruxsat») oynani qayta ochadi."""
+        owner = self.mijoz(self.owner)
+        url = f"/api/crm/xodimlar/{self.xodim.id}/davomat-sozlama/"
+        with patch("django.utils.timezone.now", return_value=vaqt(9)):
+            self.assertEqual(owner.get(url).data["oyna_gacha"], "2026-12-08 00:00:00")
+        with patch("django.utils.timezone.now", return_value=vaqt(9, kun=8)):
+            self.assertIsNone(owner.get(url).data["oyna_gacha"])  # 24 soat o'tdi — oyna yopiq
+            r = owner.post(f"/api/crm/xodimlar/{self.xodim.id}/qurilma-uzish/")
+        self.assertEqual(r.data["oyna_gacha"], "2026-12-09 09:00:00")
+        # Telefon biriktirilgach — oyna ko'rsatilmaydi.
+        self.assertEqual(self.skan(hozir=vaqt(9, 5, kun=8)).status_code, 200)
+        with patch("django.utils.timezone.now", return_value=vaqt(9, 10, kun=8)):
+            self.assertIsNone(owner.get(url).data["oyna_gacha"])
