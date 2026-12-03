@@ -11,7 +11,7 @@ import { useEffect, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 
 import { api, apiFayluniYuklab } from "../api.js";
-import { useRuxsat } from "../profilContext.jsx";
+import { useProfil, useRuxsat } from "../profilContext.jsx";
 import { sorovSatri, useSorov } from "../soragich.js";
 import XaritaTanlagich from "../XaritaTanlagich.jsx";
 import { googleHavola, koordinataAjrat, qisqaHavolami, yandexHavola } from "../xaritaKoordinata.js";
@@ -37,6 +37,14 @@ function useFiliallar() {
   return malumot || [];
 }
 
+// Matn-TZ 828: kun yozuvini (kelish/ketish) o'chirish — faqat owner (bo'lim ham faqat owner'ga
+// ochiq). Urinishlar jurnali saqlanadi; o'tgan kun grafik bo'yicha «kelmagan» bo'lib qoladi.
+async function yozuvniOchir(ism, sana, id) {
+  if (!window.confirm(`${ism} — ${sana} kungi davomat yozuvi o'chirilsinmi? Bu amalni qaytarib bo'lmaydi.`)) return false;
+  await api(`/api/crm/xodim-davomati/${id}/`, { method: "DELETE" });
+  return true;
+}
+
 function KunlikJadval() {
   const ruxsat = useRuxsat();
   const filiallar = useFiliallar();
@@ -59,6 +67,15 @@ function KunlikJadval() {
     try {
       await api(`/api/crm/xodim-davomati/${id}/sabab/`, { method: "POST", body: { qaror: q } });
       yangila();
+    } catch (e) {
+      setXabar(e.message);
+    }
+  }
+
+  async function ochir(q) {
+    setXabar("");
+    try {
+      if (await yozuvniOchir(q.ism, String(q.sana), q.id)) yangila();
     } catch (e) {
       setXabar(e.message);
     }
@@ -98,7 +115,7 @@ function KunlikJadval() {
           <thead>
             <tr>
               <th>Xodim</th><th>Lavozim</th><th>Filial</th><th>Kelgan</th><th>Ketgan</th>
-              <th>Kechikish</th><th>Erta ketish</th><th>Holat</th><th>Usul</th><th>Sabab</th>
+              <th>Kechikish</th><th>Erta ketish</th><th>Holat</th><th>Usul</th><th>Sabab</th><th></th>
             </tr>
           </thead>
           <tbody>
@@ -131,10 +148,17 @@ function KunlikJadval() {
                     </>
                   ) : "—"}
                 </td>
+                <td>
+                  {q.id && (
+                    <button className="tugma tugma-sokin kichik-tugma" type="button" title="Yozuvni o'chirish" onClick={() => ochir(q)}>
+                      🗑
+                    </button>
+                  )}
+                </td>
               </tr>
             ))}
             {!yuklanmoqda && qatorlar.length === 0 && (
-              <tr><td colSpan={10} className="bosh">Yozuv yo'q</td></tr>
+              <tr><td colSpan={11} className="bosh">Yozuv yo'q</td></tr>
             )}
           </tbody>
         </table>
@@ -164,9 +188,19 @@ const OY_BELGI = {
 function OylikJadval() {
   const filiallar = useFiliallar();
   const [f, setF] = useState({ oy: bugun().slice(0, 7), filial: "" });
-  const { malumot, yuklanmoqda, xato } = useSorov("/api/crm/xodim-davomati/oylik/" + sorovSatri(f));
+  const { malumot, yuklanmoqda, xato, yangila } = useSorov("/api/crm/xodim-davomati/oylik/" + sorovSatri(f));
+  const [xabar, setXabar] = useState("");
   const kunlar = malumot?.kunlar || [];
   const xodimlar = malumot?.xodimlar || [];
+
+  async function ochir(x, kun, q) {
+    setXabar("");
+    try {
+      if (await yozuvniOchir(x.ism, String(kun), q.id)) yangila();
+    } catch (e) {
+      setXabar(e.message);
+    }
+  }
 
   function siljit(qadam) {
     const [y, o] = f.oy.split("-").map(Number);
@@ -198,8 +232,9 @@ function OylikJadval() {
         ✓ o'z vaqtida · ⏰ kechikkan · ↩ erta ketgan · ✓? ketish belgilanmagan · ✕ kelmagan (grafik bo'yicha) ·
         ↪ boshqa filialda.
         Katak ustiga olib boring — kelish/ketish vaqti. Belgini faqat xodim QR-kod orqali qo'yadi.
+        Yozuvni o'chirish — katakni bosing.
       </p>
-      {xato && <div className="xato">{xato}</div>}
+      {(xato || xabar) && <div className="xato">{xato || xabar}</div>}
       {yuklanmoqda && !malumot && <p className="kichik">Yuklanmoqda…</p>}
       <div className="karta jadval-oram">
         <table className="davomat-jadval">
@@ -219,7 +254,13 @@ function OylikJadval() {
                 <td>{i + 1}</td>
                 <td className="nowrap">{x.ism}<div className="kichik">{LAVOZIMLAR[x.lavozim] || x.lavozim || ""}</div></td>
                 {x.kunlar.map((q, j) => (
-                  <td key={kunlar[j]} className={`markazga ${q ? OY_BELGI[q.holat]?.[1] || "" : "davomat-yoq"}`} title={izoh(q)}>
+                  <td
+                    key={kunlar[j]}
+                    className={`markazga ${q ? OY_BELGI[q.holat]?.[1] || "" : "davomat-yoq"}`}
+                    title={q?.id ? `${izoh(q)}\nBosing — yozuvni o'chirish` : izoh(q)}
+                    style={q?.id ? { cursor: "pointer" } : undefined}
+                    onClick={q?.id ? () => ochir(x, kunlar[j], q) : undefined}
+                  >
                     {q ? OY_BELGI[q.holat]?.[0] || "?" : "·"}{q?.boshqa_filial ? "↪" : ""}
                   </td>
                 ))}
@@ -676,8 +717,18 @@ const TABLAR = [
 
 export default function XodimDavomati() {
   const [params, setParams] = useSearchParams();
+  const profil = useProfil();
   const tab = TABLAR.find(([k]) => k === params.get("tab")) || TABLAR[0];
   const Komponent = tab[2];
+  // Matn-TZ 828: bo'lim faqat owner uchun (backend ham 403 beradi).
+  if (!profil?.is_owner) {
+    return (
+      <section>
+        <h1>Xodimlar davomati (QR + GPS)</h1>
+        <p className="kichik">Bu bo'lim faqat owner uchun ochiq.</p>
+      </section>
+    );
+  }
   return (
     <section>
       <h1>Xodimlar davomati (QR + GPS)</h1>

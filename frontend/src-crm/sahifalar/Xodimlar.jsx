@@ -170,7 +170,8 @@ function XodimOynasi({ xodim, rollar, onYopish, onSaqlandi, onYangiRol }) {
         {xodim && (
           <label>{t("yangi_parol")}<input {...qiymat("parol")} placeholder={t("ozgarmasin_bosh")} /></label>
         )}
-        {xodim && <DavomatQurilmasi xodimId={xodim.id} />}
+        {/* Matn-TZ 828: davomat (telefon, PIN, grafik) — faqat owner (backend ham). */}
+        {xodim && profil?.is_owner && <DavomatQurilmasi xodimId={xodim.id} />}
         {xato && <div className="xato">{xato}</div>}
         <div className="oyna-tugmalar">
           <button className="tugma tugma-sokin" type="button" onClick={onYopish}>{t("bekor")}</button>
@@ -425,7 +426,7 @@ export default function Xodimlar() {
             ⬇ Excel
           </button>
           {/* Matn-TZ 816: yagona «Xodimlar davomati» bo'limi (QR + GPS). */}
-          <Link className="tugma tugma-sokin" to="/xodim-davomati">📍 {t("xodimlar_davomati")}</Link>
+          {profil?.is_owner && <Link className="tugma tugma-sokin" to="/xodim-davomati">📍 {t("xodimlar_davomati")}</Link>}
           {ruxsat("sozlamalar.rollar") && (
             <button className="tugma tugma-sokin" type="button" onClick={() => setRolOyna(null)}>+ {t("yangi_rol_yaratish")}</button>
           )}

@@ -35,7 +35,6 @@ from urllib.parse import quote
 from django.conf import settings
 from django.core import signing
 from django.db import IntegrityError, transaction
-from django.db.models import Q
 from django.http import Http404, HttpResponse
 from django.shortcuts import get_object_or_404
 from django.utils import timezone
@@ -46,12 +45,14 @@ from rest_framework.throttling import BaseThrottle
 from rest_framework.views import APIView
 
 from accounts.models import Bildirishnoma, User
+from audit.models import FaoliyatYozuvi
+from audit.utils import logla
 
 from .boshqaruv import _ism, _xodimlar_qs
 from .eksport import _varaq_yoz, javob_qil
 from .filial import filial_korinadimi, xodim_korinadimi
 from .models import DavomatUrinishi, Filial, XodimDavomatPin, XodimIshJadvali, XodimKelishi, XodimQurilmasi
-from .permissions import CrmView
+from .permissions import CrmRuxsati, CrmView, FaqatOwner
 from .qrkod import qr_svg
 from .ruxsatlar import _lavozim
 from .views import _ruxsatsiz, _sana, _xato
@@ -226,10 +227,11 @@ def korinish_holati(yozuv, bugun=None):
 
 
 def _adminlarga_ogohlantir(xodim, filial, matn):
-    """TZ 2.3: begona qurilmadan urinish — administratorga ogohlantirish (sayt ichidagi
-    bildirishnoma; owner va administratorlarga)."""
+    """TZ 2.3: begona qurilmadan urinish — ogohlantirish (sayt ichidagi bildirishnoma).
+    Matn-TZ 828: bo'lim (havola — urinishlar jurnali) faqat owner'ga ochiq, shuning uchun
+    bildirishnoma ham faqat owner'ga; administrator ocholmaydigan havola olmasin."""
     hozir = timezone.now()
-    qabul = User.objects.filter(is_active=True).filter(Q(is_superuser=True) | Q(role=User.Role.ADMIN))
+    qabul = User.objects.filter(is_active=True, is_superuser=True)
     Bildirishnoma.objects.bulk_create(
         [
             Bildirishnoma(
@@ -548,7 +550,15 @@ class MeningSababimView(_XodimView):
         return Response(_yozuv_dict(yozuv))
 
 
-# ── Boshqaruv paneli (CRM, «Xodimlar» bo'limi) ───────────────────────
+# ── Boshqaruv paneli (CRM, «Xodimlar davomati» bo'limi) ──────────────
+
+
+class _OwnerView(CrmView):
+    """Matn-TZ 828: «Xodimlar davomati» bo'limi (jadvallar, jurnal, eksport, filial QR,
+    ish grafigi, PIN, qurilma) — FAQAT owner. Boshqa har qanday xodim (administrator
+    ham) — 403. Xodimning o'z tomoni (skan, sabab yozish) bunga kirmaydi."""
+
+    permission_classes = [IsAuthenticated, CrmRuxsati, FaqatOwner]
 
 
 def _filial_param(request):
@@ -556,7 +566,7 @@ def _filial_param(request):
     return int(f) if f not in (None, "") else None
 
 
-class KunlikDavomatView(CrmView):
+class KunlikDavomatView(_OwnerView):
     """Kunlik jadval (TZ 5): ?sana=&filial=&lavozim=&holat=. Grafigi bor-u, kelmagan
     xodim ham ko'rinadi (`holat: "kelmagan"`)."""
 
@@ -606,7 +616,7 @@ class KunlikDavomatView(CrmView):
         return Response({"sana": sana, "qatorlar": qatorlar})
 
 
-class OylikDavomatView(CrmView):
+class OylikDavomatView(_OwnerView):
     """Oylik jadval (Matn-TZ 816): ?oy=YYYY-MM&filial= — har xodim, har kun QR + GPS
     yozuvidan holat. Grafigi bor-u, o'tgan kunda belgi qo'ymagan — «kelmagan».
     Qo'lda belgilash yo'q: vaqtni faqat server qayd etadi (TZ 2.6)."""
@@ -659,7 +669,7 @@ class OylikDavomatView(CrmView):
                     jami["kechikdi"] += 1 if y.kechikish_soniya else 0
                     jami["ketish_yoq"] += 1 if holat == H.KETISH_YOQ else 0
                     jami["kech_soniya"] += y.kechikish_soniya
-                    qator.append({"holat": holat, "kelgan": _soat(y.kelgan), "ketgan": _soat(y.ketgan),
+                    qator.append({"id": y.id, "holat": holat, "kelgan": _soat(y.kelgan), "ketgan": _soat(y.ketgan),
                                   "kechikish": hms(y.kechikish_soniya), "erta_ketish": hms(y.erta_ketish_soniya),
                                   "boshqa_filial": y.boshqa_filial, "filial_izoh": y.filial_izoh})
                 elif (u.is_active and k < bugun and (u.id, k) not in belgili
@@ -675,7 +685,7 @@ class OylikDavomatView(CrmView):
         return Response({"oy": oy.strftime("%Y-%m"), "kunlar": kunlar, "xodimlar": natija})
 
 
-class UrinishlarView(CrmView):
+class UrinishlarView(_OwnerView):
     """Barcha urinishlar jurnali (TZ 3 / 4.5): ?dan=&gacha=&filial=&faqat_rad=1."""
 
     bolim = "xodimlar"
@@ -715,7 +725,7 @@ class UrinishlarView(CrmView):
         return Response(natija)
 
 
-class SababQarorView(CrmView):
+class SababQarorView(_OwnerView):
     """«Tasdiqlash» / «Rad etish» (TZ 5): {qaror: "approved" | "rejected"}."""
 
     bolim = "xodimlar"
@@ -738,7 +748,37 @@ class SababQarorView(CrmView):
         return Response(_yozuv_dict(yozuv, xodim_bilan=True))
 
 
-class DavomatEksportView(CrmView):
+class DavomatYozuviView(_OwnerView):
+    """DELETE — kunlik/oylik jadvaldagi bitta kun yozuvini (kelish/ketish) o'chirish
+    (Matn-TZ 828, faqat owner). Harakatlar tarixiga yoziladi. O'chirilgach xodim shu kuni
+    qayta belgi qo'ya oladi; grafigi bor o'tgan kun jadvalda «kelmagan» bo'lib qoladi.
+    Urinishlar jurnali (`DavomatUrinishi`) o'zgarmaydi — u nazorat izi."""
+
+    pk_turi = "xodim_kelishi"
+
+    def delete(self, request, pk):
+        yozuv = get_object_or_404(XodimKelishi.objects.select_related("xodim", "filial"), pk=pk)
+        if not (filial_korinadimi(request.user, yozuv.filial_id) and xodim_korinadimi(request.user, yozuv.xodim)):
+            raise Http404
+        snapshot = {
+            "xodim": _ism(yozuv.xodim), "sana": str(yozuv.sana),
+            "filial": yozuv.filial.nomi if yozuv.filial_id else None,
+            "kelgan": _mahalliy(yozuv.kelgan), "ketgan": _mahalliy(yozuv.ketgan),
+            "holat": yozuv.holat, "sabab_izoh": yozuv.sabab_izoh,
+        }
+        yozuv.delete()
+        logla(
+            foydalanuvchi=request.user,
+            harakat=FaoliyatYozuvi.Harakat.OCHIRISH,
+            obyekt=yozuv.xodim,
+            obyekt_turi="Xodim davomati",
+            obyekt_nomi=f"{snapshot['xodim']} — {snapshot['sana']}",
+            snapshot=snapshot,
+        )
+        return Response({"detail": "O'chirildi"})
+
+
+class DavomatEksportView(_OwnerView):
     """Davr bo'yicha jamlanma (TZ 5): ?dan=&gacha=&tur=xlsx|csv&filial=."""
 
     bolim = "xodimlar"
@@ -818,7 +858,7 @@ def yangi_qr_token():
     return secrets.token_urlsafe(24)
 
 
-class FilialDavomatSozlamaView(CrmView):
+class FilialDavomatSozlamaView(_OwnerView):
     """GET/PATCH filialning davomat sozlamalari. QR kaliti maxfiy — ko'rish ham faqat
     «Filiallar va xonalar» ruxsati bilan."""
 
@@ -949,7 +989,7 @@ def _vaqt_ol(qiymat):
         raise ValueError(f"Vaqt noto'g'ri: {qiymat} (HH:MM yoki HH:MM:SS)")
 
 
-class XodimDavomatSozlamaView(CrmView):
+class XodimDavomatSozlamaView(_OwnerView):
     """GET — grafik va biriktirilgan qurilma; PUT {jadval: [...]} — grafikni almashtiradi."""
 
     bolim = "xodimlar"
@@ -993,7 +1033,7 @@ class XodimDavomatSozlamaView(CrmView):
         return Response(_xodim_sozlama_dict(xodim))
 
 
-class QurilmaUzishView(CrmView):
+class QurilmaUzishView(_OwnerView):
     """«Qurilmani uzish (Reset Device)» — keyingi skanerlashdagi telefon biriktiriladi."""
 
     bolim = "xodimlar"
@@ -1007,7 +1047,7 @@ class QurilmaUzishView(CrmView):
         return Response(_xodim_sozlama_dict(xodim))
 
 
-class DavomatPinView(CrmView):
+class DavomatPinView(_OwnerView):
     """Xodimning 4 xonali davomat PIN-kodi (Matn-TZ 822, TZ 2.2: «oldindan biriktirilgan»).
 
     POST {pin?: "1234"} — berilgan PIN'ni o'rnatadi, bo'lmasa tasodifiy takrorlanmas PIN

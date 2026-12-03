@@ -213,7 +213,9 @@ class SkanTest(SkanAsos):
         j = self.skan(device_token="boshqa-telefon-kaliti-000000", hozir=vaqt(18))
         self.assertEqual(j.status_code, 403)
         self.assertEqual(j.data["sabab"], "device_mismatch")
-        self.assertTrue(Bildirishnoma.objects.filter(foydalanuvchi=self.admin, havola__contains="xodim-davomati").exists())
+        self.assertTrue(Bildirishnoma.objects.filter(foydalanuvchi=self.owner, havola__contains="xodim-davomati").exists())
+        # Matn-TZ 828: bo'lim faqat owner'ga — administrator ocholmaydigan havolani olmaydi.
+        self.assertFalse(Bildirishnoma.objects.filter(foydalanuvchi=self.admin).exists())
         # Bitta telefondan ikkinchi xodim PIN'ini terdi.
         j = self.skan(pin=ADMIN_PIN)
         self.assertEqual(j.data["sabab"], "device_mismatch")
@@ -468,3 +470,52 @@ class PanelTest(SkanAsos):
         self.assertEqual(self.skan(pin="0909", hozir=vaqt(18)).data["sabab"], "invalid_pin")
         # O'qituvchi (CRM ruxsati yo'q) PIN o'rnata olmaydi.
         self.assertEqual(self.m.post(url, {}, format="json").status_code, 403)
+
+
+class FaqatOwnerTest(SkanAsos):
+    """Matn-TZ 828: bo'lim faqat owner uchun; kunlik/oylik yozuvni owner o'chiradi."""
+
+    def test_bolim_faqat_owner(self):
+        admin = self.mijoz(self.admin)
+        yid = self.skan(hozir=vaqt(8, 55)).data["yozuv"]["id"]
+        f, x = self.filial.id, self.xodim.id
+        for usul, url in [
+            ("get", "/api/crm/xodim-davomati/"),
+            ("get", "/api/crm/xodim-davomati/oylik/"),
+            ("get", "/api/crm/xodim-davomati/urinishlar/"),
+            ("get", "/api/crm/xodim-davomati/eksport/"),
+            ("post", f"/api/crm/xodim-davomati/{yid}/sabab/"),
+            ("delete", f"/api/crm/xodim-davomati/{yid}/"),
+            ("get", f"/api/crm/filiallar/{f}/davomat-sozlama/"),
+            ("get", f"/api/crm/filiallar/{f}/qr/?baza=https://lms.utmost.uz"),
+            ("post", f"/api/crm/filiallar/{f}/qr-yangilash/"),
+            ("get", f"/api/crm/xodimlar/{x}/davomat-sozlama/"),
+            ("post", f"/api/crm/xodimlar/{x}/qurilma-uzish/"),
+            ("post", f"/api/crm/xodimlar/{x}/davomat-pin/"),
+        ]:
+            self.assertEqual(getattr(admin, usul)(url).status_code, 403, f"{usul} {url}")
+        self.assertTrue(XodimKelishi.objects.filter(pk=yid).exists())
+        self.assertEqual(self.mijoz(self.owner).get("/api/crm/xodim-davomati/").status_code, 200)
+        # Xodimning o'z tomoni (skan) owner cheklovidan tashqarida.
+        self.assertEqual(self.skan(hozir=vaqt(18)).status_code, 200)
+
+    def test_owner_yozuvni_ochiradi(self):
+        from audit.models import FaoliyatYozuvi
+
+        XodimIshJadvali.objects.create(xodim=self.xodim, hafta_kuni=1, boshlanish=time(9), tugash=time(18))
+        yid = self.skan(hozir=vaqt(9, 5)).data["yozuv"]["id"]
+        owner = self.mijoz(self.owner)
+        with patch("django.utils.timezone.now", return_value=vaqt(12, kun=8)):
+            oylik = owner.get("/api/crm/xodim-davomati/oylik/?oy=2026-12").data
+        q = next(x for x in oylik["xodimlar"] if x["id"] == self.xodim.id)
+        self.assertEqual(q["kunlar"][6]["id"], yid)  # oylik katakda o'chirish uchun id bor
+        r = owner.delete(f"/api/crm/xodim-davomati/{yid}/")
+        self.assertEqual(r.status_code, 200, r.content)
+        self.assertFalse(XodimKelishi.objects.filter(pk=yid).exists())
+        self.assertTrue(FaoliyatYozuvi.objects.filter(obyekt_turi="Xodim davomati", harakat="ochirish").exists())
+        # Urinishlar jurnali saqlanadi; o'tgan kun endi «kelmagan».
+        self.assertTrue(DavomatUrinishi.objects.filter(muvaffaqiyatli=True).exists())
+        with patch("django.utils.timezone.now", return_value=vaqt(12, kun=8)):
+            r = owner.get("/api/crm/xodim-davomati/?sana=2026-12-07")
+        self.assertEqual([q["holat"] for q in r.data["qatorlar"]], ["kelmagan"])
+        self.assertEqual(owner.delete(f"/api/crm/xodim-davomati/{yid}/").status_code, 404)
