@@ -193,6 +193,21 @@ class SkanTest(SkanAsos):
         j = self.skan(hozir=vaqt(9, 11))
         self.assertEqual(j.status_code, 200, j.content)
 
+    def test_bloklangan_urinish_blokni_uzaytirmaydi(self):
+        """Filial Wi-Fi (bitta IP) da 20 noto'g'ri PIN — IP bloklanadi. Blok paytidagi boshqa
+        xodimlarning (to'g'ri PIN bilan) urinishlari sanalmaydi: aks holda ertalabki oqimda
+        blok cheksiz cho'zilib, butun filial davomat qila olmay qolardi."""
+        U = DavomatUrinishi
+        U.objects.bulk_create([U(filial=self.filial, ip="127.0.0.1", rad_sababi="invalid_pin") for _ in range(20)])
+        U.objects.update(vaqt=vaqt(8, 55))
+        j = self.skan(hozir=vaqt(9, 5))  # boshqa telefon, to'g'ri PIN — IP bloklangan
+        self.assertEqual(j.status_code, 429, j.content)
+        U.objects.bulk_create([U(filial=self.filial, ip="127.0.0.1", rad_sababi="too_many_pins") for _ in range(25)])
+        U.objects.filter(rad_sababi="too_many_pins").update(vaqt=vaqt(9, 5))
+        # Noto'g'ri PIN'lardan 15 daqiqa o'tdi — blok ochiladi.
+        j = self.skan(hozir=vaqt(9, 11))
+        self.assertEqual(j.status_code, 200, j.content)
+
     def test_begona_qurilma(self):
         self.assertEqual(self.skan().status_code, 200)
         j = self.skan(device_token="boshqa-telefon-kaliti-000000", hozir=vaqt(18))

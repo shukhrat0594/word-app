@@ -297,7 +297,9 @@ class SkanView(_XodimView):
     def _pin_egasi(self, d, jurnal):
         """TZ 2.2: PIN bo'yicha xodimni topish. Ko'p noto'g'ri urinish — vaqtincha blok."""
         chegara = timezone.now() - PIN_ORALIQ
-        notogri = DavomatUrinishi.objects.filter(vaqt__gte=chegara, rad_sababi__in=(R.PIN_NOTOGRI, R.KOP_URINISH))
+        # Faqat haqiqiy noto'g'ri PIN sanaladi. Bloklangan urinish (`too_many_pins`) sanalmaydi:
+        # filial Wi-Fi'da IP umumiy — blok paytida boshqa xodimlar urinsa, blok cheksiz cho'zilardi.
+        notogri = DavomatUrinishi.objects.filter(vaqt__gte=chegara, rad_sababi=R.PIN_NOTOGRI)
         if (jurnal["qurilma_hash"] and notogri.filter(qurilma_hash=jurnal["qurilma_hash"]).count() >= PIN_QURILMA_CHEGARA) \
                 or (jurnal["ip"] and notogri.filter(ip=jurnal["ip"]).count() >= PIN_IP_CHEGARA):
             raise _Rad(R.KOP_URINISH, "PIN-kod ko'p marta noto'g'ri terildi. 15 daqiqadan keyin qayta urinib ko'ring "
