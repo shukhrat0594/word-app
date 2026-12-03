@@ -232,7 +232,7 @@ export default function DavomatSkan() {
   }
 
   if (holat.tur === "rad") {
-    const qaytaPin = !["already_done", "device_mismatch", "too_many_pins", "invalid_qr"].includes(holat.sabab);
+    const qaytaPin = !["already_done", "device_mismatch", "too_many_pins", "invalid_qr", "no_device"].includes(holat.sabab);
     return (
       <Qobiq>
         <div style={{ fontSize: 48 }}>⛔</div>

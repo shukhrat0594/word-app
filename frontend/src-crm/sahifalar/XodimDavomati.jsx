@@ -510,6 +510,15 @@ function FilialSozlama() {
   );
 }
 
+// Matn-TZ 834: yangi telefon faqat PIN berilgan yoki «Qurilmani uzish» bosilgan paytdan
+// 24 soat ichida biriktiriladi (`oyna` — server qaytargan `oyna_gacha`).
+export function biriktirilmaganMatni(pin, oyna) {
+  if (!pin) return "Biriktirilmagan — avval PIN-kod bering: shundan 24 soat ichidagi birinchi davomatdagi telefon biriktiriladi.";
+  if (oyna) return `Biriktirilmagan — ${oyna} gacha birinchi davomatdagi telefon avtomatik biriktiriladi.`;
+  return "Biriktirilmagan — telefon biriktirish muddati (24 soat) o'tgan. Xodim davomat qila olishi uchun "
+    + "«Yangi telefonga ruxsat» tugmasini bosing yoki yangi PIN-kod bering.";
+}
+
 // Matn-TZ 822: xodim QR ochilganda CRM'ga kirmaydi — 4 xonali shaxsiy PIN teradi.
 // PIN serverda xesh bo'lib saqlanadi: yangisi faqat o'rnatilgan paytda BIR MARTA ko'rinadi.
 export function DavomatPin({ xodimId, pin, tahrir, onYangilandi }) {
@@ -596,6 +605,7 @@ function XodimSozlama() {
   const [qatorlar, setQatorlar] = useState(null);
   const [qurilma, setQurilma] = useState(null);
   const [pin, setPin] = useState(null);
+  const [oyna, setOyna] = useState(null); // Matn-TZ 834: yangi telefonni qachongacha biriktirish mumkin
   const [xabar, setXabar] = useState("");
   const tahrir = ruxsat("xodimlar.tahrirlash");
 
@@ -610,6 +620,7 @@ function XodimSozlama() {
     }));
     setQurilma(d.qurilma);
     setPin(d.pin);
+    setOyna(d.oyna_gacha || null);
   }
 
   useEffect(() => {
@@ -642,10 +653,14 @@ function XodimSozlama() {
   }
 
   async function uzish() {
-    if (!window.confirm("Telefon bog'lamasi bekor qilinadi. Xodim keyingi skanerlashda qaysi telefondan kirsa, o'sha biriktiriladi. Davom etasizmi?")) return;
+    // Matn-TZ 834: yangi telefon faqat 24 soat ichida biriktiriladi; telefoni yo'q xodimga ham
+    // shu tugma biriktirish oynasini qayta ochadi.
+    const savol = (qurilma ? "Telefon bog'lamasi bekor qilinadi. " : "")
+      + "Xodim 24 soat ichida qaysi telefondan skanerlasa, o'sha biriktiriladi. Davom etasizmi?";
+    if (!window.confirm(savol)) return;
     try {
       yukla(await api(`/api/crm/xodimlar/${xodimId}/qurilma-uzish/`, { method: "POST" }));
-      setXabar("Qurilma uzildi");
+      setXabar(qurilma ? "Qurilma uzildi" : "Ruxsat berildi");
     } catch (e) {
       setXabar(e.message);
     }
@@ -659,7 +674,7 @@ function XodimSozlama() {
           {xodimlar.filter((x) => x.lavozim !== "ceo").map((x) => <option key={x.id} value={x.id}>{x.ism}</option>)}
         </select>
       </div>
-      {xabar && <div className={["Saqlandi", "Qurilma uzildi"].includes(xabar) ? "kichik" : "xato"}>{xabar}</div>}
+      {xabar && <div className={["Saqlandi", "Qurilma uzildi", "Ruxsat berildi"].includes(xabar) ? "kichik" : "xato"}>{xabar}</div>}
       {qatorlar && (
         <div style={{ display: "grid", gap: 16 }}>
           <div className="karta jadval-oram">
@@ -688,7 +703,7 @@ function XodimSozlama() {
           {tahrir && <div><button className="tugma" type="button" onClick={saqla}>Grafikni saqlash</button></div>}
           <div className="karta" style={{ padding: 16, display: "grid", gap: 8 }}>
             <strong>Davomat PIN-kodi (4 xonali)</strong>
-            <DavomatPin xodimId={xodimId} pin={pin} tahrir={tahrir} onYangilandi={(d) => setPin(d.pin)} />
+            <DavomatPin xodimId={xodimId} pin={pin} tahrir={tahrir} onYangilandi={(d) => { setPin(d.pin); setOyna(d.oyna_gacha || null); }} />
           </div>
           <div className="karta" style={{ padding: 16, display: "grid", gap: 8 }}>
             <strong>Biriktirilgan telefon</strong>
@@ -698,7 +713,12 @@ function XodimSozlama() {
                 {tahrir && <div><button className="tugma tugma-sokin" type="button" onClick={uzish}>Qurilmani uzish (Reset Device)</button></div>}
               </>
             ) : (
-              <span className="kichik">Biriktirilmagan — birinchi davomatdagi telefon avtomatik biriktiriladi.</span>
+              <>
+                <span className="kichik">{biriktirilmaganMatni(pin, oyna)}</span>
+                {tahrir && pin && !oyna && (
+                  <div><button className="tugma tugma-sokin" type="button" onClick={uzish}>Yangi telefonga ruxsat (24 soat)</button></div>
+                )}
+              </>
             )}
           </div>
         </div>
