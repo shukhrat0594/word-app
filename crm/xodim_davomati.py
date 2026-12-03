@@ -2,11 +2,19 @@
 
 Ish tartibi (TZ 2-bo'lim):
   1. Filial kirishida statik QR: `/attendance/scan?branch_id=<id>&token=<qr_token>`.
-  2. Sahifa (LMS frontend, `pages/DavomatSkan.jsx`) kirgan xodimdan GPS oladi va shu
-     yerdagi `SkanView`ga yuboradi: filial, token, koordinata, aniqlik, qurilma kaliti.
-  3. Server tekshiradi: QR kaliti → xodimmi → qurilma → GPS (Haversine, radius, aniqlik)
+  2. Sahifa (LMS frontend, `pages/DavomatSkan.jsx`) PIN va GPS oladi va shu yerdagi
+     `SkanView`ga yuboradi: filial, token, PIN, koordinata, aniqlik, qurilma kaliti.
+  3. Server tekshiradi: QR kaliti → PIN egasi (xodim) → qurilma → GPS (Haversine, radius, aniqlik)
      yoki filial Wi-Fi IP zaxirasi → kelish/ketish. Vaqt — FAQAT server vaqti.
   4. Har urinish (rad etilgani ham) `DavomatUrinishi` jurnaliga yoziladi.
+
+Matn-TZ 822 (yangilangan PDF):
+  * Xodim CRM'ga KIRMAYDI: QR ochilganda faqat 4 xonali shaxsiy PIN teriladi, server PIN
+    egasini topadi (`XodimDavomatPin`). Noto'g'ri PIN — `invalid_pin`; telefon/IP bo'yicha
+    ko'p noto'g'ri urinish vaqtincha bloklanadi (4 xonani terib topib bo'lmasin).
+  * QR bir filialniki, GPS esa boshqa filial hududida — `branch_mismatch`, qabul qilinmaydi.
+  * Xodim o'z filialida emas, boshqa filialda belgi qo'ysa — qabul qilinadi, yozuvga
+    `boshqa_filial` belgisi va avtomatik izoh (`filial_izoh`) yoziladi.
 
 Qo'lda belgilanadigan `XodimDavomat` (keldi/kelmadi jadvali) bunga tegilmagan — u alohida.
 """
@@ -25,13 +33,14 @@ from io import StringIO
 from urllib.parse import quote
 
 from django.conf import settings
+from django.core import signing
 from django.db import IntegrityError, transaction
 from django.db.models import Q
 from django.http import Http404, HttpResponse
 from django.shortcuts import get_object_or_404
 from django.utils import timezone
 from openpyxl import Workbook
-from rest_framework.permissions import IsAuthenticated
+from rest_framework.permissions import AllowAny, IsAuthenticated
 from rest_framework.response import Response
 from rest_framework.throttling import BaseThrottle
 from rest_framework.views import APIView
@@ -41,7 +50,7 @@ from accounts.models import Bildirishnoma, User
 from .boshqaruv import _ism, _xodimlar_qs
 from .eksport import _varaq_yoz, javob_qil
 from .filial import filial_korinadimi, xodim_korinadimi
-from .models import DavomatUrinishi, Filial, XodimIshJadvali, XodimKelishi, XodimQurilmasi
+from .models import DavomatUrinishi, Filial, XodimDavomatPin, XodimIshJadvali, XodimKelishi, XodimQurilmasi
 from .permissions import CrmView
 from .qrkod import qr_svg
 from .ruxsatlar import _lavozim
@@ -50,6 +59,12 @@ from .views import _ruxsatsiz, _sana, _xato
 QAYTA_BELGI_ORALIGI = timedelta(minutes=5)  # TZ 2.6: check-out oxirgi belgidan kamida 5 daqiqa keyin
 YER_RADIUSI_M = 6371008.8
 GPS_XABARI = "Davomatdan o'tish uchun telefon joylashuvini (GPS) yoqing va brauzerga ruxsat bering"
+# Noto'g'ri PIN cheklovi: 4 xona = 10 000 variant, terib topib bo'lmasin.
+PIN_ORALIQ = timedelta(minutes=15)
+PIN_QURILMA_CHEGARA = 5  # bitta telefondan 15 daqiqada
+PIN_IP_CHEGARA = 20  # bitta IP'dan (filial Wi-Fi umumiy bo'lishi mumkin — kattaroq)
+SABAB_KALITI_MUDDATI = 12 * 3600  # PIN bilan belgi qo'ygach, sabab yozish uchun kalit (soniya)
+_PIN_QOLIPI = re.compile(r"^\d{4}$")
 R = DavomatUrinishi.RadSababi
 H = XodimKelishi.Holat
 
@@ -127,6 +142,32 @@ def _son(qiymat, chegara=None, musbat=False):
 
 def qurilma_hash(token):
     return hashlib.sha256(str(token).encode()).hexdigest()
+
+
+def pin_hash(pin):
+    """4 xonali PIN -> HMAC-SHA256 (kalit — SECRET_KEY). Bir xil PIN — bir xil xesh,
+    shuning uchun egasini xesh bo'yicha topamiz va takrorlanmasligini baza tekshiradi."""
+    return hmac.new(settings.SECRET_KEY.encode(), f"xodim-davomat-pin:{pin}".encode(), hashlib.sha256).hexdigest()
+
+
+def pin_tozami(pin):
+    return isinstance(pin, str) and bool(_PIN_QOLIPI.match(pin))
+
+
+def uy_filiallari(xodim, sana):
+    """Xodim biriktirilgan asosiy filial(lar): shu kungi ish grafigidagi filial, bo'lmasa —
+    xodim profilidagi filiallar. Hech biri bo'lmasa — bo'sh (boshqa filial aniqlanmaydi)."""
+    jadval = jadval_ol(xodim.id, sana)
+    if jadval and jadval.filial_id:
+        return {jadval.filial_id}
+    profil = getattr(xodim, "crm_xodim", None)
+    if profil is None:
+        return set()
+    return set(profil.filiallar.values_list("id", flat=True))
+
+
+def _filial_nomlari(idlar):
+    return ", ".join(Filial.objects.filter(id__in=idlar).order_by("nomi").values_list("nomi", flat=True)) or "—"
 
 
 def hms(soniya):
@@ -234,12 +275,17 @@ class _XodimView(APIView):
 
 
 class SkanView(_XodimView):
-    """POST: {branch_id, token, lat, lng, accuracy, device_token, gps_xato?}."""
+    """POST: {branch_id, token, pin, lat, lng, accuracy, device_token, gps_xato?}.
+
+    Matn-TZ 822: CRM akkauntisiz — xodimni 4 xonali PIN aniqlaydi. Telefonda eski/yaroqsiz
+    JWT qolgan bo'lsa ham 401 bo'lmasin — autentifikatsiya umuman o'qilmaydi."""
+
+    authentication_classes = []
+    permission_classes = [AllowAny]
 
     def post(self, request):
         d = request.data
-        user = request.user
-        jurnal = {"xodim": user, "ip": (BaseThrottle().get_ident(request) or "")[:45]}
+        jurnal = {"xodim": None, "ip": (BaseThrottle().get_ident(request) or "")[:45]}
         try:
             natija = self._tekshir(request, d, jurnal)
         except _Rad as r:
@@ -248,8 +294,26 @@ class SkanView(_XodimView):
         DavomatUrinishi.objects.create(**jurnal, muvaffaqiyatli=True, amal=natija["amal"], usul=natija["usul"])
         return Response(natija)
 
+    def _pin_egasi(self, d, jurnal):
+        """TZ 2.2: PIN bo'yicha xodimni topish. Ko'p noto'g'ri urinish — vaqtincha blok."""
+        chegara = timezone.now() - PIN_ORALIQ
+        notogri = DavomatUrinishi.objects.filter(vaqt__gte=chegara, rad_sababi__in=(R.PIN_NOTOGRI, R.KOP_URINISH))
+        if (jurnal["qurilma_hash"] and notogri.filter(qurilma_hash=jurnal["qurilma_hash"]).count() >= PIN_QURILMA_CHEGARA) \
+                or (jurnal["ip"] and notogri.filter(ip=jurnal["ip"]).count() >= PIN_IP_CHEGARA):
+            raise _Rad(R.KOP_URINISH, "PIN-kod ko'p marta noto'g'ri terildi. 15 daqiqadan keyin qayta urinib ko'ring "
+                                      "yoki administratorga murojaat qiling.", kod=429)
+        pin = d.get("pin")
+        pin = str(pin) if isinstance(pin, (str, int)) and not isinstance(pin, bool) else ""
+        egasi = None
+        if pin_tozami(pin):
+            yozuv = XodimDavomatPin.objects.filter(pin_hash=pin_hash(pin)).select_related("xodim").first()
+            if yozuv and _xodimlar_qs().filter(pk=yozuv.xodim_id, is_active=True).exists():
+                egasi = yozuv.xodim
+        if egasi is None:
+            raise _Rad(R.PIN_NOTOGRI, "PIN-kod noto'g'ri. Sizga berilgan 4 xonali PIN-kodni tering.")
+        return egasi
+
     def _tekshir(self, request, d, jurnal):
-        user = request.user
         # 1. QR kaliti (eski — yangilangan — QR darhol ishlamaydi).
         try:
             filial_id = int(d.get("branch_id"))
@@ -263,31 +327,35 @@ class SkanView(_XodimView):
         if not filial or not filial.qr_token or not hmac.compare_digest(filial.qr_token.encode(), token.encode()):
             raise _Rad(R.QR_NOTOGRI, "QR-kod yaroqsiz yoki eskirgan. Filial kirishidagi amaldagi QR-kodni skanerlang.")
 
-        # 2. Faqat xodim (o'qituvchi, administrator, CRM xodimi).
-        if not _xodimlar_qs().filter(pk=user.pk, is_active=True).exists():
-            raise _Rad(R.XODIM_EMAS, "Bu davomat faqat markaz xodimlari uchun.", kod=403)
-
-        # 3. Qurilma: xodimga bitta telefon, telefonga bitta xodim.
+        # 2. Qurilma kaliti (PIN cheklovi ham telefon bo'yicha sanaladi).
         qt = str(d.get("device_token") or "").strip()
-        if not 16 <= len(qt) <= 200:
+        h = qurilma_hash(qt) if 16 <= len(qt) <= 200 else ""
+        jurnal["qurilma_hash"] = h
+
+        # 3. 4 xonali PIN — egasi faqat faol xodim (o'qituvchi, administrator, CRM xodimi).
+        user = self._pin_egasi(d, jurnal)
+        jurnal["xodim"] = user
+
+        # 4. Qurilma: xodimga bitta telefon, telefonga bitta xodim.
+        if not h:
             raise _Rad(R.BEGONA_QURILMA, "Qurilmani aniqlab bo'lmadi. Sahifani oddiy brauzerda (Chrome/Safari) oching.")
-        h = qurilma_hash(qt)
         meniki = XodimQurilmasi.objects.filter(xodim=user, faol=True).first()
         boshqaniki = XodimQurilmasi.objects.filter(token_hash=h, faol=True).exclude(xodim=user).select_related("xodim").first()
         if boshqaniki or (meniki and meniki.token_hash != h):
             if boshqaniki:
-                matn = f"{_ism(user)} {_ism(boshqaniki.xodim)}ga biriktirilgan telefondan davomat qilmoqchi bo'ldi."
+                matn = (f"{_ism(boshqaniki.xodim)}ga biriktirilgan telefondan {_ism(user)}ning PIN-kodi "
+                        "terildi (davomat rad etildi).")
             else:
-                matn = f"{_ism(user)} o'ziga biriktirilmagan boshqa qurilmadan davomat qilmoqchi bo'ldi."
+                matn = f"{_ism(user)}ning PIN-kodi unga biriktirilmagan boshqa qurilmadan terildi (davomat rad etildi)."
             _adminlarga_ogohlantir(user, jurnal["filial"], matn)
             raise _Rad(
                 R.BEGONA_QURILMA,
-                "Bu telefon sizning akkauntingizga biriktirilmagan. Davomat faqat biriktirilgan telefondan "
-                "qilinadi — telefon almashgan bo'lsa, administratorga «Qurilmani uzish»ni so'rang.",
+                "Bu telefon sizga biriktirilmagan. Davomat faqat biriktirilgan telefondan qilinadi — "
+                "telefon almashgan bo'lsa, administratorga «Qurilmani uzish»ni so'rang.",
                 kod=403,
             )
 
-        # 4. GPS.
+        # 5. GPS.
         lat, lng = _son(d.get("lat"), 90), _son(d.get("lng"), 180)
         aniqlik = _son(d.get("accuracy"), musbat=True)
         if aniqlik is not None:
@@ -296,7 +364,7 @@ class SkanView(_XodimView):
             raise _Rad(R.GPS_YOQ, GPS_XABARI)
         jurnal.update(lat=lat.quantize(Decimal("1e-8")), lng=lng.quantize(Decimal("1e-8")), aniqlik_m=aniqlik)
 
-        # 5. Masofa + aniqlik, aks holda filial Wi-Fi IP zaxirasi.
+        # 6. Masofa + aniqlik, aks holda filial Wi-Fi IP zaxirasi.
         masofa = None
         if filial.kenglik is not None and filial.uzunlik is not None:
             masofa = Decimal(str(round(masofa_m(lat, lng, filial.kenglik, filial.uzunlik), 2)))
@@ -304,6 +372,14 @@ class SkanView(_XodimView):
         aniq_yaxshi = aniqlik is not None and aniqlik <= filial.max_aniqlik_m
         if masofa is not None and masofa <= filial.ruxsat_radius_m and aniq_yaxshi:
             usul = XodimKelishi.Usul.GPS
+        elif (boshqa := self._joylashuv_filiali(filial, lat, lng, aniqlik)) is not None:
+            # TZ 2.5: QR — A filialniki, GPS esa B filial hududida — qabul qilinmaydi
+            # (A filial Wi-Fi IP'si mos kelsa ham: joylashuv aniq boshqa filialni ko'rsatyapti).
+            raise _Rad(
+                R.FILIAL_MOS_EMAS,
+                f"Siz «{boshqa.nomi}» filiali hududidasiz, QR-kod esa «{filial.nomi}» filialiniki. "
+                "Turgan filialingiz kirishidagi QR-kodni skanerlang.",
+            )
         elif ip_mosmi(jurnal["ip"], filial.ruxsat_ip):
             usul = XodimKelishi.Usul.IP
         elif masofa is None:
@@ -320,9 +396,11 @@ class SkanView(_XodimView):
                 f"Siz filialdan {masofa:.0f} m uzoqdasiz (ruxsat etilgan: {filial.ruxsat_radius_m} m).",
             )
 
-        # 6. Kelish / ketish — server vaqti bilan, soniya aniqligida.
+        # 7. Kelish / ketish — server vaqti bilan, soniya aniqligida.
         hozir = timezone.now().replace(microsecond=0)
         bugun = timezone.localtime(hozir).date()
+        uy = uy_filiallari(user, bugun)
+        begona_filial = bool(uy) and filial.id not in uy
         with transaction.atomic():
             yozuv = XodimKelishi.objects.select_for_update().filter(xodim=user, sana=bugun).first()
             if yozuv is None:
@@ -330,6 +408,10 @@ class SkanView(_XodimView):
                     xodim=user, filial=filial, sana=bugun, kelgan=hozir, usul=usul,
                     kelish_lat=jurnal["lat"], kelish_lng=jurnal["lng"], kelish_masofa=masofa,
                 )
+                if begona_filial:  # TZ 2.6: majburiy izoh avtomatik
+                    yozuv.boshqa_filial = True
+                    yozuv.filial_izoh = (f"Xodim o'z filialida ({_filial_nomlari(uy)}) emas — "
+                                         f"«{filial.nomi}» filialiga borgan. Kelish: {_soat(hozir)}.")
                 amal = "check_in"
             elif yozuv.ketgan is None:
                 if hozir - yozuv.kelgan < QAYTA_BELGI_ORALIGI:
@@ -338,6 +420,13 @@ class SkanView(_XodimView):
                 yozuv.ketgan = hozir
                 yozuv.ketish_usuli = usul
                 yozuv.ketish_lat, yozuv.ketish_lng, yozuv.ketish_masofa = jurnal["lat"], jurnal["lng"], masofa
+                if filial.id != yozuv.filial_id:
+                    # Kelish bir filialda, ketish boshqasida — izohda qoladi.
+                    if begona_filial and not yozuv.boshqa_filial:
+                        yozuv.boshqa_filial = True
+                        yozuv.filial_izoh = f"Xodim o'z filialida ({_filial_nomlari(uy)}) emas."
+                    qism = f"Ketish «{filial.nomi}» filialida qayd etildi: {_soat(hozir)}."
+                    yozuv.filial_izoh = f"{yozuv.filial_izoh} {qism}".strip()
                 amal = "check_out"
             else:
                 raise _Rad(R.KUN_YOPIQ, f"Bugun kelish ({_soat(yozuv.kelgan)}) va ketish ({_soat(yozuv.ketgan)}) "
@@ -360,8 +449,24 @@ class SkanView(_XodimView):
             "vaqt": _mahalliy(hozir),
             "filial": filial.nomi,
             "masofa_m": float(masofa) if masofa is not None else None,
+            "xodim": _ism(user),
             "yozuv": _yozuv_dict(yozuv, bugun),
+            # Xodim CRM'ga kirmagan — kechikish sababini shu kalit bilan yozadi (12 soat).
+            "sabab_kaliti": signing.dumps(yozuv.id, salt=SABAB_TUZI),
         }
+
+    @staticmethod
+    def _joylashuv_filiali(qr_filial, lat, lng, aniqlik):
+        """GPS (yaxshi aniqlik bilan) boshqa faol filial radiusi ichidami — o'sha filial."""
+        for f in Filial.objects.filter(faol=True, kenglik__isnull=False, uzunlik__isnull=False).exclude(pk=qr_filial.pk):
+            if aniqlik is None or aniqlik > f.max_aniqlik_m:
+                continue
+            if masofa_m(lat, lng, f.kenglik, f.uzunlik) <= f.ruxsat_radius_m:
+                return f
+        return None
+
+
+SABAB_TUZI = "crm.xodim-davomati.sabab"
 
 
 def _yozuv_dict(y, bugun=None, xodim_bilan=False):
@@ -385,6 +490,8 @@ def _yozuv_dict(y, bugun=None, xodim_bilan=False):
         "holat": korinish_holati(y, bugun),
         "sabab_izoh": y.sabab_izoh,
         "sabab_holati": y.sabab_holati,
+        "boshqa_filial": y.boshqa_filial,
+        "filial_izoh": y.filial_izoh,
     }
     if xodim_bilan:
         profil = getattr(y.xodim, "crm_xodim", None)
@@ -402,14 +509,30 @@ class MeningDavomatimView(_XodimView):
 
 
 class MeningSababimView(_XodimView):
-    """Kechikish / erta ketish sababini yozish (TZ 4.4 `excuse_note`) — faqat o'z yozuviga."""
+    """Kechikish / erta ketish sababini yozish (TZ 4.4 `excuse_note`) — faqat o'z yozuviga.
 
-    # CrmView emas — filial tekshiruvi o'rniga yozuv `xodim=request.user` bilan olinadi
-    # (begonasi 404). E'lon `crm.test_filial` qo'riqchi testi uchun.
+    Matn-TZ 822: xodim CRM'ga kirmaydi — skan javobidagi `sabab_kaliti` (imzolangan, 12 soat)
+    bilan yozadi. Kirgan foydalanuvchi esa avvalgidek o'z yozuviga."""
+
+    # CrmView emas — filial tekshiruvi o'rniga yozuv `xodim=request.user` yoki imzolangan
+    # kalit bilan olinadi (begonasi 404). E'lon `crm.test_filial` qo'riqchi testi uchun.
     pk_turi = "xodim_kelishi"
+    permission_classes = [AllowAny]
 
     def post(self, request, pk):
-        yozuv = get_object_or_404(XodimKelishi, pk=pk, xodim=request.user)
+        kalit = request.data.get("kalit")
+        if kalit:
+            try:
+                kalit_id = signing.loads(str(kalit), salt=SABAB_TUZI, max_age=SABAB_KALITI_MUDDATI)
+            except signing.BadSignature:  # SignatureExpired ham shu
+                raise Http404
+            if kalit_id != pk:
+                raise Http404
+            yozuv = get_object_or_404(XodimKelishi, pk=pk)
+        elif request.user.is_authenticated:
+            yozuv = get_object_or_404(XodimKelishi, pk=pk, xodim=request.user)
+        else:
+            return Response({"detail": "Kirish talab qilinadi"}, status=401)
         if not (yozuv.kechikish_soniya or yozuv.erta_ketish_soniya or korinish_holati(yozuv) == H.KETISH_YOQ):
             return _xato("Bu kunda kechikish yoki erta ketish yo'q")
         if yozuv.sabab_holati in (XodimKelishi.SababHolati.TASDIQLANDI, XodimKelishi.SababHolati.RAD):
@@ -535,7 +658,8 @@ class OylikDavomatView(CrmView):
                     jami["ketish_yoq"] += 1 if holat == H.KETISH_YOQ else 0
                     jami["kech_soniya"] += y.kechikish_soniya
                     qator.append({"holat": holat, "kelgan": _soat(y.kelgan), "ketgan": _soat(y.ketgan),
-                                  "kechikish": hms(y.kechikish_soniya), "erta_ketish": hms(y.erta_ketish_soniya)})
+                                  "kechikish": hms(y.kechikish_soniya), "erta_ketish": hms(y.erta_ketish_soniya),
+                                  "boshqa_filial": y.boshqa_filial, "filial_izoh": y.filial_izoh})
                 elif (u.is_active and k < bugun and (u.id, k) not in belgili
                       and k.isoweekday() in grafik.get(u.id, ())):
                     jami["kelmadi"] += 1
@@ -637,8 +761,10 @@ class DavomatEksportView(CrmView):
             if not (filial_korinadimi(request.user, y.filial_id) and xodim_korinadimi(request.user, y.xodim)):
                 continue
             j = jam.setdefault(y.xodim_id, {"ism": _ism(y.xodim), "lavozim": _lavozim(y.xodim, getattr(y.xodim, "crm_xodim", None)),
-                                            "kun": 0, "kech_kun": 0, "kech": 0, "erta": 0, "ish": 0, "ketish_yoq": 0, "sababli": 0})
+                                            "kun": 0, "kech_kun": 0, "kech": 0, "erta": 0, "ish": 0, "ketish_yoq": 0, "sababli": 0,
+                                            "boshqa": 0})
             j["kun"] += 1
+            j["boshqa"] += 1 if y.boshqa_filial else 0
             j["kech_kun"] += 1 if y.kechikish_soniya else 0
             j["kech"] += y.kechikish_soniya
             j["erta"] += y.erta_ketish_soniya
@@ -649,10 +775,11 @@ class DavomatEksportView(CrmView):
             if y.sabab_holati == XodimKelishi.SababHolati.TASDIQLANDI:
                 j["sababli"] += 1
         sarlavhalar = ["Xodim", "Lavozim", "Kelgan kunlar", "Kechikkan kunlar", "Jami kechikish",
-                       "Jami erta ketish", "Ishlangan vaqt", "Ketish belgilanmagan", "Sababi tasdiqlangan"]
+                       "Jami erta ketish", "Ishlangan vaqt", "Ketish belgilanmagan", "Sababi tasdiqlangan",
+                   "Boshqa filialda (kun)"]
         qatorlar = [
             [j["ism"], j["lavozim"] or "", j["kun"], j["kech_kun"], hms(j["kech"]), hms(j["erta"]), hms(j["ish"]),
-             j["ketish_yoq"], j["sababli"]]
+             j["ketish_yoq"], j["sababli"], j["boshqa"]]
             for j in sorted(jam.values(), key=lambda x: x["ism"].lower())
         ]
         fayl = f"xodimlar_davomati_{dan:%Y-%m-%d}_{gacha:%Y-%m-%d}"
@@ -796,6 +923,7 @@ def _xodim_ol(request, pk):
 
 def _xodim_sozlama_dict(xodim):
     qurilma = XodimQurilmasi.objects.filter(xodim=xodim, faol=True).first()
+    pin = XodimDavomatPin.objects.filter(xodim=xodim).first()
     return {
         "id": xodim.id,
         "ism": _ism(xodim),
@@ -805,6 +933,8 @@ def _xodim_sozlama_dict(xodim):
             for j in XodimIshJadvali.objects.filter(xodim=xodim)
         ],
         "qurilma": {"user_agent": qurilma.user_agent, "biriktirilgan": _mahalliy(qurilma.biriktirilgan)} if qurilma else None,
+        # PIN o'zi ko'rsatilmaydi (xesh saqlanadi) — faqat bor-yo'qligi; yangisi o'rnatilganda bir marta.
+        "pin": {"ozgartirilgan": _mahalliy(pin.ozgartirilgan)} if pin else None,
     }
 
 
@@ -872,4 +1002,51 @@ class QurilmaUzishView(CrmView):
             return xato
         xodim = _xodim_ol(request, pk)
         XodimQurilmasi.objects.filter(xodim=xodim, faol=True).update(faol=False, uzilgan=timezone.now())
+        return Response(_xodim_sozlama_dict(xodim))
+
+
+class DavomatPinView(CrmView):
+    """Xodimning 4 xonali davomat PIN-kodi (Matn-TZ 822, TZ 2.2: «oldindan biriktirilgan»).
+
+    POST {pin?: "1234"} — berilgan PIN'ni o'rnatadi, bo'lmasa tasodifiy takrorlanmas PIN
+    yaratadi. Javobda PIN BIR MARTA qaytadi (xodimga aytish uchun) — keyin faqat xeshi qoladi.
+    DELETE — PIN'ni o'chiradi (xodim davomat qila olmaydi)."""
+
+    bolim = "xodimlar"
+    pk_turi = "xodim"
+
+    def post(self, request, pk):
+        if xato := _ruxsatsiz(request, "xodimlar.tahrirlash"):
+            return xato
+        xodim = _xodim_ol(request, pk)
+        if not xodim.is_active:
+            return _xato("Arxivdagi xodimga PIN berilmaydi")
+        pin = request.data.get("pin")
+        if pin not in (None, ""):
+            pin = str(pin).strip()
+            if not pin_tozami(pin):
+                return _xato("PIN-kod 4 ta raqamdan iborat bo'lsin")
+            band = XodimDavomatPin.objects.filter(pin_hash=pin_hash(pin)).exclude(xodim=xodim).exists()
+            if band:
+                return _xato("Bu PIN-kod band — boshqasini tanlang yoki avtomatik yarating")
+        else:
+            band = set(XodimDavomatPin.objects.exclude(xodim=xodim).values_list("pin_hash", flat=True))
+            for _ in range(200):
+                pin = f"{secrets.randbelow(10000):04d}"
+                if pin_hash(pin) not in band:
+                    break
+            else:
+                return _xato("Bo'sh PIN-kod topilmadi — qo'lda kiriting")
+        try:
+            with transaction.atomic():
+                XodimDavomatPin.objects.update_or_create(xodim=xodim, defaults={"pin_hash": pin_hash(pin)})
+        except IntegrityError:  # parallel so'rov xuddi shu PIN'ni oldi
+            return _xato("Bu PIN-kod band — qayta urinib ko'ring")
+        return Response({**_xodim_sozlama_dict(xodim), "yangi_pin": pin})
+
+    def delete(self, request, pk):
+        if xato := _ruxsatsiz(request, "xodimlar.tahrirlash"):
+            return xato
+        xodim = _xodim_ol(request, pk)
+        XodimDavomatPin.objects.filter(xodim=xodim).delete()
         return Response(_xodim_sozlama_dict(xodim))

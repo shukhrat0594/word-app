@@ -41,7 +41,7 @@ export default function App() {
         <Routes>
           <Route path="/login" element={<Login />} />
           {/* Matn-TZ 797: filial QR-kodi — xodim davomati. Menyusiz, telefon uchun alohida
-              sahifa; kirilmagan bo'lsa o'zi /login'ga yuboradi va kirgach qaytaradi. */}
+              sahifa. Matn-TZ 822: login shart emas — xodim 4 xonali PIN teradi. */}
           <Route path="/attendance/scan" element={<DavomatSkan />} />
           <Route
             path="/"

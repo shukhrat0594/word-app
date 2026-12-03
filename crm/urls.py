@@ -124,4 +124,5 @@ urlpatterns = [
     path("xodimlar/<int:pk>/davomat-sozlama/", xodim_davomati.XodimDavomatSozlamaView.as_view(),
          name="xd_xodim_sozlama"),
     path("xodimlar/<int:pk>/qurilma-uzish/", xodim_davomati.QurilmaUzishView.as_view(), name="xd_qurilma_uzish"),
+    path("xodimlar/<int:pk>/davomat-pin/", xodim_davomati.DavomatPinView.as_view(), name="xd_pin"),
 ]
