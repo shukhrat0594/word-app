@@ -20,6 +20,7 @@ LAT, LNG = 41.311081, 69.240562
 TELEFON = "telefon-kaliti-0123456789abcdef"
 PIN, ADMIN_PIN = "4821", "1357"
 SKAN = "/api/crm/xodim-davomati/skan/"
+_YOQ = object()  # skan(): maydonni so'rovdan butunlay olib tashlash
 
 
 def vaqt(soat, daqiqa=0, soniya=0, kun=7):
@@ -75,15 +76,18 @@ class SkanAsos(ApiAsos):
         self.xodim = self.oqituvchi
         self.m = self.mijoz(self.xodim)  # CRM paneliga kira olmasligini tekshirish uchun
         # Matn-TZ 822: xodim CRM'ga kirmaydi — 4 xonali PIN bilan aniqlanadi.
-        XodimDavomatPin.objects.create(xodim=self.xodim, pin_hash=pin_hash(PIN))
-        XodimDavomatPin.objects.create(xodim=self.admin, pin_hash=pin_hash(ADMIN_PIN))
+        # Matn-TZ 834: yangi telefon faqat biriktirish oynasida (PIN berilgandan 24 soat).
+        XodimDavomatPin.objects.create(xodim=self.xodim, pin_hash=pin_hash(PIN), oyna_boshi=vaqt(0))
+        XodimDavomatPin.objects.create(xodim=self.admin, pin_hash=pin_hash(ADMIN_PIN), oyna_boshi=vaqt(0))
 
-    def skan(self, mijoz=None, hozir=None, **qoshimcha):
+    def skan(self, mijoz=None, hozir=None, ip=None, **qoshimcha):
         d = {"branch_id": self.filial.id, "token": "sinov-qr-kaliti", "pin": PIN, "lat": LAT + 0.0001, "lng": LNG,
              "accuracy": 15, "device_token": TELEFON}
         d.update(qoshimcha)
+        d = {k: v for k, v in d.items() if v is not _YOQ}
+        sarlavha = {"HTTP_X_FORWARDED_FOR": ip} if ip else {}
         with patch("django.utils.timezone.now", return_value=hozir or vaqt(8, 55)):
-            return (mijoz or self.mijoz()).post(SKAN, d, format="json")
+            return (mijoz or self.mijoz()).post(SKAN, d, format="json", **sarlavha)
 
 
 class SkanTest(SkanAsos):
@@ -181,24 +185,27 @@ class SkanTest(SkanAsos):
         self.assertEqual(u.rad_sababi, "invalid_pin")
 
     def test_kop_notogri_pin_bloklanadi(self):
+        """Biriktirilgan telefon: o'z kaliti bo'yicha 15 daqiqada 5 ta noto'g'ri PIN (Matn-TZ 834)."""
+        self.assertEqual(self.skan(hozir=vaqt(8, 50)).status_code, 200)  # telefon biriktirildi
         for _ in range(5):
             self.assertEqual(self.skan(pin="0000").data["sabab"], "invalid_pin")
         # 6-urinish — to'g'ri PIN bo'lsa ham shu telefondan 15 daqiqa blok.
         j = self.skan()
         self.assertEqual(j.status_code, 429)
         self.assertEqual(j.data["sabab"], "too_many_pins")
-        # Boshqa telefon (boshqa kalit) — bloklanmagan.
+        # Boshqa telefon (boshqa kalit) — bloklanmagan: biriktirilgan telefon xatolari IP hisobiga kirmaydi.
         self.assertEqual(self.skan(pin=ADMIN_PIN, device_token="admin-telefoni-0123456789").status_code, 200)
         # 15 daqiqadan keyin (urinishlar 08:55 da edi) shu telefon ham ishlaydi.
         j = self.skan(hozir=vaqt(9, 11))
         self.assertEqual(j.status_code, 200, j.content)
 
     def test_bloklangan_urinish_blokni_uzaytirmaydi(self):
-        """Filial Wi-Fi (bitta IP) da 20 noto'g'ri PIN — IP bloklanadi. Blok paytidagi boshqa
-        xodimlarning (to'g'ri PIN bilan) urinishlari sanalmaydi: aks holda ertalabki oqimda
-        blok cheksiz cho'zilib, butun filial davomat qila olmay qolardi."""
+        """Filial Wi-Fi (bitta IP) da notanish telefonlardan 10 noto'g'ri urinish — IP bloklanadi.
+        Blok paytidagi urinishlar sanalmaydi: aks holda ertalabki oqimda blok cheksiz cho'zilib,
+        butun filial davomat qila olmay qolardi."""
         U = DavomatUrinishi
-        U.objects.bulk_create([U(filial=self.filial, ip="127.0.0.1", rad_sababi="invalid_pin") for _ in range(20)])
+        U.objects.bulk_create([U(filial=self.filial, ip="127.0.0.1", rad_sababi="invalid_pin", notanish=True)
+                               for _ in range(10)])
         U.objects.update(vaqt=vaqt(8, 55))
         j = self.skan(hozir=vaqt(9, 5))  # boshqa telefon, to'g'ri PIN — IP bloklangan
         self.assertEqual(j.status_code, 429, j.content)
@@ -210,19 +217,24 @@ class SkanTest(SkanAsos):
 
     def test_begona_qurilma(self):
         self.assertEqual(self.skan().status_code, 200)
+        notogri = self.skan(pin="0000", device_token="boshqa-telefon-kaliti-111111", hozir=vaqt(17, 59))
         j = self.skan(device_token="boshqa-telefon-kaliti-000000", hozir=vaqt(18))
-        self.assertEqual(j.status_code, 403)
-        self.assertEqual(j.data["sabab"], "device_mismatch")
+        # Matn-TZ 834: notanish telefondan — noto'g'ri PIN bilan bir xil javob (PIN oshkor bo'lmaydi).
+        self.assertEqual((j.status_code, j.data), (notogri.status_code, notogri.data))
+        self.assertEqual(j.data["sabab"], "invalid_pin")
+        self.assertEqual(DavomatUrinishi.objects.filter(rad_sababi="device_mismatch").get().xodim, self.xodim)
         self.assertTrue(Bildirishnoma.objects.filter(foydalanuvchi=self.owner, havola__contains="xodim-davomati").exists())
         # Matn-TZ 828: bo'lim faqat owner'ga — administrator ocholmaydigan havolani olmaydi.
         self.assertFalse(Bildirishnoma.objects.filter(foydalanuvchi=self.admin).exists())
-        # Bitta telefondan ikkinchi xodim PIN'ini terdi.
+        # Biriktirilgan telefondan ikkinchi xodim PIN'ini terdi.
         j = self.skan(pin=ADMIN_PIN)
+        self.assertEqual(j.status_code, 403)
         self.assertEqual(j.data["sabab"], "device_mismatch")
         self.assertEqual(set(DavomatUrinishi.objects.filter(rad_sababi="device_mismatch").values_list("xodim", flat=True)),
                          {self.xodim.id, self.admin.id})
-        # «Qurilmani uzish» — yangi telefon biriktiriladi.
-        r = self.mijoz(self.owner).post(f"/api/crm/xodimlar/{self.xodim.id}/qurilma-uzish/")
+        # «Qurilmani uzish» — yangi telefon biriktiriladi (oyna shu paytdan 24 soat).
+        with patch("django.utils.timezone.now", return_value=vaqt(17, 59)):
+            r = self.mijoz(self.owner).post(f"/api/crm/xodimlar/{self.xodim.id}/qurilma-uzish/")
         self.assertIsNone(r.data["qurilma"])
         j = self.skan(device_token="boshqa-telefon-kaliti-000000", hozir=vaqt(18))
         self.assertEqual(j.data["amal"], "check_out")
@@ -450,8 +462,11 @@ class PanelTest(SkanAsos):
         """Matn-TZ 822: admin xodimga 4 xonali PIN beradi — bir marta ko'rinadi, takrorlanmaydi."""
         admin = self.mijoz(self.owner)
         url = f"/api/crm/xodimlar/{self.xodim.id}/davomat-pin/"
-        r = admin.post(url, {}, format="json")  # avtomatik
+        XodimDavomatPin.objects.filter(xodim=self.xodim).update(oyna_boshi=None)
+        with patch("django.utils.timezone.now", return_value=vaqt(8)):
+            r = admin.post(url, {}, format="json")  # avtomatik; biriktirish oynasi ochiladi
         self.assertEqual(r.status_code, 200, r.content)
+        self.assertEqual(XodimDavomatPin.objects.get(xodim=self.xodim).oyna_boshi, vaqt(8))
         yangi = r.data["yangi_pin"]
         self.assertRegex(yangi, r"^\d{4}$")
         self.assertNotIn(yangi, (ADMIN_PIN,))
@@ -519,3 +534,96 @@ class FaqatOwnerTest(SkanAsos):
             r = owner.get("/api/crm/xodim-davomati/?sana=2026-12-07")
         self.assertEqual([q["holat"] for q in r.data["qatorlar"]], ["kelmagan"])
         self.assertEqual(owner.delete(f"/api/crm/xodim-davomati/{yid}/").status_code, 404)
+
+
+class PinHimoyaTest(SkanAsos):
+    """Matn-TZ 834 (TZ-1): PIN-kodni terib topishdan himoya."""
+
+    def test_kalitsiz_pin_oshkor_bolmaydi(self):
+        """device_token yo'q — PIN tekshirilmaydi: istalgan PIN'ga bir xil javob, IP hisobiga sanaladi."""
+        javoblar = set()
+        for pin in (PIN, ADMIN_PIN, "0000", "9999", "abcd"):
+            for kalit in (_YOQ, "", "qisqa"):
+                j = self.skan(pin=pin, device_token=kalit)
+                javoblar.add((j.status_code, j.data["sabab"], j.data["detail"]))
+                DavomatUrinishi.objects.filter(rad_sababi="no_device").update(vaqt=vaqt(7))  # cheklovga yetmasin
+        self.assertEqual(len(javoblar), 1, javoblar)
+        self.assertEqual(next(iter(javoblar))[1], "no_device")
+        self.assertFalse(XodimKelishi.objects.exists())
+        u = DavomatUrinishi.objects.first()
+        self.assertTrue(u.notanish)
+        self.assertIsNone(u.xodim)
+        self.assertFalse(Bildirishnoma.objects.exists())
+
+    def test_kalitni_almashtirish_ip_hisobini_nolga_tushirmaydi(self):
+        for i in range(10):
+            j = self.skan(pin="0000", device_token=f"yangi-telefon-kaliti-{i:06d}")
+            self.assertEqual(j.status_code, 400, (i, j.content))
+        j = self.skan(pin="0000", device_token="yangi-telefon-kaliti-999999")
+        self.assertEqual(j.status_code, 429)
+        self.assertEqual(j.data["sabab"], "too_many_pins")
+        # To'g'ri PIN ham notanish telefondan shu IP'dan o'tmaydi.
+        self.assertEqual(self.skan().status_code, 429)
+        # Chegara to'lgani haqida bitta ogohlantirish (IP bilan).
+        b = Bildirishnoma.objects.filter(foydalanuvchi=self.owner)
+        self.assertEqual(b.count(), 1)
+        self.assertIn("127.0.0.1", b.get().matn)
+        # Boshqa IP'ga ta'sir qilmaydi.
+        self.assertEqual(self.skan(ip="10.1.1.1").status_code, 200)
+
+    def test_sutkalik_chegara(self):
+        U = DavomatUrinishi
+        U.objects.bulk_create([U(ip="127.0.0.1", rad_sababi="invalid_pin", notanish=True) for _ in range(30)])
+        U.objects.update(vaqt=vaqt(1))  # 15 daqiqadan oldin, lekin shu sutkada
+        self.assertEqual(self.skan().status_code, 429)
+        U.objects.filter(rad_sababi="invalid_pin").update(vaqt=vaqt(8, kun=6))  # 25 soat oldin
+        self.assertEqual(self.skan(hozir=vaqt(9, 5)).status_code, 200)
+
+    def test_biriktirilgan_telefon_ip_blokida_ishlaydi(self):
+        self.assertEqual(self.skan(hozir=vaqt(8, 50)).status_code, 200)  # telefon biriktirildi
+        for i in range(12):  # shu Wi-Fi'dan begona telefonlar PIN terib topmoqchi
+            self.skan(pin=f"{i:04d}", device_token=f"begona-telefon-kaliti-{i:06d}", hozir=vaqt(17, 50))
+        self.assertEqual(self.skan(device_token="begona-telefon-kaliti-xxxxxx", hozir=vaqt(17, 55)).status_code, 429)
+        j = self.skan(hozir=vaqt(18))
+        self.assertEqual(j.status_code, 200, j.content)
+        self.assertEqual(j.data["amal"], "check_out")
+
+    def test_biriktirish_oynasi_yopiq(self):
+        XodimDavomatPin.objects.filter(xodim=self.xodim).update(oyna_boshi=vaqt(8, kun=6))  # 24 soatdan ko'p
+        notogri = self.skan(pin="0000", device_token="boshqa-telefon-kaliti-111111")
+        j = self.skan(hozir=vaqt(8, 56))
+        self.assertEqual((j.status_code, j.data), (notogri.status_code, notogri.data))
+        self.assertIn("administratorga murojaat", j.data["detail"])
+        self.assertFalse(XodimQurilmasi.objects.exists())
+        self.assertFalse(XodimKelishi.objects.exists())
+        self.assertEqual(DavomatUrinishi.objects.filter(rad_sababi="bind_window_closed").get().xodim, self.xodim)
+        self.assertEqual(Bildirishnoma.objects.filter(foydalanuvchi=self.owner).count(), 1)
+        self.skan(hozir=vaqt(8, 57))  # takror — yangi bildirishnoma yo'q
+        self.assertEqual(Bildirishnoma.objects.filter(foydalanuvchi=self.owner).count(), 1)
+        # Admin «Qurilmani uzish»ni bosdi — oyna ochildi, telefon biriktiriladi.
+        with patch("django.utils.timezone.now", return_value=vaqt(9)):
+            self.mijoz(self.owner).post(f"/api/crm/xodimlar/{self.xodim.id}/qurilma-uzish/")
+        self.assertEqual(self.skan(hozir=vaqt(9, 1)).status_code, 200)
+        self.assertEqual(XodimQurilmasi.objects.get(faol=True).xodim, self.xodim)
+
+    def test_ogohlantirish_15_daqiqada_bitta(self):
+        """Bitta PIN bilan 100 ta «begona qurilma» urinishi (har biri boshqa IP va kalit) —
+        har owner'ga 15 daqiqada bitta bildirishnoma."""
+        self.assertEqual(self.skan(hozir=vaqt(8, 50)).status_code, 200)
+        for i in range(100):
+            j = self.skan(device_token=f"begona-telefon-kaliti-{i:06d}", ip=f"10.0.0.{i + 1}", hozir=vaqt(9, i % 14))
+            self.assertEqual(j.data["sabab"], "invalid_pin")
+        self.assertEqual(DavomatUrinishi.objects.filter(rad_sababi="device_mismatch").count(), 100)
+        egalar = list(Bildirishnoma.objects.values_list("foydalanuvchi", flat=True))
+        self.assertTrue(egalar)
+        self.assertEqual(len(egalar), len(set(egalar)))  # har owner'ga bittadan
+        # 15 daqiqa o'tgach — yana bitta.
+        self.skan(device_token="begona-telefon-kaliti-zzzzzz", ip="10.9.9.9", hozir=vaqt(9, 20))
+        self.assertEqual(Bildirishnoma.objects.count(), 2 * len(egalar))
+
+    def test_json_obyekt_bolmagan_tana(self):
+        for tana in ([], "matn", [1, 2]):
+            j = self.mijoz().post(SKAN, tana, format="json")
+            self.assertEqual(j.status_code, 400, (tana, j.content))
+        r = self.mijoz().post("/api/crm/xodim-davomati/men/1/sabab/", [], format="json")
+        self.assertEqual(r.status_code, 400, r.content)

@@ -1174,6 +1174,9 @@ class DavomatUrinishi(models.Model):
         PIN_NOTOGRI = "invalid_pin", "PIN-kod noto'g'ri"
         KOP_URINISH = "too_many_pins", "Ko'p noto'g'ri PIN — vaqtincha bloklangan"
         FILIAL_MOS_EMAS = "branch_mismatch", "QR va joylashuv boshqa-boshqa filialda"
+        # Matn-TZ 834 (TZ-1): qurilma kalitisiz PIN tekshirilmaydi; biriktirish oynasi yopiq.
+        QURILMA_YOQ = "no_device", "Qurilma kaliti yo'q yoki yaroqsiz"
+        OYNA_YOPIQ = "bind_window_closed", "Telefon biriktirish muddati o'tgan"
 
     xodim = models.ForeignKey(
         settings.AUTH_USER_MODEL, on_delete=models.SET_NULL, null=True, blank=True, related_name="+"
@@ -1191,6 +1194,8 @@ class DavomatUrinishi(models.Model):
     ip = models.CharField(max_length=45, blank=True)
     # Qurilma kalitining xeshi — noto'g'ri PIN terishni telefon bo'yicha cheklash uchun.
     qurilma_hash = models.CharField(max_length=64, blank=True, db_index=True)
+    # Matn-TZ 834: urinish biriktirilmagan (notanish) telefondan — IP bo'yicha cheklovga sanaladi.
+    notanish = models.BooleanField(default=False)
 
     class Meta:
         ordering = ["-vaqt", "-id"]
@@ -1205,3 +1210,6 @@ class XodimDavomatPin(models.Model):
     xodim = models.OneToOneField(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="crm_davomat_pin")
     pin_hash = models.CharField(max_length=64, unique=True)
     ozgartirilgan = models.DateTimeField(auto_now=True)
+    # Matn-TZ 834: yangi telefon faqat shu paytdan 24 soat ichida biriktiriladi. Admin PIN
+    # berganda yoki «Qurilmani uzish»ni bosganda yangilanadi. Bo'sh — oyna yopiq.
+    oyna_boshi = models.DateTimeField(null=True, blank=True)
