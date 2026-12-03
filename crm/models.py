@@ -1147,6 +1147,10 @@ class XodimKelishi(models.Model):
     sabab_kim = models.ForeignKey(
         settings.AUTH_USER_MODEL, on_delete=models.SET_NULL, null=True, blank=True, related_name="+"
     )
+    # Matn-TZ 822 (TZ 2.6, 4.4): xodim o'z filialida emas, boshqa filialda belgi qo'ygan —
+    # `is_other_branch` va avtomatik yoziladigan majburiy izoh `branch_visit_note`.
+    boshqa_filial = models.BooleanField(default=False)
+    filial_izoh = models.TextField(blank=True)
 
     class Meta:
         ordering = ["-sana", "kelgan"]
@@ -1166,6 +1170,10 @@ class DavomatUrinishi(models.Model):
         TEZ_TAKROR = "too_soon", "Oxirgi belgidan 5 daqiqa o'tmagan"
         KUN_YOPIQ = "already_done", "Bugungi kelish va ketish allaqachon qayd etilgan"
         XODIM_EMAS = "not_employee", "Xodim emas"
+        # Matn-TZ 822: CRM login o'rniga 4 xonali PIN; QR va GPS boshqa-boshqa filialda.
+        PIN_NOTOGRI = "invalid_pin", "PIN-kod noto'g'ri"
+        KOP_URINISH = "too_many_pins", "Ko'p noto'g'ri PIN — vaqtincha bloklangan"
+        FILIAL_MOS_EMAS = "branch_mismatch", "QR va joylashuv boshqa-boshqa filialda"
 
     xodim = models.ForeignKey(
         settings.AUTH_USER_MODEL, on_delete=models.SET_NULL, null=True, blank=True, related_name="+"
@@ -1181,6 +1189,19 @@ class DavomatUrinishi(models.Model):
     aniqlik_m = models.DecimalField(max_digits=10, decimal_places=2, null=True, blank=True)
     masofa_m = models.DecimalField(max_digits=10, decimal_places=2, null=True, blank=True)
     ip = models.CharField(max_length=45, blank=True)
+    # Qurilma kalitining xeshi — noto'g'ri PIN terishni telefon bo'yicha cheklash uchun.
+    qurilma_hash = models.CharField(max_length=64, blank=True, db_index=True)
 
     class Meta:
         ordering = ["-vaqt", "-id"]
+
+
+class XodimDavomatPin(models.Model):
+    """Xodimning davomat uchun 4 xonali shaxsiy PIN-kodi (Matn-TZ 822, TZ 2.2).
+
+    QR ochilganda xodim CRM'ga kirmaydi — faqat PIN teradi, server egasini topadi.
+    PIN ochiq saqlanmaydi: SECRET_KEY bilan HMAC xeshi (unikal — bitta PIN bitta xodimda)."""
+
+    xodim = models.OneToOneField(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="crm_davomat_pin")
+    pin_hash = models.CharField(max_length=64, unique=True)
+    ozgartirilgan = models.DateTimeField(auto_now=True)

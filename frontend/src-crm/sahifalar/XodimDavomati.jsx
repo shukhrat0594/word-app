@@ -4,7 +4,8 @@
 //
 // Tablar: kunlik jadval (filtr, sabablarni tasdiqlash, eksport), oylik jadval, urinishlar jurnali,
 // filial joylashuvi va QR-kodi, xodim ish grafigi va qurilmasi. Xodimning o'zi belgini
-// telefonda qo'yadi: LMS'dagi `/attendance/scan` sahifasi.
+// telefonda qo'yadi: LMS'dagi `/attendance/scan` sahifasi (Matn-TZ 822: CRM'ga kirmasdan,
+// 4 xonali PIN bilan — PIN shu yerda, «Ish grafigi, PIN va qurilma» tabida beriladi).
 
 import { useEffect, useState } from "react";
 import { useSearchParams } from "react-router-dom";
@@ -105,7 +106,10 @@ function KunlikJadval() {
               <tr key={q.id ?? `k${q.xodim_id}`}>
                 <td>{q.ism}</td>
                 <td className="kichik">{LAVOZIMLAR[q.lavozim] || q.lavozim || "—"}</td>
-                <td>{q.filial || "—"}</td>
+                <td>
+                  {q.filial || "—"}
+                  {q.boshqa_filial && <div className="kichik rang-qisman" title={q.filial_izoh}>↪ boshqa filial: {q.filial_izoh}</div>}
+                </td>
                 <td className="nowrap">{q.kelgan ? q.kelgan.slice(11) : q.jadval ? `jadval: ${q.jadval}` : "—"}</td>
                 <td className="nowrap">{q.ketgan ? q.ketgan.slice(11) : "—"}</td>
                 <td className="nowrap">{q.kechikish_soniya ? q.kechikish : "—"}</td>
@@ -175,6 +179,7 @@ function OylikJadval() {
     let s = `${HOLATLAR[q.holat] || q.holat}: ${q.kelgan} – ${q.ketgan || "?"}`;
     if (q.kechikish !== "00:00:00") s += `, kechikish ${q.kechikish}`;
     if (q.erta_ketish !== "00:00:00") s += `, erta ketish ${q.erta_ketish}`;
+    if (q.boshqa_filial) s += `\n${q.filial_izoh}`;
     return s;
   }
 
@@ -190,7 +195,8 @@ function OylikJadval() {
         </select>
       </div>
       <p className="kichik">
-        ✓ o'z vaqtida · ⏰ kechikkan · ↩ erta ketgan · ✓? ketish belgilanmagan · ✕ kelmagan (grafik bo'yicha).
+        ✓ o'z vaqtida · ⏰ kechikkan · ↩ erta ketgan · ✓? ketish belgilanmagan · ✕ kelmagan (grafik bo'yicha) ·
+        ↪ boshqa filialda.
         Katak ustiga olib boring — kelish/ketish vaqti. Belgini faqat xodim QR-kod orqali qo'yadi.
       </p>
       {xato && <div className="xato">{xato}</div>}
@@ -214,7 +220,7 @@ function OylikJadval() {
                 <td className="nowrap">{x.ism}<div className="kichik">{LAVOZIMLAR[x.lavozim] || x.lavozim || ""}</div></td>
                 {x.kunlar.map((q, j) => (
                   <td key={kunlar[j]} className={`markazga ${q ? OY_BELGI[q.holat]?.[1] || "" : "davomat-yoq"}`} title={izoh(q)}>
-                    {q ? OY_BELGI[q.holat]?.[0] || "?" : "·"}
+                    {q ? OY_BELGI[q.holat]?.[0] || "?" : "·"}{q?.boshqa_filial ? "↪" : ""}
                   </td>
                 ))}
                 <td className="ongga rang-tolandi">{x.jami.keldi}</td>
@@ -294,7 +300,7 @@ function qrniChopEt(filialNomi, svg, havola) {
 h1{font-size:30pt;margin:10mm 0 4mm}p{font-size:15pt;margin:2mm 0}.qr svg{width:150mm;height:150mm}
 .kichik{font-size:9pt;color:#666;word-break:break-all}</style></head><body>
 <h1>Xodimlar davomati</h1><p><b>${xavfsiz(filialNomi)}</b></p>
-<p>Kelganda va ketganda telefon kamerasi bilan skanerlang</p>
+<p>Kelganda va ketganda telefon kamerasi bilan skanerlang va 4 xonali PIN-kodingizni tering</p>
 <div class="qr">${svg}</div><p class="kichik">${xavfsiz(havola)}</p>
 <script>window.onload=function(){window.print()}</script></body></html>`);
   oyna.document.close();
@@ -463,6 +469,79 @@ function FilialSozlama() {
   );
 }
 
+// Matn-TZ 822: xodim QR ochilganda CRM'ga kirmaydi — 4 xonali shaxsiy PIN teradi.
+// PIN serverda xesh bo'lib saqlanadi: yangisi faqat o'rnatilgan paytda BIR MARTA ko'rinadi.
+export function DavomatPin({ xodimId, pin, tahrir, onYangilandi }) {
+  const [qolda, setQolda] = useState("");
+  const [yangi, setYangi] = useState("");
+  const [xabar, setXabar] = useState("");
+  const [band, setBand] = useState(false);
+
+  useEffect(() => { setYangi(""); setQolda(""); setXabar(""); }, [xodimId]);
+
+  async function ornat(qiymat) {
+    if (pin && !window.confirm("Eski PIN-kod darhol ishlamay qoladi. Davom etasizmi?")) return;
+    setBand(true);
+    setXabar("");
+    try {
+      const d = await api(`/api/crm/xodimlar/${xodimId}/davomat-pin/`, { method: "POST", body: qiymat ? { pin: qiymat } : {} });
+      setYangi(d.yangi_pin);
+      setQolda("");
+      onYangilandi?.(d);
+    } catch (e) {
+      setXabar(e.message);
+    } finally {
+      setBand(false);
+    }
+  }
+
+  async function ochir() {
+    if (!window.confirm("PIN-kod o'chirilsinmi? Xodim yangi PIN berilguncha davomat qila olmaydi.")) return;
+    setXabar("");
+    try {
+      const d = await api(`/api/crm/xodimlar/${xodimId}/davomat-pin/`, { method: "DELETE" });
+      setYangi("");
+      onYangilandi?.(d);
+    } catch (e) {
+      setXabar(e.message);
+    }
+  }
+
+  return (
+    <div style={{ display: "grid", gap: 8 }}>
+      <span className="kichik">
+        {pin ? `PIN-kod o'rnatilgan (${pin.ozgartirilgan}).` : "PIN-kod berilmagan — xodim davomatdan o'ta olmaydi."}
+        {" "}QR skanerlanganda xodim faqat shu 4 xonali kodni teradi.
+      </span>
+      {yangi && (
+        <div>
+          Yangi PIN-kod: <strong style={{ fontSize: 22, letterSpacing: 4 }}>{yangi}</strong>
+          <div className="kichik">Xodimga ayting — keyin qayta ko'rinmaydi (faqat yangisini berish mumkin).</div>
+        </div>
+      )}
+      {tahrir && (
+        <div style={{ display: "flex", gap: 8, flexWrap: "wrap", alignItems: "center" }}>
+          <button className="tugma" type="button" disabled={band} onClick={() => ornat("")}>
+            {pin ? "Yangi PIN yaratish" : "PIN yaratish"}
+          </button>
+          <input
+            value={qolda}
+            onChange={(e) => setQolda(e.target.value.replace(/\D/g, "").slice(0, 4))}
+            inputMode="numeric"
+            placeholder="yoki 4 raqam"
+            style={{ width: 110 }}
+          />
+          <button className="tugma tugma-sokin" type="button" disabled={band || qolda.length !== 4} onClick={() => ornat(qolda)}>
+            Shu PIN'ni berish
+          </button>
+          {pin && <button className="tugma tugma-sokin" type="button" onClick={ochir}>PIN'ni o'chirish</button>}
+        </div>
+      )}
+      {xabar && <span className="xato">{xabar}</span>}
+    </div>
+  );
+}
+
 function XodimSozlama() {
   const ruxsat = useRuxsat();
   const filiallar = useFiliallar();
@@ -475,6 +554,7 @@ function XodimSozlama() {
   const [xodimId, setXodimId] = useState(() => params.get("xodim") || "");
   const [qatorlar, setQatorlar] = useState(null);
   const [qurilma, setQurilma] = useState(null);
+  const [pin, setPin] = useState(null);
   const [xabar, setXabar] = useState("");
   const tahrir = ruxsat("xodimlar.tahrirlash");
 
@@ -488,6 +568,7 @@ function XodimSozlama() {
       };
     }));
     setQurilma(d.qurilma);
+    setPin(d.pin);
   }
 
   useEffect(() => {
@@ -565,6 +646,10 @@ function XodimSozlama() {
           </div>
           {tahrir && <div><button className="tugma" type="button" onClick={saqla}>Grafikni saqlash</button></div>}
           <div className="karta" style={{ padding: 16, display: "grid", gap: 8 }}>
+            <strong>Davomat PIN-kodi (4 xonali)</strong>
+            <DavomatPin xodimId={xodimId} pin={pin} tahrir={tahrir} onYangilandi={(d) => setPin(d.pin)} />
+          </div>
+          <div className="karta" style={{ padding: 16, display: "grid", gap: 8 }}>
             <strong>Biriktirilgan telefon</strong>
             {qurilma ? (
               <>
@@ -586,7 +671,7 @@ const TABLAR = [
   ["oylik", "Oylik jadval", OylikJadval],
   ["urinishlar", "Urinishlar jurnali", Urinishlar],
   ["filiallar", "Filial va QR-kod", FilialSozlama],
-  ["xodimlar", "Ish grafigi va qurilma", XodimSozlama],
+  ["xodimlar", "Ish grafigi, PIN va qurilma", XodimSozlama],
 ];
 
 export default function XodimDavomati() {

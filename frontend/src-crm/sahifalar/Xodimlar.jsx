@@ -11,6 +11,7 @@ import { pul, sana } from "../format.js";
 import { useI18n } from "../i18n.jsx";
 import { useProfil, useRuxsat } from "../profilContext.jsx";
 import { sorovSatri, useSorov } from "../soragich.js";
+import { DavomatPin } from "./XodimDavomati.jsx";
 
 const LAVOZIMLAR = ["admin", "ceo", "oqituvchi", "support", "kassir", "marketolog", "watcher", "boshqa"];
 // CEO — saytdagi owner (2026-09-23): tab va ro'yxatda bor, lekin xodimga berilmaydi.
@@ -351,7 +352,7 @@ function DavomatQurilmasi({ xodimId }) {
 
   return (
     <fieldset className="radio-qator">
-      <legend className="kichik">Davomat (QR + GPS): biriktirilgan telefon</legend>
+      <legend className="kichik">Davomat (QR + GPS): biriktirilgan telefon va PIN-kod</legend>
       {xato && <span className="xato">{xato}</span>}
       {malumot && (qurilma
         ? <span className="kichik">{qurilma.biriktirilgan} dan · {qurilma.user_agent || "—"}</span>
@@ -361,6 +362,12 @@ function DavomatQurilmasi({ xodimId }) {
       )}
       <Link className="havola" to={`/xodim-davomati?tab=xodimlar&xodim=${xodimId}`}>Ish grafigi →</Link>
       {xabar && <span className={xabar === "Qurilma uzildi" ? "kichik" : "xato"}>{xabar}</span>}
+      {/* Matn-TZ 822: QR ochilganda xodim CRM'ga kirmaydi — 4 xonali PIN teradi. */}
+      {malumot && (
+        <div style={{ flexBasis: "100%" }}>
+          <DavomatPin xodimId={xodimId} pin={malumot.pin} tahrir={ruxsat("xodimlar.tahrirlash")} onYangilandi={yangila} />
+        </div>
+      )}
     </fieldset>
   );
 }
