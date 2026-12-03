@@ -35,7 +35,6 @@ from urllib.parse import quote
 from django.conf import settings
 from django.core import signing
 from django.db import IntegrityError, transaction
-from django.db.models import Q
 from django.http import Http404, HttpResponse
 from django.shortcuts import get_object_or_404
 from django.utils import timezone
@@ -228,10 +227,11 @@ def korinish_holati(yozuv, bugun=None):
 
 
 def _adminlarga_ogohlantir(xodim, filial, matn):
-    """TZ 2.3: begona qurilmadan urinish — administratorga ogohlantirish (sayt ichidagi
-    bildirishnoma; owner va administratorlarga)."""
+    """TZ 2.3: begona qurilmadan urinish — ogohlantirish (sayt ichidagi bildirishnoma).
+    Matn-TZ 828: bo'lim (havola — urinishlar jurnali) faqat owner'ga ochiq, shuning uchun
+    bildirishnoma ham faqat owner'ga; administrator ocholmaydigan havola olmasin."""
     hozir = timezone.now()
-    qabul = User.objects.filter(is_active=True).filter(Q(is_superuser=True) | Q(role=User.Role.ADMIN))
+    qabul = User.objects.filter(is_active=True, is_superuser=True)
     Bildirishnoma.objects.bulk_create(
         [
             Bildirishnoma(

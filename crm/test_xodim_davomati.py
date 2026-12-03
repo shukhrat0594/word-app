@@ -213,7 +213,9 @@ class SkanTest(SkanAsos):
         j = self.skan(device_token="boshqa-telefon-kaliti-000000", hozir=vaqt(18))
         self.assertEqual(j.status_code, 403)
         self.assertEqual(j.data["sabab"], "device_mismatch")
-        self.assertTrue(Bildirishnoma.objects.filter(foydalanuvchi=self.admin, havola__contains="xodim-davomati").exists())
+        self.assertTrue(Bildirishnoma.objects.filter(foydalanuvchi=self.owner, havola__contains="xodim-davomati").exists())
+        # Matn-TZ 828: bo'lim faqat owner'ga — administrator ocholmaydigan havolani olmaydi.
+        self.assertFalse(Bildirishnoma.objects.filter(foydalanuvchi=self.admin).exists())
         # Bitta telefondan ikkinchi xodim PIN'ini terdi.
         j = self.skan(pin=ADMIN_PIN)
         self.assertEqual(j.data["sabab"], "device_mismatch")
