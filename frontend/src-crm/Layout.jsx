@@ -25,8 +25,8 @@ const MENYU = [
   { yol: "narxlar", kalit: "narxlar", ikon: "🏷️", ruxsat: "narxlar" },
   { yol: "hisobotlar", kalit: "hisobotlar", ikon: "📊", ruxsat: "hisobotlar" },
   { yol: "xodimlar", kalit: "xodimlar", ikon: "🧑‍🏫", ruxsat: "xodimlar" },
-  // Matn-TZ 797: QR + GPS orqali kelish/ketish — «Xodimlar» ruxsati bilan.
-  { yol: "xodim-davomati", kalit: "xodim_davomati", ikon: "📍", ruxsat: "xodimlar" },
+  // Matn-TZ 797: QR + GPS orqali kelish/ketish. Matn-TZ 828: faqat owner (backend ham).
+  { yol: "xodim-davomati", kalit: "xodim_davomati", ikon: "📍", ruxsat: "xodimlar", faqatOwner: true },
   { yol: "sozlamalar", kalit: "sozlamalar", ikon: "⚙️", ruxsat: "sozlamalar" },
   { yol: "parentsbot", kalit: "parentsbot", ikon: "👪", ruxsat: "parentsbot" },
   { yol: "harakatlar", kalit: "harakatlar_tarixi", ikon: "🕘", ruxsat: "harakatlar" },
@@ -130,7 +130,7 @@ export default function Layout({ profil }) {
       </header>
 
       <nav className="crm-menyu">
-        {MENYU.filter((band) => ruxsat(band.ruxsat)).map((band) => (
+        {MENYU.filter((band) => ruxsat(band.ruxsat) && (!band.faqatOwner || profil.is_owner)).map((band) => (
           <NavLink
             key={band.kalit}
             to={band.yol}
