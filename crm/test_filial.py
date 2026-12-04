@@ -15,7 +15,7 @@ from accounts.models import Markaz, User
 from crm import urls as crm_urls
 from crm.models import (
     AzolikMoliya, Chegirma, CrmRol, DarsOzgarish, Eslatma, Filial, GuruhMoliya, Hisob, KursNarxi, Lid, LidBolim,
-    LidDoska, Tolov, XodimKelishi, XodimProfil, Xona,
+    LidDoska, Tolov, XodimKelishi, XodimProfil, XodimQurilmasi, Xona,
 )
 from crm.test_api import ApiAsos
 from crm.tests import SENTABR
@@ -149,6 +149,10 @@ class IdBoyichaTest(FilialAsos):
             "xodim_kelishi": XodimKelishi.objects.create(
                 xodim=self.xodim("oqituvchi_b", [self.fb], lavozim="oqituvchi", role=User.Role.TEACHER),
                 filial=self.fb, sana=date(2026, 9, 14), kelgan=timezone.now()).id,
+            # Matn-TZ 840: biriktirilgan telefonlar ro'yxati.
+            "xodim_qurilmasi": XodimQurilmasi.objects.create(
+                xodim=self.xodim("qurilma_b", [self.fb], lavozim="oqituvchi", role=User.Role.TEACHER),
+                token_hash="b" * 64).id,
         }
 
     def test_har_bir_pk_url(self):
