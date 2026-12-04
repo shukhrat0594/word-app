@@ -181,6 +181,20 @@ class IdBoyichaTest(FilialAsos):
         # O'z filiali — ochiladi.
         self.assertEqual(self.mijoz(self.admin_b).get(f"/api/crm/talaba/{self.tb.id}/").status_code, 200)
 
+    def test_xodim_qurilmasi_turi(self):
+        """Matn-TZ 840: `pk_turi="xodim_qurilmasi"` filial cheklovida tanilgan — `FaqatOwner`
+        olib tashlansa ham boshqa filial xodimining telefoni ochilmaydi (ValueError/500 emas)."""
+        from django.http import Http404
+
+        from crm.filial import obyekt_tekshir
+
+        q = XodimQurilmasi.objects.create(
+            xodim=self.xodim("qurilma_c", [self.fb], lavozim="oqituvchi", role=User.Role.TEACHER), token_hash="c" * 64)
+        with self.assertRaises(Http404):
+            obyekt_tekshir(self.admin_a, "xodim_qurilmasi", q.id)
+        obyekt_tekshir(self.admin_b, "xodim_qurilmasi", q.id)  # o'z filiali — o'tadi
+        obyekt_tekshir(self.admin_a, "xodim_qurilmasi", 999999)  # yozuv yo'q — jim (view 404 beradi)
+
     def test_eslatmalar_royxati(self):
         m = self.mijoz(self.admin_a)
         self.assertEqual(m.get(f"/api/crm/eslatmalar/?guruh={self.gb.id}").status_code, 404)

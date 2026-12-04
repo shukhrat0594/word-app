@@ -697,7 +697,10 @@ function XodimSozlama() {
   const [pin, setPin] = useState(null);
   const [oyna, setOyna] = useState(null); // Matn-TZ 834: yangi telefonni qachongacha biriktirish mumkin
   const [xabar, setXabar] = useState("");
-  const [qv, setQv] = useState(0); // Matn-TZ 840: qurilma o'zgardi — xodim kartasi va ro'yxat qayta yuklanadi
+  const [qv, setQv] = useState(0); // Matn-TZ 840: ro'yxatda telefon o'zgardi — xodim kartasi qayta yuklanadi
+  // «Qurilmani uzish»dan keyin faqat ro'yxat yangilanadi: kartani qayta yuklash «Qurilma uzildi»
+  // xabarini darhol o'chirib yuborardi (effekt `setXabar("")` qiladi).
+  const [rv, setRv] = useState(0);
   const tahrir = ruxsat("xodimlar.tahrirlash");
   const tanlovXodimlar = xodimlar.filter((x) => x.lavozim !== "ceo");
 
@@ -753,7 +756,7 @@ function XodimSozlama() {
     try {
       yukla(await api(`/api/crm/xodimlar/${xodimId}/qurilma-uzish/`, { method: "POST" }));
       setXabar(qurilma ? "Qurilma uzildi" : "Ruxsat berildi");
-      if (qurilma) setQv((v) => v + 1);
+      if (qurilma) setRv((v) => v + 1);
     } catch (e) {
       setXabar(e.message);
     }
@@ -817,7 +820,7 @@ function XodimSozlama() {
         </div>
       )}
       <div style={{ marginTop: 16 }}>
-        <Qurilmalar xodimlar={tanlovXodimlar} tahrir={tahrir} yangilash={qv} onOzgardi={() => setQv((v) => v + 1)} />
+        <Qurilmalar xodimlar={tanlovXodimlar} tahrir={tahrir} yangilash={rv} onOzgardi={() => setQv((v) => v + 1)} />
       </div>
     </>
   );
