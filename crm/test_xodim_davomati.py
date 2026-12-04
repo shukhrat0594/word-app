@@ -643,3 +643,69 @@ class PinHimoyaTest(SkanAsos):
         self.assertEqual(self.skan(hozir=vaqt(9, 5, kun=8)).status_code, 200)
         with patch("django.utils.timezone.now", return_value=vaqt(9, 10, kun=8)):
             self.assertIsNone(owner.get(url).data["oyna_gacha"])
+
+
+class QurilmalarRoyxatiTest(SkanAsos):
+    """Matn-TZ 840: telefon boshqa akkauntga biriktirilgan — xodim sozlamasida «Biriktirilmagan»,
+    skanda esa rad. Barcha biriktirilgan telefonlar ro'yxati, egasini almashtirish va o'chirish."""
+
+    URL = "/api/crm/xodim-davomati/qurilmalar/"
+
+    def setUp(self):
+        super().setUp()
+        # Telefon (TELEFON) avval administratorga biriktirildi.
+        self.assertEqual(self.skan(pin=ADMIN_PIN, hozir=vaqt(8, 50)).status_code, 200)
+        self.owner_m = self.mijoz(self.owner)
+
+    def test_sabab_va_royxat(self):
+        j = self.skan(hozir=vaqt(8, 55))
+        self.assertEqual(j.status_code, 403)
+        self.assertEqual(j.data["sabab"], "device_mismatch")
+        # Xodimning o'z sozlamasida telefon yo'q — sabab hech qayerda ko'rinmasdi.
+        self.assertIsNone(self.owner_m.get(f"/api/crm/xodimlar/{self.xodim.id}/davomat-sozlama/").data["qurilma"])
+        r = self.owner_m.get(self.URL)
+        self.assertEqual(r.status_code, 200, r.content)
+        self.assertEqual([q["xodim_id"] for q in r.data], [self.admin.id])
+        self.assertTrue(r.data[0]["ism"])
+
+    def test_egasini_almashtirish(self):
+        from audit.models import FaoliyatYozuvi
+
+        qid = XodimQurilmasi.objects.get(faol=True).id
+        with patch("django.utils.timezone.now", return_value=vaqt(9)):
+            r = self.owner_m.patch(f"{self.URL}{qid}/", {"xodim_id": self.xodim.id}, format="json")
+        self.assertEqual(r.status_code, 200, r.content)
+        self.assertEqual(r.data["xodim_id"], self.xodim.id)
+        # Endi xodim shu telefondan o'tadi.
+        self.assertEqual(self.skan(hozir=vaqt(9, 1)).status_code, 200)
+        # Avvalgi egasiga 24 soatlik biriktirish oynasi ochildi.
+        self.assertEqual(XodimDavomatPin.objects.get(xodim=self.admin).oyna_boshi, vaqt(9))
+        self.assertTrue(FaoliyatYozuvi.objects.filter(obyekt_turi="Davomat qurilmasi", harakat="ozgartirish").exists())
+
+    def test_yangi_egasida_telefon_bor_xato(self):
+        XodimQurilmasi.objects.create(xodim=self.xodim, token_hash="x" * 64)
+        qid = XodimQurilmasi.objects.get(xodim=self.admin, faol=True).id
+        r = self.owner_m.patch(f"{self.URL}{qid}/", {"xodim_id": self.xodim.id}, format="json")
+        self.assertEqual(r.status_code, 400, r.content)
+        self.assertEqual(XodimQurilmasi.objects.get(pk=qid).xodim_id, self.admin.id)
+        self.assertEqual(self.owner_m.patch(f"{self.URL}{qid}/", {"xodim_id": "abc"}, format="json").status_code, 400)
+        self.assertEqual(self.owner_m.patch(f"{self.URL}{qid}/", [], format="json").status_code, 400)
+
+    def test_ochirish(self):
+        qid = XodimQurilmasi.objects.get(faol=True).id
+        r = self.owner_m.delete(f"{self.URL}{qid}/")
+        self.assertEqual(r.status_code, 200, r.content)
+        self.assertFalse(XodimQurilmasi.objects.filter(faol=True).exists())
+        self.assertEqual(self.owner_m.get(self.URL).data, [])
+        self.assertEqual(self.owner_m.delete(f"{self.URL}{qid}/").status_code, 404)
+        # Telefon bo'shadi — xodim undan o'tadi va telefon unga biriktiriladi.
+        self.assertEqual(self.skan(hozir=vaqt(9)).status_code, 200)
+        self.assertEqual(XodimQurilmasi.objects.get(faol=True).xodim_id, self.xodim.id)
+
+    def test_faqat_owner(self):
+        qid = XodimQurilmasi.objects.get(faol=True).id
+        for m in (self.mijoz(self.admin), self.m):
+            self.assertEqual(m.get(self.URL).status_code, 403)
+            self.assertEqual(m.patch(f"{self.URL}{qid}/", {"xodim_id": self.xodim.id}, format="json").status_code, 403)
+            self.assertEqual(m.delete(f"{self.URL}{qid}/").status_code, 403)
+        self.assertTrue(XodimQurilmasi.objects.get(pk=qid).faol)

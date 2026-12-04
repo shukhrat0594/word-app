@@ -15,7 +15,7 @@ from accounts.models import Markaz, User
 from crm import urls as crm_urls
 from crm.models import (
     AzolikMoliya, Chegirma, CrmRol, DarsOzgarish, Eslatma, Filial, GuruhMoliya, Hisob, KursNarxi, Lid, LidBolim,
-    LidDoska, Tolov, XodimKelishi, XodimProfil, Xona,
+    LidDoska, Tolov, XodimKelishi, XodimProfil, XodimQurilmasi, Xona,
 )
 from crm.test_api import ApiAsos
 from crm.tests import SENTABR
@@ -149,6 +149,10 @@ class IdBoyichaTest(FilialAsos):
             "xodim_kelishi": XodimKelishi.objects.create(
                 xodim=self.xodim("oqituvchi_b", [self.fb], lavozim="oqituvchi", role=User.Role.TEACHER),
                 filial=self.fb, sana=date(2026, 9, 14), kelgan=timezone.now()).id,
+            # Matn-TZ 840: biriktirilgan telefonlar ro'yxati.
+            "xodim_qurilmasi": XodimQurilmasi.objects.create(
+                xodim=self.xodim("qurilma_b", [self.fb], lavozim="oqituvchi", role=User.Role.TEACHER),
+                token_hash="b" * 64).id,
         }
 
     def test_har_bir_pk_url(self):
@@ -176,6 +180,20 @@ class IdBoyichaTest(FilialAsos):
         self.assertGreater(tekshirildi, 30)
         # O'z filiali — ochiladi.
         self.assertEqual(self.mijoz(self.admin_b).get(f"/api/crm/talaba/{self.tb.id}/").status_code, 200)
+
+    def test_xodim_qurilmasi_turi(self):
+        """Matn-TZ 840: `pk_turi="xodim_qurilmasi"` filial cheklovida tanilgan — `FaqatOwner`
+        olib tashlansa ham boshqa filial xodimining telefoni ochilmaydi (ValueError/500 emas)."""
+        from django.http import Http404
+
+        from crm.filial import obyekt_tekshir
+
+        q = XodimQurilmasi.objects.create(
+            xodim=self.xodim("qurilma_c", [self.fb], lavozim="oqituvchi", role=User.Role.TEACHER), token_hash="c" * 64)
+        with self.assertRaises(Http404):
+            obyekt_tekshir(self.admin_a, "xodim_qurilmasi", q.id)
+        obyekt_tekshir(self.admin_b, "xodim_qurilmasi", q.id)  # o'z filiali — o'tadi
+        obyekt_tekshir(self.admin_a, "xodim_qurilmasi", 999999)  # yozuv yo'q — jim (view 404 beradi)
 
     def test_eslatmalar_royxati(self):
         m = self.mijoz(self.admin_a)

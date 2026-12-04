@@ -592,6 +592,96 @@ export function DavomatPin({ xodimId, pin, tahrir, onYangilandi }) {
   );
 }
 
+// Matn-TZ 840: barcha akkauntlarga biriktirilgan telefonlar. Telefon boshqa xodimga (yoki owner
+// akkauntiga) biriktirilgan bo'lsa, xodimning o'z sozlamasida «Biriktirilmagan» ko'rinadi-yu,
+// skanda «bu telefon sizga biriktirilmagan» deb rad etiladi — shu ro'yxatda telefon kimniki
+// ekani ko'rinadi, egasini almashtirish yoki o'chirish mumkin (faqat owner).
+function Qurilmalar({ xodimlar, tahrir, yangilash, onOzgardi }) {
+  const { malumot, xato, yangila } = useSorov("/api/crm/xodim-davomati/qurilmalar/");
+  const [tanlov, setTanlov] = useState({});
+  const [xabar, setXabar] = useState("");
+  const qurilmalar = malumot || [];
+
+  useEffect(() => { if (yangilash) yangila(); }, [yangilash, yangila]);
+
+  async function ozgartir(q) {
+    const yangiId = tanlov[q.id];
+    const yangi = xodimlar.find((x) => String(x.id) === String(yangiId));
+    if (!yangi || !window.confirm(`Telefon ${q.ism}dan olinib, ${yangi.ism}ga biriktirilsinmi?`)) return;
+    setXabar("");
+    try {
+      await api(`/api/crm/xodim-davomati/qurilmalar/${q.id}/`, { method: "PATCH", body: { xodim_id: Number(yangiId) } });
+      setTanlov({ ...tanlov, [q.id]: "" });
+      yangila();
+      onOzgardi?.();
+    } catch (e) {
+      setXabar(e.message);
+    }
+  }
+
+  async function ochir(q) {
+    if (!window.confirm(`${q.ism}ga biriktirilgan telefon o'chirilsinmi? Keyingi 24 soat ichida u qaysi telefondan `
+      + "skanerlasa, o'sha biriktiriladi.")) return;
+    setXabar("");
+    try {
+      await api(`/api/crm/xodim-davomati/qurilmalar/${q.id}/`, { method: "DELETE" });
+      yangila();
+      onOzgardi?.();
+    } catch (e) {
+      setXabar(e.message);
+    }
+  }
+
+  return (
+    <div className="karta" style={{ padding: 16, display: "grid", gap: 8 }}>
+      <strong>Biriktirilgan qurilmalar (barcha akkauntlar)</strong>
+      <span className="kichik">
+        Bitta telefon faqat bitta akkauntga biriktiriladi. Xodim «bu telefon sizga biriktirilmagan» javobini olsa —
+        telefon shu ro'yxatda boshqa akkauntga biriktirilgan bo'ladi: egasini almashtiring yoki o'chiring.
+      </span>
+      {(xato || xabar) && <div className="xato">{xato || xabar}</div>}
+      <div className="jadval-oram">
+        <table>
+          <thead>
+            <tr><th>Akkaunt</th><th>Lavozim</th><th>Biriktirilgan</th><th>Qurilma (brauzer)</th>{tahrir && <th>Amallar</th>}</tr>
+          </thead>
+          <tbody>
+            {qurilmalar.map((q) => (
+              <tr key={q.id}>
+                <td>
+                  {q.ism}
+                  {q.owner && <span className="kichik"> (owner)</span>}
+                  {!q.faol_xodim && <span className="kichik rang-qarzdor"> (arxivda)</span>}
+                </td>
+                <td className="kichik">{q.owner ? "Owner" : LAVOZIMLAR[q.lavozim] || q.lavozim || "—"}</td>
+                <td className="nowrap">{q.biriktirilgan}</td>
+                <td className="kichik" style={{ maxWidth: 320, wordBreak: "break-word" }}>{q.user_agent || "—"}</td>
+                {tahrir && (
+                  <td>
+                    <div style={{ display: "flex", gap: 6, flexWrap: "wrap", alignItems: "center" }}>
+                      <select value={tanlov[q.id] || ""} onChange={(e) => setTanlov({ ...tanlov, [q.id]: e.target.value })}>
+                        <option value="">Boshqa xodimga…</option>
+                        {xodimlar.filter((x) => x.id !== q.xodim_id).map((x) => <option key={x.id} value={x.id}>{x.ism}</option>)}
+                      </select>
+                      <button className="tugma tugma-sokin kichik-tugma" type="button" disabled={!tanlov[q.id]} onClick={() => ozgartir(q)}>
+                        O'zgartirish
+                      </button>
+                      <button className="tugma tugma-sokin kichik-tugma" type="button" title="O'chirish" onClick={() => ochir(q)}>🗑</button>
+                    </div>
+                  </td>
+                )}
+              </tr>
+            ))}
+            {malumot && qurilmalar.length === 0 && (
+              <tr><td colSpan={tahrir ? 5 : 4} className="bosh">Hech bir akkauntga telefon biriktirilmagan</td></tr>
+            )}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  );
+}
+
 function XodimSozlama() {
   const ruxsat = useRuxsat();
   const filiallar = useFiliallar();
@@ -607,7 +697,12 @@ function XodimSozlama() {
   const [pin, setPin] = useState(null);
   const [oyna, setOyna] = useState(null); // Matn-TZ 834: yangi telefonni qachongacha biriktirish mumkin
   const [xabar, setXabar] = useState("");
+  const [qv, setQv] = useState(0); // Matn-TZ 840: ro'yxatda telefon o'zgardi — xodim kartasi qayta yuklanadi
+  // «Qurilmani uzish»dan keyin faqat ro'yxat yangilanadi: kartani qayta yuklash «Qurilma uzildi»
+  // xabarini darhol o'chirib yuborardi (effekt `setXabar("")` qiladi).
+  const [rv, setRv] = useState(0);
   const tahrir = ruxsat("xodimlar.tahrirlash");
+  const tanlovXodimlar = xodimlar.filter((x) => x.lavozim !== "ceo");
 
   function yukla(d) {
     const kunlar = Object.fromEntries((d.jadval || []).map((j) => [j.hafta_kuni, j]));
@@ -631,7 +726,7 @@ function XodimSozlama() {
       .then((d) => { if (!bekor) yukla(d); })
       .catch((e) => { if (!bekor) setXabar(e.message); });
     return () => { bekor = true; };
-  }, [xodimId]);
+  }, [xodimId, qv]);
 
   const ozgartir = (i, k, v) => setQatorlar(qatorlar.map((q, j) => (j === i ? { ...q, [k]: v } : q)));
 
@@ -661,6 +756,7 @@ function XodimSozlama() {
     try {
       yukla(await api(`/api/crm/xodimlar/${xodimId}/qurilma-uzish/`, { method: "POST" }));
       setXabar(qurilma ? "Qurilma uzildi" : "Ruxsat berildi");
+      if (qurilma) setRv((v) => v + 1);
     } catch (e) {
       setXabar(e.message);
     }
@@ -671,7 +767,7 @@ function XodimSozlama() {
       <div className="filtrlar">
         <select value={xodimId} onChange={(e) => { setXodimId(e.target.value); setQatorlar(null); }}>
           <option value="">Xodimni tanlang</option>
-          {xodimlar.filter((x) => x.lavozim !== "ceo").map((x) => <option key={x.id} value={x.id}>{x.ism}</option>)}
+          {tanlovXodimlar.map((x) => <option key={x.id} value={x.id}>{x.ism}</option>)}
         </select>
       </div>
       {xabar && <div className={["Saqlandi", "Qurilma uzildi", "Ruxsat berildi"].includes(xabar) ? "kichik" : "xato"}>{xabar}</div>}
@@ -723,6 +819,9 @@ function XodimSozlama() {
           </div>
         </div>
       )}
+      <div style={{ marginTop: 16 }}>
+        <Qurilmalar xodimlar={tanlovXodimlar} tahrir={tahrir} yangilash={rv} onOzgardi={() => setQv((v) => v + 1)} />
+      </div>
     </>
   );
 }

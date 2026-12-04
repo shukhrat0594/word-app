@@ -309,5 +309,10 @@ def obyekt_tekshir(user, turi, pk, oqish=False):
         k = m.XodimKelishi.objects.select_related("xodim").filter(pk=pk).first()
         if k is not None and not (filial_korinadimi(user, k.filial_id) and xodim_korinadimi(user, k.xodim)):
             raise Http404
+    # Matn-TZ 840: biriktirilgan telefon — egasi (xodim) shu foydalanuvchiga ko'rinadimi.
+    elif turi == "xodim_qurilmasi":
+        q = m.XodimQurilmasi.objects.select_related("xodim").filter(pk=pk).first()
+        if q is not None and not xodim_korinadimi(user, q.xodim):
+            raise Http404
     else:
         raise ValueError(f"Noma'lum pk_turi: {turi}")

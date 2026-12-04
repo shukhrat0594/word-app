@@ -1145,6 +1145,96 @@ class QurilmaUzishView(_OwnerView):
         return Response(_xodim_sozlama_dict(xodim))
 
 
+def _qurilma_dict(q):
+    u = q.xodim
+    return {
+        "id": q.id, "xodim_id": u.id, "ism": _ism(u), "lavozim": _lavozim(u, getattr(u, "crm_xodim", None)),
+        "faol_xodim": u.is_active, "owner": u.is_superuser,
+        "user_agent": q.user_agent, "biriktirilgan": _mahalliy(q.biriktirilgan),
+    }
+
+
+class QurilmalarView(_OwnerView):
+    """Matn-TZ 840: barcha akkauntlarga biriktirilgan telefonlar (faqat owner).
+
+    Sabab: telefon bir xodimga (yoki owner/arxivdagi akkauntga) biriktirilgan bo'lsa, boshqa
+    xodim undan davomat qilganda «bu telefon sizga biriktirilmagan» rad javobini oladi, uning
+    o'z sozlamasida esa «Biriktirilmagan» ko'rinadi — telefon kimniki ekani hech qayerda
+    ko'rinmasdi. Ro'yxat xodimlar ro'yxatidan tashqaridagi akkauntlarni ham ko'rsatadi."""
+
+    bolim = "xodimlar"
+
+    def get(self, request):
+        qs = XodimQurilmasi.objects.filter(faol=True).select_related("xodim", "xodim__crm_xodim")
+        return Response([_qurilma_dict(q) for q in qs])
+
+
+class QurilmaView(_OwnerView):
+    """Matn-TZ 840: bitta biriktirilgan telefon (faqat owner).
+
+    PATCH {xodim_id} — telefonni boshqa xodimga o'tkazish. Yangi egasida faol telefon bo'lsa —
+    xato (avval o'shanisini o'chirish kerak). DELETE — bog'lamani bekor qilish.
+    Ikkalasida ham avvalgi egasiga «Qurilmani uzish»dagi kabi 24 soatlik biriktirish oynasi
+    ochiladi: u o'z telefonidan skanerlasa, o'sha biriktiriladi."""
+
+    bolim = "xodimlar"
+    pk_turi = "xodim_qurilmasi"
+
+    def _ol(self, pk):
+        q = get_object_or_404(XodimQurilmasi.objects.select_related("xodim", "xodim__crm_xodim"), pk=pk, faol=True)
+        if not xodim_korinadimi(self.request.user, q.xodim):
+            raise Http404
+        return q
+
+    @staticmethod
+    def _logla(request, q, harakat, nomi, **qolgan):
+        logla(foydalanuvchi=request.user, harakat=harakat, obyekt=q.xodim, obyekt_turi="Davomat qurilmasi",
+              obyekt_nomi=nomi, **qolgan)
+
+    def patch(self, request, pk):
+        if xato := _ruxsatsiz(request, "xodimlar.tahrirlash"):
+            return xato
+        if not isinstance(request.data, dict):
+            return _xato("So'rov tanasi JSON obyekt bo'lishi kerak")
+        q = self._ol(pk)
+        try:
+            yangi_id = int(request.data.get("xodim_id"))
+        except (TypeError, ValueError):
+            return _xato("Xodimni tanlang")
+        yangi = _xodimlar_qs().filter(pk=yangi_id, is_active=True).first()
+        if yangi is None or not xodim_korinadimi(request.user, yangi):
+            return _xato("Xodim topilmadi")
+        if yangi.id == q.xodim_id:
+            return Response(_qurilma_dict(q))
+        if XodimQurilmasi.objects.filter(xodim=yangi, faol=True).exists():
+            return _xato(f"{_ism(yangi)}ga boshqa telefon biriktirilgan — avval uni ro'yxatdan o'chiring")
+        eski = q.xodim
+        hozir = timezone.now()
+        try:
+            with transaction.atomic():
+                q.xodim = yangi
+                q.save(update_fields=["xodim"])
+                XodimDavomatPin.objects.filter(xodim=eski).update(oyna_boshi=hozir)
+        except IntegrityError:  # parallel so'rov shu xodimga telefon biriktirdi
+            return _xato(f"{_ism(yangi)}ga boshqa telefon biriktirilgan — sahifani yangilang")
+        self._logla(request, q, FaoliyatYozuvi.Harakat.OZGARTIRISH, _ism(yangi),
+                    eski_qiymatlar={"xodim": _ism(eski)}, yangi_qiymatlar={"xodim": _ism(yangi)})
+        return Response(_qurilma_dict(q))
+
+    def delete(self, request, pk):
+        if xato := _ruxsatsiz(request, "xodimlar.tahrirlash"):
+            return xato
+        q = self._ol(pk)
+        hozir = timezone.now()
+        with transaction.atomic():
+            XodimQurilmasi.objects.filter(pk=q.pk).update(faol=False, uzilgan=hozir)
+            XodimDavomatPin.objects.filter(xodim=q.xodim).update(oyna_boshi=hozir)
+        self._logla(request, q, FaoliyatYozuvi.Harakat.OCHIRISH, _ism(q.xodim),
+                    snapshot={"xodim": _ism(q.xodim), "user_agent": q.user_agent,
+                              "biriktirilgan": _mahalliy(q.biriktirilgan)})
+        return Response({"detail": "O'chirildi"})
+
+
 class DavomatPinView(_OwnerView):
     """Xodimning 4 xonali davomat PIN-kodi (Matn-TZ 822, TZ 2.2: «oldindan biriktirilgan»).
 
