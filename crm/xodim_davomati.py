@@ -3,8 +3,8 @@
 Ish tartibi (TZ 2-bo'lim):
   1. Filial kirishida statik QR: `/attendance/scan?branch_id=<id>&token=<qr_token>`.
   2. Sahifa (LMS frontend, `pages/DavomatSkan.jsx`) PIN va GPS oladi va shu yerdagi
-     `SkanView`ga yuboradi: filial, token, PIN, koordinata, aniqlik, qurilma kaliti.
-  3. Server tekshiradi: QR kaliti → PIN egasi (xodim) → qurilma → GPS (Haversine, radius, aniqlik)
+     `SkanView`ga yuboradi: filial, token, PIN, koordinata, aniqlik.
+  3. Server tekshiradi: QR kaliti → PIN egasi (xodim) → GPS (Haversine, radius, aniqlik)
      yoki filial Wi-Fi IP zaxirasi → kelish/ketish. Vaqt — FAQAT server vaqti.
   4. Har urinish (rad etilgani ham) `DavomatUrinishi` jurnaliga yoziladi.
 
@@ -23,6 +23,12 @@ Matn-TZ 834 (TZ-1, PIN'ni terib topishdan himoya):
   * Yangi telefon faqat admin PIN bergan / «Qurilmani uzish»dan keyin 24 soat ichida biriktiriladi.
   * Ogohlantirishlar: bir xodim (yoki IP) + bir sabab — 15 daqiqada bitta.
   * IP to'g'ri aniqlanishi uchun serverda `NUM_PROXIES` qo'yilishi SHART (`.env.example`).
+
+Matn-TZ 846: telefonni (qurilmani) eslab qolish va tekshirish BEKOR qilindi — telefon tez-tez
+noto'g'ri biriktirilib qolardi. Xodim QR + 4 xonali PIN + geolokatsiya bilan aniqlanadi;
+`device_token` e'tiborga olinmaydi, «Qurilmani uzish» va biriktirilgan telefonlar ro'yxati olib
+tashlandi. PIN'ni terib topishdan himoya — IP bo'yicha cheklov (hamma telefonga bir xil).
+`XodimQurilmasi` jadvali (eski bog'lamalar) bazada qoldi, lekin endi ishlatilmaydi.
 
 Qo'lda belgilanadigan `XodimDavomat` (keldi/kelmadi jadvali) bunga tegilmagan — u alohida.
 """
@@ -59,7 +65,7 @@ from audit.utils import logla
 from .boshqaruv import _ism, _xodimlar_qs
 from .eksport import _varaq_yoz, javob_qil
 from .filial import filial_korinadimi, xodim_korinadimi
-from .models import DavomatUrinishi, Filial, XodimDavomatPin, XodimIshJadvali, XodimKelishi, XodimQurilmasi
+from .models import DavomatUrinishi, Filial, XodimDavomatPin, XodimIshJadvali, XodimKelishi
 from .permissions import CrmRuxsati, CrmView, FaqatOwner
 from .qrkod import qr_svg
 from .ruxsatlar import _lavozim
@@ -69,19 +75,14 @@ QAYTA_BELGI_ORALIGI = timedelta(minutes=5)  # TZ 2.6: check-out oxirgi belgidan 
 YER_RADIUSI_M = 6371008.8
 GPS_XABARI = "Davomatdan o'tish uchun telefon joylashuvini (GPS) yoqing va brauzerga ruxsat bering"
 # Noto'g'ri PIN cheklovi: 4 xona = 10 000 variant, terib topib bo'lmasin.
-# Matn-TZ 834 (TZ-1): biriktirilgan va notanish telefon alohida cheklanadi.
+# Matn-TZ 846: telefon eslab qolinmaydi — cheklov faqat IP bo'yicha.
 PIN_ORALIQ = timedelta(minutes=15)
-PIN_QURILMA_CHEGARA = 5  # biriktirilgan telefon: o'z kaliti bo'yicha 15 daqiqada (IP bloki unga ta'sir qilmaydi)
-PIN_IP_CHEGARA = 10  # notanish telefonlar: bitta IP'dan 15 daqiqada (kalitni almashtirish hisobni nolga tushirmaydi)
-PIN_IP_SUTKA_CHEGARA = 30  # notanish telefonlar: bitta IP'dan sutkada
-BIRIKTIRISH_OYNASI = timedelta(hours=24)  # admin PIN bergan / «Qurilmani uzish»dan keyin
-OGOHLANTIRISH_ORALIGI = timedelta(minutes=15)  # bir xodim + bir sabab — ko'pi bilan bitta bildirishnoma
-# Notanish telefonda noto'g'ri PIN va «PIN to'g'ri, lekin telefon boshqaga biriktirilgan / oyna
-# yopiq» tashqaridan farqlanmaydi — bir xil sabab, matn va status. Farq faqat jurnalda.
-NOTANISH_RAD_MATNI = ("PIN-kod noto'g'ri yoki bu telefon sizga biriktirilmagan. PIN-kodni tekshirib qayta "
-                      "tering; telefon almashgan bo'lsa — administratorga murojaat qiling.")
-# IP cheklovi sanaydigan rad sabablari (notanish telefondan, PIN/qurilma bosqichida).
-_NOTANISH_SABABLAR = ("invalid_pin", "device_mismatch", "bind_window_closed", "no_device")
+PIN_IP_CHEGARA = 10  # bitta IP'dan 15 daqiqada
+PIN_IP_SUTKA_CHEGARA = 30  # bitta IP'dan sutkada
+OGOHLANTIRISH_ORALIGI = timedelta(minutes=15)  # bir obyekt + bir sabab — ko'pi bilan bitta bildirishnoma
+PIN_RAD_MATNI = "PIN-kod noto'g'ri. Sizga berilgan 4 xonali PIN-kodni tering."
+# IP cheklovi sanaydigan rad sabablari.
+_PIN_SABABLARI = ("invalid_pin",)
 SABAB_KALITI_MUDDATI = 12 * 3600  # PIN bilan belgi qo'ygach, sabab yozish uchun kalit (soniya)
 _PIN_QOLIPI = re.compile(r"^\d{4}$")
 R = DavomatUrinishi.RadSababi
@@ -157,10 +158,6 @@ def _son(qiymat, chegara=None, musbat=False):
     if musbat and d < 0:
         return None
     return d
-
-
-def qurilma_hash(token):
-    return hashlib.sha256(str(token).encode()).hexdigest()
 
 
 def pin_hash(pin):
@@ -244,15 +241,15 @@ def korinish_holati(yozuv, bugun=None):
     return yozuv.holat
 
 
-def _adminlarga_ogohlantir(xodim, filial, matn, sabab="device_mismatch", sarlavha=None, obyekt=None):
-    """TZ 2.3: begona qurilmadan urinish — ogohlantirish (sayt ichidagi bildirishnoma).
+def _adminlarga_ogohlantir(filial, matn, sabab, sarlavha, obyekt):
+    """Shubhali urinish — ogohlantirish (sayt ichidagi bildirishnoma).
     Matn-TZ 828: bo'lim (havola — urinishlar jurnali) faqat owner'ga ochiq, shuning uchun
     bildirishnoma ham faqat owner'ga; administrator ocholmaydigan havola olmasin.
 
-    Matn-TZ 834: bir obyekt (xodim yoki IP) + bir sabab bo'yicha 15 daqiqada ko'pi bilan bitta
-    bildirishnoma — terib topish urinishlari owner'ni xabar bilan to'ldirmasin."""
+    Matn-TZ 834: bir obyekt (IP) + bir sabab bo'yicha 15 daqiqada ko'pi bilan bitta
+    bildirishnoma — terib topish urinishlari owner'ni xabar bilan to'ldirmasin.
+    Matn-TZ 846: «begona qurilma» ogohlantirishi telefon tekshiruvi bilan birga olib tashlandi."""
     hozir = timezone.now()
-    obyekt = obyekt or f"x{xodim.id}"
     prefiks = f"xodim-davomati:{sabab}:{obyekt}:"
     if Bildirishnoma.objects.filter(kalit__startswith=prefiks, created_at__gte=hozir - OGOHLANTIRISH_ORALIGI).exists():
         return
@@ -263,7 +260,7 @@ def _adminlarga_ogohlantir(xodim, filial, matn, sabab="device_mismatch", sarlavh
                 foydalanuvchi=u,
                 turi=Bildirishnoma.Turi.OGOHLANTIRISH,
                 kalit=f"{prefiks}{hozir.isoformat()}"[:200],
-                sarlavha=(sarlavha or f"Davomat: begona qurilma — {_ism(xodim)}")[:300],
+                sarlavha=sarlavha[:300],
                 matn=f"{matn}\nFilial: {filial.nomi if filial else '—'}\nVaqt: {_mahalliy(hozir)}",
                 havola="/crm/xodim-davomati?tab=urinishlar",
             )
@@ -330,30 +327,20 @@ class SkanView(_XodimView):
         return _Rad(R.KOP_URINISH, "PIN-kod ko'p marta noto'g'ri terildi. 15 daqiqadan keyin qayta urinib ko'ring "
                                    "yoki administratorga murojaat qiling.", kod=429)
 
-    def _qurilma_chegarasi(self, jurnal):
-        """Biriktirilgan telefon: faqat o'z kaliti bo'yicha 15 daqiqada 5 ta noto'g'ri urinish.
-        IP bloki unga ta'sir qilmaydi — filial Wi-Fi'idagi halol xodimlar bloklanmasin."""
-        n = DavomatUrinishi.objects.filter(
-            vaqt__gte=timezone.now() - PIN_ORALIQ, notanish=False, qurilma_hash=jurnal["qurilma_hash"],
-            rad_sababi__in=(R.PIN_NOTOGRI, R.BEGONA_QURILMA),
-        ).count()
-        if n >= PIN_QURILMA_CHEGARA:
-            raise self._kop_urinish()
-
     def _ip_chegarasi(self, jurnal):
-        """Notanish telefon (kaliti biriktirilmagan yoki umuman yo'q): IP bo'yicha 15 daqiqada 10 ta,
-        sutkada 30 ta noto'g'ri urinish. Kalit hisobga kirmaydi — har so'rovda yangi kalit yuborib
-        hisobni nolga tushirib bo'lmaydi. Bloklangan urinish (`too_many_pins`) sanalmaydi."""
+        """PIN terib topishdan himoya: IP bo'yicha 15 daqiqada 10 ta, sutkada 30 ta noto'g'ri PIN.
+        Matn-TZ 846: telefon endi eslab qolinmaydi — cheklov hamma telefonga bir xil (IP bo'yicha).
+        Bloklangan urinish (`too_many_pins`) sanalmaydi."""
         hozir = timezone.now()
         qs = DavomatUrinishi.objects.filter(
-            vaqt__gte=hozir - timedelta(days=1), ip=jurnal["ip"], notanish=True, rad_sababi__in=_NOTANISH_SABABLAR,
+            vaqt__gte=hozir - timedelta(days=1), ip=jurnal["ip"], rad_sababi__in=_PIN_SABABLARI,
         )
         if qs.filter(vaqt__gte=hozir - PIN_ORALIQ).count() >= PIN_IP_CHEGARA or qs.count() >= PIN_IP_SUTKA_CHEGARA:
             filial = jurnal.get("filial")
             _adminlarga_ogohlantir(
-                None, filial,
+                filial,
                 f"Filial {filial.nomi if filial else '—'}: PIN terib topishga urinish, IP {jurnal['ip'] or '—'}. "
-                "Biriktirilmagan telefonlardan noto'g'ri urinishlar chegarasi to'ldi — bu IP vaqtincha bloklandi.",
+                "Noto'g'ri PIN urinishlari chegarasi to'ldi — bu IP vaqtincha bloklandi.",
                 sabab=R.KOP_URINISH, sarlavha="Davomat: PIN terib topishga urinish", obyekt=f"ip{jurnal['ip']}",
             )
             raise self._kop_urinish()
@@ -370,61 +357,16 @@ class SkanView(_XodimView):
             return yozuv
         return None
 
-    def _xodimni_aniqla(self, request, d, jurnal, h):
-        """Qurilma + PIN -> (xodim, uning faol telefoni yoki None).
-
-        Matn-TZ 834 (TZ-1): kaliti faol `XodimQurilmasi`da bor telefon — «biriktirilgan»; qolgani
-        (kalit yo'q ham) — «notanish». Notanish telefonda kalit PIN'dan OLDIN tekshiriladi va
-        barcha rad javoblari bir xil — javobdan PIN to'g'riligini bilib bo'lmaydi."""
-        bogliq = XodimQurilmasi.objects.filter(token_hash=h, faol=True).select_related("xodim").first() if h else None
-        jurnal["notanish"] = bogliq is None
-
-        if bogliq is not None:
-            self._qurilma_chegarasi(jurnal)
-            pin_yozuvi = self._pin_egasi(d)
-            if pin_yozuvi is None:
-                raise _Rad(R.PIN_NOTOGRI, "PIN-kod noto'g'ri. Sizga berilgan 4 xonali PIN-kodni tering.")
-            user = pin_yozuvi.xodim
-            jurnal["xodim"] = user
-            if user.id != bogliq.xodim_id:
-                _adminlarga_ogohlantir(
-                    user, jurnal["filial"],
-                    f"{_ism(bogliq.xodim)}ga biriktirilgan telefondan {_ism(user)}ning PIN-kodi terildi (davomat rad etildi).",
-                )
-                raise _Rad(
-                    R.BEGONA_QURILMA,
-                    "Bu telefon sizga biriktirilmagan. Davomat faqat biriktirilgan telefondan qilinadi — "
-                    "telefon almashgan bo'lsa, administratorga «Qurilmani uzish»ni so'rang.",
-                    kod=403,
-                )
-            return user, bogliq
-
-        # Notanish telefon: avval IP cheklovi, keyin kalit, keyin PIN.
+    def _xodimni_aniqla(self, d, jurnal):
+        """PIN -> xodim. Matn-TZ 846: telefon (qurilma) eslab qolinmaydi va tekshirilmaydi —
+        xodimni faqat 4 xonali PIN aniqlaydi; QR va geolokatsiya keyin tekshiriladi.
+        PIN'dan oldin IP cheklovi — 4 xonani terib topib bo'lmasin."""
         self._ip_chegarasi(jurnal)
-        if not h:
-            raise _Rad(R.QURILMA_YOQ, "Qurilmani aniqlab bo'lmadi. Sahifani oddiy brauzerda (Chrome/Safari) oching.")
         pin_yozuvi = self._pin_egasi(d)
         if pin_yozuvi is None:
-            raise _Rad(R.PIN_NOTOGRI, NOTANISH_RAD_MATNI, tashqi=R.PIN_NOTOGRI)
-        user = pin_yozuvi.xodim
-        jurnal["xodim"] = user
-        if XodimQurilmasi.objects.filter(xodim=user, faol=True).exists():
-            _adminlarga_ogohlantir(
-                user, jurnal["filial"],
-                f"{_ism(user)}ning PIN-kodi unga biriktirilmagan boshqa qurilmadan terildi (davomat rad etildi).",
-            )
-            raise _Rad(R.BEGONA_QURILMA, NOTANISH_RAD_MATNI, tashqi=R.PIN_NOTOGRI)
-        boshi = pin_yozuvi.oyna_boshi
-        if boshi is None or timezone.now() > boshi + BIRIKTIRISH_OYNASI:
-            _adminlarga_ogohlantir(
-                user, jurnal["filial"],
-                f"{_ism(user)}ning PIN-kodi yangi telefondan terildi, lekin telefon biriktirish muddati (24 soat) "
-                "o'tgan — davomat rad etildi. Xodimga yangi PIN bering yoki uning sozlamasida "
-                "«Yangi telefonga ruxsat (24 soat)» tugmasini bosing.",
-                sabab=R.OYNA_YOPIQ, sarlavha=f"Davomat: telefon biriktirish muddati o'tgan — {_ism(user)}",
-            )
-            raise _Rad(R.OYNA_YOPIQ, NOTANISH_RAD_MATNI, tashqi=R.PIN_NOTOGRI)
-        return user, None
+            raise _Rad(R.PIN_NOTOGRI, PIN_RAD_MATNI)
+        jurnal["xodim"] = pin_yozuvi.xodim
+        return pin_yozuvi.xodim
 
     def _tekshir(self, request, d, jurnal):
         # 1. QR kaliti (eski — yangilangan — QR darhol ishlamaydi).
@@ -440,12 +382,9 @@ class SkanView(_XodimView):
         if not filial or not filial.qr_token or not hmac.compare_digest(filial.qr_token.encode(), token.encode()):
             raise _Rad(R.QR_NOTOGRI, "QR-kod yaroqsiz yoki eskirgan. Filial kirishidagi amaldagi QR-kodni skanerlang.")
 
-        # 2–4. Qurilma kaliti va 4 xonali PIN (egasi faqat faol xodim). Xodimga bitta telefon,
-        # telefonga bitta xodim; yangi telefon faqat biriktirish oynasida (Matn-TZ 834).
-        qt = str(d.get("device_token") or "").strip()
-        h = qurilma_hash(qt) if 16 <= len(qt) <= 200 else ""
-        jurnal["qurilma_hash"] = h
-        user, meniki = self._xodimni_aniqla(request, d, jurnal, h)
+        # 2–4. 4 xonali PIN (egasi faqat faol xodim). Matn-TZ 846: telefon biriktirilmaydi —
+        # `device_token` kelsa ham e'tiborga olinmaydi.
+        user = self._xodimni_aniqla(d, jurnal)
 
         # 5. GPS.
         lat, lng = _son(d.get("lat"), 90), _son(d.get("lng"), 180)
@@ -527,10 +466,6 @@ class SkanView(_XodimView):
             try:
                 with transaction.atomic():
                     yozuv.save()
-                    if meniki is None:  # birinchi davomat — telefon avtomatik biriktiriladi
-                        XodimQurilmasi.objects.create(
-                            xodim=user, token_hash=h, user_agent=request.META.get("HTTP_USER_AGENT", "")[:1000]
-                        )
             except IntegrityError:
                 # Parallel ikkinchi so'rov (ikki marta bosildi) — birinchisi allaqachon yozdi.
                 raise _Rad(R.TEZ_TAKROR, "Belgi allaqachon qayd etildi — sahifani yangilamang.", kod=409)
@@ -1043,7 +978,7 @@ class QrKodView(FilialDavomatSozlamaView):
         return Response({"havola": havola, "svg": qr_svg(havola)})
 
 
-# ── Xodim: ish grafigi va qurilma ────────────────────────────────────
+# ── Xodim: ish grafigi va PIN ────────────────────────────────────
 
 
 def _xodim_ol(request, pk):
@@ -1054,11 +989,7 @@ def _xodim_ol(request, pk):
 
 
 def _xodim_sozlama_dict(xodim):
-    qurilma = XodimQurilmasi.objects.filter(xodim=xodim, faol=True).first()
     pin = XodimDavomatPin.objects.filter(xodim=xodim).first()
-    # Matn-TZ 834: telefon biriktirilmagan bo'lsa — yangi telefonni qachongacha biriktirish mumkin.
-    # None — oyna yopiq: admin yangi PIN beradi yoki «Qurilmani uzish» bilan oynani qayta ochadi.
-    oyna = pin.oyna_boshi + BIRIKTIRISH_OYNASI if pin and pin.oyna_boshi and not qurilma else None
     return {
         "id": xodim.id,
         "ism": _ism(xodim),
@@ -1067,10 +998,8 @@ def _xodim_sozlama_dict(xodim):
              "tugash": j.tugash.strftime("%H:%M:%S"), "kechirim_soniya": j.kechirim_soniya, "filial_id": j.filial_id}
             for j in XodimIshJadvali.objects.filter(xodim=xodim)
         ],
-        "qurilma": {"user_agent": qurilma.user_agent, "biriktirilgan": _mahalliy(qurilma.biriktirilgan)} if qurilma else None,
         # PIN o'zi ko'rsatilmaydi (xesh saqlanadi) — faqat bor-yo'qligi; yangisi o'rnatilganda bir marta.
         "pin": {"ozgartirilgan": _mahalliy(pin.ozgartirilgan)} if pin else None,
-        "oyna_gacha": _mahalliy(oyna) if oyna and oyna > timezone.now() else None,
     }
 
 
@@ -1084,7 +1013,7 @@ def _vaqt_ol(qiymat):
 
 
 class XodimDavomatSozlamaView(_OwnerView):
-    """GET — grafik va biriktirilgan qurilma; PUT {jadval: [...]} — grafikni almashtiradi."""
+    """GET — grafik va PIN holati; PUT {jadval: [...]} — grafikni almashtiradi."""
 
     bolim = "xodimlar"
     pk_turi = "xodim"
@@ -1127,114 +1056,6 @@ class XodimDavomatSozlamaView(_OwnerView):
         return Response(_xodim_sozlama_dict(xodim))
 
 
-class QurilmaUzishView(_OwnerView):
-    """«Qurilmani uzish (Reset Device)» — 24 soat ichidagi keyingi skanerlashdagi telefon biriktiriladi.
-    Matn-TZ 834: telefoni biriktirilmagan xodimga ham ishlaydi — biriktirish oynasini qayta ochadi."""
-
-    bolim = "xodimlar"
-    pk_turi = "xodim"
-
-    def post(self, request, pk):
-        if xato := _ruxsatsiz(request, "xodimlar.tahrirlash"):
-            return xato
-        xodim = _xodim_ol(request, pk)
-        hozir = timezone.now()
-        XodimQurilmasi.objects.filter(xodim=xodim, faol=True).update(faol=False, uzilgan=hozir)
-        # Matn-TZ 834: yangi telefon shu paytdan 24 soat ichida biriktiriladi.
-        XodimDavomatPin.objects.filter(xodim=xodim).update(oyna_boshi=hozir)
-        return Response(_xodim_sozlama_dict(xodim))
-
-
-def _qurilma_dict(q):
-    u = q.xodim
-    return {
-        "id": q.id, "xodim_id": u.id, "ism": _ism(u), "lavozim": _lavozim(u, getattr(u, "crm_xodim", None)),
-        "faol_xodim": u.is_active, "owner": u.is_superuser,
-        "user_agent": q.user_agent, "biriktirilgan": _mahalliy(q.biriktirilgan),
-    }
-
-
-class QurilmalarView(_OwnerView):
-    """Matn-TZ 840: barcha akkauntlarga biriktirilgan telefonlar (faqat owner).
-
-    Sabab: telefon bir xodimga (yoki owner/arxivdagi akkauntga) biriktirilgan bo'lsa, boshqa
-    xodim undan davomat qilganda «bu telefon sizga biriktirilmagan» rad javobini oladi, uning
-    o'z sozlamasida esa «Biriktirilmagan» ko'rinadi — telefon kimniki ekani hech qayerda
-    ko'rinmasdi. Ro'yxat xodimlar ro'yxatidan tashqaridagi akkauntlarni ham ko'rsatadi."""
-
-    bolim = "xodimlar"
-
-    def get(self, request):
-        qs = XodimQurilmasi.objects.filter(faol=True).select_related("xodim", "xodim__crm_xodim")
-        return Response([_qurilma_dict(q) for q in qs])
-
-
-class QurilmaView(_OwnerView):
-    """Matn-TZ 840: bitta biriktirilgan telefon (faqat owner).
-
-    PATCH {xodim_id} — telefonni boshqa xodimga o'tkazish. Yangi egasida faol telefon bo'lsa —
-    xato (avval o'shanisini o'chirish kerak). DELETE — bog'lamani bekor qilish.
-    Ikkalasida ham avvalgi egasiga «Qurilmani uzish»dagi kabi 24 soatlik biriktirish oynasi
-    ochiladi: u o'z telefonidan skanerlasa, o'sha biriktiriladi."""
-
-    bolim = "xodimlar"
-    pk_turi = "xodim_qurilmasi"
-
-    def _ol(self, pk):
-        q = get_object_or_404(XodimQurilmasi.objects.select_related("xodim", "xodim__crm_xodim"), pk=pk, faol=True)
-        if not xodim_korinadimi(self.request.user, q.xodim):
-            raise Http404
-        return q
-
-    @staticmethod
-    def _logla(request, q, harakat, nomi, **qolgan):
-        logla(foydalanuvchi=request.user, harakat=harakat, obyekt=q.xodim, obyekt_turi="Davomat qurilmasi",
-              obyekt_nomi=nomi, **qolgan)
-
-    def patch(self, request, pk):
-        if xato := _ruxsatsiz(request, "xodimlar.tahrirlash"):
-            return xato
-        if not isinstance(request.data, dict):
-            return _xato("So'rov tanasi JSON obyekt bo'lishi kerak")
-        q = self._ol(pk)
-        try:
-            yangi_id = int(request.data.get("xodim_id"))
-        except (TypeError, ValueError):
-            return _xato("Xodimni tanlang")
-        yangi = _xodimlar_qs().filter(pk=yangi_id, is_active=True).first()
-        if yangi is None or not xodim_korinadimi(request.user, yangi):
-            return _xato("Xodim topilmadi")
-        if yangi.id == q.xodim_id:
-            return Response(_qurilma_dict(q))
-        if XodimQurilmasi.objects.filter(xodim=yangi, faol=True).exists():
-            return _xato(f"{_ism(yangi)}ga boshqa telefon biriktirilgan — avval uni ro'yxatdan o'chiring")
-        eski = q.xodim
-        hozir = timezone.now()
-        try:
-            with transaction.atomic():
-                q.xodim = yangi
-                q.save(update_fields=["xodim"])
-                XodimDavomatPin.objects.filter(xodim=eski).update(oyna_boshi=hozir)
-        except IntegrityError:  # parallel so'rov shu xodimga telefon biriktirdi
-            return _xato(f"{_ism(yangi)}ga boshqa telefon biriktirilgan — sahifani yangilang")
-        self._logla(request, q, FaoliyatYozuvi.Harakat.OZGARTIRISH, _ism(yangi),
-                    eski_qiymatlar={"xodim": _ism(eski)}, yangi_qiymatlar={"xodim": _ism(yangi)})
-        return Response(_qurilma_dict(q))
-
-    def delete(self, request, pk):
-        if xato := _ruxsatsiz(request, "xodimlar.tahrirlash"):
-            return xato
-        q = self._ol(pk)
-        hozir = timezone.now()
-        with transaction.atomic():
-            XodimQurilmasi.objects.filter(pk=q.pk).update(faol=False, uzilgan=hozir)
-            XodimDavomatPin.objects.filter(xodim=q.xodim).update(oyna_boshi=hozir)
-        self._logla(request, q, FaoliyatYozuvi.Harakat.OCHIRISH, _ism(q.xodim),
-                    snapshot={"xodim": _ism(q.xodim), "user_agent": q.user_agent,
-                              "biriktirilgan": _mahalliy(q.biriktirilgan)})
-        return Response({"detail": "O'chirildi"})
-
-
 class DavomatPinView(_OwnerView):
     """Xodimning 4 xonali davomat PIN-kodi (Matn-TZ 822, TZ 2.2: «oldindan biriktirilgan»).
 
@@ -1269,10 +1090,7 @@ class DavomatPinView(_OwnerView):
                 return _xato("Bo'sh PIN-kod topilmadi — qo'lda kiriting")
         try:
             with transaction.atomic():
-                # Matn-TZ 834: PIN berilgan paytdan 24 soat — yangi telefonni biriktirish oynasi.
-                XodimDavomatPin.objects.update_or_create(
-                    xodim=xodim, defaults={"pin_hash": pin_hash(pin), "oyna_boshi": timezone.now()}
-                )
+                XodimDavomatPin.objects.update_or_create(xodim=xodim, defaults={"pin_hash": pin_hash(pin)})
         except IntegrityError:  # parallel so'rov xuddi shu PIN'ni oldi
             return _xato("Bu PIN-kod band — qayta urinib ko'ring")
         return Response({**_xodim_sozlama_dict(xodim), "yangi_pin": pin})

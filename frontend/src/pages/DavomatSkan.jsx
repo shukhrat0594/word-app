@@ -5,8 +5,9 @@
 // (boshqa menyu yoki ichki sahifa yo'q). Server PIN egasini topadi. Sahifa ochilishi bilan
 // GPS so'raladi (PIN terilguncha tayyor bo'lsin — TZ 6: 3–5 soniya).
 //
-// Sahifa faqat PIN, GPS va qurilma kalitini yig'adi — vaqtni, masofani va qarorni SERVER
-// belgilaydi (`crm/xodim_davomati.py`). Telefon soati hech qayerga yuborilmaydi.
+// Sahifa faqat PIN va GPS'ni yig'adi — vaqtni, masofani va qarorni SERVER belgilaydi
+// (`crm/xodim_davomati.py`). Telefon soati hech qayerga yuborilmaydi.
+// Matn-TZ 846: telefon (qurilma kaliti) endi eslab qolinmaydi va yuborilmaydi.
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useSearchParams } from "react-router-dom";
@@ -14,23 +15,7 @@ import { useSearchParams } from "react-router-dom";
 import { apiManzil } from "../api";
 
 const GPS_XABARI = "Davomatdan o'tish uchun telefon joylashuvini (GPS) yoqing va brauzerga ruxsat bering";
-const QURILMA_KALITI = "davomat_qurilma_kaliti";
 const GPS_XATO_NOMLARI = { 1: "PERMISSION_DENIED", 2: "POSITION_UNAVAILABLE", 3: "TIMEOUT" };
-
-/** Shu telefondagi brauzerga xos doimiy kalit (birinchi davomatda xodimga biriktiriladi). */
-function qurilmaKaliti() {
-  try {
-    let k = localStorage.getItem(QURILMA_KALITI);
-    if (!k) {
-      const b = crypto.getRandomValues(new Uint8Array(24));
-      k = Array.from(b, (x) => x.toString(16).padStart(2, "0")).join("");
-      localStorage.setItem(QURILMA_KALITI, k);
-    }
-    return k;
-  } catch {
-    return "";
-  }
-}
 
 /** GPS: {lat, lng, accuracy} yoki {xato: "PERMISSION_DENIED" | ...}. Hech qachon reject qilmaydi. */
 function joylashuvOl() {
@@ -188,7 +173,7 @@ export default function DavomatSkan() {
       j = await gps.current;
     }
     setHolat({ tur: "kutilmoqda", matn: "Tekshirilmoqda…" });
-    const asos = { branch_id: branchId, token, pin: terilgan, device_token: qurilmaKaliti() };
+    const asos = { branch_id: branchId, token, pin: terilgan };
     // GPS berilmagan bo'lsa ham so'rov ketadi — rad etilgan urinish jurnalga tushsin (TZ 3).
     const joy = j?.xato ? { gps_xato: j.xato } : { lat: j.lat, lng: j.lng, accuracy: j.accuracy };
     try {
@@ -232,7 +217,7 @@ export default function DavomatSkan() {
   }
 
   if (holat.tur === "rad") {
-    const qaytaPin = !["already_done", "device_mismatch", "too_many_pins", "invalid_qr", "no_device"].includes(holat.sabab);
+    const qaytaPin = !["already_done", "too_many_pins", "invalid_qr"].includes(holat.sabab);
     return (
       <Qobiq>
         <div style={{ fontSize: 48 }}>⛔</div>
