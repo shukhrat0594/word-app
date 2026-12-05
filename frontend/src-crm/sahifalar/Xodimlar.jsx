@@ -11,7 +11,7 @@ import { pul, sana } from "../format.js";
 import { useI18n } from "../i18n.jsx";
 import { useProfil, useRuxsat } from "../profilContext.jsx";
 import { sorovSatri, useSorov } from "../soragich.js";
-import { DavomatPin, biriktirilmaganMatni } from "./XodimDavomati.jsx";
+import { DavomatPin } from "./XodimDavomati.jsx";
 
 const LAVOZIMLAR = ["admin", "ceo", "oqituvchi", "support", "kassir", "marketolog", "watcher", "boshqa"];
 // CEO — saytdagi owner (2026-09-23): tab va ro'yxatda bor, lekin xodimga berilmaydi.
@@ -171,7 +171,7 @@ function XodimOynasi({ xodim, rollar, onYopish, onSaqlandi, onYangiRol }) {
           <label>{t("yangi_parol")}<input {...qiymat("parol")} placeholder={t("ozgarmasin_bosh")} /></label>
         )}
         {/* Matn-TZ 828: davomat (telefon, PIN, grafik) — faqat owner (backend ham). */}
-        {xodim && profil?.is_owner && <DavomatQurilmasi xodimId={xodim.id} />}
+        {xodim && profil?.is_owner && <DavomatSozlamasi xodimId={xodim.id} />}
         {xato && <div className="xato">{xato}</div>}
         <div className="oyna-tugmalar">
           <button className="tugma tugma-sokin" type="button" onClick={onYopish}>{t("bekor")}</button>
@@ -329,47 +329,20 @@ function RolOynasi({ rol, onYopish, onSaqlandi }) {
   );
 }
 
-// ── Davomat telefoni (Matn-TZ 816, TZ 5: «Xodim profilida Qurilmani uzish») ──
+// ── Davomat PIN-kodi ──
 // Eski qo'lda belgilanadigan «Xodimlar davomati» jadvali olib tashlandi: davomat endi
 // faqat QR + GPS orqali, «Xodimlar davomati» bo'limida (`/xodim-davomati`).
+// Matn-TZ 846: telefon biriktirilmaydi — «Qurilmani uzish» olib tashlandi.
 
-function DavomatQurilmasi({ xodimId }) {
+function DavomatSozlamasi({ xodimId }) {
   const ruxsat = useRuxsat();
   const { malumot, xato, yangila } = useSorov(`/api/crm/xodimlar/${xodimId}/davomat-sozlama/`);
-  const [xabar, setXabar] = useState("");
-  const qurilma = malumot?.qurilma;
-
-  async function uzish() {
-    // Matn-TZ 834: yangi telefon faqat 24 soat ichida biriktiriladi; telefoni yo'q xodimga ham
-    // shu tugma biriktirish oynasini qayta ochadi.
-    const savol = (qurilma ? "Telefon bog'lamasi bekor qilinadi. " : "")
-      + "Xodim 24 soat ichida qaysi telefondan skanerlasa, o'sha biriktiriladi. Davom etasizmi?";
-    if (!window.confirm(savol)) return;
-    setXabar("");
-    try {
-      await api(`/api/crm/xodimlar/${xodimId}/qurilma-uzish/`, { method: "POST" });
-      await yangila();
-      setXabar(qurilma ? "Qurilma uzildi" : "Ruxsat berildi");
-    } catch (e) {
-      setXabar(e.message);
-    }
-  }
 
   return (
     <fieldset className="radio-qator">
-      <legend className="kichik">Davomat (QR + GPS): biriktirilgan telefon va PIN-kod</legend>
+      <legend className="kichik">Davomat (QR + PIN + GPS): PIN-kod</legend>
       {xato && <span className="xato">{xato}</span>}
-      {malumot && (qurilma
-        ? <span className="kichik">{qurilma.biriktirilgan} dan · {qurilma.user_agent || "—"}</span>
-        : <span className="kichik">{biriktirilmaganMatni(malumot.pin, malumot.oyna_gacha)}</span>)}
-      {qurilma && ruxsat("xodimlar.tahrirlash") && (
-        <button className="tugma tugma-sokin" type="button" onClick={uzish}>Qurilmani uzish (Reset Device)</button>
-      )}
-      {malumot && !qurilma && malumot.pin && !malumot.oyna_gacha && ruxsat("xodimlar.tahrirlash") && (
-        <button className="tugma tugma-sokin" type="button" onClick={uzish}>Yangi telefonga ruxsat (24 soat)</button>
-      )}
       <Link className="havola" to={`/xodim-davomati?tab=xodimlar&xodim=${xodimId}`}>Ish grafigi →</Link>
-      {xabar && <span className={["Qurilma uzildi", "Ruxsat berildi"].includes(xabar) ? "kichik" : "xato"}>{xabar}</span>}
       {/* Matn-TZ 822: QR ochilganda xodim CRM'ga kirmaydi — 4 xonali PIN teradi. */}
       {malumot && (
         <div style={{ flexBasis: "100%" }}>

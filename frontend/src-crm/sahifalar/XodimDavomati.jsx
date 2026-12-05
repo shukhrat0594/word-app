@@ -3,9 +3,10 @@
 // belgilanadigan jadval shu yerga (oylik jadval tabi) almashtirildi.
 //
 // Tablar: kunlik jadval (filtr, sabablarni tasdiqlash, eksport), oylik jadval, urinishlar jurnali,
-// filial joylashuvi va QR-kodi, xodim ish grafigi va qurilmasi. Xodimning o'zi belgini
+// filial joylashuvi va QR-kodi, xodim ish grafigi va PIN. Xodimning o'zi belgini
 // telefonda qo'yadi: LMS'dagi `/attendance/scan` sahifasi (Matn-TZ 822: CRM'ga kirmasdan,
-// 4 xonali PIN bilan — PIN shu yerda, «Ish grafigi, PIN va qurilma» tabida beriladi).
+// 4 xonali PIN bilan — PIN shu yerda, «Ish grafigi va PIN» tabida beriladi).
+// Matn-TZ 846: telefon (qurilma) biriktirilmaydi va tekshirilmaydi.
 
 import { useEffect, useState } from "react";
 import { useSearchParams } from "react-router-dom";
@@ -510,15 +511,6 @@ function FilialSozlama() {
   );
 }
 
-// Matn-TZ 834: yangi telefon faqat PIN berilgan yoki «Qurilmani uzish» bosilgan paytdan
-// 24 soat ichida biriktiriladi (`oyna` — server qaytargan `oyna_gacha`).
-export function biriktirilmaganMatni(pin, oyna) {
-  if (!pin) return "Biriktirilmagan — avval PIN-kod bering: shundan 24 soat ichidagi birinchi davomatdagi telefon biriktiriladi.";
-  if (oyna) return `Biriktirilmagan — ${oyna} gacha birinchi davomatdagi telefon avtomatik biriktiriladi.`;
-  return "Biriktirilmagan — telefon biriktirish muddati (24 soat) o'tgan. Xodim davomat qila olishi uchun "
-    + "«Yangi telefonga ruxsat» tugmasini bosing yoki yangi PIN-kod bering.";
-}
-
 // Matn-TZ 822: xodim QR ochilganda CRM'ga kirmaydi — 4 xonali shaxsiy PIN teradi.
 // PIN serverda xesh bo'lib saqlanadi: yangisi faqat o'rnatilgan paytda BIR MARTA ko'rinadi.
 export function DavomatPin({ xodimId, pin, tahrir, onYangilandi }) {
@@ -592,96 +584,6 @@ export function DavomatPin({ xodimId, pin, tahrir, onYangilandi }) {
   );
 }
 
-// Matn-TZ 840: barcha akkauntlarga biriktirilgan telefonlar. Telefon boshqa xodimga (yoki owner
-// akkauntiga) biriktirilgan bo'lsa, xodimning o'z sozlamasida «Biriktirilmagan» ko'rinadi-yu,
-// skanda «bu telefon sizga biriktirilmagan» deb rad etiladi — shu ro'yxatda telefon kimniki
-// ekani ko'rinadi, egasini almashtirish yoki o'chirish mumkin (faqat owner).
-function Qurilmalar({ xodimlar, tahrir, yangilash, onOzgardi }) {
-  const { malumot, xato, yangila } = useSorov("/api/crm/xodim-davomati/qurilmalar/");
-  const [tanlov, setTanlov] = useState({});
-  const [xabar, setXabar] = useState("");
-  const qurilmalar = malumot || [];
-
-  useEffect(() => { if (yangilash) yangila(); }, [yangilash, yangila]);
-
-  async function ozgartir(q) {
-    const yangiId = tanlov[q.id];
-    const yangi = xodimlar.find((x) => String(x.id) === String(yangiId));
-    if (!yangi || !window.confirm(`Telefon ${q.ism}dan olinib, ${yangi.ism}ga biriktirilsinmi?`)) return;
-    setXabar("");
-    try {
-      await api(`/api/crm/xodim-davomati/qurilmalar/${q.id}/`, { method: "PATCH", body: { xodim_id: Number(yangiId) } });
-      setTanlov({ ...tanlov, [q.id]: "" });
-      yangila();
-      onOzgardi?.();
-    } catch (e) {
-      setXabar(e.message);
-    }
-  }
-
-  async function ochir(q) {
-    if (!window.confirm(`${q.ism}ga biriktirilgan telefon o'chirilsinmi? Keyingi 24 soat ichida u qaysi telefondan `
-      + "skanerlasa, o'sha biriktiriladi.")) return;
-    setXabar("");
-    try {
-      await api(`/api/crm/xodim-davomati/qurilmalar/${q.id}/`, { method: "DELETE" });
-      yangila();
-      onOzgardi?.();
-    } catch (e) {
-      setXabar(e.message);
-    }
-  }
-
-  return (
-    <div className="karta" style={{ padding: 16, display: "grid", gap: 8 }}>
-      <strong>Biriktirilgan qurilmalar (barcha akkauntlar)</strong>
-      <span className="kichik">
-        Bitta telefon faqat bitta akkauntga biriktiriladi. Xodim «bu telefon sizga biriktirilmagan» javobini olsa —
-        telefon shu ro'yxatda boshqa akkauntga biriktirilgan bo'ladi: egasini almashtiring yoki o'chiring.
-      </span>
-      {(xato || xabar) && <div className="xato">{xato || xabar}</div>}
-      <div className="jadval-oram">
-        <table>
-          <thead>
-            <tr><th>Akkaunt</th><th>Lavozim</th><th>Biriktirilgan</th><th>Qurilma (brauzer)</th>{tahrir && <th>Amallar</th>}</tr>
-          </thead>
-          <tbody>
-            {qurilmalar.map((q) => (
-              <tr key={q.id}>
-                <td>
-                  {q.ism}
-                  {q.owner && <span className="kichik"> (owner)</span>}
-                  {!q.faol_xodim && <span className="kichik rang-qarzdor"> (arxivda)</span>}
-                </td>
-                <td className="kichik">{q.owner ? "Owner" : LAVOZIMLAR[q.lavozim] || q.lavozim || "—"}</td>
-                <td className="nowrap">{q.biriktirilgan}</td>
-                <td className="kichik" style={{ maxWidth: 320, wordBreak: "break-word" }}>{q.user_agent || "—"}</td>
-                {tahrir && (
-                  <td>
-                    <div style={{ display: "flex", gap: 6, flexWrap: "wrap", alignItems: "center" }}>
-                      <select value={tanlov[q.id] || ""} onChange={(e) => setTanlov({ ...tanlov, [q.id]: e.target.value })}>
-                        <option value="">Boshqa xodimga…</option>
-                        {xodimlar.filter((x) => x.id !== q.xodim_id).map((x) => <option key={x.id} value={x.id}>{x.ism}</option>)}
-                      </select>
-                      <button className="tugma tugma-sokin kichik-tugma" type="button" disabled={!tanlov[q.id]} onClick={() => ozgartir(q)}>
-                        O'zgartirish
-                      </button>
-                      <button className="tugma tugma-sokin kichik-tugma" type="button" title="O'chirish" onClick={() => ochir(q)}>🗑</button>
-                    </div>
-                  </td>
-                )}
-              </tr>
-            ))}
-            {malumot && qurilmalar.length === 0 && (
-              <tr><td colSpan={tahrir ? 5 : 4} className="bosh">Hech bir akkauntga telefon biriktirilmagan</td></tr>
-            )}
-          </tbody>
-        </table>
-      </div>
-    </div>
-  );
-}
-
 function XodimSozlama() {
   const ruxsat = useRuxsat();
   const filiallar = useFiliallar();
@@ -693,14 +595,8 @@ function XodimSozlama() {
   const [params] = useSearchParams();
   const [xodimId, setXodimId] = useState(() => params.get("xodim") || "");
   const [qatorlar, setQatorlar] = useState(null);
-  const [qurilma, setQurilma] = useState(null);
   const [pin, setPin] = useState(null);
-  const [oyna, setOyna] = useState(null); // Matn-TZ 834: yangi telefonni qachongacha biriktirish mumkin
   const [xabar, setXabar] = useState("");
-  const [qv, setQv] = useState(0); // Matn-TZ 840: ro'yxatda telefon o'zgardi — xodim kartasi qayta yuklanadi
-  // «Qurilmani uzish»dan keyin faqat ro'yxat yangilanadi: kartani qayta yuklash «Qurilma uzildi»
-  // xabarini darhol o'chirib yuborardi (effekt `setXabar("")` qiladi).
-  const [rv, setRv] = useState(0);
   const tahrir = ruxsat("xodimlar.tahrirlash");
   const tanlovXodimlar = xodimlar.filter((x) => x.lavozim !== "ceo");
 
@@ -713,9 +609,7 @@ function XodimSozlama() {
         kechirim: j ? Math.round(j.kechirim_soniya / 60) : 0, filial_id: j?.filial_id ?? "",
       };
     }));
-    setQurilma(d.qurilma);
     setPin(d.pin);
-    setOyna(d.oyna_gacha || null);
   }
 
   useEffect(() => {
@@ -726,7 +620,7 @@ function XodimSozlama() {
       .then((d) => { if (!bekor) yukla(d); })
       .catch((e) => { if (!bekor) setXabar(e.message); });
     return () => { bekor = true; };
-  }, [xodimId, qv]);
+  }, [xodimId]);
 
   const ozgartir = (i, k, v) => setQatorlar(qatorlar.map((q, j) => (j === i ? { ...q, [k]: v } : q)));
 
@@ -747,21 +641,6 @@ function XodimSozlama() {
     }
   }
 
-  async function uzish() {
-    // Matn-TZ 834: yangi telefon faqat 24 soat ichida biriktiriladi; telefoni yo'q xodimga ham
-    // shu tugma biriktirish oynasini qayta ochadi.
-    const savol = (qurilma ? "Telefon bog'lamasi bekor qilinadi. " : "")
-      + "Xodim 24 soat ichida qaysi telefondan skanerlasa, o'sha biriktiriladi. Davom etasizmi?";
-    if (!window.confirm(savol)) return;
-    try {
-      yukla(await api(`/api/crm/xodimlar/${xodimId}/qurilma-uzish/`, { method: "POST" }));
-      setXabar(qurilma ? "Qurilma uzildi" : "Ruxsat berildi");
-      if (qurilma) setRv((v) => v + 1);
-    } catch (e) {
-      setXabar(e.message);
-    }
-  }
-
   return (
     <>
       <div className="filtrlar">
@@ -770,7 +649,7 @@ function XodimSozlama() {
           {tanlovXodimlar.map((x) => <option key={x.id} value={x.id}>{x.ism}</option>)}
         </select>
       </div>
-      {xabar && <div className={["Saqlandi", "Qurilma uzildi", "Ruxsat berildi"].includes(xabar) ? "kichik" : "xato"}>{xabar}</div>}
+      {xabar && <div className={xabar === "Saqlandi" ? "kichik" : "xato"}>{xabar}</div>}
       {qatorlar && (
         <div style={{ display: "grid", gap: 16 }}>
           <div className="karta jadval-oram">
@@ -799,29 +678,11 @@ function XodimSozlama() {
           {tahrir && <div><button className="tugma" type="button" onClick={saqla}>Grafikni saqlash</button></div>}
           <div className="karta" style={{ padding: 16, display: "grid", gap: 8 }}>
             <strong>Davomat PIN-kodi (4 xonali)</strong>
-            <DavomatPin xodimId={xodimId} pin={pin} tahrir={tahrir} onYangilandi={(d) => { setPin(d.pin); setOyna(d.oyna_gacha || null); }} />
-          </div>
-          <div className="karta" style={{ padding: 16, display: "grid", gap: 8 }}>
-            <strong>Biriktirilgan telefon</strong>
-            {qurilma ? (
-              <>
-                <span className="kichik">{qurilma.biriktirilgan} dan · {qurilma.user_agent || "—"}</span>
-                {tahrir && <div><button className="tugma tugma-sokin" type="button" onClick={uzish}>Qurilmani uzish (Reset Device)</button></div>}
-              </>
-            ) : (
-              <>
-                <span className="kichik">{biriktirilmaganMatni(pin, oyna)}</span>
-                {tahrir && pin && !oyna && (
-                  <div><button className="tugma tugma-sokin" type="button" onClick={uzish}>Yangi telefonga ruxsat (24 soat)</button></div>
-                )}
-              </>
-            )}
+            {/* Matn-TZ 846: telefon biriktirilmaydi — davomat QR + PIN + geolokatsiya bilan. */}
+            <DavomatPin xodimId={xodimId} pin={pin} tahrir={tahrir} onYangilandi={(d) => setPin(d.pin)} />
           </div>
         </div>
       )}
-      <div style={{ marginTop: 16 }}>
-        <Qurilmalar xodimlar={tanlovXodimlar} tahrir={tahrir} yangilash={rv} onOzgardi={() => setQv((v) => v + 1)} />
-      </div>
     </>
   );
 }
@@ -831,7 +692,7 @@ const TABLAR = [
   ["oylik", "Oylik jadval", OylikJadval],
   ["urinishlar", "Urinishlar jurnali", Urinishlar],
   ["filiallar", "Filial va QR-kod", FilialSozlama],
-  ["xodimlar", "Ish grafigi, PIN va qurilma", XodimSozlama],
+  ["xodimlar", "Ish grafigi va PIN", XodimSozlama],
 ];
 
 export default function XodimDavomati() {

@@ -116,8 +116,6 @@ urlpatterns = [
     path("xodim-davomati/oylik/", xodim_davomati.OylikDavomatView.as_view(), name="xd_oylik"),
     path("xodim-davomati/urinishlar/", xodim_davomati.UrinishlarView.as_view(), name="xd_urinishlar"),
     path("xodim-davomati/eksport/", xodim_davomati.DavomatEksportView.as_view(), name="xd_eksport"),
-    path("xodim-davomati/qurilmalar/", xodim_davomati.QurilmalarView.as_view(), name="xd_qurilmalar"),
-    path("xodim-davomati/qurilmalar/<int:pk>/", xodim_davomati.QurilmaView.as_view(), name="xd_qurilma"),
     path("xodim-davomati/<int:pk>/sabab/", xodim_davomati.SababQarorView.as_view(), name="xd_sabab_qaror"),
     path("xodim-davomati/<int:pk>/", xodim_davomati.DavomatYozuviView.as_view(), name="xd_yozuv"),
     path("filiallar/<int:pk>/davomat-sozlama/", xodim_davomati.FilialDavomatSozlamaView.as_view(),
@@ -126,6 +124,5 @@ urlpatterns = [
     path("filiallar/<int:pk>/qr-yangilash/", xodim_davomati.QrYangilashView.as_view(), name="xd_qr_yangilash"),
     path("xodimlar/<int:pk>/davomat-sozlama/", xodim_davomati.XodimDavomatSozlamaView.as_view(),
          name="xd_xodim_sozlama"),
-    path("xodimlar/<int:pk>/qurilma-uzish/", xodim_davomati.QurilmaUzishView.as_view(), name="xd_qurilma_uzish"),
     path("xodimlar/<int:pk>/davomat-pin/", xodim_davomati.DavomatPinView.as_view(), name="xd_pin"),
 ]
