@@ -1,0 +1,152 @@
+{
+ "n": 114,
+ "nom": "Divorce",
+ "daraja": "B1",
+ "qismlar": [
+  {
+   "matn": "Mary's parents just got a divorce.",
+   "bosh": 2.03,
+   "oxir": 4.87
+  },
+  {
+   "matn": "Mary is very upset.",
+   "bosh": 4.87,
+   "oxir": 7.09
+  },
+  {
+   "matn": "She thinks that her parents don't love her anymore.",
+   "bosh": 7.09,
+   "oxir": 10.11
+  },
+  {
+   "matn": "She thinks that they got a divorce because of her.",
+   "bosh": 10.11,
+   "oxir": 13.54
+  },
+  {
+   "matn": "She is wrong.",
+   "bosh": 13.54,
+   "oxir": 14.99
+  },
+  {
+   "matn": "Her parents love her just as much as they always did.",
+   "bosh": 14.99,
+   "oxir": 18.63
+  },
+  {
+   "matn": "They aren't getting divorced because of Mary.",
+   "bosh": 18.63,
+   "oxir": 22.03
+  },
+  {
+   "matn": "Sometimes, marriages just don't work out.",
+   "bosh": 22.03,
+   "oxir": 25.29
+  },
+  {
+   "matn": "It isn't really anyone's fault.",
+   "bosh": 25.29,
+   "oxir": 27.65
+  },
+  {
+   "matn": "Marriage isn't easy.",
+   "bosh": 27.65,
+   "oxir": 29.35
+  },
+  {
+   "matn": "It is hard for two people to stay together for a lifetime.",
+   "bosh": 29.35,
+   "oxir": 32.95
+  },
+  {
+   "matn": "Sometimes, people change as they get older, and they move on.",
+   "bosh": 32.95,
+   "oxir": 36.83
+  },
+  {
+   "matn": "Some people have perfectly good marriages, and they stay together for their entire lives.",
+   "bosh": 36.83,
+   "oxir": 42.8
+  },
+  {
+   "matn": "Divorce doesn't happen because the parents don't love the children anymore.",
+   "bosh": 42.8,
+   "oxir": 47.3
+  },
+  {
+   "matn": "A lot of children feel that it is their fault, but it isn't their fault at all.",
+   "bosh": 47.3,
+   "oxir": 51.62
+  },
+  {
+   "matn": "Children neither cause the divorce, nor can they prevent it.",
+   "bosh": 51.62,
+   "oxir": 55.02
+  },
+  {
+   "matn": "It is up to the parents.",
+   "bosh": 55.02,
+   "oxir": 57.48
+  },
+  {
+   "matn": "Divorce isn't the end of the world.",
+   "bosh": 57.48,
+   "oxir": 60.2
+  },
+  {
+   "matn": "Children can still see both parents and stay with them.",
+   "bosh": 60.2,
+   "oxir": 63.57
+  },
+  {
+   "matn": "Life goes on.",
+   "bosh": 63.57,
+   "oxir": 64.86
+  },
+  {
+   "matn": "Sometimes children can get new stepmothers or stepfathers.",
+   "bosh": 64.86,
+   "oxir": 68.29
+  },
+  {
+   "matn": "That can be a good thing.",
+   "bosh": 68.29,
+   "oxir": 69.89
+  },
+  {
+   "matn": "You just have to be understanding, and know that your parents still love you.",
+   "bosh": 69.89,
+   "oxir": 74.19
+  },
+  {
+   "matn": "Life doesn't always go the way that we planned it, but it has its twists and turns.",
+   "bosh": 74.19,
+   "oxir": 79.96
+  },
+  {
+   "matn": "Life is an adventure.",
+   "bosh": 79.96,
+   "oxir": 81.8
+  },
+  {
+   "matn": "If your parents get a divorce, just be understanding.",
+   "bosh": 81.8,
+   "oxir": 85.54
+  },
+  {
+   "matn": "Know that they love you and that this is a hard time for them.",
+   "bosh": 85.54,
+   "oxir": 89.4
+  },
+  {
+   "matn": "It is a hard time for you too,",
+   "bosh": 89.4,
+   "oxir": 91.5
+  },
+  {
+   "matn": "but these things have a way of working themselves out in the end",
+   "bosh": 91.5,
+   "oxir": 95.39
+  }
+ ]
+}

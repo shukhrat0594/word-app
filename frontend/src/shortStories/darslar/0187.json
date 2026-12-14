@@ -1,0 +1,227 @@
+{
+ "n": 187,
+ "nom": "The rights of the accused",
+ "daraja": "C1",
+ "qismlar": [
+  {
+   "matn": "In English-speaking countries, the rights of an accused person are taken very seriously.",
+   "bosh": 4.21,
+   "oxir": 10.08
+  },
+  {
+   "matn": "Over many centuries, laws evolved in such a way that people could not be arrested or charged without a very good reason.",
+   "bosh": 10.08,
+   "oxir": 18.16
+  },
+  {
+   "matn": "Of course, every country needs to enforce its laws.",
+   "bosh": 18.16,
+   "oxir": 22.41
+  },
+  {
+   "matn": "This means that police officers are needed, and so are \"prosecutors\"",
+   "bosh": 22.41,
+   "oxir": 27.26
+  },
+  {
+   "matn": "(the lawyers whose job is to make criminal charges against people who break the laws, and to prove that those charges are true).",
+   "bosh": 27.26,
+   "oxir": 35.06
+  },
+  {
+   "matn": "However, it is very important that people's freedoms are not taken away wrongly.",
+   "bosh": 35.06,
+   "oxir": 40.51
+  },
+  {
+   "matn": "People should not be punished unfairly,",
+   "bosh": 40.51,
+   "oxir": 43.05
+  },
+  {
+   "matn": "and people who are accused of crimes must have the opportunity to defend themselves.",
+   "bosh": 43.05,
+   "oxir": 49.06
+  },
+  {
+   "matn": "In some parts of the world, people can be arrested and imprisoned for long periods of time,",
+   "bosh": 49.06,
+   "oxir": 55.24
+  },
+  {
+   "matn": "without any criminal charges being made against them.",
+   "bosh": 55.24,
+   "oxir": 58.79
+  },
+  {
+   "matn": "One of the most important principles of justice in English-speaking countries",
+   "bosh": 58.79,
+   "oxir": 63.48
+  },
+  {
+   "matn": "is that a person cannot be held by the police unless that person is charged with a crime.",
+   "bosh": 63.48,
+   "oxir": 69.72
+  },
+  {
+   "matn": "This principle is known by the Latin term, \"habeas corpus\".",
+   "bosh": 69.72,
+   "oxir": 73.87
+  },
+  {
+   "matn": "According to the idea of habeas corpus,",
+   "bosh": 73.87,
+   "oxir": 76.29
+  },
+  {
+   "matn": "the police are not allowed to detain a person for more than a certain period of time (usually, twenty-four hours),",
+   "bosh": 76.29,
+   "oxir": 82.39
+  },
+  {
+   "matn": "unless some charge is made against the person.",
+   "bosh": 82.39,
+   "oxir": 85.34
+  },
+  {
+   "matn": "A judge will order the release of a person who is not charged with a crime.",
+   "bosh": 85.34,
+   "oxir": 90.49
+  },
+  {
+   "matn": "Another important feature of justice systems in most English-speaking countries",
+   "bosh": 90.49,
+   "oxir": 95.46
+  },
+  {
+   "matn": "is that accused individuals have the right to be represented by a lawyer.",
+   "bosh": 95.46,
+   "oxir": 100.3
+  },
+  {
+   "matn": "Most accused people want to hire an expert lawyer.",
+   "bosh": 100.3,
+   "oxir": 103.69
+  },
+  {
+   "matn": "However, even if a person cannot afford to hire a lawyer,",
+   "bosh": 103.69,
+   "oxir": 107.63
+  },
+  {
+   "matn": "the criminal court must provide a lawyer who will represent that person.",
+   "bosh": 107.63,
+   "oxir": 112.22
+  },
+  {
+   "matn": "The lawyer for an accused person is required to defend that person as thoroughly as possible.",
+   "bosh": 112.22,
+   "oxir": 118.4
+  },
+  {
+   "matn": "One of the most important aspects of justice systems in the United States and the British Commonwealth",
+   "bosh": 118.4,
+   "oxir": 124.18
+  },
+  {
+   "matn": "is that an accused person must be fully informed of any charges made against them.",
+   "bosh": 124.18,
+   "oxir": 129.27
+  },
+  {
+   "matn": "Also, any evidence that will be used to show the accused person's guilt",
+   "bosh": 129.27,
+   "oxir": 133.83
+  },
+  {
+   "matn": "must be shared with the accused person and with that person's lawyer.",
+   "bosh": 133.83,
+   "oxir": 138.07
+  },
+  {
+   "matn": "In this way, accused persons can challenge the truth of any evidence that will be used against them.",
+   "bosh": 138.07,
+   "oxir": 143.47
+  },
+  {
+   "matn": "Similarly, any person who acts as a witness against an accused person",
+   "bosh": 143.47,
+   "oxir": 148.26
+  },
+  {
+   "matn": "can be cross-examined by the accused person's lawyer.",
+   "bosh": 148.26,
+   "oxir": 151.5
+  },
+  {
+   "matn": "This means that the statements of a witness can be challenged by the accused person.",
+   "bosh": 151.5,
+   "oxir": 156.81
+  },
+  {
+   "matn": "Another important element of most English-speaking justice systems",
+   "bosh": 156.81,
+   "oxir": 161.34
+  },
+  {
+   "matn": "is that evidence must be obtained fairly.",
+   "bosh": 161.34,
+   "oxir": 164.12
+  },
+  {
+   "matn": "Police officers cannot simply enter a person's home to look for evidence of a crime.",
+   "bosh": 164.12,
+   "oxir": 169.29
+  },
+  {
+   "matn": "They must first have a good reason to believe that a crime has been committed,",
+   "bosh": 169.29,
+   "oxir": 173.73
+  },
+  {
+   "matn": "and they must obtain permission from a judge to enter the person's property.",
+   "bosh": 173.73,
+   "oxir": 177.96
+  },
+  {
+   "matn": "This permission is called a \"search warrant\".",
+   "bosh": 177.96,
+   "oxir": 180.78
+  },
+  {
+   "matn": "Because search warrants are required, people are free from arbitrary invasions of their property by police.",
+   "bosh": 180.78,
+   "oxir": 187.19
+  },
+  {
+   "matn": "Finally, another important aspect of most English-speaking justice systems is that",
+   "bosh": 187.19,
+   "oxir": 192.29
+  },
+  {
+   "matn": "trials must be held in public, where other citizens can watch the trial.",
+   "bosh": 192.29,
+   "oxir": 196.78
+  },
+  {
+   "matn": "An accused person is not tried secretly.",
+   "bosh": 196.78,
+   "oxir": 199.74
+  },
+  {
+   "matn": "Moreover, as discussed in another passage,",
+   "bosh": 199.74,
+   "oxir": 202.42
+  },
+  {
+   "matn": "the accused person has the right to be tried by a jury of other free citizens.",
+   "bosh": 202.42,
+   "oxir": 207.38
+  },
+  {
+   "matn": "All of these rules ensure that order can be maintained without taking away the freedom of innocent people.",
+   "bosh": 207.38,
+   "oxir": 213.85
+  }
+ ]
+}

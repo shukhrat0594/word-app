@@ -1,0 +1,312 @@
+{
+ "n": 263,
+ "nom": "Ebenezer Scrooge",
+ "daraja": "B1",
+ "qismlar": [
+  {
+   "matn": "In the story \"A Christmas Carol\", Scrooge is an English businessman who thinks about nothing but money.",
+   "bosh": 1.81,
+   "oxir": 7.66
+  },
+  {
+   "matn": "He has no friends, and spends no time with his family.",
+   "bosh": 7.66,
+   "oxir": 11.03
+  },
+  {
+   "matn": "He lives alone, eats alone, and works alone, except for his underpaid clerk, Bob Cratchit.",
+   "bosh": 11.03,
+   "oxir": 16.88
+  },
+  {
+   "matn": "Scrooge never spends his money, but hoards it all, and prides himself on his frugality.",
+   "bosh": 16.88,
+   "oxir": 22.13
+  },
+  {
+   "matn": "Scrooge hates Christmas. It's all nonsense to him.",
+   "bosh": 22.13,
+   "oxir": 26.0
+  },
+  {
+   "matn": "People spend money on food, and gifts, and parties.",
+   "bosh": 26.0,
+   "oxir": 29.14
+  },
+  {
+   "matn": "Often they can't afford what they spend.",
+   "bosh": 29.14,
+   "oxir": 31.1
+  },
+  {
+   "matn": "Worse than that, they take a whole day off work and so lose a chance to make more money.",
+   "bosh": 31.1,
+   "oxir": 36.25
+  },
+  {
+   "matn": "Scrooge is angry that he has to give his clerk the day off with pay.",
+   "bosh": 36.25,
+   "oxir": 40.08
+  },
+  {
+   "matn": "He feels that he's being robbed.",
+   "bosh": 40.08,
+   "oxir": 42.16
+  },
+  {
+   "matn": "Christmas is also a time when people are asked to give money to help the poor.",
+   "bosh": 42.16,
+   "oxir": 46.58
+  },
+  {
+   "matn": "Scrooge is angry when two men come to his door asking for donations.",
+   "bosh": 46.58,
+   "oxir": 51.0
+  },
+  {
+   "matn": "Scrooge argues that he pays taxes, which support prisons and workhouses.",
+   "bosh": 51.0,
+   "oxir": 55.52
+  },
+  {
+   "matn": "It is not his business to worry about the problems of other people.",
+   "bosh": 55.52,
+   "oxir": 59.56
+  },
+  {
+   "matn": "Scrooge represents businessmen who see the \"bottom line\" as all that matters.",
+   "bosh": 59.56,
+   "oxir": 64.47
+  },
+  {
+   "matn": "Scrooge's partner Marley had died seven years earlier.",
+   "bosh": 64.47,
+   "oxir": 67.9
+  },
+  {
+   "matn": "He was like Scrooge in all respects.",
+   "bosh": 67.9,
+   "oxir": 69.98
+  },
+  {
+   "matn": "That evening, which is Christmas Eve, Scrooge is visited by Marley's ghost.",
+   "bosh": 69.98,
+   "oxir": 74.83
+  },
+  {
+   "matn": "Marley drags steel chains round about him, which contain keys, cash-boxes, ledgers, purses and deeds.",
+   "bosh": 74.83,
+   "oxir": 81.64
+  },
+  {
+   "matn": "These are the things that Marley cared about when he was alive.",
+   "bosh": 81.64,
+   "oxir": 85.14
+  },
+  {
+   "matn": "Marley is condemned in death to wander the world and tells Scrooge that the same fate is likely to happen to him.",
+   "bosh": 85.14,
+   "oxir": 91.73
+  },
+  {
+   "matn": "However, three spirits will visit Scrooge, and if Scrooge listens to them, he may escape his fate.",
+   "bosh": 91.73,
+   "oxir": 97.71
+  },
+  {
+   "matn": "The first spirit comes and takes Scrooge back to the early scenes of his own life.",
+   "bosh": 97.71,
+   "oxir": 102.15
+  },
+  {
+   "matn": "He sees himself being left behind at school while the other boys went home for the holidays.",
+   "bosh": 102.15,
+   "oxir": 107.06
+  },
+  {
+   "matn": "Then his little sister arrives to tell him he could go home too.",
+   "bosh": 107.06,
+   "oxir": 110.34
+  },
+  {
+   "matn": "Another scene was of a cheerful Christmas party, when Scrooge was a young man.",
+   "bosh": 110.34,
+   "oxir": 114.78
+  },
+  {
+   "matn": "A third scene showed him with the girl he was planning to marry.",
+   "bosh": 114.78,
+   "oxir": 118.07
+  },
+  {
+   "matn": "She left him because he no longer cared about anything but money.",
+   "bosh": 118.07,
+   "oxir": 121.76
+  },
+  {
+   "matn": "The second spirit shows Scrooge what people are doing that very Christmas.",
+   "bosh": 121.76,
+   "oxir": 126.2
+  },
+  {
+   "matn": "He shows Scrooge the preparations that people, even poor people, are making to celebrate Christmas.",
+   "bosh": 126.2,
+   "oxir": 131.9
+  },
+  {
+   "matn": "They visit Bob Cratchit's tiny home.",
+   "bosh": 131.9,
+   "oxir": 134.84
+  },
+  {
+   "matn": "There they see the family cooking their little Christmas dinner.",
+   "bosh": 134.84,
+   "oxir": 137.87
+  },
+  {
+   "matn": "Bob's son, Tiny Tim, has been weakened by disease, and has to use a crutch to walk.",
+   "bosh": 137.87,
+   "oxir": 143.01
+  },
+  {
+   "matn": "The family is delighted with its meal, small as it is.",
+   "bosh": 143.01,
+   "oxir": 146.33
+  },
+  {
+   "matn": "They see other scenes of poor people, miners and sailors, celebrating Christmas.",
+   "bosh": 146.33,
+   "oxir": 152.24
+  },
+  {
+   "matn": "Finally, they visit Scrooge's nephew, and view his Christmas party and its games.",
+   "bosh": 152.24,
+   "oxir": 157.51
+  },
+  {
+   "matn": "The third spirit was the spirit of Christmas Yet to Come, the Future.",
+   "bosh": 157.51,
+   "oxir": 162.3
+  },
+  {
+   "matn": "This spirit does not talk but points to scenes connected with Scrooge.",
+   "bosh": 162.3,
+   "oxir": 167.05
+  },
+  {
+   "matn": "They overhear some businessmen joking about someone who has recently died,",
+   "bosh": 167.05,
+   "oxir": 171.87
+  },
+  {
+   "matn": "Scrooge sees that he no longer occupies his usual place of business.",
+   "bosh": 171.87,
+   "oxir": 176.43
+  },
+  {
+   "matn": "The spirit then shows him two women who have stolen the bedclothes, curtains, and clothes of the dead man",
+   "bosh": 176.43,
+   "oxir": 181.84
+  },
+  {
+   "matn": "and taken them to a pawnbroker.",
+   "bosh": 181.84,
+   "oxir": 183.4
+  },
+  {
+   "matn": "The spirit takes Scrooge to the room where the dead man died.",
+   "bosh": 183.4,
+   "oxir": 186.57
+  },
+  {
+   "matn": "The only people who are happy about the death are a young couple who owed him money.",
+   "bosh": 186.57,
+   "oxir": 191.69
+  },
+  {
+   "matn": "The spirit then shows Scrooge the Cratchit's house, where they're mourning the death of Tiny Tim.",
+   "bosh": 191.69,
+   "oxir": 197.24
+  },
+  {
+   "matn": "Finally, the spirit takes him to a churchyard, where they stand among the graves.",
+   "bosh": 197.24,
+   "oxir": 202.21
+  },
+  {
+   "matn": "Then the spirit points to the name of the dead man on the tombstone, \"Ebenezer Scrooge\".",
+   "bosh": 202.21,
+   "oxir": 207.65
+  },
+  {
+   "matn": "Scrooge is going to die, and no one will care.",
+   "bosh": 207.65,
+   "oxir": 211.27
+  },
+  {
+   "matn": "Scrooge finds himself in his own bed on Christmas morning.",
+   "bosh": 211.27,
+   "oxir": 214.46
+  },
+  {
+   "matn": "He is resolved now to avoid the fate that the spirits had shown him.",
+   "bosh": 214.46,
+   "oxir": 218.24
+  },
+  {
+   "matn": "He is delighted that he is getting a second chance.",
+   "bosh": 218.24,
+   "oxir": 220.7
+  },
+  {
+   "matn": "Scrooge decides to surprise all his acquaintances,",
+   "bosh": 220.7,
+   "oxir": 223.56
+  },
+  {
+   "matn": "and he begins by buying a huge goose and sending it to the Cratchits.",
+   "bosh": 223.56,
+   "oxir": 227.73
+  },
+  {
+   "matn": "On his walk, he meets the two men collecting for the poor, and offers them a large sum of money.",
+   "bosh": 227.73,
+   "oxir": 233.64
+  },
+  {
+   "matn": "He goes on to join his nephew at a Christmas party.",
+   "bosh": 233.64,
+   "oxir": 236.19
+  },
+  {
+   "matn": "The next day when Bob Cratchit comes into work, Scrooge gives him a raise in his salary.",
+   "bosh": 236.19,
+   "oxir": 241.44
+  },
+  {
+   "matn": "He also takes care of Tiny Tim, so that Tim recovers his health.",
+   "bosh": 241.44,
+   "oxir": 245.23
+  },
+  {
+   "matn": "Charles Dickens' story was written at a time when governments did very little to help the poor.",
+   "bosh": 245.23,
+   "oxir": 250.73
+  },
+  {
+   "matn": "Wages were very low, and many businessmen were unwilling to look after their workers properly.",
+   "bosh": 250.73,
+   "oxir": 256.05
+  },
+  {
+   "matn": "Dickens points out that people like Scrooge not only make other people unhappy, but also are usually unhappy themselves.",
+   "bosh": 256.05,
+   "oxir": 263.5
+  },
+  {
+   "matn": "It is possible to be a very rich businessman, and a poor human being at the same time.",
+   "bosh": 263.5,
+   "oxir": 269.12
+  }
+ ]
+}

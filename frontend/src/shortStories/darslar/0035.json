@@ -1,0 +1,147 @@
+{
+ "n": 35,
+ "nom": "Transportation",
+ "daraja": "A2",
+ "qismlar": [
+  {
+   "matn": "Every family that I know has at least one car.",
+   "bosh": 3.73,
+   "oxir": 7.66
+  },
+  {
+   "matn": "Some families have two, or even three cars.",
+   "bosh": 7.66,
+   "oxir": 11.97
+  },
+  {
+   "matn": "Most people get their licence to drive when they are sixteen.",
+   "bosh": 11.97,
+   "oxir": 16.87
+  },
+  {
+   "matn": "In my house, we just have one car.",
+   "bosh": 16.87,
+   "oxir": 21.19
+  },
+  {
+   "matn": "If my father takes the car to work, my mother will take the bus.",
+   "bosh": 21.19,
+   "oxir": 26.54
+  },
+  {
+   "matn": "I ride in a school bus to school.",
+   "bosh": 26.54,
+   "oxir": 30.21
+  },
+  {
+   "matn": "My sister works in another town.",
+   "bosh": 30.21,
+   "oxir": 33.75
+  },
+  {
+   "matn": "She gets on the train to go to work.",
+   "bosh": 33.75,
+   "oxir": 37.27
+  },
+  {
+   "matn": "The train station is not far from my house.",
+   "bosh": 37.27,
+   "oxir": 41.3
+  },
+  {
+   "matn": "The train tracks run right by my house.",
+   "bosh": 41.3,
+   "oxir": 45.34
+  },
+  {
+   "matn": "My grandfather from Ireland comes to visit us.",
+   "bosh": 45.34,
+   "oxir": 49.76
+  },
+  {
+   "matn": "He came over by boat.",
+   "bosh": 49.76,
+   "oxir": 52.72
+  },
+  {
+   "matn": "He had to cross the ocean.",
+   "bosh": 52.72,
+   "oxir": 56.05
+  },
+  {
+   "matn": "We went to Florida last year.",
+   "bosh": 56.05,
+   "oxir": 59.43
+  },
+  {
+   "matn": "We flew on a plane.",
+   "bosh": 59.43,
+   "oxir": 62.39
+  },
+  {
+   "matn": "The plane flew right through the clouds.",
+   "bosh": 62.39,
+   "oxir": 66.25
+  },
+  {
+   "matn": "My friend's brother drives a motorcycle.",
+   "bosh": 66.25,
+   "oxir": 70.03
+  },
+  {
+   "matn": "He wears a helmet.",
+   "bosh": 70.03,
+   "oxir": 72.61
+  },
+  {
+   "matn": "I rode on his motorcycle once.",
+   "bosh": 72.61,
+   "oxir": 75.98
+  },
+  {
+   "matn": "I had to sit on the back and hold on tight.",
+   "bosh": 75.98,
+   "oxir": 79.96
+  },
+  {
+   "matn": "I ride my bicycle when the weather is nice.",
+   "bosh": 79.96,
+   "oxir": 83.78
+  },
+  {
+   "matn": "I also have a scooter that I use to travel around.",
+   "bosh": 83.78,
+   "oxir": 88.32
+  },
+  {
+   "matn": "I took a helicopter ride once.",
+   "bosh": 88.32,
+   "oxir": 91.95
+  },
+  {
+   "matn": "The helicopter's propellers were going around when I got on.",
+   "bosh": 91.95,
+   "oxir": 97.16
+  },
+  {
+   "matn": "I went straight up in the air.",
+   "bosh": 97.16,
+   "oxir": 100.33
+  },
+  {
+   "matn": "I enjoyed the ride.",
+   "bosh": 100.33,
+   "oxir": 102.91
+  },
+  {
+   "matn": "I would like to learn how to fly a plane or a helicopter.",
+   "bosh": 102.91,
+   "oxir": 107.38
+  },
+  {
+   "matn": "I like flying through the air.",
+   "bosh": 107.38,
+   "oxir": 110.09
+  }
+ ]
+}

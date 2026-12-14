@@ -1,0 +1,152 @@
+{
+ "n": 34,
+ "nom": "The farm",
+ "daraja": "A1",
+ "qismlar": [
+  {
+   "matn": "My uncle is a farmer.",
+   "bosh": 3.68,
+   "oxir": 6.12
+  },
+  {
+   "matn": "He lives on a farm.",
+   "bosh": 6.12,
+   "oxir": 9.12
+  },
+  {
+   "matn": "He has many different types of animals.",
+   "bosh": 9.12,
+   "oxir": 12.91
+  },
+  {
+   "matn": "In the barn, there are horses and cows.",
+   "bosh": 12.91,
+   "oxir": 16.88
+  },
+  {
+   "matn": "The cows swish the flies away from themselves with their tails.",
+   "bosh": 16.88,
+   "oxir": 22.47
+  },
+  {
+   "matn": "It sounds very loud if a cow says \"moo\" when you are standing there.",
+   "bosh": 22.47,
+   "oxir": 28.29
+  },
+  {
+   "matn": "The cows eat the grass from my uncle's field.",
+   "bosh": 28.29,
+   "oxir": 32.5
+  },
+  {
+   "matn": "He gets milk from the cows.",
+   "bosh": 32.5,
+   "oxir": 35.84
+  },
+  {
+   "matn": "I put a saddle on one of the horses and went for a ride.",
+   "bosh": 35.84,
+   "oxir": 40.66
+  },
+  {
+   "matn": "There are pigs in the pigpen.",
+   "bosh": 40.66,
+   "oxir": 43.92
+  },
+  {
+   "matn": "He has goats.",
+   "bosh": 43.92,
+   "oxir": 46.49
+  },
+  {
+   "matn": "He says that the goats will eat just about anything.",
+   "bosh": 46.49,
+   "oxir": 51.09
+  },
+  {
+   "matn": "He has a chicken coop with chickens in it.",
+   "bosh": 51.09,
+   "oxir": 54.72
+  },
+  {
+   "matn": "The chickens lay eggs.",
+   "bosh": 54.72,
+   "oxir": 57.89
+  },
+  {
+   "matn": "Have you ever seen baby chicks?",
+   "bosh": 57.89,
+   "oxir": 61.27
+  },
+  {
+   "matn": "They are very cute.",
+   "bosh": 61.27,
+   "oxir": 64.49
+  },
+  {
+   "matn": "My uncle collects the eggs every morning.",
+   "bosh": 64.49,
+   "oxir": 68.87
+  },
+  {
+   "matn": "There is a rooster too.",
+   "bosh": 68.87,
+   "oxir": 72.2
+  },
+  {
+   "matn": "The rooster crows when the sun comes up.",
+   "bosh": 72.2,
+   "oxir": 76.03
+  },
+  {
+   "matn": "My uncle also has a goose.",
+   "bosh": 76.03,
+   "oxir": 79.56
+  },
+  {
+   "matn": "The goose makes a honking noise.",
+   "bosh": 79.56,
+   "oxir": 82.94
+  },
+  {
+   "matn": "I don't think that the goose likes me.",
+   "bosh": 82.94,
+   "oxir": 86.67
+  },
+  {
+   "matn": "It nips me when I go near it.",
+   "bosh": 86.67,
+   "oxir": 90.02
+  },
+  {
+   "matn": "Many cats live in my uncle's barn.",
+   "bosh": 90.02,
+   "oxir": 93.65
+  },
+  {
+   "matn": "They are stray cats, but he lets them stay there because they keep the mice away.",
+   "bosh": 93.65,
+   "oxir": 99.42
+  },
+  {
+   "matn": "My uncle feeds the cats.",
+   "bosh": 99.42,
+   "oxir": 102.26
+  },
+  {
+   "matn": "My uncle says that he would like to get some sheep for his farm.",
+   "bosh": 102.26,
+   "oxir": 106.7
+  },
+  {
+   "matn": "You can get wool from sheep.",
+   "bosh": 106.7,
+   "oxir": 109.8
+  },
+  {
+   "matn": "There are a lot of animals on my uncle's farm.",
+   "bosh": 109.8,
+   "oxir": 113.21
+  }
+ ]
+}

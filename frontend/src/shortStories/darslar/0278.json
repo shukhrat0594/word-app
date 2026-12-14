@@ -1,0 +1,252 @@
+{
+ "n": 278,
+ "nom": "The Internet",
+ "daraja": "C1",
+ "qismlar": [
+  {
+   "matn": "The first working computers in the 1950s and 1960s were large mainframe machines.",
+   "bosh": 2.47,
+   "oxir": 8.3
+  },
+  {
+   "matn": "In some ways, they were like large calculating machines.",
+   "bosh": 8.3,
+   "oxir": 11.56
+  },
+  {
+   "matn": "The U.S. government, the military and businesses and institutions used them for specific tasks.",
+   "bosh": 11.56,
+   "oxir": 17.52
+  },
+  {
+   "matn": "For example, they might be used to handle the payroll.",
+   "bosh": 17.52,
+   "oxir": 20.61
+  },
+  {
+   "matn": "As more uses were found for computers,",
+   "bosh": 20.61,
+   "oxir": 22.94
+  },
+  {
+   "matn": "the need to transfer data from one computer to another became a concern.",
+   "bosh": 22.94,
+   "oxir": 27.0
+  },
+  {
+   "matn": "In 1969, the U.S. government sponsored a program",
+   "bosh": 27.0,
+   "oxir": 30.84
+  },
+  {
+   "matn": "to explore ways for computers to transfer data over telephone lines.",
+   "bosh": 30.84,
+   "oxir": 35.09
+  },
+  {
+   "matn": "The first Internet was created with four computers linked together.",
+   "bosh": 35.09,
+   "oxir": 39.55
+  },
+  {
+   "matn": "Of course, computer use increased beyond anyone's expectations.",
+   "bosh": 39.55,
+   "oxir": 43.76
+  },
+  {
+   "matn": "Standards were developed that describe how data was to be transferred between computers.",
+   "bosh": 43.76,
+   "oxir": 48.43
+  },
+  {
+   "matn": "A common language for commands and communications emerged.",
+   "bosh": 48.43,
+   "oxir": 52.02
+  },
+  {
+   "matn": "Operating programs such as MS-DOS, UNIX, Macintosh and Windows came into existence.",
+   "bosh": 52.02,
+   "oxir": 58.6
+  },
+  {
+   "matn": "The Internet quickly expanded beyond government and military uses.",
+   "bosh": 58.6,
+   "oxir": 62.5
+  },
+  {
+   "matn": "The PC became the standard form of computer.",
+   "bosh": 62.5,
+   "oxir": 65.22
+  },
+  {
+   "matn": "Private agencies acted as hosts for Internet usage.",
+   "bosh": 65.22,
+   "oxir": 68.76
+  },
+  {
+   "matn": "Around 1982, there were 213 hosts;",
+   "bosh": 68.76,
+   "oxir": 72.34
+  },
+  {
+   "matn": "by 1986, there were 2,300.",
+   "bosh": 72.34,
+   "oxir": 75.26
+  },
+  {
+   "matn": "Today, there are millions.",
+   "bosh": 75.26,
+   "oxir": 77.04
+  },
+  {
+   "matn": "The role of computers expanded so quickly that the U.S.S.R.,",
+   "bosh": 77.04,
+   "oxir": 81.37
+  },
+  {
+   "matn": "which had discouraged computer use,",
+   "bosh": 81.37,
+   "oxir": 83.24
+  },
+  {
+   "matn": "found itself left behind by the U.S.A.",
+   "bosh": 83.24,
+   "oxir": 85.76
+  },
+  {
+   "matn": "Part of the reason for the collapse of the Soviet Union in 1989",
+   "bosh": 85.76,
+   "oxir": 89.67
+  },
+  {
+   "matn": "was that they had fallen too far behind the United States",
+   "bosh": 89.67,
+   "oxir": 92.59
+  },
+  {
+   "matn": "in high tech areas to ever catch up.",
+   "bosh": 92.59,
+   "oxir": 95.28
+  },
+  {
+   "matn": "One of the most popular uses of the computer is electronic mail, or e-mail.",
+   "bosh": 95.28,
+   "oxir": 99.87
+  },
+  {
+   "matn": "You can send a letter by computer over the Internet to anywhere in the world in seconds or less.",
+   "bosh": 99.87,
+   "oxir": 105.64
+  },
+  {
+   "matn": "And it doesn't cost anything extra.",
+   "bosh": 105.64,
+   "oxir": 107.64
+  },
+  {
+   "matn": "Now data can be transferred great distances almost instantaneously.",
+   "bosh": 107.64,
+   "oxir": 112.41
+  },
+  {
+   "matn": "Another major Internet use is the World Wide Web.",
+   "bosh": 112.41,
+   "oxir": 115.65
+  },
+  {
+   "matn": "In the early days, all web pages were text only.",
+   "bosh": 115.65,
+   "oxir": 118.84
+  },
+  {
+   "matn": "In the 1990s, it became possible to make web pages interactive and multi-media.",
+   "bosh": 118.84,
+   "oxir": 124.32
+  },
+  {
+   "matn": "Interactive means that readers could click on items on the web page and get more information.",
+   "bosh": 124.32,
+   "oxir": 129.24
+  },
+  {
+   "matn": "They could also communicate directly with the web-page owner.",
+   "bosh": 129.24,
+   "oxir": 132.53
+  },
+  {
+   "matn": "Multi-media means that web pages were no longer text only.",
+   "bosh": 132.53,
+   "oxir": 136.24
+  },
+  {
+   "matn": "They could also have graphics, film (video) and audio.",
+   "bosh": 136.24,
+   "oxir": 139.56
+  },
+  {
+   "matn": "This has helped to turn computers into popular entertainment.",
+   "bosh": 139.56,
+   "oxir": 143.41
+  },
+  {
+   "matn": "Nowadays, people spend hours every day surfing the net.",
+   "bosh": 143.41,
+   "oxir": 147.12
+  },
+  {
+   "matn": "However, there are some problems. For some people, computers are addictive.",
+   "bosh": 147.12,
+   "oxir": 151.19
+  },
+  {
+   "matn": "Many businesses are trying to control employees using the net during working hours.",
+   "bosh": 151.19,
+   "oxir": 155.82
+  },
+  {
+   "matn": "Since the Internet includes just about every kind of information, not all of it is good.",
+   "bosh": 155.82,
+   "oxir": 161.2
+  },
+  {
+   "matn": "You can find directions on how to become a criminal or a terrorist.",
+   "bosh": 161.2,
+   "oxir": 164.91
+  },
+  {
+   "matn": "There are scam artists who want to cheat you out of money.",
+   "bosh": 164.91,
+   "oxir": 167.54
+  },
+  {
+   "matn": "There are also aggressive, pornography salesmen,",
+   "bosh": 167.54,
+   "oxir": 170.45
+  },
+  {
+   "matn": "not to mention people who want to kill your computer with viruses.",
+   "bosh": 170.45,
+   "oxir": 174.0
+  },
+  {
+   "matn": "Since the Internet is not closely regulated, it's up to individual users to follow computer etiquette.",
+   "bosh": 174.0,
+   "oxir": 179.89
+  },
+  {
+   "matn": "Parents need to supervise their children's use of the net.",
+   "bosh": 179.89,
+   "oxir": 182.83
+  },
+  {
+   "matn": "Although the Internet has some disadvantages,",
+   "bosh": 182.83,
+   "oxir": 185.16
+  },
+  {
+   "matn": "many people see the net as one of the greatest inventions of modern times.",
+   "bosh": 185.16,
+   "oxir": 189.52
+  }
+ ]
+}

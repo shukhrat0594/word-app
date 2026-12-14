@@ -1,0 +1,142 @@
+{
+ "n": 60,
+ "nom": "The office",
+ "daraja": "A1",
+ "qismlar": [
+  {
+   "matn": "Some people work in an office.",
+   "bosh": 2.44,
+   "oxir": 4.64
+  },
+  {
+   "matn": "There are special tools that people in an office need to do their work.",
+   "bosh": 4.64,
+   "oxir": 8.81
+  },
+  {
+   "matn": "There is a computer in the office. There is a telephone.",
+   "bosh": 8.81,
+   "oxir": 12.19
+  },
+  {
+   "matn": "Most of the time, the secretary answers the telephone.",
+   "bosh": 12.19,
+   "oxir": 15.48
+  },
+  {
+   "matn": "The secretary sits at a desk.",
+   "bosh": 15.48,
+   "oxir": 17.98
+  },
+  {
+   "matn": "The secretary has pens and pencils on the desk.",
+   "bosh": 17.98,
+   "oxir": 21.32
+  },
+  {
+   "matn": "The secretary writes on a note pad.",
+   "bosh": 21.32,
+   "oxir": 24.24
+  },
+  {
+   "matn": "Some other things that you would find in an office would include the following:",
+   "bosh": 24.24,
+   "oxir": 28.84
+  },
+  {
+   "matn": "a stapler to staple pages together,",
+   "bosh": 28.84,
+   "oxir": 31.63
+  },
+  {
+   "matn": "a photocopier to copy pages,",
+   "bosh": 31.63,
+   "oxir": 34.35
+  },
+  {
+   "matn": "a pencil sharpener to sharpen pencils,",
+   "bosh": 34.35,
+   "oxir": 37.25
+  },
+  {
+   "matn": "a water cooler where the employees could get a drink of water,",
+   "bosh": 37.25,
+   "oxir": 41.67
+  },
+  {
+   "matn": "a hole punch to make holes in sheets of paper,",
+   "bosh": 41.67,
+   "oxir": 44.78
+  },
+  {
+   "matn": "and liquid paper which is used to blank out errors on a page.",
+   "bosh": 44.78,
+   "oxir": 49.41
+  },
+  {
+   "matn": "Some offices have many employees in them.",
+   "bosh": 49.41,
+   "oxir": 52.49
+  },
+  {
+   "matn": "All of the employees have their own desks.",
+   "bosh": 52.49,
+   "oxir": 55.26
+  },
+  {
+   "matn": "Other offices just have one person at a desk.",
+   "bosh": 55.26,
+   "oxir": 58.36
+  },
+  {
+   "matn": "In some offices, there is a secretary or a receptionist,",
+   "bosh": 58.36,
+   "oxir": 62.82
+  },
+  {
+   "matn": "and then there is the boss in another room.",
+   "bosh": 62.82,
+   "oxir": 65.49
+  },
+  {
+   "matn": "There are often many important papers in an office.",
+   "bosh": 65.49,
+   "oxir": 68.57
+  },
+  {
+   "matn": "Important papers can be called documents.",
+   "bosh": 68.57,
+   "oxir": 71.69
+  },
+  {
+   "matn": "You might have to sign a document or fill out a form in an office.",
+   "bosh": 71.69,
+   "oxir": 75.91
+  },
+  {
+   "matn": "Some offices have bookshelves filled with books.",
+   "bosh": 75.91,
+   "oxir": 78.94
+  },
+  {
+   "matn": "The books are filled with information that the people in the office need.",
+   "bosh": 78.94,
+   "oxir": 83.01
+  },
+  {
+   "matn": "You'll have to visit an office sometime.",
+   "bosh": 83.01,
+   "oxir": 85.81
+  },
+  {
+   "matn": "Maybe it will be a doctor's office or a lawyer's office.",
+   "bosh": 85.81,
+   "oxir": 89.55
+  },
+  {
+   "matn": "There are many different types of offices.",
+   "bosh": 89.55,
+   "oxir": 92.27
+  }
+ ]
+}

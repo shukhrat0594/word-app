@@ -1,0 +1,197 @@
+{
+ "n": 189,
+ "nom": "California",
+ "daraja": "B2",
+ "qismlar": [
+  {
+   "matn": "By far the most populous state of the United States is California.",
+   "bosh": 3.44,
+   "oxir": 8.33
+  },
+  {
+   "matn": "Located in the southwestern corner of the United States,",
+   "bosh": 8.33,
+   "oxir": 11.54
+  },
+  {
+   "matn": "California is home to a great diversity of natural environments and cultural influences.",
+   "bosh": 11.54,
+   "oxir": 17.41
+  },
+  {
+   "matn": "In the year 2000, over 33 million people lived in California.",
+   "bosh": 17.41,
+   "oxir": 23.51
+  },
+  {
+   "matn": "California's many mountains and valleys produce a wide variety of climates and natural regions.",
+   "bosh": 23.51,
+   "oxir": 30.02
+  },
+  {
+   "matn": "In the interior, southeastern parts of the state are many areas of desert.",
+   "bosh": 30.02,
+   "oxir": 34.74
+  },
+  {
+   "matn": "For example, Death Valley, which is so deep that it is below sea level, is extremely dry.",
+   "bosh": 34.74,
+   "oxir": 41.17
+  },
+  {
+   "matn": "Temperatures in Death Valley sometimes exceed 50 degrees Celsius.",
+   "bosh": 41.17,
+   "oxir": 46.55
+  },
+  {
+   "matn": "Other valleys are more pleasant and hospitable places.",
+   "bosh": 46.55,
+   "oxir": 50.05
+  },
+  {
+   "matn": "In the central valley, many farms grow vast amounts of fruits and vegetables.",
+   "bosh": 50.05,
+   "oxir": 55.33
+  },
+  {
+   "matn": "California also contains many tall, snow-covered mountains.",
+   "bosh": 55.33,
+   "oxir": 59.86
+  },
+  {
+   "matn": "On the slopes of some mountains are forests that have very large trees.",
+   "bosh": 59.86,
+   "oxir": 64.43
+  },
+  {
+   "matn": "Some of the giant redwood trees of California reach heights of 100 meters or more.",
+   "bosh": 64.43,
+   "oxir": 71.28
+  },
+  {
+   "matn": "Many of the cities in California have Spanish names.",
+   "bosh": 71.28,
+   "oxir": 75.16
+  },
+  {
+   "matn": "This is because many of those cities began as religious missions that were started by Spanish priests.",
+   "bosh": 75.16,
+   "oxir": 81.5
+  },
+  {
+   "matn": "Mexico owned California during the early nineteenth century, but few Mexican people lived there.",
+   "bosh": 81.5,
+   "oxir": 87.42
+  },
+  {
+   "matn": "The United States gained control of California during the 1840s,",
+   "bosh": 87.42,
+   "oxir": 91.27
+  },
+  {
+   "matn": "and the discovery of gold brought many Americans and others to California.",
+   "bosh": 91.27,
+   "oxir": 96.5
+  },
+  {
+   "matn": "Today, California contains some of the largest cities in the United States.",
+   "bosh": 96.5,
+   "oxir": 102.2
+  },
+  {
+   "matn": "Within the greater Los Angeles area,",
+   "bosh": 102.2,
+   "oxir": 104.52
+  },
+  {
+   "matn": "one can find Hollywood, known as the movie capital of the world.",
+   "bosh": 104.52,
+   "oxir": 109.31
+  },
+  {
+   "matn": "Many rich people live in suburbs such as Beverly Hills,",
+   "bosh": 109.31,
+   "oxir": 112.97
+  },
+  {
+   "matn": "and many poor people live in other neighborhoods throughout the city.",
+   "bosh": 112.97,
+   "oxir": 116.71
+  },
+  {
+   "matn": "The Los Angeles area is home to over 15 million people,",
+   "bosh": 116.71,
+   "oxir": 120.76
+  },
+  {
+   "matn": "many of whom have immigrated to the United States from Mexico and from many Asian countries.",
+   "bosh": 120.76,
+   "oxir": 126.67
+  },
+  {
+   "matn": "Los Angeles is a very large city that has spread across a great area.",
+   "bosh": 126.67,
+   "oxir": 131.79
+  },
+  {
+   "matn": "As a consequence, the city has many traffic jams and air pollution, or smog, is sometimes a problem.",
+   "bosh": 131.79,
+   "oxir": 139.49
+  },
+  {
+   "matn": "Further north is the city of San Francisco,",
+   "bosh": 139.49,
+   "oxir": 142.9
+  },
+  {
+   "matn": "one of the most beautiful cities of the United States.",
+   "bosh": 142.9,
+   "oxir": 146.31
+  },
+  {
+   "matn": "The image of the Golden Gate Bridge, which crosses the harbor of San Francisco,",
+   "bosh": 146.31,
+   "oxir": 151.24
+  },
+  {
+   "matn": "is famous around the world.",
+   "bosh": 151.24,
+   "oxir": 153.65
+  },
+  {
+   "matn": "Also famous are the hilly streets of San Francisco",
+   "bosh": 153.65,
+   "oxir": 157.36
+  },
+  {
+   "matn": "and the trolley cars that provide transportation along them.",
+   "bosh": 157.36,
+   "oxir": 161.08
+  },
+  {
+   "matn": "San Francisco's Chinese community is one of the largest in North America,",
+   "bosh": 161.08,
+   "oxir": 165.59
+  },
+  {
+   "matn": "and the city also contains a vibrant artistic and cultural life.",
+   "bosh": 165.59,
+   "oxir": 169.81
+  },
+  {
+   "matn": "San Francisco was destroyed by an earthquake in 1906 and was damaged again in 1989.",
+   "bosh": 169.81,
+   "oxir": 176.94
+  },
+  {
+   "matn": "California has always had a special place in the imagination of Americans.",
+   "bosh": 176.94,
+   "oxir": 181.87
+  },
+  {
+   "matn": "This is hardly surprising, given the variety and diversity of this vast state!",
+   "bosh": 181.87,
+   "oxir": 187.55
+  }
+ ]
+}

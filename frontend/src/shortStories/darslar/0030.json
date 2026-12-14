@@ -1,0 +1,162 @@
+{
+ "n": 30,
+ "nom": "Movies",
+ "daraja": "A2",
+ "qismlar": [
+  {
+   "matn": "I go to the movies almost every week.",
+   "bosh": 3.07,
+   "oxir": 6.52
+  },
+  {
+   "matn": "Sometimes, I rent movies from the video store.",
+   "bosh": 6.52,
+   "oxir": 10.78
+  },
+  {
+   "matn": "My favorite films are action films.",
+   "bosh": 10.78,
+   "oxir": 14.66
+  },
+  {
+   "matn": "I like to watch car chases.",
+   "bosh": 14.66,
+   "oxir": 18.02
+  },
+  {
+   "matn": "I like it when the bad guy has a shootout with the good guys.",
+   "bosh": 18.02,
+   "oxir": 22.57
+  },
+  {
+   "matn": "I like the good guys to win.",
+   "bosh": 22.57,
+   "oxir": 25.92
+  },
+  {
+   "matn": "I also like science fiction movies.",
+   "bosh": 25.92,
+   "oxir": 29.46
+  },
+  {
+   "matn": "I like things that take place in the future.",
+   "bosh": 29.46,
+   "oxir": 33.23
+  },
+  {
+   "matn": "I like movies that have aliens from different planets in them.",
+   "bosh": 33.23,
+   "oxir": 38.27
+  },
+  {
+   "matn": "Some of the science fiction movies can be silly and unbelievable.",
+   "bosh": 38.27,
+   "oxir": 43.04
+  },
+  {
+   "matn": "I don't like those ones.",
+   "bosh": 43.04,
+   "oxir": 45.86
+  },
+  {
+   "matn": "My mother likes dramas.",
+   "bosh": 45.86,
+   "oxir": 48.88
+  },
+  {
+   "matn": "She has a lot of favorite actors and actresses.",
+   "bosh": 48.88,
+   "oxir": 53.07
+  },
+  {
+   "matn": "She sometimes watches sad movies that make her cry.",
+   "bosh": 53.07,
+   "oxir": 57.49
+  },
+  {
+   "matn": "She also likes comedies.",
+   "bosh": 57.49,
+   "oxir": 60.58
+  },
+  {
+   "matn": "She laughs out loud if a comedy is very funny.",
+   "bosh": 60.58,
+   "oxir": 64.92
+  },
+  {
+   "matn": "My father likes horror movies.",
+   "bosh": 64.92,
+   "oxir": 68.59
+  },
+  {
+   "matn": "He likes movies with monsters in them.",
+   "bosh": 68.59,
+   "oxir": 72.29
+  },
+  {
+   "matn": "He also likes thrillers.",
+   "bosh": 72.29,
+   "oxir": 75.73
+  },
+  {
+   "matn": "I have watched some thrillers that keep you tense and on the edge of your seat.",
+   "bosh": 75.73,
+   "oxir": 81.8
+  },
+  {
+   "matn": "Sometimes, I have to shut my eyes if the movie gets too scary.",
+   "bosh": 81.8,
+   "oxir": 87.11
+  },
+  {
+   "matn": "My brother likes animated films.",
+   "bosh": 87.11,
+   "oxir": 90.74
+  },
+  {
+   "matn": "In animated films, there are no actors, just cartoon characters.",
+   "bosh": 90.74,
+   "oxir": 96.63
+  },
+  {
+   "matn": "My brother goes to the movies on Saturday afternoons with his friends.",
+   "bosh": 96.63,
+   "oxir": 101.76
+  },
+  {
+   "matn": "He goes to the matinee.",
+   "bosh": 101.76,
+   "oxir": 104.42
+  },
+  {
+   "matn": "He gets popcorn, candy and pop.",
+   "bosh": 104.42,
+   "oxir": 107.99
+  },
+  {
+   "matn": "He usually comes back with a stomachache because he eats so much.",
+   "bosh": 107.99,
+   "oxir": 113.37
+  },
+  {
+   "matn": "Sometimes, my father watches documentaries.",
+   "bosh": 113.37,
+   "oxir": 117.43
+  },
+  {
+   "matn": "Documentaries are about real things.",
+   "bosh": 117.43,
+   "oxir": 120.88
+  },
+  {
+   "matn": "You can learn a lot from watching a documentary.",
+   "bosh": 120.88,
+   "oxir": 124.6
+  },
+  {
+   "matn": "I watch documentaries with him sometimes, but I would rather see a good action film.",
+   "bosh": 124.6,
+   "oxir": 130.05
+  }
+ ]
+}

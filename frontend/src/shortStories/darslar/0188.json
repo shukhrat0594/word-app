@@ -1,0 +1,212 @@
+{
+ "n": 188,
+ "nom": "New York City",
+ "daraja": "B2",
+ "qismlar": [
+  {
+   "matn": "New York City is the largest city in the United States,",
+   "bosh": 3.31,
+   "oxir": 7.01
+  },
+  {
+   "matn": "and one of the largest cities in the world.",
+   "bosh": 7.01,
+   "oxir": 9.56
+  },
+  {
+   "matn": "The city of New York has a population of over seven million people,",
+   "bosh": 9.56,
+   "oxir": 14.7
+  },
+  {
+   "matn": "and the surrounding urban areas bring the total to about 20 million people.",
+   "bosh": 14.7,
+   "oxir": 19.65
+  },
+  {
+   "matn": "However, New York City is not merely a very large city;",
+   "bosh": 19.65,
+   "oxir": 23.59
+  },
+  {
+   "matn": "it is also known as one of the world's leading centers of financial, artistic, and media activities.",
+   "bosh": 23.59,
+   "oxir": 31.15
+  },
+  {
+   "matn": "Compared with most of the great cities of the world, New York is very young.",
+   "bosh": 31.15,
+   "oxir": 36.33
+  },
+  {
+   "matn": "The first permanent settlements were established during the 17th century, by settlers from the Netherlands.",
+   "bosh": 36.33,
+   "oxir": 42.82
+  },
+  {
+   "matn": "Those people named their town \"New Amsterdam\",",
+   "bosh": 42.82,
+   "oxir": 46.44
+  },
+  {
+   "matn": "Soon, the colony was taken over by English settlers, who renamed the city \"New York\".",
+   "bosh": 46.44,
+   "oxir": 51.83
+  },
+  {
+   "matn": "New York grew quickly, and by the 19th century it was the largest city of the United States.",
+   "bosh": 51.83,
+   "oxir": 58.87
+  },
+  {
+   "matn": "New York was usually the place where new immigrants to the United States would arrive.",
+   "bosh": 58.87,
+   "oxir": 63.83
+  },
+  {
+   "matn": "In the 19th century, immigrants from Germany and Ireland were numerous in New York.",
+   "bosh": 63.83,
+   "oxir": 69.23
+  },
+  {
+   "matn": "In the early 20th century, New York City was the home of many Jewish immigrants,",
+   "bosh": 69.23,
+   "oxir": 74.26
+  },
+  {
+   "matn": "and also immigrants from Italy.",
+   "bosh": 74.26,
+   "oxir": 76.56
+  },
+  {
+   "matn": "In addition, many African-American people arrived in New York from other parts of the United States,",
+   "bosh": 76.56,
+   "oxir": 82.61
+  },
+  {
+   "matn": "and many persons came to New York from the American territory of Puerto Rico,",
+   "bosh": 82.61,
+   "oxir": 87.45
+  },
+  {
+   "matn": "a Spanish-speaking island in the Caribbean.",
+   "bosh": 87.45,
+   "oxir": 90.49
+  },
+  {
+   "matn": "In more recent decades, immigrants have arrived in New York from places all over the world.",
+   "bosh": 90.49,
+   "oxir": 96.73
+  },
+  {
+   "matn": "One of the most famous features of New York City is its dramatic skyline.",
+   "bosh": 96.73,
+   "oxir": 101.76
+  },
+  {
+   "matn": "New York has more tall buildings, called \"skyscrapers,\" than any other city in the world.",
+   "bosh": 101.76,
+   "oxir": 107.94
+  },
+  {
+   "matn": "Many of the tallest and most interesting buildings in New York",
+   "bosh": 107.94,
+   "oxir": 111.27
+  },
+  {
+   "matn": "including the Woolworth Building, the Chrysler Building, and the Empire State Building",
+   "bosh": 111.27,
+   "oxir": 116.35
+  },
+  {
+   "matn": "were constructed during the early decades of the 20th century.",
+   "bosh": 116.35,
+   "oxir": 120.06
+  },
+  {
+   "matn": "In addition to these impressive buildings,",
+   "bosh": 120.06,
+   "oxir": 122.59
+  },
+  {
+   "matn": "New York is also known for the huge bridges that join the island of Manhattan to the surrounding areas.",
+   "bosh": 122.59,
+   "oxir": 128.68
+  },
+  {
+   "matn": "The Brooklyn Bridge is the most famous of these remarkable and old bridges.",
+   "bosh": 128.68,
+   "oxir": 134.56
+  },
+  {
+   "matn": "Of course, New York is famous for much more than just its architecture.",
+   "bosh": 134.56,
+   "oxir": 139.64
+  },
+  {
+   "matn": "New York City's financial district, Wall Street,",
+   "bosh": 139.64,
+   "oxir": 142.68
+  },
+  {
+   "matn": "and its theater district, centered on Broadway,",
+   "bosh": 142.68,
+   "oxir": 145.4
+  },
+  {
+   "matn": "are the most important in the United States.",
+   "bosh": 145.4,
+   "oxir": 148.44
+  },
+  {
+   "matn": "Central Park is one of the world's great urban parks,",
+   "bosh": 148.44,
+   "oxir": 151.65
+  },
+  {
+   "matn": "and the art galleries, museums, and concert halls are among the greatest to be found anywhere.",
+   "bosh": 151.65,
+   "oxir": 157.44
+  },
+  {
+   "matn": "The United Nations has its headquarters in New York City.",
+   "bosh": 157.44,
+   "oxir": 160.69
+  },
+  {
+   "matn": "People around the world recognize the famous Statue of Liberty,",
+   "bosh": 160.69,
+   "oxir": 164.42
+  },
+  {
+   "matn": "which stands on an island in the harbor of New York,",
+   "bosh": 164.42,
+   "oxir": 167.06
+  },
+  {
+   "matn": "and the bustling Times Square, located in the mid-town Manhattan area.",
+   "bosh": 167.06,
+   "oxir": 172.38
+  },
+  {
+   "matn": "Visitors to New York find it to be an extremely busy, fast-placed city",
+   "bosh": 172.38,
+   "oxir": 177.3
+  },
+  {
+   "matn": "and are struck by the extremes of wealth and poverty that surround it.",
+   "bosh": 177.3,
+   "oxir": 181.58
+  },
+  {
+   "matn": "Many people love New York City,",
+   "bosh": 181.58,
+   "oxir": 183.72
+  },
+  {
+   "matn": "but even those who would not want to live in New York do agree that it is a very interesting place.",
+   "bosh": 183.72,
+   "oxir": 190.22
+  }
+ ]
+}

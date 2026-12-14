@@ -1,0 +1,222 @@
+{
+ "n": 238,
+ "nom": "The Grand Canyon",
+ "daraja": "B1",
+ "qismlar": [
+  {
+   "matn": "The Grand Canyon is one of the most spectacular sights in nature.",
+   "bosh": 2.42,
+   "oxir": 6.74
+  },
+  {
+   "matn": "It is found in one section of the valley of the Colorado River.",
+   "bosh": 6.74,
+   "oxir": 10.42
+  },
+  {
+   "matn": "The river begins its course high in the Rocky Mountains of the State of Colorado.",
+   "bosh": 10.42,
+   "oxir": 15.38
+  },
+  {
+   "matn": "The river travels a total of 1,400 miles through Colorado, Utah and Arizona",
+   "bosh": 15.38,
+   "oxir": 21.04
+  },
+  {
+   "matn": "and into the Gulf of California.",
+   "bosh": 21.04,
+   "oxir": 22.98
+  },
+  {
+   "matn": "It forms part of Arizona's border with Nevada and California.",
+   "bosh": 22.98,
+   "oxir": 27.26
+  },
+  {
+   "matn": "The Colorado River is a very swift and muddy river.",
+   "bosh": 27.26,
+   "oxir": 30.88
+  },
+  {
+   "matn": "It carries dirt and rocks down from the mountains.",
+   "bosh": 30.88,
+   "oxir": 33.85
+  },
+  {
+   "matn": "The story is told of an old fur trader who was attacked by Indians high up the river.",
+   "bosh": 33.85,
+   "oxir": 38.58
+  },
+  {
+   "matn": "His only escape was down the Colorado River in a small boat.",
+   "bosh": 38.58,
+   "oxir": 42.4
+  },
+  {
+   "matn": "It was a terrifying trip through rapids and around rocks at top speed.",
+   "bosh": 42.4,
+   "oxir": 46.53
+  },
+  {
+   "matn": "The fur trader was found some days later in very rough shape hundreds of miles down the river.",
+   "bosh": 46.53,
+   "oxir": 51.81
+  },
+  {
+   "matn": "No one would believe that he had come so far so fast.",
+   "bosh": 51.81,
+   "oxir": 55.84
+  },
+  {
+   "matn": "The Grand Canyon stretches for about 250 miles in the State of Arizona.",
+   "bosh": 55.84,
+   "oxir": 61.22
+  },
+  {
+   "matn": "The canyon was carved out by the flow of the river itself.",
+   "bosh": 61.22,
+   "oxir": 64.69
+  },
+  {
+   "matn": "In places the canyon is more than a mile deep.",
+   "bosh": 64.69,
+   "oxir": 67.76
+  },
+  {
+   "matn": "It stretches from 4 to 18 miles wide at the top.",
+   "bosh": 67.76,
+   "oxir": 71.51
+  },
+  {
+   "matn": "The canyon valley contains worn rocks that rise up like a mountain range.",
+   "bosh": 71.51,
+   "oxir": 75.91
+  },
+  {
+   "matn": "The canyon has been worn down through many layers of rock.",
+   "bosh": 75.91,
+   "oxir": 79.47
+  },
+  {
+   "matn": "The river has cut its way down through layers of sandstone, limestone and shape to the granite bedrock.",
+   "bosh": 79.47,
+   "oxir": 85.87
+  },
+  {
+   "matn": "The different layers are of different colors,",
+   "bosh": 85.87,
+   "oxir": 88.28
+  },
+  {
+   "matn": "and the rocks appear very beautiful, especially at sunrise and sunset.",
+   "bosh": 88.28,
+   "oxir": 93.0
+  },
+  {
+   "matn": "Because the canyon is so deep, the climate changes as you go down into the valley.",
+   "bosh": 93.0,
+   "oxir": 98.08
+  },
+  {
+   "matn": "At the top, the climate is typical of a mountain area, with evergreen trees.",
+   "bosh": 98.08,
+   "oxir": 102.66
+  },
+  {
+   "matn": "Next, you have typical forest trees.",
+   "bosh": 102.66,
+   "oxir": 105.41
+  },
+  {
+   "matn": "Third, there are plants like cacti that grow in warm deserts.",
+   "bosh": 105.41,
+   "oxir": 109.47
+  },
+  {
+   "matn": "Finally, there are sub-tropical plants at the valley bottom.",
+   "bosh": 109.47,
+   "oxir": 113.31
+  },
+  {
+   "matn": "Tourists can ride down the narrow trails to the bottom of the valley on mules.",
+   "bosh": 113.31,
+   "oxir": 118.02
+  },
+  {
+   "matn": "On one side is the rock wall of the canyon, and on the other side is a steep drop down to the bottom.",
+   "bosh": 118.02,
+   "oxir": 124.06
+  },
+  {
+   "matn": "Tourists have to trust their guide, and the mule that they are riding, to get them down safely.",
+   "bosh": 124.06,
+   "oxir": 129.41
+  },
+  {
+   "matn": "The trails zigzag back and forth, and the tourist going down travels much more than a mile.",
+   "bosh": 129.41,
+   "oxir": 134.95
+  },
+  {
+   "matn": "Some 1,000 square miles of the area became the Grand Canyon National Park in 1919.",
+   "bosh": 134.95,
+   "oxir": 141.75
+  },
+  {
+   "matn": "Because the Colorado River is very swift and runs through dry country,",
+   "bosh": 141.75,
+   "oxir": 146.39
+  },
+  {
+   "matn": "several dams have been built along it.",
+   "bosh": 146.39,
+   "oxir": 148.8
+  },
+  {
+   "matn": "These are designed to harness its power, save its water and provide recreational opportunities.",
+   "bosh": 148.8,
+   "oxir": 154.4
+  },
+  {
+   "matn": "The best-known dam is Hoover Dam, formerly Boulder Dam, on the Arizona-Nevada border.",
+   "bosh": 154.4,
+   "oxir": 160.14
+  },
+  {
+   "matn": "This impressive structure is 727 feet high, and 1,282 feet long.",
+   "bosh": 160.14,
+   "oxir": 167.77
+  },
+  {
+   "matn": "Elevators are used to carry workers up and down inside the dam.",
+   "bosh": 167.77,
+   "oxir": 171.88
+  },
+  {
+   "matn": "The water, which is backed up by the Hoover Dam, forms Lake Mead.",
+   "bosh": 171.88,
+   "oxir": 175.99
+  },
+  {
+   "matn": "Lake Mead is used to irrigate nearby land, as well as for boating and fishing.",
+   "bosh": 175.99,
+   "oxir": 181.15
+  },
+  {
+   "matn": "The dam itself is a major source of electric power for this section of the country.",
+   "bosh": 181.15,
+   "oxir": 185.8
+  },
+  {
+   "matn": "Visitors to the Grand Canyon are often filled with awe by the size and beauty of the canyon.",
+   "bosh": 185.8,
+   "oxir": 191.43
+  },
+  {
+   "matn": "People seem very small in comparison to the immense cliffs, valleys and the mighty river.",
+   "bosh": 191.43,
+   "oxir": 197.58
+  }
+ ]
+}

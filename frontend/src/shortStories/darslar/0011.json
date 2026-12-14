@@ -1,0 +1,122 @@
+{
+ "n": 11,
+ "nom": "Summer vacation",
+ "daraja": "A1",
+ "qismlar": [
+  {
+   "matn": "Today is the last day of school.",
+   "bosh": 3.18,
+   "oxir": 6.0
+  },
+  {
+   "matn": "It is summer vacation.",
+   "bosh": 6.0,
+   "oxir": 8.28
+  },
+  {
+   "matn": "Grace is very excited.",
+   "bosh": 8.28,
+   "oxir": 11.09
+  },
+  {
+   "matn": "This summer will be fun.",
+   "bosh": 11.09,
+   "oxir": 13.59
+  },
+  {
+   "matn": "Grace is going to visit her grandparents.",
+   "bosh": 13.59,
+   "oxir": 16.84
+  },
+  {
+   "matn": "They have a cottage.",
+   "bosh": 16.84,
+   "oxir": 18.71
+  },
+  {
+   "matn": "The cottage is on Lake Erie.",
+   "bosh": 18.71,
+   "oxir": 21.55
+  },
+  {
+   "matn": "It is a lot of fun.",
+   "bosh": 21.55,
+   "oxir": 23.88
+  },
+  {
+   "matn": "Grace is going to swim.",
+   "bosh": 23.88,
+   "oxir": 26.33
+  },
+  {
+   "matn": "She is going to play board games.",
+   "bosh": 26.33,
+   "oxir": 28.9
+  },
+  {
+   "matn": "She is going to talk with her grandparents.",
+   "bosh": 28.9,
+   "oxir": 32.19
+  },
+  {
+   "matn": "Grace is going to have fun.",
+   "bosh": 32.19,
+   "oxir": 34.86
+  },
+  {
+   "matn": "Grace is going to a summer camp.",
+   "bosh": 34.86,
+   "oxir": 37.7
+  },
+  {
+   "matn": "She will sleep in a cabin.",
+   "bosh": 37.7,
+   "oxir": 40.17
+  },
+  {
+   "matn": "She will make lots of new friends.",
+   "bosh": 40.17,
+   "oxir": 43.16
+  },
+  {
+   "matn": "Grace will learn campfire songs.",
+   "bosh": 43.16,
+   "oxir": 46.21
+  },
+  {
+   "matn": "Camp will be fun.",
+   "bosh": 46.21,
+   "oxir": 48.38
+  },
+  {
+   "matn": "Grace is going to Cape Cod with her parents.",
+   "bosh": 48.38,
+   "oxir": 52.09
+  },
+  {
+   "matn": "We are going for two weeks.",
+   "bosh": 52.09,
+   "oxir": 54.69
+  },
+  {
+   "matn": "We are going to drive.",
+   "bosh": 54.69,
+   "oxir": 56.52
+  },
+  {
+   "matn": "Grace will see the ocean.",
+   "bosh": 56.52,
+   "oxir": 59.21
+  },
+  {
+   "matn": "Cape Cod will be beautiful.",
+   "bosh": 59.21,
+   "oxir": 61.89
+  },
+  {
+   "matn": "Summer vacation is fun.",
+   "bosh": 61.89,
+   "oxir": 64.48
+  }
+ ]
+}

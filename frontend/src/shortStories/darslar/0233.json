@@ -1,0 +1,252 @@
+{
+ "n": 233,
+ "nom": "Summertime",
+ "daraja": "B1",
+ "qismlar": [
+  {
+   "matn": "In North America, July and August are holiday months.",
+   "bosh": 1.24,
+   "oxir": 4.88
+  },
+  {
+   "matn": "Most schools and colleges are not in session then.",
+   "bosh": 4.88,
+   "oxir": 7.58
+  },
+  {
+   "matn": "Families look for activities to keep the children amused.",
+   "bosh": 7.58,
+   "oxir": 11.21
+  },
+  {
+   "matn": "Although not all workers get a full two months of holidays, most people take a holiday in the summer.",
+   "bosh": 11.21,
+   "oxir": 16.94
+  },
+  {
+   "matn": "The summer begins with a national holiday.",
+   "bosh": 16.94,
+   "oxir": 19.53
+  },
+  {
+   "matn": "In Canada, July 1st is Canada Day.",
+   "bosh": 19.53,
+   "oxir": 23.01
+  },
+  {
+   "matn": "In the U.S.A., July 4th is Independence Day.",
+   "bosh": 23.01,
+   "oxir": 26.79
+  },
+  {
+   "matn": "A lot of families are soon on the road.",
+   "bosh": 26.79,
+   "oxir": 29.42
+  },
+  {
+   "matn": "Some travel to cottages by the lake.",
+   "bosh": 29.42,
+   "oxir": 31.79
+  },
+  {
+   "matn": "Some go sightseeing or camping.",
+   "bosh": 31.79,
+   "oxir": 34.16
+  },
+  {
+   "matn": "In Canada, especially, the summers are short.",
+   "bosh": 34.16,
+   "oxir": 37.3
+  },
+  {
+   "matn": "So people try to make the most of them.",
+   "bosh": 37.3,
+   "oxir": 39.82
+  },
+  {
+   "matn": "In much of Canada, and parts of the northern U.S.A., are woodlands dotted with lakes.",
+   "bosh": 39.82,
+   "oxir": 45.66
+  },
+  {
+   "matn": "These regions of rocks, rivers, pine trees and wild animals are not usually suitable for farming.",
+   "bosh": 45.66,
+   "oxir": 52.01
+  },
+  {
+   "matn": "However, they are ideal places to spend a summer holiday.",
+   "bosh": 52.01,
+   "oxir": 55.65
+  },
+  {
+   "matn": "They are far from the cities.",
+   "bosh": 55.65,
+   "oxir": 57.61
+  },
+  {
+   "matn": "The woods are quiet and peaceful.",
+   "bosh": 57.61,
+   "oxir": 59.86
+  },
+  {
+   "matn": "People fish, go boating or swimming,",
+   "bosh": 59.86,
+   "oxir": 62.44
+  },
+  {
+   "matn": "have barbeques outside, or play outdoor sports.",
+   "bosh": 62.44,
+   "oxir": 66.15
+  },
+  {
+   "matn": "Some people spend their whole summer at the cottage.",
+   "bosh": 66.15,
+   "oxir": 68.86
+  },
+  {
+   "matn": "Others go for a week or two.",
+   "bosh": 68.86,
+   "oxir": 71.24
+  },
+  {
+   "matn": "City people who don't have a cottage like to go to parks and swimming pools in the city.",
+   "bosh": 71.24,
+   "oxir": 76.55
+  },
+  {
+   "matn": "If they are near a lake or ocean, they may go there for the day.",
+   "bosh": 76.55,
+   "oxir": 79.98
+  },
+  {
+   "matn": "Many museums, libraries and art galleries have programs for children in the summer.",
+   "bosh": 79.98,
+   "oxir": 85.38
+  },
+  {
+   "matn": "Swimming is probably the favorite summer sport.",
+   "bosh": 85.38,
+   "oxir": 88.03
+  },
+  {
+   "matn": "It feels wonderful on a very hot day to jump into the cool water.",
+   "bosh": 88.03,
+   "oxir": 92.21
+  },
+  {
+   "matn": "Swimming is also excellent exercise.",
+   "bosh": 92.21,
+   "oxir": 94.6
+  },
+  {
+   "matn": "Besides swimming, baseball and football are also popular in the summer.",
+   "bosh": 94.6,
+   "oxir": 99.31
+  },
+  {
+   "matn": "Spending an afternoon or evening at a baseball game is a favorite summer pastime.",
+   "bosh": 99.31,
+   "oxir": 104.5
+  },
+  {
+   "matn": "Summer is also a favorite time to catch up on reading.",
+   "bosh": 104.5,
+   "oxir": 107.86
+  },
+  {
+   "matn": "Stories of adventures and love novels are favorite light reading.",
+   "bosh": 107.86,
+   "oxir": 112.27
+  },
+  {
+   "matn": "But summer is especially a time for traveling across the country.",
+   "bosh": 112.27,
+   "oxir": 115.8
+  },
+  {
+   "matn": "Some people have a camper or trailer that they can live in.",
+   "bosh": 115.8,
+   "oxir": 119.18
+  },
+  {
+   "matn": "Some stay in campgrounds and sleep in tents.",
+   "bosh": 119.18,
+   "oxir": 122.22
+  },
+  {
+   "matn": "Others stay at hotels or motels, while others rent cottages or cabins for a week or two.",
+   "bosh": 122.22,
+   "oxir": 128.34
+  },
+  {
+   "matn": "Most trips are by car.",
+   "bosh": 128.34,
+   "oxir": 130.33
+  },
+  {
+   "matn": "Many people visit national parks and other wildlife areas.",
+   "bosh": 130.33,
+   "oxir": 134.27
+  },
+  {
+   "matn": "Of course, trips along the ocean, and the lakes are favorites.",
+   "bosh": 134.27,
+   "oxir": 137.71
+  },
+  {
+   "matn": "Along the Atlantic Ocean, the coasts of New England and Canada's Maritime Provinces are especially popular.",
+   "bosh": 137.71,
+   "oxir": 144.2
+  },
+  {
+   "matn": "On the Pacific coast, tourists travel from California all the way up to Alaska.",
+   "bosh": 144.2,
+   "oxir": 149.69
+  },
+  {
+   "matn": "Boat cruises along the shores of British Columbia and Alaska are especially popular.",
+   "bosh": 149.69,
+   "oxir": 155.22
+  },
+  {
+   "matn": "Of course, some people find it most relaxing just to stay at home.",
+   "bosh": 155.22,
+   "oxir": 158.69
+  },
+  {
+   "matn": "Others cannot afford to travel.",
+   "bosh": 158.69,
+   "oxir": 160.51
+  },
+  {
+   "matn": "If you have an air-conditioned house, with a television, video player, CD player and computer,",
+   "bosh": 160.51,
+   "oxir": 166.14
+  },
+  {
+   "matn": "then it can be very pleasant to stay at home.",
+   "bosh": 166.14,
+   "oxir": 168.73
+  },
+  {
+   "matn": "A lot of new movies are released at the theatres in the summer.",
+   "bosh": 168.73,
+   "oxir": 172.08
+  },
+  {
+   "matn": "Air-conditioned theatres with new movies and lots of pop and popcorn are favorite summer places.",
+   "bosh": 172.08,
+   "oxir": 178.35
+  },
+  {
+   "matn": "After two months of summer activities, most people are ready to go back to school and work.",
+   "bosh": 178.35,
+   "oxir": 183.66
+  },
+  {
+   "matn": "But they usually have lots of happy memories to take back with them.",
+   "bosh": 183.66,
+   "oxir": 187.3
+  }
+ ]
+}

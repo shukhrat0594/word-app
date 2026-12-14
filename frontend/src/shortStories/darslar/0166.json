@@ -1,0 +1,292 @@
+{
+ "n": 166,
+ "nom": "Canada provinces and territories",
+ "daraja": "B1",
+ "qismlar": [
+  {
+   "matn": "Canada is one of the largest countries in the world.",
+   "bosh": 4.41,
+   "oxir": 7.83
+  },
+  {
+   "matn": "It is located in the northern half of the continent of North America, above the United States.",
+   "bosh": 7.83,
+   "oxir": 13.91
+  },
+  {
+   "matn": "Canada is divided into ten provinces and three territories,",
+   "bosh": 13.91,
+   "oxir": 18.83
+  },
+  {
+   "matn": "each of which is different from the others.",
+   "bosh": 18.83,
+   "oxir": 21.75
+  },
+  {
+   "matn": "The province of British Columbia is located at the far western end of Canada.",
+   "bosh": 21.75,
+   "oxir": 27.65
+  },
+  {
+   "matn": "British Columbia stretches from the Pacific Ocean, at the west,",
+   "bosh": 27.65,
+   "oxir": 32.19
+  },
+  {
+   "matn": "to the Rocky Mountains, at the east.",
+   "bosh": 32.19,
+   "oxir": 35.03
+  },
+  {
+   "matn": "British Columbia contains the city of Vancouver, where two million people live.",
+   "bosh": 35.03,
+   "oxir": 40.62
+  },
+  {
+   "matn": "Most of the land of British Columbia is very mountainous,",
+   "bosh": 40.62,
+   "oxir": 44.58
+  },
+  {
+   "matn": "with vast forests covering the mountains.",
+   "bosh": 44.58,
+   "oxir": 47.85
+  },
+  {
+   "matn": "In British Columbia, forestry is an important industry,",
+   "bosh": 47.85,
+   "oxir": 51.57
+  },
+  {
+   "matn": "providing wood for people around the world.",
+   "bosh": 51.57,
+   "oxir": 54.53
+  },
+  {
+   "matn": "Moving east from British Columbia, the next provinces are",
+   "bosh": 54.53,
+   "oxir": 59.08
+  },
+  {
+   "matn": "Alberta, Saskatchewan, and Manitoba.",
+   "bosh": 59.08,
+   "oxir": 63.11
+  },
+  {
+   "matn": "These are known as the prairie provinces,",
+   "bosh": 63.11,
+   "oxir": 65.9
+  },
+  {
+   "matn": "because they are mostly made of flat, grassy land called \"prairie\".",
+   "bosh": 65.9,
+   "oxir": 70.67
+  },
+  {
+   "matn": "Alberta is the province where the flat prairie meets the tall beautiful Rocky Mountains.",
+   "bosh": 70.67,
+   "oxir": 76.62
+  },
+  {
+   "matn": "In Alberta, there are many fields where oil and gas are found,",
+   "bosh": 76.62,
+   "oxir": 81.08
+  },
+  {
+   "matn": "and there are also many farms where cattle are raised.",
+   "bosh": 81.08,
+   "oxir": 85.13
+  },
+  {
+   "matn": "Saskatchewan is the province that grows the most wheat.",
+   "bosh": 85.13,
+   "oxir": 90.02
+  },
+  {
+   "matn": "Wheat from Saskatchewan is sent around the world",
+   "bosh": 90.02,
+   "oxir": 93.23
+  },
+  {
+   "matn": "to make bread and pasta for many people.",
+   "bosh": 93.23,
+   "oxir": 96.43
+  },
+  {
+   "matn": "Manitoba is the other prairie province.",
+   "bosh": 96.43,
+   "oxir": 99.72
+  },
+  {
+   "matn": "Its largest city, Winnipeg, is about halfway between the Pacific and Atlantic oceans.",
+   "bosh": 99.72,
+   "oxir": 106.88
+  },
+  {
+   "matn": "Winnipeg has the coldest winters of any large city in the world,",
+   "bosh": 106.88,
+   "oxir": 111.67
+  },
+  {
+   "matn": "with temperatures sometimes reaching -40 degrees Celsius!",
+   "bosh": 111.67,
+   "oxir": 116.65
+  },
+  {
+   "matn": "Moving east, the next province is Ontario.",
+   "bosh": 116.65,
+   "oxir": 120.82
+  },
+  {
+   "matn": "The land in the northern part of Ontario is very rocky",
+   "bosh": 120.82,
+   "oxir": 125.07
+  },
+  {
+   "matn": "and contains many thousands and thousands of lakes.",
+   "bosh": 125.07,
+   "oxir": 129.17
+  },
+  {
+   "matn": "Many mines are found in northern Ontario.",
+   "bosh": 129.17,
+   "oxir": 133.3
+  },
+  {
+   "matn": "In the southern part of Ontario, there is good farmland,",
+   "bosh": 133.3,
+   "oxir": 137.58
+  },
+  {
+   "matn": "and there are also many cities where factories produce cars and steel.",
+   "bosh": 137.58,
+   "oxir": 143.05
+  },
+  {
+   "matn": "Ontario contains Canada's largest city, Toronto,",
+   "bosh": 143.05,
+   "oxir": 147.38
+  },
+  {
+   "matn": "as well as the capital city of Canada - Ottawa.",
+   "bosh": 147.38,
+   "oxir": 151.37
+  },
+  {
+   "matn": "In the southern part of Ontario are four of the largest lakes in the world,",
+   "bosh": 151.37,
+   "oxir": 156.54
+  },
+  {
+   "matn": "known as the Great Lakes.",
+   "bosh": 156.54,
+   "oxir": 158.89
+  },
+  {
+   "matn": "Next to Ontario is the province of Quebec.",
+   "bosh": 158.89,
+   "oxir": 162.54
+  },
+  {
+   "matn": "Unlike the other provinces, where most people speak English,",
+   "bosh": 162.54,
+   "oxir": 166.82
+  },
+  {
+   "matn": "most of the people in Quebec speak French.",
+   "bosh": 166.82,
+   "oxir": 170.2
+  },
+  {
+   "matn": "The capital of Quebec is called Quebec City,",
+   "bosh": 170.2,
+   "oxir": 173.63
+  },
+  {
+   "matn": "and this is one of the oldest cities in North America.",
+   "bosh": 173.63,
+   "oxir": 177.24
+  },
+  {
+   "matn": "Quebec City contains many buildings that are hundreds of years old.",
+   "bosh": 177.24,
+   "oxir": 182.12
+  },
+  {
+   "matn": "Also in the province of Quebec is the city of Montreal.",
+   "bosh": 182.12,
+   "oxir": 186.16
+  },
+  {
+   "matn": "Of all the French-speaking cities in the world, only Paris is larger than Montreal!",
+   "bosh": 186.16,
+   "oxir": 193.32
+  },
+  {
+   "matn": "In the eastern part of Canada are the Atlantic provinces,",
+   "bosh": 193.32,
+   "oxir": 197.26
+  },
+  {
+   "matn": "which are next to the Atlantic Ocean.",
+   "bosh": 197.26,
+   "oxir": 199.56
+  },
+  {
+   "matn": "These provinces are New Brunswick, Nova Scotia,",
+   "bosh": 199.56,
+   "oxir": 203.66
+  },
+  {
+   "matn": "Prince Edward Island, and Newfoundland.",
+   "bosh": 203.66,
+   "oxir": 206.28
+  },
+  {
+   "matn": "In the Atlantic provinces, fishing is an important industry.",
+   "bosh": 206.28,
+   "oxir": 210.63
+  },
+  {
+   "matn": "Tourism is also important as many people come to see the beauty of these provinces.",
+   "bosh": 210.63,
+   "oxir": 217.75
+  },
+  {
+   "matn": "The people in these provinces are said to be the friendliest in Canada.",
+   "bosh": 217.75,
+   "oxir": 222.76
+  },
+  {
+   "matn": "In the far north of Canada are the three territories that lie beside the Arctic Ocean:",
+   "bosh": 222.76,
+   "oxir": 229.1
+  },
+  {
+   "matn": "Yukon, Northwest Territories, and Nunavut.",
+   "bosh": 229.1,
+   "oxir": 233.82
+  },
+  {
+   "matn": "Many of the people in these territories are the Native people of Canada,",
+   "bosh": 233.82,
+   "oxir": 238.84
+  },
+  {
+   "matn": "known as the Indians and the Inuit.",
+   "bosh": 238.84,
+   "oxir": 241.96
+  },
+  {
+   "matn": "The northern areas have very cold, dark winters.",
+   "bosh": 241.96,
+   "oxir": 246.52
+  },
+  {
+   "matn": "The summer is short, but the days are very long and bright.",
+   "bosh": 246.52,
+   "oxir": 251.07
+  }
+ ]
+}

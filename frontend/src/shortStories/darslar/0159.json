@@ -1,0 +1,132 @@
+{
+ "n": 159,
+ "nom": "A small town",
+ "daraja": "A2",
+ "qismlar": [
+  {
+   "matn": "I grew up in a small town.",
+   "bosh": 2.88,
+   "oxir": 5.0
+  },
+  {
+   "matn": "There were only about 2000 people who lived in the town where I grew up.",
+   "bosh": 5.0,
+   "oxir": 9.5
+  },
+  {
+   "matn": "When a town is very small, it is also called a village.",
+   "bosh": 9.5,
+   "oxir": 13.66
+  },
+  {
+   "matn": "My village was surrounded by many farms and many lakes.",
+   "bosh": 13.66,
+   "oxir": 18.05
+  },
+  {
+   "matn": "The house where my family lived was near the middle of the town.",
+   "bosh": 18.05,
+   "oxir": 22.38
+  },
+  {
+   "matn": "On the street where we lived, most of the houses were similar in size,",
+   "bosh": 22.38,
+   "oxir": 27.16
+  },
+  {
+   "matn": "but many of them had different shapes and different colors.",
+   "bosh": 27.16,
+   "oxir": 30.77
+  },
+  {
+   "matn": "Each house was surrounded by a yard, where people grew their lawn and their garden.",
+   "bosh": 30.77,
+   "oxir": 36.2
+  },
+  {
+   "matn": "Often, I would walk from my house to the downtown part of the village.",
+   "bosh": 36.2,
+   "oxir": 40.61
+  },
+  {
+   "matn": "\"Downtown\" is the area where the stores and shops of a town are located.",
+   "bosh": 40.61,
+   "oxir": 45.92
+  },
+  {
+   "matn": "Because I lived in a small town, it was a short walk to the downtown area.",
+   "bosh": 45.92,
+   "oxir": 51.29
+  },
+  {
+   "matn": "Along the main street, there were several different kinds of stores.",
+   "bosh": 51.29,
+   "oxir": 55.73
+  },
+  {
+   "matn": "Some stores sold food, some stores sold clothing,",
+   "bosh": 55.73,
+   "oxir": 59.59
+  },
+  {
+   "matn": "and some stores sold hardware (or building supplies).",
+   "bosh": 59.59,
+   "oxir": 63.62
+  },
+  {
+   "matn": "It was also a short walk to the schools in my town.",
+   "bosh": 63.62,
+   "oxir": 67.18
+  },
+  {
+   "matn": "When I went to elementary school, it would take about ten minutes to walk to the school.",
+   "bosh": 67.18,
+   "oxir": 72.54
+  },
+  {
+   "matn": "Some of my friends lived on the same street where I lived.",
+   "bosh": 72.54,
+   "oxir": 76.1
+  },
+  {
+   "matn": "Sometimes, we walked to school together.",
+   "bosh": 76.1,
+   "oxir": 79.1
+  },
+  {
+   "matn": "During the summer months, many people came from the big city to visit our village.",
+   "bosh": 79.1,
+   "oxir": 84.32
+  },
+  {
+   "matn": "The people liked to get away from the busy streets of the city.",
+   "bosh": 84.32,
+   "oxir": 88.12
+  },
+  {
+   "matn": "They enjoyed the quietness and the slow pace of village life.",
+   "bosh": 88.12,
+   "oxir": 92.46
+  },
+  {
+   "matn": "They also liked to spend their vacations near the lakes that were near the village.",
+   "bosh": 92.46,
+   "oxir": 97.1
+  },
+  {
+   "matn": "People from the city often said that people who live in villages seemed very friendly.",
+   "bosh": 97.1,
+   "oxir": 102.88
+  },
+  {
+   "matn": "When I grew up, I left my village, and I went to work in a larger town.",
+   "bosh": 102.88,
+   "oxir": 107.66
+  },
+  {
+   "matn": "But sometimes I like to go back and visit the place where I grew up.",
+   "bosh": 107.66,
+   "oxir": 112.72
+  }
+ ]
+}

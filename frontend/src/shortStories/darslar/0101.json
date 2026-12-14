@@ -1,0 +1,132 @@
+{
+ "n": 101,
+ "nom": "The bedroom",
+ "daraja": "A1",
+ "qismlar": [
+  {
+   "matn": "My bed is nice and soft.",
+   "bosh": 4.04,
+   "oxir": 6.96
+  },
+  {
+   "matn": "I have a pretty bedspread on my bed.",
+   "bosh": 6.96,
+   "oxir": 11.19
+  },
+  {
+   "matn": "I have sheets and a blanket on my bed also.",
+   "bosh": 11.19,
+   "oxir": 15.79
+  },
+  {
+   "matn": "I use two feather pillows.",
+   "bosh": 15.79,
+   "oxir": 19.09
+  },
+  {
+   "matn": "My pillows have pillowcases on them.",
+   "bosh": 19.09,
+   "oxir": 22.85
+  },
+  {
+   "matn": "My dresser has a mirror on it.",
+   "bosh": 22.85,
+   "oxir": 26.27
+  },
+  {
+   "matn": "I have a lamp on top of my dresser.",
+   "bosh": 26.27,
+   "oxir": 30.14
+  },
+  {
+   "matn": "I also have some picture frames with pictures of my friends and family on top of my dresser.",
+   "bosh": 30.14,
+   "oxir": 37.42
+  },
+  {
+   "matn": "There is an alarm clock beside my bed so that I can wake up on time in the morning.",
+   "bosh": 37.42,
+   "oxir": 43.87
+  },
+  {
+   "matn": "I keep many clothes in my dresser drawers.",
+   "bosh": 43.87,
+   "oxir": 47.95
+  },
+  {
+   "matn": "The drawers are nice and deep.",
+   "bosh": 47.95,
+   "oxir": 51.29
+  },
+  {
+   "matn": "My closet is large.",
+   "bosh": 51.29,
+   "oxir": 53.55
+  },
+  {
+   "matn": "It is a walk-in closet.",
+   "bosh": 53.55,
+   "oxir": 57.69
+  },
+  {
+   "matn": "I have my clothes hanging in my closet.",
+   "bosh": 57.69,
+   "oxir": 62.14
+  },
+  {
+   "matn": "All of the clothes are hung on hangers.",
+   "bosh": 62.14,
+   "oxir": 66.0
+  },
+  {
+   "matn": "My shoes are all lined up on the floor of my closet.",
+   "bosh": 66.0,
+   "oxir": 70.82
+  },
+  {
+   "matn": "There are shelves at the top of my closet.",
+   "bosh": 70.82,
+   "oxir": 74.54
+  },
+  {
+   "matn": "I keep games up there.",
+   "bosh": 74.54,
+   "oxir": 77.54
+  },
+  {
+   "matn": "There is a rug on my bedroom floor.",
+   "bosh": 77.54,
+   "oxir": 81.11
+  },
+  {
+   "matn": "My bedroom window looks out over the backyard.",
+   "bosh": 81.11,
+   "oxir": 85.88
+  },
+  {
+   "matn": "There are curtains on my bedroom window.",
+   "bosh": 85.88,
+   "oxir": 89.62
+  },
+  {
+   "matn": "My bedroom is very cozy.",
+   "bosh": 89.62,
+   "oxir": 93.09
+  },
+  {
+   "matn": "At night, I turn off the lamp and get under the covers.",
+   "bosh": 93.09,
+   "oxir": 98.12
+  },
+  {
+   "matn": "I set my alarm clock for seven o'clock.",
+   "bosh": 98.12,
+   "oxir": 102.14
+  },
+  {
+   "matn": "I lay my head on the pillow, and I fall asleep.",
+   "bosh": 102.14,
+   "oxir": 106.03
+  }
+ ]
+}

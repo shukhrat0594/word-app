@@ -1,0 +1,82 @@
+{
+ "n": 14,
+ "nom": "Remembrance Day",
+ "daraja": "A2",
+ "qismlar": [
+  {
+   "matn": "My grandfather fought in World War II.",
+   "bosh": 2.69,
+   "oxir": 5.84
+  },
+  {
+   "matn": "My grandmother was a nurse in World War II.",
+   "bosh": 5.84,
+   "oxir": 9.77
+  },
+  {
+   "matn": "Today is November 11th.",
+   "bosh": 9.77,
+   "oxir": 12.48
+  },
+  {
+   "matn": "Today is Remembrance Day.",
+   "bosh": 12.48,
+   "oxir": 15.11
+  },
+  {
+   "matn": "Today we celebrate soldiers.",
+   "bosh": 15.11,
+   "oxir": 18.03
+  },
+  {
+   "matn": "Everyone wears a poppy.",
+   "bosh": 18.03,
+   "oxir": 20.55
+  },
+  {
+   "matn": "Poppies are red flowers.",
+   "bosh": 20.55,
+   "oxir": 23.28
+  },
+  {
+   "matn": "Poppies remind me of my grandparents.",
+   "bosh": 23.28,
+   "oxir": 28.12
+  },
+  {
+   "matn": "Poppies remind me of their sacrifice.",
+   "bosh": 28.12,
+   "oxir": 29.87
+  },
+  {
+   "matn": "At 11 A.M, there are two minutes of silence.",
+   "bosh": 29.87,
+   "oxir": 34.27
+  },
+  {
+   "matn": "People remember their friends and family.",
+   "bosh": 34.27,
+   "oxir": 37.52
+  },
+  {
+   "matn": "People recite the poem \"In Flanders Field\".",
+   "bosh": 37.52,
+   "oxir": 41.59
+  },
+  {
+   "matn": "It is a sad poem.",
+   "bosh": 41.59,
+   "oxir": 43.56
+  },
+  {
+   "matn": "It helps us remember.",
+   "bosh": 43.56,
+   "oxir": 45.52
+  },
+  {
+   "matn": "Today we wish for peace in the world.",
+   "bosh": 45.52,
+   "oxir": 48.68
+  }
+ ]
+}

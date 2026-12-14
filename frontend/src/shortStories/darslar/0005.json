@@ -1,0 +1,112 @@
+{
+ "n": 5,
+ "nom": "My house",
+ "daraja": "A1",
+ "qismlar": [
+  {
+   "matn": "I live in a house.",
+   "bosh": 2.97,
+   "oxir": 4.95
+  },
+  {
+   "matn": "My house is small.",
+   "bosh": 4.95,
+   "oxir": 7.01
+  },
+  {
+   "matn": "My house has two bedrooms.",
+   "bosh": 7.01,
+   "oxir": 9.86
+  },
+  {
+   "matn": "My mom and dad sleep in one bedroom.",
+   "bosh": 9.86,
+   "oxir": 13.28
+  },
+  {
+   "matn": "My sister and I share the other bedroom.",
+   "bosh": 13.28,
+   "oxir": 17.0
+  },
+  {
+   "matn": "My house has a kitchen.",
+   "bosh": 17.0,
+   "oxir": 19.23
+  },
+  {
+   "matn": "My mom and dad cook dinner there every night.",
+   "bosh": 19.23,
+   "oxir": 23.37
+  },
+  {
+   "matn": "My house has a living room.",
+   "bosh": 23.37,
+   "oxir": 25.98
+  },
+  {
+   "matn": "My family watches television there every night.",
+   "bosh": 25.98,
+   "oxir": 30.03
+  },
+  {
+   "matn": "My house has a big bathroom.",
+   "bosh": 30.03,
+   "oxir": 33.36
+  },
+  {
+   "matn": "My house has a lot of closets.",
+   "bosh": 33.36,
+   "oxir": 36.66
+  },
+  {
+   "matn": "My house has a basement.",
+   "bosh": 36.66,
+   "oxir": 39.36
+  },
+  {
+   "matn": "My dad has a workshop in the basement.",
+   "bosh": 39.36,
+   "oxir": 42.92
+  },
+  {
+   "matn": "My dad makes wood furniture.",
+   "bosh": 42.92,
+   "oxir": 45.71
+  },
+  {
+   "matn": "My house does not have a second floor.",
+   "bosh": 45.71,
+   "oxir": 49.1
+  },
+  {
+   "matn": "My house has a garage.",
+   "bosh": 49.1,
+   "oxir": 51.84
+  },
+  {
+   "matn": "My house has a big backyard.",
+   "bosh": 51.84,
+   "oxir": 55.05
+  },
+  {
+   "matn": "My backyard has a maple tree.",
+   "bosh": 55.05,
+   "oxir": 58.14
+  },
+  {
+   "matn": "My backyard has a swimming pool.",
+   "bosh": 58.14,
+   "oxir": 61.64
+  },
+  {
+   "matn": "My backyard has a vegetable garden.",
+   "bosh": 61.64,
+   "oxir": 65.01
+  },
+  {
+   "matn": "My family likes our house.",
+   "bosh": 65.01,
+   "oxir": 67.85
+  }
+ ]
+}

@@ -1,0 +1,197 @@
+{
+ "n": 185,
+ "nom": "The Earth revolves around the Sun",
+ "daraja": "B2",
+ "qismlar": [
+  {
+   "matn": "One year is the time required for the earth to travel around the sun.",
+   "bosh": 4.91,
+   "oxir": 9.79
+  },
+  {
+   "matn": "For most of history, however, people did not know that the earth moved around the sun.",
+   "bosh": 9.79,
+   "oxir": 15.3
+  },
+  {
+   "matn": "Instead, people believed that the sun moved around the earth.",
+   "bosh": 15.3,
+   "oxir": 20.12
+  },
+  {
+   "matn": "The old idea that the sun moved around the earth is known as the \"geocentric\" theory.",
+   "bosh": 20.12,
+   "oxir": 26.29
+  },
+  {
+   "matn": "This idea was first made famous by an ancient Greek scientist, Ptolemy,",
+   "bosh": 26.29,
+   "oxir": 31.48
+  },
+  {
+   "matn": "who lived in Egypt nearly 2000 years ago.",
+   "bosh": 31.48,
+   "oxir": 34.74
+  },
+  {
+   "matn": "Some other Greek philosophers had suggested instead that the earth might travel around the sun.",
+   "bosh": 34.74,
+   "oxir": 40.44
+  },
+  {
+   "matn": "However, this idea, which is known as the \"heliocentric\" theory, was not widely accepted.",
+   "bosh": 40.44,
+   "oxir": 46.74
+  },
+  {
+   "matn": "For centuries, people in Europe did not seriously question Ptolemy's geocentric theory.",
+   "bosh": 46.74,
+   "oxir": 52.57
+  },
+  {
+   "matn": "During the early fifteenth century, however,",
+   "bosh": 52.57,
+   "oxir": 55.37
+  },
+  {
+   "matn": "a Polish astronomer named Nicolaus Copernicus",
+   "bosh": 55.37,
+   "oxir": 58.8
+  },
+  {
+   "matn": "began to think that the heliocentric idea was right,",
+   "bosh": 58.8,
+   "oxir": 62.29
+  },
+  {
+   "matn": "and that the geocentric idea was wrong.",
+   "bosh": 62.29,
+   "oxir": 65.25
+  },
+  {
+   "matn": "Shortly before his death,",
+   "bosh": 65.25,
+   "oxir": 66.99
+  },
+  {
+   "matn": "Copernicus wrote a book that described the mathematical details of his theory that the earth revolved, or traveled, around the sun.",
+   "bosh": 66.99,
+   "oxir": 74.89
+  },
+  {
+   "matn": "Later astronomers came to agree with Copernicus's view.",
+   "bosh": 74.89,
+   "oxir": 79.57
+  },
+  {
+   "matn": "One of the most famous of these was Galileo, an Italian scientist.",
+   "bosh": 79.57,
+   "oxir": 84.37
+  },
+  {
+   "matn": "Galileo was famous for demonstrating that light and heavy objects fall at exactly the same speed,",
+   "bosh": 84.37,
+   "oxir": 90.32
+  },
+  {
+   "matn": "unless an object is so light that it is slowed by the air.",
+   "bosh": 90.32,
+   "oxir": 94.45
+  },
+  {
+   "matn": "Galileo was also the first astronomer to use a powerful telescope to observe the sky.",
+   "bosh": 94.45,
+   "oxir": 100.56
+  },
+  {
+   "matn": "He discovered many unknown features of the moon, the sun, and the planets.",
+   "bosh": 100.56,
+   "oxir": 106.01
+  },
+  {
+   "matn": "When Galileo announced that he believed in Copernicus's theory that the earth revolved around the sun,",
+   "bosh": 106.01,
+   "oxir": 112.64
+  },
+  {
+   "matn": "some officials of the Roman Catholic Church were angry.",
+   "bosh": 112.64,
+   "oxir": 116.53
+  },
+  {
+   "matn": "They argued that this theory was against the beliefs of the Church.",
+   "bosh": 116.53,
+   "oxir": 120.79
+  },
+  {
+   "matn": "Some church officials disagreed with this view,",
+   "bosh": 120.79,
+   "oxir": 123.8
+  },
+  {
+   "matn": "but the authorities decided that Galileo should be punished by \"house arrest\"",
+   "bosh": 123.8,
+   "oxir": 128.44
+  },
+  {
+   "matn": "In other words, Galileo was not allowed to leave his house.",
+   "bosh": 128.44,
+   "oxir": 132.52
+  },
+  {
+   "matn": "Also, Galileo was forced to make a public statement that renounced his belief in the heliocentric theory.",
+   "bosh": 132.52,
+   "oxir": 139.69
+  },
+  {
+   "matn": "At about the same time that Galileo supported the heliocentric idea,",
+   "bosh": 139.69,
+   "oxir": 144.58
+  },
+  {
+   "matn": "another astronomer did some important work that supported Copernicus's view.",
+   "bosh": 144.58,
+   "oxir": 149.88
+  },
+  {
+   "matn": "This astronomer was Johannes Kepler, who lived in Germany.",
+   "bosh": 149.88,
+   "oxir": 154.38
+  },
+  {
+   "matn": "Kepler used the observations of previous scientists to figure out the motion of the planets around the sun.",
+   "bosh": 154.38,
+   "oxir": 161.08
+  },
+  {
+   "matn": "He realized that the planets did not travel in circular paths,",
+   "bosh": 161.08,
+   "oxir": 164.76
+  },
+  {
+   "matn": "but instead, in paths that were elliptical, or oval, in shape.",
+   "bosh": 164.76,
+   "oxir": 169.31
+  },
+  {
+   "matn": "Kepler's discoveries showed mathematically how the planets would revolve around the sun.",
+   "bosh": 169.31,
+   "oxir": 175.3
+  },
+  {
+   "matn": "Today, everyone knows that the earth moves around the sun;",
+   "bosh": 175.3,
+   "oxir": 179.85
+  },
+  {
+   "matn": "but for a long time, it seemed more reasonable to believe that the sun moved around the earth.",
+   "bosh": 179.85,
+   "oxir": 185.46
+  },
+  {
+   "matn": "We can thank the great scientists of the past who discovered the surprising truth.",
+   "bosh": 185.46,
+   "oxir": 190.94
+  }
+ ]
+}

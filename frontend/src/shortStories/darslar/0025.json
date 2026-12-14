@@ -1,0 +1,152 @@
+{
+ "n": 25,
+ "nom": "House",
+ "daraja": "A1",
+ "qismlar": [
+  {
+   "matn": "A house is divided into different rooms.",
+   "bosh": 1.84,
+   "oxir": 4.58
+  },
+  {
+   "matn": "In my house, there is a living room.",
+   "bosh": 4.58,
+   "oxir": 7.17
+  },
+  {
+   "matn": "There is a couch, two chairs, a coffee table and a television set in the living room.",
+   "bosh": 7.17,
+   "oxir": 14.1
+  },
+  {
+   "matn": "In the kitchen, there is a stove and a refrigerator.",
+   "bosh": 14.1,
+   "oxir": 18.36
+  },
+  {
+   "matn": "There is also a sink and a dishwasher in the kitchen.",
+   "bosh": 18.36,
+   "oxir": 23.11
+  },
+  {
+   "matn": "There is a kitchen table and chairs.",
+   "bosh": 23.11,
+   "oxir": 25.51
+  },
+  {
+   "matn": "We eat most of our meals at the kitchen table.",
+   "bosh": 25.51,
+   "oxir": 29.47
+  },
+  {
+   "matn": "We have a dining room.",
+   "bosh": 29.47,
+   "oxir": 31.55
+  },
+  {
+   "matn": "There is a dining table and chairs in there.",
+   "bosh": 31.55,
+   "oxir": 34.84
+  },
+  {
+   "matn": "There is a washroom or bathroom.",
+   "bosh": 34.84,
+   "oxir": 38.15
+  },
+  {
+   "matn": "There is a toilet, sink and bathtub in the bathroom.",
+   "bosh": 38.15,
+   "oxir": 43.48
+  },
+  {
+   "matn": "There is also a shower in the bathroom.",
+   "bosh": 43.48,
+   "oxir": 46.58
+  },
+  {
+   "matn": "We have three bedrooms.",
+   "bosh": 46.58,
+   "oxir": 48.85
+  },
+  {
+   "matn": "The bedrooms are upstairs.",
+   "bosh": 48.85,
+   "oxir": 51.3
+  },
+  {
+   "matn": "My brother's room, my room and my parents' room all have beds in them.",
+   "bosh": 51.3,
+   "oxir": 57.97
+  },
+  {
+   "matn": "We also have dressers in our rooms.",
+   "bosh": 57.97,
+   "oxir": 61.07
+  },
+  {
+   "matn": "There are closets in all of the bedrooms.",
+   "bosh": 61.07,
+   "oxir": 64.04
+  },
+  {
+   "matn": "We keep our clothes in the closets.",
+   "bosh": 64.04,
+   "oxir": 66.76
+  },
+  {
+   "matn": "There is a basement in our house.",
+   "bosh": 66.76,
+   "oxir": 69.26
+  },
+  {
+   "matn": "We store things in the basement.",
+   "bosh": 69.26,
+   "oxir": 71.81
+  },
+  {
+   "matn": "There is a laundry room in the basement.",
+   "bosh": 71.81,
+   "oxir": 74.86
+  },
+  {
+   "matn": "There is a washing machine and a dryer in the laundry room.",
+   "bosh": 74.86,
+   "oxir": 79.37
+  },
+  {
+   "matn": "This is where we wash and dry our clothes.",
+   "bosh": 79.37,
+   "oxir": 83.29
+  },
+  {
+   "matn": "There is a garage attached to the house.",
+   "bosh": 83.29,
+   "oxir": 86.77
+  },
+  {
+   "matn": "We keep the car in the garage.",
+   "bosh": 86.77,
+   "oxir": 89.79
+  },
+  {
+   "matn": "You drive up the driveway and into the garage.",
+   "bosh": 89.79,
+   "oxir": 94.01
+  },
+  {
+   "matn": "We also have a front yard and a backyard.",
+   "bosh": 94.01,
+   "oxir": 97.24
+  },
+  {
+   "matn": "There is a vegetable garden in the backyard.",
+   "bosh": 97.24,
+   "oxir": 100.42
+  },
+  {
+   "matn": "There are some flowers and a tree planted in the front yard.",
+   "bosh": 100.42,
+   "oxir": 104.83
+  }
+ ]
+}

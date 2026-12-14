@@ -1,0 +1,147 @@
+{
+ "n": 33,
+ "nom": "Travel",
+ "daraja": "A2",
+ "qismlar": [
+  {
+   "matn": "It is fun to take a trip to a faraway place.",
+   "bosh": 3.47,
+   "oxir": 7.16
+  },
+  {
+   "matn": "My brother just went to Italy and France.",
+   "bosh": 7.16,
+   "oxir": 11.06
+  },
+  {
+   "matn": "He got on a plane at Toronto Airport.",
+   "bosh": 11.06,
+   "oxir": 14.75
+  },
+  {
+   "matn": "He took a flight to France.",
+   "bosh": 14.75,
+   "oxir": 18.05
+  },
+  {
+   "matn": "He stayed there for a couple of days.",
+   "bosh": 18.05,
+   "oxir": 21.73
+  },
+  {
+   "matn": "He visited the Eiffel Tower.",
+   "bosh": 21.73,
+   "oxir": 24.97
+  },
+  {
+   "matn": "He was in Paris.",
+   "bosh": 24.97,
+   "oxir": 28.01
+  },
+  {
+   "matn": "He said that he enjoyed the food in France.",
+   "bosh": 28.01,
+   "oxir": 32.15
+  },
+  {
+   "matn": "He then traveled to Italy.",
+   "bosh": 32.15,
+   "oxir": 35.41
+  },
+  {
+   "matn": "He saw many towns and villages in Italy.",
+   "bosh": 35.41,
+   "oxir": 39.59
+  },
+  {
+   "matn": "He went to Rome and visited many of the tourist attractions.",
+   "bosh": 39.59,
+   "oxir": 44.11
+  },
+  {
+   "matn": "In Venice, he saw the canals.",
+   "bosh": 44.11,
+   "oxir": 47.75
+  },
+  {
+   "matn": "He tried to speak Italian, but he is not too good at it.",
+   "bosh": 47.75,
+   "oxir": 52.73
+  },
+  {
+   "matn": "He said that the people were very helpful.",
+   "bosh": 52.73,
+   "oxir": 56.17
+  },
+  {
+   "matn": "They tried to understand him.",
+   "bosh": 56.17,
+   "oxir": 59.12
+  },
+  {
+   "matn": "He bought souvenirs for us when he was in Italy.",
+   "bosh": 59.12,
+   "oxir": 63.02
+  },
+  {
+   "matn": "He ate Italian food.",
+   "bosh": 63.02,
+   "oxir": 66.04
+  },
+  {
+   "matn": "He said that pizza in Italy is quite different from the pizza we eat here in Canada.",
+   "bosh": 66.04,
+   "oxir": 72.53
+  },
+  {
+   "matn": "He saw many streets that were made of cobblestones.",
+   "bosh": 72.53,
+   "oxir": 76.81
+  },
+  {
+   "matn": "He saw many old buildings.",
+   "bosh": 76.81,
+   "oxir": 80.19
+  },
+  {
+   "matn": "A lot of people in Italy travel around on scooters.",
+   "bosh": 80.19,
+   "oxir": 85.33
+  },
+  {
+   "matn": "He stayed at a very nice hotel in Italy.",
+   "bosh": 85.33,
+   "oxir": 89.55
+  },
+  {
+   "matn": "He was sorry when it was time to come home.",
+   "bosh": 89.55,
+   "oxir": 93.27
+  },
+  {
+   "matn": "My brother likes to travel.",
+   "bosh": 93.27,
+   "oxir": 96.33
+  },
+  {
+   "matn": "He likes to fly in airplanes.",
+   "bosh": 96.33,
+   "oxir": 99.56
+  },
+  {
+   "matn": "The airlines lost his luggage once.",
+   "bosh": 99.56,
+   "oxir": 103.19
+  },
+  {
+   "matn": "He was not too pleased about that.",
+   "bosh": 103.19,
+   "oxir": 106.78
+  },
+  {
+   "matn": "Next year, he would like to travel to England.",
+   "bosh": 106.78,
+   "oxir": 110.11
+  }
+ ]
+}

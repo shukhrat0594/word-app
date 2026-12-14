@@ -1,0 +1,147 @@
+{
+ "n": 43,
+ "nom": "Months",
+ "daraja": "A2",
+ "qismlar": [
+  {
+   "matn": "There are twelve months in the year.",
+   "bosh": 2.39,
+   "oxir": 5.16
+  },
+  {
+   "matn": "January is the first month of the year.",
+   "bosh": 5.16,
+   "oxir": 8.55
+  },
+  {
+   "matn": "It is usually cold in January.",
+   "bosh": 8.55,
+   "oxir": 11.77
+  },
+  {
+   "matn": "February is the second month of the year.",
+   "bosh": 11.77,
+   "oxir": 15.16
+  },
+  {
+   "matn": "It is still winter when February comes.",
+   "bosh": 15.16,
+   "oxir": 18.65
+  },
+  {
+   "matn": "They say that March comes in like a lion and goes out like a lamb.",
+   "bosh": 18.65,
+   "oxir": 23.43
+  },
+  {
+   "matn": "That means that it is still usually cold, and sometimes stormy when March begins.",
+   "bosh": 23.43,
+   "oxir": 29.94
+  },
+  {
+   "matn": "By the time that March ends, the weather is starting to get a little better.",
+   "bosh": 29.94,
+   "oxir": 34.95
+  },
+  {
+   "matn": "April is the rainy month.",
+   "bosh": 34.95,
+   "oxir": 37.63
+  },
+  {
+   "matn": "April showers bring May flowers.",
+   "bosh": 37.63,
+   "oxir": 40.86
+  },
+  {
+   "matn": "Many of the spring flowers bloom in May.",
+   "bosh": 40.86,
+   "oxir": 44.46
+  },
+  {
+   "matn": "The weather can be quite mild in May.",
+   "bosh": 44.46,
+   "oxir": 47.65
+  },
+  {
+   "matn": "June is usually a nice warm month.",
+   "bosh": 47.65,
+   "oxir": 51.17
+  },
+  {
+   "matn": "Many people get married in June.",
+   "bosh": 51.17,
+   "oxir": 53.98
+  },
+  {
+   "matn": "July can be hot. People have vacations in July.",
+   "bosh": 53.98,
+   "oxir": 59.12
+  },
+  {
+   "matn": "It is a month to do summer things.",
+   "bosh": 59.12,
+   "oxir": 62.29
+  },
+  {
+   "matn": "It is still summer in August, but the summer is winding down.",
+   "bosh": 62.29,
+   "oxir": 67.16
+  },
+  {
+   "matn": "August is the time to have last minute vacations.",
+   "bosh": 67.16,
+   "oxir": 71.14
+  },
+  {
+   "matn": "In September, we go back to school.",
+   "bosh": 71.14,
+   "oxir": 73.73
+  },
+  {
+   "matn": "The autumn winds begin to blow.",
+   "bosh": 73.73,
+   "oxir": 76.11
+  },
+  {
+   "matn": "October really feels like autumn.",
+   "bosh": 76.11,
+   "oxir": 78.98
+  },
+  {
+   "matn": "October is Halloween time.",
+   "bosh": 78.98,
+   "oxir": 81.59
+  },
+  {
+   "matn": "November is when we really start to feel the chill.",
+   "bosh": 81.59,
+   "oxir": 85.86
+  },
+  {
+   "matn": "December is the Christmas month.",
+   "bosh": 85.86,
+   "oxir": 88.04
+  },
+  {
+   "matn": "Most people do a lot of Christmas shopping in December.",
+   "bosh": 88.04,
+   "oxir": 91.46
+  },
+  {
+   "matn": "They spend quite a bit of time getting ready for Christmas.",
+   "bosh": 91.46,
+   "oxir": 95.21
+  },
+  {
+   "matn": "All of the months are different.",
+   "bosh": 95.21,
+   "oxir": 97.15
+  },
+  {
+   "matn": "Which month were you born in?",
+   "bosh": 97.15,
+   "oxir": 99.44
+  }
+ ]
+}

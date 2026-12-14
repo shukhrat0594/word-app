@@ -1,0 +1,112 @@
+{
+ "n": 6,
+ "nom": "My first pet",
+ "daraja": "A1",
+ "qismlar": [
+  {
+   "matn": "My name is Sarah.",
+   "bosh": 3.29,
+   "oxir": 5.26
+  },
+  {
+   "matn": "I am 14 years old.",
+   "bosh": 5.26,
+   "oxir": 7.75
+  },
+  {
+   "matn": "I have a pet cat.",
+   "bosh": 7.75,
+   "oxir": 9.89
+  },
+  {
+   "matn": "My cat's name is Milo.",
+   "bosh": 9.89,
+   "oxir": 12.86
+  },
+  {
+   "matn": "My cat is black and white.",
+   "bosh": 12.86,
+   "oxir": 15.74
+  },
+  {
+   "matn": "Milo's paws are white.",
+   "bosh": 15.74,
+   "oxir": 18.69
+  },
+  {
+   "matn": "Milo's body is black.",
+   "bosh": 18.69,
+   "oxir": 21.28
+  },
+  {
+   "matn": "She is very cute.",
+   "bosh": 21.28,
+   "oxir": 23.82
+  },
+  {
+   "matn": "Milo's fur is very soft.",
+   "bosh": 23.82,
+   "oxir": 27.07
+  },
+  {
+   "matn": "Milo was a very small kitten.",
+   "bosh": 27.07,
+   "oxir": 30.25
+  },
+  {
+   "matn": "Milo is a very big cat.",
+   "bosh": 30.25,
+   "oxir": 33.53
+  },
+  {
+   "matn": "Milo cannot have kittens.",
+   "bosh": 33.53,
+   "oxir": 36.39
+  },
+  {
+   "matn": "She is fixed.",
+   "bosh": 36.39,
+   "oxir": 38.44
+  },
+  {
+   "matn": "Milo likes to eat.",
+   "bosh": 38.44,
+   "oxir": 40.8
+  },
+  {
+   "matn": "Milo likes to play outside",
+   "bosh": 40.8,
+   "oxir": 43.79
+  },
+  {
+   "matn": "Milo likes to hunt for birds.",
+   "bosh": 43.79,
+   "oxir": 47.33
+  },
+  {
+   "matn": "Milo likes to hunt for mice.",
+   "bosh": 47.33,
+   "oxir": 50.38
+  },
+  {
+   "matn": "She likes her ears scratched.",
+   "bosh": 50.38,
+   "oxir": 53.3
+  },
+  {
+   "matn": "Milo likes to sit in my lap.",
+   "bosh": 53.3,
+   "oxir": 56.62
+  },
+  {
+   "matn": "Milo likes to sleep on my bed.",
+   "bosh": 56.62,
+   "oxir": 59.87
+  },
+  {
+   "matn": "Milo is a good pet.",
+   "bosh": 59.87,
+   "oxir": 62.21
+  }
+ ]
+}

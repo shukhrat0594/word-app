@@ -1,0 +1,307 @@
+{
+ "n": 237,
+ "nom": "The golden man El Dorado",
+ "daraja": "C1",
+ "qismlar": [
+  {
+   "matn": "When Christopher Columbus sailed west from Spain in 1492,",
+   "bosh": 4.32,
+   "oxir": 8.53
+  },
+  {
+   "matn": "he was trying to reach the Spice Islands (which today are called Indonesia).",
+   "bosh": 8.53,
+   "oxir": 13.16
+  },
+  {
+   "matn": "Spices were very scarce and valuable in Europe at this time.",
+   "bosh": 13.16,
+   "oxir": 17.15
+  },
+  {
+   "matn": "No one knew that two vast oceans and the American continents lay between Europe and Asia.",
+   "bosh": 17.15,
+   "oxir": 22.52
+  },
+  {
+   "matn": "Columbus did not find spices in America, but he did bring home some gold trinkets.",
+   "bosh": 22.52,
+   "oxir": 27.75
+  },
+  {
+   "matn": "The American Indians wore these as jewellery.",
+   "bosh": 27.75,
+   "oxir": 30.26
+  },
+  {
+   "matn": "Gold, not spices, was to become the biggest motive for exploration.",
+   "bosh": 30.26,
+   "oxir": 34.83
+  },
+  {
+   "matn": "Expeditions into the interior of the Americas were very costly and very risky.",
+   "bosh": 34.83,
+   "oxir": 40.28
+  },
+  {
+   "matn": "Only by promising the authorities huge profits could sailors and soldiers raise money for their expeditions.",
+   "bosh": 40.28,
+   "oxir": 46.51
+  },
+  {
+   "matn": "They also needed to promise rich rewards in order to get followers and crews.",
+   "bosh": 46.51,
+   "oxir": 51.06
+  },
+  {
+   "matn": "If a leader returned to Europe without gold and jewels, he might end up in jail.",
+   "bosh": 51.06,
+   "oxir": 55.28
+  },
+  {
+   "matn": "No wonder the Spanish conquerors were always searching for gold.",
+   "bosh": 55.28,
+   "oxir": 58.91
+  },
+  {
+   "matn": "At first, the Spaniards stayed around the coasts of the Caribbean Sea,",
+   "bosh": 58.91,
+   "oxir": 63.01
+  },
+  {
+   "matn": "but stories of gold in the interior tempted them to explore inland.",
+   "bosh": 63.01,
+   "oxir": 67.04
+  },
+  {
+   "matn": "They asked the Indians where their gold jewellery came from.",
+   "bosh": 67.04,
+   "oxir": 70.3
+  },
+  {
+   "matn": "The Indians would point further inland.",
+   "bosh": 70.3,
+   "oxir": 72.47
+  },
+  {
+   "matn": "They said that a wealthy people lived in the high mountains that traded gold and emeralds for pearls, cotton and shells.",
+   "bosh": 72.47,
+   "oxir": 79.36
+  },
+  {
+   "matn": "The Spanish Emperor had given the rights to exploit present-day Venezuela and Colombia to his German bankers in 1528.",
+   "bosh": 79.36,
+   "oxir": 87.68
+  },
+  {
+   "matn": "So Germans - Dalfinger, Federmann and Hohermuth - led a series of expeditions into the jungles, grasslands and mountains.",
+   "bosh": 87.68,
+   "oxir": 95.49
+  },
+  {
+   "matn": "Meanwhile, Spanish conquerors had found immense riches in gold and silver.",
+   "bosh": 95.49,
+   "oxir": 100.42
+  },
+  {
+   "matn": "Hernando Cortes had captured the Kingdom of the Aztecs in Mexico in 1519.",
+   "bosh": 100.42,
+   "oxir": 106.12
+  },
+  {
+   "matn": "He had sent immense treasures to Europe.",
+   "bosh": 106.12,
+   "oxir": 108.58
+  },
+  {
+   "matn": "Soon after this, Francesco Pizarro began to explore the west coast of South America.",
+   "bosh": 108.58,
+   "oxir": 113.89
+  },
+  {
+   "matn": "In 1531, Pizarro invaded Peru and destroyed the Kingdom of the Incas.",
+   "bosh": 113.89,
+   "oxir": 119.27
+  },
+  {
+   "matn": "Pizarro melted down the gold and silver treasures of the Incas, and sent gold and silver bricks back to Spain.",
+   "bosh": 119.27,
+   "oxir": 125.67
+  },
+  {
+   "matn": "The rush to find more gold became very heated.",
+   "bosh": 125.67,
+   "oxir": 128.92
+  },
+  {
+   "matn": "Rumors came down from the mountains of Colombia about a golden man, El hombre Dorado.",
+   "bosh": 128.92,
+   "oxir": 134.43
+  },
+  {
+   "matn": "There were stories about a king so rich that he wore gold dust instead of a coat.",
+   "bosh": 134.43,
+   "oxir": 139.38
+  },
+  {
+   "matn": "Colombia was the Kingdom of the Chibchas.",
+   "bosh": 139.38,
+   "oxir": 142.19
+  },
+  {
+   "matn": "They were a trading people who traded salt and emeralds for gold, cotton, pearls, and shells.",
+   "bosh": 142.19,
+   "oxir": 147.84
+  },
+  {
+   "matn": "The actual gold did not come from their kingdom.",
+   "bosh": 147.84,
+   "oxir": 150.41
+  },
+  {
+   "matn": "It was found in the mountain rivers, and brought to the Chibchas for refining and metalwork.",
+   "bosh": 150.41,
+   "oxir": 155.58
+  },
+  {
+   "matn": "Several armies converged on Chibcha territory.",
+   "bosh": 155.58,
+   "oxir": 158.83
+  },
+  {
+   "matn": "The first to arrive was the Spaniard Quesada,",
+   "bosh": 158.83,
+   "oxir": 161.6
+  },
+  {
+   "matn": "coming up the Magdalene River from the Caribbean.",
+   "bosh": 161.6,
+   "oxir": 164.37
+  },
+  {
+   "matn": "He found the chief cities of the Chibchas and seized their gold and emeralds.",
+   "bosh": 164.37,
+   "oxir": 168.49
+  },
+  {
+   "matn": "Shortly afterwards, one of Pizarro's captains arrived from Peru and Ecuador.",
+   "bosh": 168.49,
+   "oxir": 173.25
+  },
+  {
+   "matn": "Then the German Federmann arrived from Venezuela.",
+   "bosh": 173.25,
+   "oxir": 176.58
+  },
+  {
+   "matn": "Quesada gave the latecomers some gold and jewels to ease their disappointment.",
+   "bosh": 176.58,
+   "oxir": 181.09
+  },
+  {
+   "matn": "Quesada's men also found out about the Golden Man.",
+   "bosh": 181.09,
+   "oxir": 184.46
+  },
+  {
+   "matn": "High in the mountains was a lake created by a meteorite.",
+   "bosh": 184.46,
+   "oxir": 187.72
+  },
+  {
+   "matn": "The Indians believed that the 'golden god' from the sky now lived at the bottom of the lake.",
+   "bosh": 187.72,
+   "oxir": 192.44
+  },
+  {
+   "matn": "When a new leader of the tribe was elected, he was covered in grease,",
+   "bosh": 192.44,
+   "oxir": 195.95
+  },
+  {
+   "matn": "and fine gold dust was blown over his body so that he appeared to be made of gold.",
+   "bosh": 195.95,
+   "oxir": 200.49
+  },
+  {
+   "matn": "He was taken out to the middle of the lake on a raft.",
+   "bosh": 200.49,
+   "oxir": 203.33
+  },
+  {
+   "matn": "He would jump into the lake, and stay in the water till the gold dust was washed off.",
+   "bosh": 203.33,
+   "oxir": 207.97
+  },
+  {
+   "matn": "It was considered an offering to the god.",
+   "bosh": 207.97,
+   "oxir": 210.5
+  },
+  {
+   "matn": "Gold ornaments were also tossed in the lake.",
+   "bosh": 210.5,
+   "oxir": 213.22
+  },
+  {
+   "matn": "Then the king and his followers would return to the shore.",
+   "bosh": 213.22,
+   "oxir": 216.5
+  },
+  {
+   "matn": "This ceremony was stopped several generations before the Europeans arrived.",
+   "bosh": 216.5,
+   "oxir": 221.33
+  },
+  {
+   "matn": "Many people were unwilling to believe that this was the whole story.",
+   "bosh": 221.33,
+   "oxir": 225.56
+  },
+  {
+   "matn": "They began to search for a golden city hidden in the jungle.",
+   "bosh": 225.56,
+   "oxir": 228.75
+  },
+  {
+   "matn": "Many explorers perished in this search.",
+   "bosh": 228.75,
+   "oxir": 231.62
+  },
+  {
+   "matn": "In their search for gold, the Spanish conquerors destroyed the great Indian civilizations of America.",
+   "bosh": 231.62,
+   "oxir": 237.44
+  },
+  {
+   "matn": "Towns and villages had been ruined,",
+   "bosh": 237.44,
+   "oxir": 239.62
+  },
+  {
+   "matn": "thousands of people killed and wonderful pieces of art melted down.",
+   "bosh": 239.62,
+   "oxir": 243.72
+  },
+  {
+   "matn": "Some Indians believed that gold must be a food that Europeans desperately needed to stay alive.",
+   "bosh": 243.72,
+   "oxir": 249.08
+  },
+  {
+   "matn": "In many cases, the Europeans destroyed the trading and social systems that had produced their wealth.",
+   "bosh": 249.08,
+   "oxir": 254.82
+  },
+  {
+   "matn": "When we think about the great achievements of a few conquerors and explorers,",
+   "bosh": 254.82,
+   "oxir": 258.68
+  },
+  {
+   "matn": "we are also sad about how much death and damage they caused.",
+   "bosh": 258.68,
+   "oxir": 262.13
+  }
+ ]
+}

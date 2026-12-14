@@ -1,0 +1,162 @@
+{
+ "n": 21,
+ "nom": "Daily schedule",
+ "daraja": "A1",
+ "qismlar": [
+  {
+   "matn": "I wake up every morning at seven o'clock.",
+   "bosh": 2.08,
+   "oxir": 5.0
+  },
+  {
+   "matn": "I take a shower.",
+   "bosh": 5.0,
+   "oxir": 6.34
+  },
+  {
+   "matn": "I eat my breakfast.",
+   "bosh": 6.34,
+   "oxir": 8.04
+  },
+  {
+   "matn": "I usually have toast or cereal.",
+   "bosh": 8.04,
+   "oxir": 10.66
+  },
+  {
+   "matn": "I brush my teeth.",
+   "bosh": 10.66,
+   "oxir": 12.23
+  },
+  {
+   "matn": "I put on my clothes.",
+   "bosh": 12.23,
+   "oxir": 14.02
+  },
+  {
+   "matn": "I catch the school bus.",
+   "bosh": 14.02,
+   "oxir": 15.77
+  },
+  {
+   "matn": "I ride to school.",
+   "bosh": 15.77,
+   "oxir": 17.74
+  },
+  {
+   "matn": "In my class, we have math and English before recess.",
+   "bosh": 17.74,
+   "oxir": 22.71
+  },
+  {
+   "matn": "At recess time, the girls skip, or walk around and talk.",
+   "bosh": 22.71,
+   "oxir": 27.68
+  },
+  {
+   "matn": "The boys play in the playground or play baseball.",
+   "bosh": 27.68,
+   "oxir": 31.33
+  },
+  {
+   "matn": "After recess, we have physical education and geography.",
+   "bosh": 31.33,
+   "oxir": 36.23
+  },
+  {
+   "matn": "We eat lunch, and then we play outside.",
+   "bosh": 36.23,
+   "oxir": 39.5
+  },
+  {
+   "matn": "When the bell rings, we line up to go back into the classroom.",
+   "bosh": 39.5,
+   "oxir": 44.09
+  },
+  {
+   "matn": "After lunch, we have history and science.",
+   "bosh": 44.09,
+   "oxir": 47.64
+  },
+  {
+   "matn": "At recess, we play ball again.",
+   "bosh": 47.64,
+   "oxir": 50.62
+  },
+  {
+   "matn": "Some of the girls play ball too.",
+   "bosh": 50.62,
+   "oxir": 53.12
+  },
+  {
+   "matn": "In the winter, we build snowmen.",
+   "bosh": 53.12,
+   "oxir": 56.47
+  },
+  {
+   "matn": "If it is too cold, we stay indoors and talk to each other.",
+   "bosh": 56.47,
+   "oxir": 61.69
+  },
+  {
+   "matn": "After recess, we have music and health.",
+   "bosh": 61.69,
+   "oxir": 65.75
+  },
+  {
+   "matn": "We get out of school at 3:30.",
+   "bosh": 65.75,
+   "oxir": 68.73
+  },
+  {
+   "matn": "I sometimes walk home with my friends, or I take the bus.",
+   "bosh": 68.73,
+   "oxir": 73.21
+  },
+  {
+   "matn": "I have a snack and change my clothes when I get home.",
+   "bosh": 73.21,
+   "oxir": 77.7
+  },
+  {
+   "matn": "If it is raining, I watch television.",
+   "bosh": 77.7,
+   "oxir": 81.06
+  },
+  {
+   "matn": "If it is nice outside, I play with my friends.",
+   "bosh": 81.06,
+   "oxir": 84.86
+  },
+  {
+   "matn": "I have supper at 5:30.",
+   "bosh": 84.86,
+   "oxir": 87.91
+  },
+  {
+   "matn": "On some nights, I help my mother to do the dishes.",
+   "bosh": 87.91,
+   "oxir": 91.69
+  },
+  {
+   "matn": "After supper, I do my homework.",
+   "bosh": 91.69,
+   "oxir": 94.71
+  },
+  {
+   "matn": "I wash my face and hands, and brush my teeth.",
+   "bosh": 94.71,
+   "oxir": 98.42
+  },
+  {
+   "matn": "I change into my pyjamas.",
+   "bosh": 98.42,
+   "oxir": 100.44
+  },
+  {
+   "matn": "I go to bed at 9 o'clock.",
+   "bosh": 100.44,
+   "oxir": 102.94
+  }
+ ]
+}

@@ -1,0 +1,147 @@
+{
+ "n": 111,
+ "nom": "Superstitions",
+ "daraja": "B1",
+ "qismlar": [
+  {
+   "matn": "I am not superstitious, are you?",
+   "bosh": 4.06,
+   "oxir": 7.58
+  },
+  {
+   "matn": "Yesterday was Friday the 13th.",
+   "bosh": 7.58,
+   "oxir": 11.74
+  },
+  {
+   "matn": "Some people think that Friday the 13th is an unlucky day.",
+   "bosh": 11.74,
+   "oxir": 17.29
+  },
+  {
+   "matn": "I think that it is just like any other day.",
+   "bosh": 17.29,
+   "oxir": 21.87
+  },
+  {
+   "matn": "Some people believe that if a black cat crosses your path, you will have bad luck.",
+   "bosh": 21.87,
+   "oxir": 28.48
+  },
+  {
+   "matn": "I don't believe that either.",
+   "bosh": 28.48,
+   "oxir": 32.4
+  },
+  {
+   "matn": "My mother always gets upset if I open an umbrella in the house.",
+   "bosh": 32.4,
+   "oxir": 37.82
+  },
+  {
+   "matn": "She says that is bad luck.",
+   "bosh": 37.82,
+   "oxir": 40.82
+  },
+  {
+   "matn": "She is probably right about that one.",
+   "bosh": 40.82,
+   "oxir": 43.44
+  },
+  {
+   "matn": "Because an open umbrella would take up a lot of space,",
+   "bosh": 43.44,
+   "oxir": 46.43
+  },
+  {
+   "matn": "and you might knock things over.",
+   "bosh": 46.43,
+   "oxir": 49.31
+  },
+  {
+   "matn": "If your left hand is itchy, you are supposed to get money.",
+   "bosh": 49.31,
+   "oxir": 54.38
+  },
+  {
+   "matn": "I have had an itchy left hand before, but I haven't received any money because of it.",
+   "bosh": 54.38,
+   "oxir": 61.06
+  },
+  {
+   "matn": "It is bad luck to walk under a ladder.",
+   "bosh": 61.06,
+   "oxir": 64.61
+  },
+  {
+   "matn": "That is probably true because you might knock somebody off the ladder,",
+   "bosh": 64.61,
+   "oxir": 68.87
+  },
+  {
+   "matn": "or have a can of paint fall on top of you.",
+   "bosh": 68.87,
+   "oxir": 72.22
+  },
+  {
+   "matn": "If you are acting in a play, it is bad luck if someone says \"Good luck to you\"",
+   "bosh": 72.22,
+   "oxir": 78.85
+  },
+  {
+   "matn": "This is very confusing.",
+   "bosh": 78.85,
+   "oxir": 82.12
+  },
+  {
+   "matn": "You are supposed to tell an actor to \"break a leg\"",
+   "bosh": 82.12,
+   "oxir": 86.81
+  },
+  {
+   "matn": "It doesn't mean that you want the actor to break his leg.",
+   "bosh": 86.81,
+   "oxir": 90.98
+  },
+  {
+   "matn": "It means good luck to the actor.",
+   "bosh": 90.98,
+   "oxir": 93.95
+  },
+  {
+   "matn": "Actors have a lot of superstitions that are very unusual.",
+   "bosh": 93.95,
+   "oxir": 98.39
+  },
+  {
+   "matn": "I am not superstitious.",
+   "bosh": 98.39,
+   "oxir": 101.41
+  },
+  {
+   "matn": "I don't believe in superstitions at all.",
+   "bosh": 101.41,
+   "oxir": 105.64
+  },
+  {
+   "matn": "It is just fun to learn about superstitions.",
+   "bosh": 105.64,
+   "oxir": 110.02
+  },
+  {
+   "matn": "Some of them are very old and have been passed down from generation to generation.",
+   "bosh": 110.02,
+   "oxir": 116.23
+  },
+  {
+   "matn": "I once did a project at school on superstitions.",
+   "bosh": 116.23,
+   "oxir": 120.37
+  },
+  {
+   "matn": "It was a very interesting topic, and I got a good mark for it.",
+   "bosh": 120.37,
+   "oxir": 124.78
+  }
+ ]
+}

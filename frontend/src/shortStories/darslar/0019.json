@@ -1,0 +1,147 @@
+{
+ "n": 19,
+ "nom": "Housework",
+ "daraja": "B1",
+ "qismlar": [
+  {
+   "matn": "There is always housework to do when you live in a house.",
+   "bosh": 1.74,
+   "oxir": 5.32
+  },
+  {
+   "matn": "You have to wash the windows so that you can see outside.",
+   "bosh": 5.32,
+   "oxir": 8.96
+  },
+  {
+   "matn": "The floors and the carpets need to be vacuumed.",
+   "bosh": 8.96,
+   "oxir": 13.07
+  },
+  {
+   "matn": "The floors also need to be washed,",
+   "bosh": 13.07,
+   "oxir": 15.76
+  },
+  {
+   "matn": "and some of them need to be waxed.",
+   "bosh": 15.76,
+   "oxir": 18.5
+  },
+  {
+   "matn": "The furniture has to be polished.",
+   "bosh": 18.5,
+   "oxir": 20.92
+  },
+  {
+   "matn": "The bathroom has to be kept clean.",
+   "bosh": 20.92,
+   "oxir": 23.5
+  },
+  {
+   "matn": "After you have a bath,",
+   "bosh": 23.5,
+   "oxir": 25.44
+  },
+  {
+   "matn": "you need to clean out the bathtub.",
+   "bosh": 25.44,
+   "oxir": 28.07
+  },
+  {
+   "matn": "Laundry needs to be done regularly,",
+   "bosh": 28.07,
+   "oxir": 30.8
+  },
+  {
+   "matn": "or you will run out of clothes to wear.",
+   "bosh": 30.8,
+   "oxir": 33.8
+  },
+  {
+   "matn": "The clothes go into the washing machine,",
+   "bosh": 33.8,
+   "oxir": 36.51
+  },
+  {
+   "matn": "and then they have to be dried in the dryer.",
+   "bosh": 36.51,
+   "oxir": 39.69
+  },
+  {
+   "matn": "Sometimes, we hang the clothes out on the line to be dried.",
+   "bosh": 39.69,
+   "oxir": 43.61
+  },
+  {
+   "matn": "Some of the clothes need to be ironed.",
+   "bosh": 43.61,
+   "oxir": 46.34
+  },
+  {
+   "matn": "You have to buy groceries and put them away.",
+   "bosh": 46.34,
+   "oxir": 49.31
+  },
+  {
+   "matn": "Meals need to be made.",
+   "bosh": 49.31,
+   "oxir": 51.53
+  },
+  {
+   "matn": "You can't let the dishes pile up in the kitchen.",
+   "bosh": 51.53,
+   "oxir": 54.38
+  },
+  {
+   "matn": "The dishes have to be washed,",
+   "bosh": 54.38,
+   "oxir": 56.51
+  },
+  {
+   "matn": "and the counters need to be wiped.",
+   "bosh": 56.51,
+   "oxir": 59.36
+  },
+  {
+   "matn": "The stove needs to be cleaned,",
+   "bosh": 59.36,
+   "oxir": 61.97
+  },
+  {
+   "matn": "and sometimes the refrigerator and the cupboards need to be cleaned out.",
+   "bosh": 61.97,
+   "oxir": 66.55
+  },
+  {
+   "matn": "You can dust the furniture and sweep up the dirt.",
+   "bosh": 66.55,
+   "oxir": 70.27
+  },
+  {
+   "matn": "You can make the beds.",
+   "bosh": 70.27,
+   "oxir": 72.14
+  },
+  {
+   "matn": "The beds have to be changed too.",
+   "bosh": 72.14,
+   "oxir": 74.46
+  },
+  {
+   "matn": "They need to have clean sheets put on them.",
+   "bosh": 74.46,
+   "oxir": 77.55
+  },
+  {
+   "matn": "There are just so many things to do.",
+   "bosh": 77.55,
+   "oxir": 80.52
+  },
+  {
+   "matn": "Household chores take up a lot of time",
+   "bosh": 80.52,
+   "oxir": 83.28
+  }
+ ]
+}

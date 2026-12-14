@@ -1,0 +1,162 @@
+{
+ "n": 130,
+ "nom": "The dentist appointment",
+ "daraja": "A2",
+ "qismlar": [
+  {
+   "matn": "My dentist called my house the other day.",
+   "bosh": 2.42,
+   "oxir": 5.16
+  },
+  {
+   "matn": "He told me I needed my teeth cleaned.",
+   "bosh": 5.16,
+   "oxir": 7.82
+  },
+  {
+   "matn": "I set up an appointment to see him on Saturday, June 10th.",
+   "bosh": 7.82,
+   "oxir": 13.0
+  },
+  {
+   "matn": "When I got to my dentist's office, I had to sit in the waiting room.",
+   "bosh": 13.0,
+   "oxir": 17.56
+  },
+  {
+   "matn": "There were other people ahead of me.",
+   "bosh": 17.56,
+   "oxir": 19.84
+  },
+  {
+   "matn": "They finally called my name.",
+   "bosh": 19.84,
+   "oxir": 21.99
+  },
+  {
+   "matn": "I went into his room and sat down on a big blue chair.",
+   "bosh": 21.99,
+   "oxir": 26.53
+  },
+  {
+   "matn": "They leaned it back.",
+   "bosh": 26.53,
+   "oxir": 28.65
+  },
+  {
+   "matn": "A bright light was turned on.",
+   "bosh": 28.65,
+   "oxir": 31.44
+  },
+  {
+   "matn": "It hurt my eyes, so I closed them.",
+   "bosh": 31.44,
+   "oxir": 34.66
+  },
+  {
+   "matn": "My dentist asked me to open my mouth. I did.",
+   "bosh": 34.66,
+   "oxir": 38.61
+  },
+  {
+   "matn": "I thought my mouth was very big,",
+   "bosh": 38.61,
+   "oxir": 41.2
+  },
+  {
+   "matn": "but he told me to open it even wider!",
+   "bosh": 41.2,
+   "oxir": 44.55
+  },
+  {
+   "matn": "Soon he began poking around to see if I had any cavities.",
+   "bosh": 44.55,
+   "oxir": 49.25
+  },
+  {
+   "matn": "He flossed my teeth and put fluoride around my teeth too.",
+   "bosh": 49.25,
+   "oxir": 54.02
+  },
+  {
+   "matn": "The fluoride tasted like bubble gum.",
+   "bosh": 54.02,
+   "oxir": 57.01
+  },
+  {
+   "matn": "I had to spit into a dish-like bowl.",
+   "bosh": 57.01,
+   "oxir": 60.89
+  },
+  {
+   "matn": "It squirted out water.",
+   "bosh": 60.89,
+   "oxir": 62.81
+  },
+  {
+   "matn": "My dentist kept asking me questions.",
+   "bosh": 62.81,
+   "oxir": 65.67
+  },
+  {
+   "matn": "I couldn't answer because there were weird tools in my mouth!",
+   "bosh": 65.67,
+   "oxir": 69.89
+  },
+  {
+   "matn": "When I tried answering back, he seemed to understand though.",
+   "bosh": 69.89,
+   "oxir": 74.18
+  },
+  {
+   "matn": "His helper came into the room.",
+   "bosh": 74.18,
+   "oxir": 76.83
+  },
+  {
+   "matn": "She asked me to open my mouth again.",
+   "bosh": 76.83,
+   "oxir": 79.53
+  },
+  {
+   "matn": "I had to clamp down on something that felt like rubber.",
+   "bosh": 79.53,
+   "oxir": 83.49
+  },
+  {
+   "matn": "She put a big camera-type machine right next to my cheek.",
+   "bosh": 83.49,
+   "oxir": 87.62
+  },
+  {
+   "matn": "She did this on the other side of my face as well.",
+   "bosh": 87.62,
+   "oxir": 91.17
+  },
+  {
+   "matn": "They took two pictures of my teeth.",
+   "bosh": 91.17,
+   "oxir": 93.68
+  },
+  {
+   "matn": "It was really cool.",
+   "bosh": 93.68,
+   "oxir": 95.55
+  },
+  {
+   "matn": "The dentist told me my teeth were perfect!",
+   "bosh": 95.55,
+   "oxir": 98.19
+  },
+  {
+   "matn": "I didn't have any problems. I could go home.",
+   "bosh": 98.19,
+   "oxir": 101.5
+  },
+  {
+   "matn": "\"See you next year,\" he said.",
+   "bosh": 101.5,
+   "oxir": 103.25
+  }
+ ]
+}

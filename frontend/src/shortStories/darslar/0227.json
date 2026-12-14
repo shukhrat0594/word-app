@@ -1,0 +1,242 @@
+{
+ "n": 227,
+ "nom": "Newspapers",
+ "daraja": "B2",
+ "qismlar": [
+  {
+   "matn": "All the great cities in the world now have newspapers.",
+   "bosh": 3.9,
+   "oxir": 7.69
+  },
+  {
+   "matn": "But newspapers, as we know them today, are not that old.",
+   "bosh": 7.69,
+   "oxir": 12.11
+  },
+  {
+   "matn": "The very first newspapers began long after the invention of printing.",
+   "bosh": 12.11,
+   "oxir": 16.77
+  },
+  {
+   "matn": "They started in Europe in the 1600s, and were usually only a couple of pages long.",
+   "bosh": 16.77,
+   "oxir": 22.97
+  },
+  {
+   "matn": "For a long time, newspapers were not very common.",
+   "bosh": 22.97,
+   "oxir": 26.97
+  },
+  {
+   "matn": "Governments didn't want public discussion of their policies and decisions.",
+   "bosh": 26.97,
+   "oxir": 31.39
+  },
+  {
+   "matn": "Often they closed down papers, or taxed them heavily.",
+   "bosh": 31.39,
+   "oxir": 35.43
+  },
+  {
+   "matn": "The \"Stamp Tax\" on newspapers and pamphlets was one of the causes of the American Revolution.",
+   "bosh": 35.43,
+   "oxir": 42.02
+  },
+  {
+   "matn": "Newspapers began to grow in size when they discovered advertising as a source of income.",
+   "bosh": 42.02,
+   "oxir": 48.2
+  },
+  {
+   "matn": "Nowadays, advertising is the main revenue source for most newspapers.",
+   "bosh": 48.2,
+   "oxir": 52.96
+  },
+  {
+   "matn": "As newspapers became more widely circulated, they could ask for more money for their advertisements.",
+   "bosh": 52.96,
+   "oxir": 59.44
+  },
+  {
+   "matn": "By the late eighteenth century, newspapers were in common use in Europe.",
+   "bosh": 59.44,
+   "oxir": 64.88
+  },
+  {
+   "matn": "The 1800s and early 1900s was the golden age of newspapers.",
+   "bosh": 64.88,
+   "oxir": 70.57
+  },
+  {
+   "matn": "Improvements in transportation, communication and printing processes made it easier to collect news from near and far",
+   "bosh": 70.57,
+   "oxir": 78.2
+  },
+  {
+   "matn": "and to publish papers more quickly and more cheaply.",
+   "bosh": 78.2,
+   "oxir": 81.91
+  },
+  {
+   "matn": "The Weekly Dispatch and the Times, both of London, England,",
+   "bosh": 81.91,
+   "oxir": 86.11
+  },
+  {
+   "matn": "were leading newspapers through much of the 1800s.",
+   "bosh": 86.11,
+   "oxir": 89.95
+  },
+  {
+   "matn": "The Times was one of the first papers to include illustrations.",
+   "bosh": 89.95,
+   "oxir": 94.32
+  },
+  {
+   "matn": "It was the first newspaper to use a steam engine to turn the presses.",
+   "bosh": 94.32,
+   "oxir": 99.0
+  },
+  {
+   "matn": "When the tax on newspapers was reduced in 1836,",
+   "bosh": 99.0,
+   "oxir": 102.95
+  },
+  {
+   "matn": "the Times was able to increase its size considerably.",
+   "bosh": 102.95,
+   "oxir": 106.44
+  },
+  {
+   "matn": "In 1840, it began to use the telegraph to collect news stories.",
+   "bosh": 106.44,
+   "oxir": 111.22
+  },
+  {
+   "matn": "In 1855 the tax on newspapers was finally lifted.",
+   "bosh": 111.22,
+   "oxir": 116.56
+  },
+  {
+   "matn": "The Times made its greatest reputation during the Crimean War between Britain and Russia.",
+   "bosh": 116.56,
+   "oxir": 122.66
+  },
+  {
+   "matn": "British armies, fighting in Russia's Crimean Peninsula, were not only unsuccessful in the war,",
+   "bosh": 122.66,
+   "oxir": 128.57
+  },
+  {
+   "matn": "but were suffering severely from illnesses.",
+   "bosh": 128.57,
+   "oxir": 131.63
+  },
+  {
+   "matn": "The Times sent out the world's first war correspondent,",
+   "bosh": 131.63,
+   "oxir": 135.3
+  },
+  {
+   "matn": "William Howard Russell, in 1854.",
+   "bosh": 135.3,
+   "oxir": 138.57
+  },
+  {
+   "matn": "His reports from the battle lines had a powerful effect on the British public.",
+   "bosh": 138.57,
+   "oxir": 143.26
+  },
+  {
+   "matn": "A War Fund was organized to help the soldiers.",
+   "bosh": 143.26,
+   "oxir": 146.57
+  },
+  {
+   "matn": "Russell forced the government to accept the offer of Florence Nightingale to organize nurses to travel to Crimea.",
+   "bosh": 146.57,
+   "oxir": 153.52
+  },
+  {
+   "matn": "A photographer, Roger Fenton, sent back photos from the war, which were published in the Times.",
+   "bosh": 153.52,
+   "oxir": 160.78
+  },
+  {
+   "matn": "Meanwhile in America, a more popular approach to newspapers had developed.",
+   "bosh": 160.78,
+   "oxir": 165.84
+  },
+  {
+   "matn": "The newspaper had spread west with the pioneers, and nearly every little settlement had its own paper.",
+   "bosh": 165.84,
+   "oxir": 172.12
+  },
+  {
+   "matn": "American newspapers were cheaper and livelier than British ones.",
+   "bosh": 172.12,
+   "oxir": 176.33
+  },
+  {
+   "matn": "They were aimed at the average person, rather than the governing class.",
+   "bosh": 176.33,
+   "oxir": 180.88
+  },
+  {
+   "matn": "Examples of the new style of editing and publishing were Joseph Pulitzer and William Randolph Hearst.",
+   "bosh": 180.88,
+   "oxir": 187.97
+  },
+  {
+   "matn": "Hearst, especially, employed sensational and emotional writing, which aimed at stirring up the public to action.",
+   "bosh": 187.97,
+   "oxir": 194.69
+  },
+  {
+   "matn": "Hearst is sometimes accused of starting the Spanish-American War of 1898 with his over-heated editorials.",
+   "bosh": 194.69,
+   "oxir": 202.15
+  },
+  {
+   "matn": "Nonetheless, his methods were successful in raising circulation and were widely imitated.",
+   "bosh": 202.15,
+   "oxir": 208.41
+  },
+  {
+   "matn": "The modern newspaper contains more than hard news.",
+   "bosh": 208.41,
+   "oxir": 212.09
+  },
+  {
+   "matn": "In fact, news may be a fairly small part of it.",
+   "bosh": 212.09,
+   "oxir": 215.46
+  },
+  {
+   "matn": "Advertisements, gossip, show business,",
+   "bosh": 215.46,
+   "oxir": 218.31
+  },
+  {
+   "matn": "photos of celebrities, sports, stock market prices, horoscopes,",
+   "bosh": 218.31,
+   "oxir": 222.69
+  },
+  {
+   "matn": "comic strips, weather reports and much more are found in its pages.",
+   "bosh": 222.69,
+   "oxir": 227.36
+  },
+  {
+   "matn": "The modern newspaper is a total entertainment package.",
+   "bosh": 227.36,
+   "oxir": 231.0
+  },
+  {
+   "matn": "A question for the future is whether electronic newspapers will replace paper newspapers.",
+   "bosh": 231.0,
+   "oxir": 236.88
+  }
+ ]
+}

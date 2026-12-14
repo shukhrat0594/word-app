@@ -1,0 +1,177 @@
+{
+ "n": 125,
+ "nom": "I need glasses",
+ "daraja": "B1",
+ "qismlar": [
+  {
+   "matn": "I have been having trouble seeing the blackboard.",
+   "bosh": 2.41,
+   "oxir": 5.21
+  },
+  {
+   "matn": "Everything is blurry.",
+   "bosh": 5.21,
+   "oxir": 7.2
+  },
+  {
+   "matn": "I keep getting headaches.",
+   "bosh": 7.2,
+   "oxir": 9.57
+  },
+  {
+   "matn": "I told my mother about it,",
+   "bosh": 9.57,
+   "oxir": 11.39
+  },
+  {
+   "matn": "and she made an appointment with the optometrist.",
+   "bosh": 11.39,
+   "oxir": 14.44
+  },
+  {
+   "matn": "I went to a place where they made me read words and letters on a chart.",
+   "bosh": 14.44,
+   "oxir": 19.42
+  },
+  {
+   "matn": "Some of the words were big,",
+   "bosh": 19.42,
+   "oxir": 21.41
+  },
+  {
+   "matn": "and some were very small.",
+   "bosh": 21.41,
+   "oxir": 23.88
+  },
+  {
+   "matn": "I tried to read everything,",
+   "bosh": 23.88,
+   "oxir": 26.07
+  },
+  {
+   "matn": "but sometimes I couldn't see some of the small letters.",
+   "bosh": 26.07,
+   "oxir": 29.71
+  },
+  {
+   "matn": "The optometrist would cover one of my eyes while I read the chart.",
+   "bosh": 29.71,
+   "oxir": 34.5
+  },
+  {
+   "matn": "Then, she would cover my other eye.",
+   "bosh": 34.5,
+   "oxir": 37.7
+  },
+  {
+   "matn": "She even put some drops in my eyes.",
+   "bosh": 37.7,
+   "oxir": 40.91
+  },
+  {
+   "matn": "I asked the optometrist if I had passed or failed the test.",
+   "bosh": 40.91,
+   "oxir": 45.75
+  },
+  {
+   "matn": "She laughed, and said it wasn't that kind of test that you passed or failed.",
+   "bosh": 45.75,
+   "oxir": 50.95
+  },
+  {
+   "matn": "She was just trying to find out if I needed glasses.",
+   "bosh": 50.95,
+   "oxir": 55.19
+  },
+  {
+   "matn": "I did need glasses.",
+   "bosh": 55.19,
+   "oxir": 57.2
+  },
+  {
+   "matn": "My mother and I looked around.",
+   "bosh": 57.2,
+   "oxir": 59.11
+  },
+  {
+   "matn": "There were many pairs of frames.",
+   "bosh": 59.11,
+   "oxir": 61.69
+  },
+  {
+   "matn": "I wanted something that was in style.",
+   "bosh": 61.69,
+   "oxir": 64.28
+  },
+  {
+   "matn": "I tried on many pairs of frames.",
+   "bosh": 64.28,
+   "oxir": 66.9
+  },
+  {
+   "matn": "Some of them looked good on me, and some of them looked really funny on me.",
+   "bosh": 66.9,
+   "oxir": 71.99
+  },
+  {
+   "matn": "I finally chose a frame that was my favorite.",
+   "bosh": 71.99,
+   "oxir": 75.2
+  },
+  {
+   "matn": "I gave them to a lady who did some measurements.",
+   "bosh": 75.2,
+   "oxir": 78.32
+  },
+  {
+   "matn": "She told me to come back on Friday to get my glasses.",
+   "bosh": 78.32,
+   "oxir": 82.34
+  },
+  {
+   "matn": "On Friday, I got my glasses.",
+   "bosh": 82.34,
+   "oxir": 84.74
+  },
+  {
+   "matn": "My friends liked them.",
+   "bosh": 84.74,
+   "oxir": 86.23
+  },
+  {
+   "matn": "They said I looked smart in my glasses.",
+   "bosh": 86.23,
+   "oxir": 89.11
+  },
+  {
+   "matn": "I wore them to school on Monday,",
+   "bosh": 89.11,
+   "oxir": 91.44
+  },
+  {
+   "matn": "and I was able to see the blackboard clearly.",
+   "bosh": 91.44,
+   "oxir": 94.78
+  },
+  {
+   "matn": "I didn't realize how much I hadn't been able to see.",
+   "bosh": 94.78,
+   "oxir": 98.6
+  },
+  {
+   "matn": "Now I don't get headaches anymore.",
+   "bosh": 98.6,
+   "oxir": 101.48
+  },
+  {
+   "matn": "I'm glad that I have my glasses.",
+   "bosh": 101.48,
+   "oxir": 104.6
+  },
+  {
+   "matn": "Everything is a lot clearer now.",
+   "bosh": 104.6,
+   "oxir": 107.3
+  }
+ ]
+}

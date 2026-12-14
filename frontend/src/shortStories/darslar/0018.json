@@ -1,0 +1,97 @@
+{
+ "n": 18,
+ "nom": "Learning how to drive",
+ "daraja": "A2",
+ "qismlar": [
+  {
+   "matn": "Amy is 16 years old.",
+   "bosh": 3.48,
+   "oxir": 5.97
+  },
+  {
+   "matn": "She lives in a small town.",
+   "bosh": 5.97,
+   "oxir": 8.55
+  },
+  {
+   "matn": "Amy is learning how to drive.",
+   "bosh": 8.55,
+   "oxir": 11.36
+  },
+  {
+   "matn": "Amy's dad is giving her lessons.",
+   "bosh": 11.36,
+   "oxir": 14.62
+  },
+  {
+   "matn": "Amy's dad's name is Howard.",
+   "bosh": 14.62,
+   "oxir": 17.69
+  },
+  {
+   "matn": "Amy has had three lessons.",
+   "bosh": 17.69,
+   "oxir": 20.77
+  },
+  {
+   "matn": "Amy and her dad argue during the lessons.",
+   "bosh": 20.77,
+   "oxir": 24.64
+  },
+  {
+   "matn": "Amy's mom is giving her driving lessons.",
+   "bosh": 24.64,
+   "oxir": 28.33
+  },
+  {
+   "matn": "Amy's mom's name is Jane.",
+   "bosh": 28.33,
+   "oxir": 31.68
+  },
+  {
+   "matn": "Jane has given Amy a lesson.",
+   "bosh": 31.68,
+   "oxir": 34.44
+  },
+  {
+   "matn": "Jane has decided to stop giving Amy lessons.",
+   "bosh": 34.44,
+   "oxir": 38.41
+  },
+  {
+   "matn": "Jane and Amy argue during the lessons too.",
+   "bosh": 38.41,
+   "oxir": 42.44
+  },
+  {
+   "matn": "Amy's parents call a driving school.",
+   "bosh": 42.44,
+   "oxir": 46.33
+  },
+  {
+   "matn": "Amy is going to get lessons from a professional.",
+   "bosh": 46.33,
+   "oxir": 50.11
+  },
+  {
+   "matn": "The classes cost $300 for 10 lessons.",
+   "bosh": 50.11,
+   "oxir": 54.63
+  },
+  {
+   "matn": "The lessons are very good.",
+   "bosh": 54.63,
+   "oxir": 57.47
+  },
+  {
+   "matn": "Amy learns how to drive.",
+   "bosh": 57.47,
+   "oxir": 59.9
+  },
+  {
+   "matn": "Amy gets her licence.",
+   "bosh": 59.9,
+   "oxir": 62.25
+  }
+ ]
+}

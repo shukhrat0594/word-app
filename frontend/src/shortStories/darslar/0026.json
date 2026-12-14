@@ -1,0 +1,167 @@
+{
+ "n": 26,
+ "nom": "School",
+ "daraja": "A2",
+ "qismlar": [
+  {
+   "matn": "There are different types of schools.",
+   "bosh": 1.39,
+   "oxir": 3.87
+  },
+  {
+   "matn": "There is an elementary school.",
+   "bosh": 3.87,
+   "oxir": 6.21
+  },
+  {
+   "matn": "The children at the elementary school are young.",
+   "bosh": 6.21,
+   "oxir": 9.56
+  },
+  {
+   "matn": "There is a playground for them to play in.",
+   "bosh": 9.56,
+   "oxir": 12.61
+  },
+  {
+   "matn": "The classrooms are bright and airy.",
+   "bosh": 12.61,
+   "oxir": 15.68
+  },
+  {
+   "matn": "There are blackboards in the classrooms.",
+   "bosh": 15.68,
+   "oxir": 19.12
+  },
+  {
+   "matn": "The children sit in desks to do their work.",
+   "bosh": 19.12,
+   "oxir": 23.42
+  },
+  {
+   "matn": "There is a parking lot for the teachers to park in.",
+   "bosh": 23.42,
+   "oxir": 27.61
+  },
+  {
+   "matn": "There is a cafeteria for the students to get food.",
+   "bosh": 27.61,
+   "oxir": 31.77
+  },
+  {
+   "matn": "The principal has an office.",
+   "bosh": 31.77,
+   "oxir": 34.48
+  },
+  {
+   "matn": "Nobody wants to go to the principal's office.",
+   "bosh": 34.48,
+   "oxir": 37.78
+  },
+  {
+   "matn": "It usually means that you are in trouble if you have to go to the principal's office.",
+   "bosh": 37.78,
+   "oxir": 43.98
+  },
+  {
+   "matn": "When you finish elementary school, you go to high school.",
+   "bosh": 43.98,
+   "oxir": 48.74
+  },
+  {
+   "matn": "Most of the students in high school are teenagers.",
+   "bosh": 48.74,
+   "oxir": 52.78
+  },
+  {
+   "matn": "There is a parking lot outside the high school.",
+   "bosh": 52.78,
+   "oxir": 57.14
+  },
+  {
+   "matn": "There is also a football field outside.",
+   "bosh": 57.14,
+   "oxir": 60.76
+  },
+  {
+   "matn": "The students go to classes in different classrooms.",
+   "bosh": 60.76,
+   "oxir": 65.01
+  },
+  {
+   "matn": "They move from classroom to classroom for each subject.",
+   "bosh": 65.01,
+   "oxir": 69.5
+  },
+  {
+   "matn": "There is a cafeteria where they can get their lunches or eat the lunches that they have brought from home.",
+   "bosh": 69.5,
+   "oxir": 76.91
+  },
+  {
+   "matn": "There is a gymnasium where students have physical education.",
+   "bosh": 76.91,
+   "oxir": 81.78
+  },
+  {
+   "matn": "Dances are also held in the gymnasium.",
+   "bosh": 81.78,
+   "oxir": 85.75
+  },
+  {
+   "matn": "Some students go on to university from high school.",
+   "bosh": 85.75,
+   "oxir": 90.04
+  },
+  {
+   "matn": "Students at the university are older.",
+   "bosh": 90.04,
+   "oxir": 93.71
+  },
+  {
+   "matn": "Some of the students are even senior citizens.",
+   "bosh": 93.71,
+   "oxir": 97.76
+  },
+  {
+   "matn": "People come from all over the world to attend the university.",
+   "bosh": 97.76,
+   "oxir": 103.41
+  },
+  {
+   "matn": "There are lots of different things at the university.",
+   "bosh": 103.41,
+   "oxir": 107.59
+  },
+  {
+   "matn": "There is a theater where plays and concerts are held.",
+   "bosh": 107.59,
+   "oxir": 111.37
+  },
+  {
+   "matn": "There is a bookstore where students can buy their textbooks.",
+   "bosh": 111.37,
+   "oxir": 115.46
+  },
+  {
+   "matn": "There is a physical education building that has a swimming pool in it.",
+   "bosh": 115.46,
+   "oxir": 120.06
+  },
+  {
+   "matn": "The parking lot at the university is very big.",
+   "bosh": 120.06,
+   "oxir": 123.58
+  },
+  {
+   "matn": "They call the land that the university is on a campus.",
+   "bosh": 123.58,
+   "oxir": 128.71
+  },
+  {
+   "matn": "Some of the students live on campus in residence.",
+   "bosh": 128.71,
+   "oxir": 132.17
+  }
+ ]
+}

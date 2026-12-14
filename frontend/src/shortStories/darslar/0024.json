@@ -1,0 +1,147 @@
+{
+ "n": 24,
+ "nom": "Weather",
+ "daraja": "B1",
+ "qismlar": [
+  {
+   "matn": "You can watch the weatherman on TV,",
+   "bosh": 1.4,
+   "oxir": 4.1
+  },
+  {
+   "matn": "to find out what the weather will be like.",
+   "bosh": 4.1,
+   "oxir": 6.8
+  },
+  {
+   "matn": "It might be a nice clear day with no clouds in the sky.",
+   "bosh": 6.8,
+   "oxir": 11.17
+  },
+  {
+   "matn": "The sun might be shining.",
+   "bosh": 11.17,
+   "oxir": 13.18
+  },
+  {
+   "matn": "It could be a cloudy day.",
+   "bosh": 13.18,
+   "oxir": 15.67
+  },
+  {
+   "matn": "Sometimes, cloudy days are just dull.",
+   "bosh": 15.67,
+   "oxir": 19.14
+  },
+  {
+   "matn": "On some cloudy days, it begins to rain or snow.",
+   "bosh": 19.14,
+   "oxir": 23.54
+  },
+  {
+   "matn": "Some days are rainy.",
+   "bosh": 23.54,
+   "oxir": 25.48
+  },
+  {
+   "matn": "You need a raincoat, umbrella and boots on a rainy day.",
+   "bosh": 25.48,
+   "oxir": 31.15
+  },
+  {
+   "matn": "Rain makes the flowers and grass grow.",
+   "bosh": 31.15,
+   "oxir": 34.5
+  },
+  {
+   "matn": "The weather forecast might say that it will be windy.",
+   "bosh": 34.5,
+   "oxir": 38.96
+  },
+  {
+   "matn": "You could have a gentle breeze.",
+   "bosh": 38.96,
+   "oxir": 41.98
+  },
+  {
+   "matn": "It might be very gusty so that the wind pushes you.",
+   "bosh": 41.98,
+   "oxir": 47.2
+  },
+  {
+   "matn": "It is dangerous if the wind is very strong.",
+   "bosh": 47.2,
+   "oxir": 51.55
+  },
+  {
+   "matn": "A hurricane or tornado is very dangerous.",
+   "bosh": 51.55,
+   "oxir": 55.83
+  },
+  {
+   "matn": "Once in a while, the weatherman says there will be hail.",
+   "bosh": 55.83,
+   "oxir": 60.83
+  },
+  {
+   "matn": "Hail stones are hard cold pellets of ice that fall from the sky.",
+   "bosh": 60.83,
+   "oxir": 66.68
+  },
+  {
+   "matn": "Sometimes, the weatherman will say that there will be snow flurries.",
+   "bosh": 66.68,
+   "oxir": 71.6
+  },
+  {
+   "matn": "Sometimes, there is just a light dusting of snow.",
+   "bosh": 71.6,
+   "oxir": 76.37
+  },
+  {
+   "matn": "Sometimes, there is a blizzard or a snowstorm.",
+   "bosh": 76.37,
+   "oxir": 81.03
+  },
+  {
+   "matn": "It can be dangerous driving through a blizzard.",
+   "bosh": 81.03,
+   "oxir": 84.69
+  },
+  {
+   "matn": "If there is a lot of snow, the streets have to be plowed.",
+   "bosh": 84.69,
+   "oxir": 89.64
+  },
+  {
+   "matn": "You need a hat, coat, mittens and boots on a very cold day.",
+   "bosh": 89.64,
+   "oxir": 96.67
+  },
+  {
+   "matn": "Sometimes, the weather forecast is wrong.",
+   "bosh": 96.67,
+   "oxir": 100.27
+  },
+  {
+   "matn": "The weatherman might say that it will be a sunny day, but then the clouds come in and it rains.",
+   "bosh": 100.27,
+   "oxir": 107.14
+  },
+  {
+   "matn": "That is not good if you are planning a picnic.",
+   "bosh": 107.14,
+   "oxir": 110.82
+  },
+  {
+   "matn": "I prefer sunny days that are warm but not too hot.",
+   "bosh": 110.82,
+   "oxir": 115.44
+  },
+  {
+   "matn": "I like to feel a gentle breeze to cool me down.",
+   "bosh": 115.44,
+   "oxir": 119.22
+  }
+ ]
+}

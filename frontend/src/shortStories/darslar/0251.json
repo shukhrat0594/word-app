@@ -1,0 +1,242 @@
+{
+ "n": 251,
+ "nom": "Potato chips and corn chips",
+ "daraja": "B2",
+ "qismlar": [
+  {
+   "matn": "The story goes that the potato chip was invented in Saratoga Springs, New York in 1853.",
+   "bosh": 2.9,
+   "oxir": 9.78
+  },
+  {
+   "matn": "Multi-millionaire Cornelius Vanderbilt complained to the chef that his fried potatoes were sliced too thickly.",
+   "bosh": 9.78,
+   "oxir": 17.12
+  },
+  {
+   "matn": "Chef George Crum responded by slicing the potatoes paper thin and frying them in hot oil.",
+   "bosh": 17.12,
+   "oxir": 23.23
+  },
+  {
+   "matn": "The potato chip became an instant success.",
+   "bosh": 23.23,
+   "oxir": 27.25
+  },
+  {
+   "matn": "Many companies have made large profits on chips.",
+   "bosh": 27.25,
+   "oxir": 31.39
+  },
+  {
+   "matn": "The most successful brands are associated with the Frito-Lay Company.",
+   "bosh": 31.39,
+   "oxir": 35.3
+  },
+  {
+   "matn": "Herman W. Lay of Nashville, Tennessee, was selling potato chips from the back of his car in the early 1930s.",
+   "bosh": 35.3,
+   "oxir": 42.52
+  },
+  {
+   "matn": "He soon became a successful distributor for a brand of potato chips, which were made in Atlanta, Georgia.",
+   "bosh": 42.52,
+   "oxir": 48.78
+  },
+  {
+   "matn": "When that company ran into financial problems,",
+   "bosh": 48.78,
+   "oxir": 51.54
+  },
+  {
+   "matn": "Lay arranged to buy them out.",
+   "bosh": 51.54,
+   "oxir": 54.02
+  },
+  {
+   "matn": "It now became H. W. Lay and Company.",
+   "bosh": 54.02,
+   "oxir": 58.38
+  },
+  {
+   "matn": "Meanwhile in Texas, Elmer Doolin was trying to sell chips made from corn dough.",
+   "bosh": 58.38,
+   "oxir": 63.87
+  },
+  {
+   "matn": "This was an old Mexican recipe, which Doolin had found in San Antonio, Texas.",
+   "bosh": 63.87,
+   "oxir": 70.07
+  },
+  {
+   "matn": "At first, these Fritos corn chips were made in Mr. Doolin's mother's kitchen.",
+   "bosh": 70.07,
+   "oxir": 75.46
+  },
+  {
+   "matn": "It took a few years before they sold very well.",
+   "bosh": 75.46,
+   "oxir": 78.61
+  },
+  {
+   "matn": "Mr. Doolin moved the company to Dallas and began to expand his market.",
+   "bosh": 78.61,
+   "oxir": 83.13
+  },
+  {
+   "matn": "In 1945, he granted the H. W. Lay Co. the rights to make Fritos corn chip for the American southeast.",
+   "bosh": 83.13,
+   "oxir": 91.29
+  },
+  {
+   "matn": "In 1961, the two companies merged to become Frito-Lay Inc.",
+   "bosh": 91.29,
+   "oxir": 97.42
+  },
+  {
+   "matn": "In 1965, Frito-Lay merged with Pepsi to become PepsiCo. Inc.,",
+   "bosh": 97.42,
+   "oxir": 104.37
+  },
+  {
+   "matn": "one of the largest snack food and beverage companies in the world.",
+   "bosh": 104.37,
+   "oxir": 108.48
+  },
+  {
+   "matn": "In 2000, Frito-Lay sold 58% of all the snack chips in the U.S.A.",
+   "bosh": 108.48,
+   "oxir": 115.15
+  },
+  {
+   "matn": "In Canada and the United States, Frito-Lay products had sales of $9.9 billion.",
+   "bosh": 115.15,
+   "oxir": 122.33
+  },
+  {
+   "matn": "The most popular brand was Lay's potato chips,",
+   "bosh": 122.33,
+   "oxir": 125.51
+  },
+  {
+   "matn": "followed by Doritos, Ruffles, Tostitos, Cheetos, and Fritos.",
+   "bosh": 125.51,
+   "oxir": 130.63
+  },
+  {
+   "matn": "Internationally, Frito-Lay has 28% of the market worldwide.",
+   "bosh": 130.63,
+   "oxir": 135.97
+  },
+  {
+   "matn": "That amounts to $5.9 billion annually.",
+   "bosh": 135.97,
+   "oxir": 141.0
+  },
+  {
+   "matn": "Why are potato chips and corn chips so popular?",
+   "bosh": 141.0,
+   "oxir": 144.45
+  },
+  {
+   "matn": "Well, they are versatile.",
+   "bosh": 144.45,
+   "oxir": 146.48
+  },
+  {
+   "matn": "You can eat them by themselves or with a sandwich for lunch.",
+   "bosh": 146.48,
+   "oxir": 150.08
+  },
+  {
+   "matn": "They can replace other forms of potatoes and corn.",
+   "bosh": 150.08,
+   "oxir": 153.4
+  },
+  {
+   "matn": "They can also come in various flavors.",
+   "bosh": 153.4,
+   "oxir": 156.54
+  },
+  {
+   "matn": "For example, potato chip flavors include ketchup,",
+   "bosh": 156.54,
+   "oxir": 159.88
+  },
+  {
+   "matn": "salt and vinegar, barbeque, dill pickle and cheddar.",
+   "bosh": 159.88,
+   "oxir": 164.12
+  },
+  {
+   "matn": "Potato chips can be thick or thin, ridged or flat, spicy or bland.",
+   "bosh": 164.12,
+   "oxir": 170.22
+  },
+  {
+   "matn": "Chips can be made from many things besides potatoes.",
+   "bosh": 170.22,
+   "oxir": 174.28
+  },
+  {
+   "matn": "There is corn dough and tortilla dough, of course.",
+   "bosh": 174.28,
+   "oxir": 177.74
+  },
+  {
+   "matn": "But chips can also be made from sweet potatoes, parsnips, taro root, peppers and other vegetables.",
+   "bosh": 177.74,
+   "oxir": 185.07
+  },
+  {
+   "matn": "One caution about potato chips is that they are not a good source of nutrition.",
+   "bosh": 185.07,
+   "oxir": 190.58
+  },
+  {
+   "matn": "Parents who send their children to school with a bag of potato chips for lunch",
+   "bosh": 190.58,
+   "oxir": 194.87
+  },
+  {
+   "matn": "need to remember that these are just a snack.",
+   "bosh": 194.87,
+   "oxir": 198.71
+  },
+  {
+   "matn": "Because snack chips usually contain a lot of fat, they can also lead to weight gain.",
+   "bosh": 198.71,
+   "oxir": 204.35
+  },
+  {
+   "matn": "It is better not to eat snack chips too often, and not to eat them instead of healthier foods.",
+   "bosh": 204.35,
+   "oxir": 210.89
+  },
+  {
+   "matn": "In Canada nearly $2 billion is spent on snack foods every year",
+   "bosh": 210.89,
+   "oxir": 216.67
+  },
+  {
+   "matn": "and half of this is spent on chips.",
+   "bosh": 216.67,
+   "oxir": 219.73
+  },
+  {
+   "matn": "People are always looking for new flavors to try.",
+   "bosh": 219.73,
+   "oxir": 222.82
+  },
+  {
+   "matn": "Spicy chips are gaining in popularity.",
+   "bosh": 222.82,
+   "oxir": 225.52
+  },
+  {
+   "matn": "The snack chip industry just keeps on growing.",
+   "bosh": 225.52,
+   "oxir": 229.23
+  }
+ ]
+}

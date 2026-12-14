@@ -1,0 +1,157 @@
+{
+ "n": 45,
+ "nom": "Describing things",
+ "daraja": "A2",
+ "qismlar": [
+  {
+   "matn": "Some things are different shapes.",
+   "bosh": 2.44,
+   "oxir": 5.03
+  },
+  {
+   "matn": "They can be described by their shape.",
+   "bosh": 5.03,
+   "oxir": 7.45
+  },
+  {
+   "matn": "A circle is round.",
+   "bosh": 7.45,
+   "oxir": 9.46
+  },
+  {
+   "matn": "A compact disc is a circle.",
+   "bosh": 9.46,
+   "oxir": 12.27
+  },
+  {
+   "matn": "A square has four equal sides.",
+   "bosh": 12.27,
+   "oxir": 15.41
+  },
+  {
+   "matn": "A rectangle is similar,",
+   "bosh": 15.41,
+   "oxir": 17.61
+  },
+  {
+   "matn": "but two of the sides are longer.",
+   "bosh": 17.61,
+   "oxir": 20.09
+  },
+  {
+   "matn": "A triangle has only three sides.",
+   "bosh": 20.09,
+   "oxir": 23.65
+  },
+  {
+   "matn": "Have you ever seen anyone play a triangle in an orchestra?",
+   "bosh": 23.65,
+   "oxir": 27.57
+  },
+  {
+   "matn": "The word \"triangle\" can stand for an instrument or a shape.",
+   "bosh": 27.57,
+   "oxir": 32.09
+  },
+  {
+   "matn": "An oval is rounded, but it is not round.",
+   "bosh": 32.09,
+   "oxir": 35.55
+  },
+  {
+   "matn": "An egg is an oval shape.",
+   "bosh": 35.55,
+   "oxir": 38.51
+  },
+  {
+   "matn": "The floor is flat.",
+   "bosh": 38.51,
+   "oxir": 40.88
+  },
+  {
+   "matn": "If something is smooth, it has no bumps or lumps",
+   "bosh": 40.88,
+   "oxir": 44.52
+  },
+  {
+   "matn": "Silk is smooth.",
+   "bosh": 44.52,
+   "oxir": 46.34
+  },
+  {
+   "matn": "Some things are rough. Sandpaper is rough.",
+   "bosh": 46.34,
+   "oxir": 50.22
+  },
+  {
+   "matn": "If something is dull, it is not sharp or pointed.",
+   "bosh": 50.22,
+   "oxir": 54.04
+  },
+  {
+   "matn": "A dull knife will not cut bread because the blade is not sharp.",
+   "bosh": 54.04,
+   "oxir": 58.56
+  },
+  {
+   "matn": "If something is pointed, it has a sharp end.",
+   "bosh": 58.56,
+   "oxir": 61.66
+  },
+  {
+   "matn": "A sharp pencil has a pointed end.",
+   "bosh": 61.66,
+   "oxir": 64.38
+  },
+  {
+   "matn": "A pencil that has been used a lot, and hasn't been sharpened has a dull end.",
+   "bosh": 64.38,
+   "oxir": 70.04
+  },
+  {
+   "matn": "Some things are soft. A teddy bear is soft. It feels good to touch.",
+   "bosh": 70.04,
+   "oxir": 75.55
+  },
+  {
+   "matn": "Some things are hard. A rock is hard.",
+   "bosh": 75.55,
+   "oxir": 79.08
+  },
+  {
+   "matn": "Soft can also represent a noise level.",
+   "bosh": 79.08,
+   "oxir": 82.24
+  },
+  {
+   "matn": "If you have a soft voice, it is not very loud.",
+   "bosh": 82.24,
+   "oxir": 85.44
+  },
+  {
+   "matn": "If someone tells you to speak softly,",
+   "bosh": 85.44,
+   "oxir": 88.17
+  },
+  {
+   "matn": "they want you to speak quietly.",
+   "bosh": 88.17,
+   "oxir": 90.44
+  },
+  {
+   "matn": "\"Loud\" is the word used to describe noises that hurt your ears.",
+   "bosh": 90.44,
+   "oxir": 95.11
+  },
+  {
+   "matn": "A big truck will make a loud noise.",
+   "bosh": 95.11,
+   "oxir": 97.61
+  },
+  {
+   "matn": "Sometimes your mother will tell you that your music is too loud.",
+   "bosh": 97.61,
+   "oxir": 102.22
+  }
+ ]
+}

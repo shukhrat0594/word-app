@@ -1,0 +1,187 @@
+{
+ "n": 94,
+ "nom": "Favorite colors",
+ "daraja": "A1",
+ "qismlar": [
+  {
+   "matn": "My very favorite color is purple.",
+   "bosh": 2.21,
+   "oxir": 5.09
+  },
+  {
+   "matn": "There are not a lot of things that are purple.",
+   "bosh": 5.09,
+   "oxir": 7.85
+  },
+  {
+   "matn": "Some grapes are purple.",
+   "bosh": 7.85,
+   "oxir": 9.67
+  },
+  {
+   "matn": "Sometimes the sky looks purple.",
+   "bosh": 9.67,
+   "oxir": 12.63
+  },
+  {
+   "matn": "My second favorite color is blue.",
+   "bosh": 12.63,
+   "oxir": 15.75
+  },
+  {
+   "matn": "Some things are blue.",
+   "bosh": 15.75,
+   "oxir": 17.51
+  },
+  {
+   "matn": "The sky is blue, and water is blue.",
+   "bosh": 17.51,
+   "oxir": 20.91
+  },
+  {
+   "matn": "Many people have blue eyes.",
+   "bosh": 20.91,
+   "oxir": 24.01
+  },
+  {
+   "matn": "Green is a very common color in nature.",
+   "bosh": 24.01,
+   "oxir": 27.74
+  },
+  {
+   "matn": "Trees are green in the summer.",
+   "bosh": 27.74,
+   "oxir": 29.88
+  },
+  {
+   "matn": "Some trees are green all year long.",
+   "bosh": 29.88,
+   "oxir": 33.11
+  },
+  {
+   "matn": "Grass is green.",
+   "bosh": 33.11,
+   "oxir": 34.91
+  },
+  {
+   "matn": "Sometimes water looks green.",
+   "bosh": 34.91,
+   "oxir": 37.38
+  },
+  {
+   "matn": "Many people have green eyes.",
+   "bosh": 37.38,
+   "oxir": 40.11
+  },
+  {
+   "matn": "Many vegetables are green.",
+   "bosh": 40.11,
+   "oxir": 42.52
+  },
+  {
+   "matn": "Broccoli, cabbage, beans, lettuce, peas,",
+   "bosh": 42.52,
+   "oxir": 46.46
+  },
+  {
+   "matn": "and cucumbers are all green.",
+   "bosh": 46.46,
+   "oxir": 49.42
+  },
+  {
+   "matn": "Green vegetables are very good for you.",
+   "bosh": 49.42,
+   "oxir": 52.72
+  },
+  {
+   "matn": "Yellow is a bright color.",
+   "bosh": 52.72,
+   "oxir": 55.27
+  },
+  {
+   "matn": "The sun looks yellow.",
+   "bosh": 55.27,
+   "oxir": 56.97
+  },
+  {
+   "matn": "Bananas are yellow.",
+   "bosh": 56.97,
+   "oxir": 58.75
+  },
+  {
+   "matn": "Some people have yellow hair.",
+   "bosh": 58.75,
+   "oxir": 61.14
+  },
+  {
+   "matn": "Daffodils and dandelions are yellow.",
+   "bosh": 61.14,
+   "oxir": 64.78
+  },
+  {
+   "matn": "White is a common color, especially in the winter.",
+   "bosh": 64.78,
+   "oxir": 68.8
+  },
+  {
+   "matn": "Snow is white.",
+   "bosh": 68.8,
+   "oxir": 70.59
+  },
+  {
+   "matn": "Clouds are white.",
+   "bosh": 70.59,
+   "oxir": 72.29
+  },
+  {
+   "matn": "Polar bears, some dogs and some cats are white.",
+   "bosh": 72.29,
+   "oxir": 76.0
+  },
+  {
+   "matn": "There are white flowers that grow.",
+   "bosh": 76.0,
+   "oxir": 79.0
+  },
+  {
+   "matn": "Some flowers are red.",
+   "bosh": 79.0,
+   "oxir": 81.66
+  },
+  {
+   "matn": "Roses can be red.",
+   "bosh": 81.66,
+   "oxir": 83.76
+  },
+  {
+   "matn": "Blood is red.",
+   "bosh": 83.76,
+   "oxir": 85.71
+  },
+  {
+   "matn": "Sometimes the sky is red at night or in the morning.",
+   "bosh": 85.71,
+   "oxir": 89.98
+  },
+  {
+   "matn": "Artists use all these colors to make beautiful paintings.",
+   "bosh": 89.98,
+   "oxir": 94.34
+  },
+  {
+   "matn": "Nature used all these colors to make the beautiful earth.",
+   "bosh": 94.34,
+   "oxir": 98.0
+  },
+  {
+   "matn": "We are fortunate to be surrounded by beauty.",
+   "bosh": 98.0,
+   "oxir": 100.93
+  },
+  {
+   "matn": "We should do our part to make sure that nature stays beautiful and clean.",
+   "bosh": 100.93,
+   "oxir": 106.41
+  }
+ ]
+}

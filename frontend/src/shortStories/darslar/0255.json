@@ -1,0 +1,302 @@
+{
+ "n": 255,
+ "nom": "North American death and burial",
+ "daraja": "B2",
+ "qismlar": [
+  {
+   "matn": "Most people in North America die either in hospital or at home.",
+   "bosh": 4.82,
+   "oxir": 8.91
+  },
+  {
+   "matn": "When someone dies, arrangements are made with a funeral home to get the body and prepare it for burial.",
+   "bosh": 8.91,
+   "oxir": 14.95
+  },
+  {
+   "matn": "Funeral homes are private businesses.",
+   "bosh": 14.95,
+   "oxir": 17.48
+  },
+  {
+   "matn": "They usually handle most or all aspects of a funeral, except for providing the burial plot.",
+   "bosh": 17.48,
+   "oxir": 23.29
+  },
+  {
+   "matn": "That usually has to be purchased separately.",
+   "bosh": 23.29,
+   "oxir": 26.01
+  },
+  {
+   "matn": "Funeral homes may operate in many kinds of buildings.",
+   "bosh": 26.01,
+   "oxir": 29.14
+  },
+  {
+   "matn": "Old roomy private homes and new modern one-level buildings are common types.",
+   "bosh": 29.14,
+   "oxir": 34.47
+  },
+  {
+   "matn": "When the funeral director receives the body, his staff embalms it",
+   "bosh": 34.47,
+   "oxir": 38.35
+  },
+  {
+   "matn": "so it will not decay quickly and will look lifelike at the funeral service.",
+   "bosh": 38.35,
+   "oxir": 42.87
+  },
+  {
+   "matn": "For one or two days before the burial,",
+   "bosh": 42.87,
+   "oxir": 45.34
+  },
+  {
+   "matn": "friends, relatives and acquaintances are invited to visit the funeral home",
+   "bosh": 45.34,
+   "oxir": 49.81
+  },
+  {
+   "matn": "and pay their respects to the dead person.",
+   "bosh": 49.81,
+   "oxir": 52.11
+  },
+  {
+   "matn": "The deceased person is usually dressed in their best clothes, and lying on their back in a coffin.",
+   "bosh": 52.11,
+   "oxir": 57.84
+  },
+  {
+   "matn": "A coffin is a large wooden or metal chest designed to hold the body.",
+   "bosh": 57.84,
+   "oxir": 62.7
+  },
+  {
+   "matn": "Members of the dead person's immediate family usually act as hosts for the funeral home visitation.",
+   "bosh": 62.7,
+   "oxir": 69.09
+  },
+  {
+   "matn": "They greet the mourners and talk to them about the deceased.",
+   "bosh": 69.09,
+   "oxir": 72.71
+  },
+  {
+   "matn": "Usually, there are happy photographs of the dead person near the coffin.",
+   "bosh": 72.71,
+   "oxir": 76.77
+  },
+  {
+   "matn": "Gifts of flowers also surround the coffin.",
+   "bosh": 76.77,
+   "oxir": 79.69
+  },
+  {
+   "matn": "Usually the mourners are asked to sign a guest book.",
+   "bosh": 79.69,
+   "oxir": 83.01
+  },
+  {
+   "matn": "The funeral service may take place at a church, if the deceased person wanted that.",
+   "bosh": 83.01,
+   "oxir": 88.33
+  },
+  {
+   "matn": "Frequently, however, the service is held at a chapel at the funeral home.",
+   "bosh": 88.33,
+   "oxir": 93.11
+  },
+  {
+   "matn": "Attending a funeral is considered a sign of respect, and people will often travel a long distance to attend.",
+   "bosh": 93.11,
+   "oxir": 99.77
+  },
+  {
+   "matn": "Usually friends and relatives will take a day off work for the occasion.",
+   "bosh": 99.77,
+   "oxir": 103.84
+  },
+  {
+   "matn": "Notices are put in the newspaper for several days before, so that people will know when to come.",
+   "bosh": 103.84,
+   "oxir": 109.39
+  },
+  {
+   "matn": "A minister or priest usually conducts the funeral service.",
+   "bosh": 109.39,
+   "oxir": 113.5
+  },
+  {
+   "matn": "There will be hymns, prayers, and perhaps a sermon, like a regular church service.",
+   "bosh": 113.5,
+   "oxir": 118.71
+  },
+  {
+   "matn": "Sometimes, the minister will speak at length about the dead person.",
+   "bosh": 118.71,
+   "oxir": 122.39
+  },
+  {
+   "matn": "Sometimes, a member of the family does this.",
+   "bosh": 122.39,
+   "oxir": 125.41
+  },
+  {
+   "matn": "Opportunity is allowed for other people to talk about their memories of the dead person.",
+   "bosh": 125.41,
+   "oxir": 130.2
+  },
+  {
+   "matn": "At the end of the service, the coffin is wheeled out to a waiting car, called a hearse,",
+   "bosh": 130.2,
+   "oxir": 134.9
+  },
+  {
+   "matn": "which drives the dead person to the burial place.",
+   "bosh": 134.9,
+   "oxir": 137.62
+  },
+  {
+   "matn": "The mourners go to their cars and follow the hearse to the cemetery.",
+   "bosh": 137.62,
+   "oxir": 141.74
+  },
+  {
+   "matn": "At the cemetery, a hole has already been dug to receive the coffin.",
+   "bosh": 141.74,
+   "oxir": 146.01
+  },
+  {
+   "matn": "Usually there's a short ceremony at the grave.",
+   "bosh": 146.01,
+   "oxir": 148.94
+  },
+  {
+   "matn": "Sometimes, flowers are put on top of the coffin as it is lowered into the grave.",
+   "bosh": 148.94,
+   "oxir": 153.98
+  },
+  {
+   "matn": "A handful of soil is tossed on the coffin, indicating burial.",
+   "bosh": 153.98,
+   "oxir": 158.08
+  },
+  {
+   "matn": "Usually the mourners leave before the cemetery workers cover the coffin with earth.",
+   "bosh": 158.08,
+   "oxir": 162.8
+  },
+  {
+   "matn": "Then the mourners may go back to a church hall or restaurant for a meal.",
+   "bosh": 162.8,
+   "oxir": 167.07
+  },
+  {
+   "matn": "A funeral can be quite costly.",
+   "bosh": 167.07,
+   "oxir": 169.65
+  },
+  {
+   "matn": "Even an inexpensive coffin can be several thousand dollars.",
+   "bosh": 169.65,
+   "oxir": 173.77
+  },
+  {
+   "matn": "Sometimes, the deceased will be placed in an expensive rental coffin for the visitation and funeral,",
+   "bosh": 173.77,
+   "oxir": 179.67
+  },
+  {
+   "matn": "but buried in a less expensive coffin.",
+   "bosh": 179.67,
+   "oxir": 182.33
+  },
+  {
+   "matn": "Even so, a full funeral rarely costs less than $5,000, and is usually quite a lot more.",
+   "bosh": 182.33,
+   "oxir": 190.1
+  },
+  {
+   "matn": "This does not include the price of the burial plot or the stone grave marker.",
+   "bosh": 190.1,
+   "oxir": 194.67
+  },
+  {
+   "matn": "Sometimes poor people are buried at government expense.",
+   "bosh": 194.67,
+   "oxir": 198.59
+  },
+  {
+   "matn": "It is traditional in North America to bury the whole body in the ground.",
+   "bosh": 198.59,
+   "oxir": 202.89
+  },
+  {
+   "matn": "However, cremation is becoming more popular.",
+   "bosh": 202.89,
+   "oxir": 206.01
+  },
+  {
+   "matn": "The advantage of cremation is that it is less expensive, uses less land,",
+   "bosh": 206.01,
+   "oxir": 210.86
+  },
+  {
+   "matn": "and it appeals to people who don't want an elaborate funeral.",
+   "bosh": 210.86,
+   "oxir": 214.41
+  },
+  {
+   "matn": "Some people may wonder why so much attention is paid to a dead person.",
+   "bosh": 214.41,
+   "oxir": 218.38
+  },
+  {
+   "matn": "But funerals are really for the living.",
+   "bosh": 218.38,
+   "oxir": 220.72
+  },
+  {
+   "matn": "They are a way of saying goodbye to the dead person",
+   "bosh": 220.72,
+   "oxir": 223.8
+  },
+  {
+   "matn": "and receiving mutual support and encouragement from friends and family.",
+   "bosh": 223.8,
+   "oxir": 228.24
+  },
+  {
+   "matn": "Some funeral homes help to organize grief counselling or support groups to grieving family members.",
+   "bosh": 228.24,
+   "oxir": 233.95
+  },
+  {
+   "matn": "Usually the funeral service is performed in the Christian tradition",
+   "bosh": 233.95,
+   "oxir": 237.84
+  },
+  {
+   "matn": "and refers to the hope of resurrection or rebirth from the dead that Christians believe in.",
+   "bosh": 237.84,
+   "oxir": 242.93
+  },
+  {
+   "matn": "It is now becoming common for people to plan their own funeral service before they die.",
+   "bosh": 242.93,
+   "oxir": 247.75
+  },
+  {
+   "matn": "And usually attempts are made to make the service appropriate to the person who died.",
+   "bosh": 247.75,
+   "oxir": 253.11
+  },
+  {
+   "matn": "This makes it more satisfying and memorable for family and friends.",
+   "bosh": 253.11,
+   "oxir": 257.67
+  }
+ ]
+}

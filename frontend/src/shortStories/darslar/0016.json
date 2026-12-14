@@ -1,0 +1,137 @@
+{
+ "n": 16,
+ "nom": "Christmas Eve",
+ "daraja": "A1",
+ "qismlar": [
+  {
+   "matn": "Ben and Melissa are getting ready for Christmas.",
+   "bosh": 2.79,
+   "oxir": 6.33
+  },
+  {
+   "matn": "Ben and Melissa's house has lots of lights on the roof.",
+   "bosh": 6.33,
+   "oxir": 10.73
+  },
+  {
+   "matn": "The lights are many colors.",
+   "bosh": 10.73,
+   "oxir": 13.35
+  },
+  {
+   "matn": "Inside they listen to Christmas music.",
+   "bosh": 13.35,
+   "oxir": 16.67
+  },
+  {
+   "matn": "Ben and Melissa drink eggnog.",
+   "bosh": 16.67,
+   "oxir": 19.57
+  },
+  {
+   "matn": "Eggnog tastes good.",
+   "bosh": 19.57,
+   "oxir": 22.2
+  },
+  {
+   "matn": "Ben and Melissa hang stockings on the fireplace.",
+   "bosh": 22.2,
+   "oxir": 26.2
+  },
+  {
+   "matn": "They string popcorn.",
+   "bosh": 26.2,
+   "oxir": 28.17
+  },
+  {
+   "matn": "Ben and Melissa put the popcorn string on the Christmas tree.",
+   "bosh": 28.17,
+   "oxir": 33.23
+  },
+  {
+   "matn": "They put Christmas lights on the tree.",
+   "bosh": 33.23,
+   "oxir": 36.28
+  },
+  {
+   "matn": "They put tinsel on the tree.",
+   "bosh": 36.28,
+   "oxir": 39.25
+  },
+  {
+   "matn": "Ben and Melissa put ornaments on the tree.",
+   "bosh": 39.25,
+   "oxir": 43.03
+  },
+  {
+   "matn": "They put a star on top of the tree.",
+   "bosh": 43.03,
+   "oxir": 46.12
+  },
+  {
+   "matn": "They get ready for Santa Claus.",
+   "bosh": 46.12,
+   "oxir": 49.1
+  },
+  {
+   "matn": "They leave milk and cookies for Santa.",
+   "bosh": 49.1,
+   "oxir": 52.28
+  },
+  {
+   "matn": "Ben opens one present.",
+   "bosh": 52.28,
+   "oxir": 54.91
+  },
+  {
+   "matn": "Melissa opens one present.",
+   "bosh": 54.91,
+   "oxir": 57.2
+  },
+  {
+   "matn": "They go to sleep.",
+   "bosh": 57.2,
+   "oxir": 59.22
+  },
+  {
+   "matn": "Ben and Melissa wake up early.",
+   "bosh": 59.22,
+   "oxir": 61.77
+  },
+  {
+   "matn": "They run downstairs.",
+   "bosh": 61.77,
+   "oxir": 64.16
+  },
+  {
+   "matn": "There are a lot of presents under our tree.",
+   "bosh": 64.16,
+   "oxir": 67.34
+  },
+  {
+   "matn": "They wake up their mom and dad.",
+   "bosh": 67.34,
+   "oxir": 70.04
+  },
+  {
+   "matn": "Ben and Melissa open their presents.",
+   "bosh": 70.04,
+   "oxir": 73.23
+  },
+  {
+   "matn": "They love our presents.",
+   "bosh": 73.23,
+   "oxir": 75.78
+  },
+  {
+   "matn": "Everyone cleans up the wrapping paper.",
+   "bosh": 75.78,
+   "oxir": 78.72
+  },
+  {
+   "matn": "It is time for breakfast.",
+   "bosh": 78.72,
+   "oxir": 80.88
+  }
+ ]
+}

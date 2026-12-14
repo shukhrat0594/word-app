@@ -1,0 +1,267 @@
+{
+ "n": 218,
+ "nom": "Come to the fair",
+ "daraja": "B2",
+ "qismlar": [
+  {
+   "matn": "Fall fairs have been a feature of North American life since early in the nineteenth century.",
+   "bosh": 3.25,
+   "oxir": 8.76
+  },
+  {
+   "matn": "At the end of the harvest, people from rural areas have come together to celebrate.",
+   "bosh": 8.76,
+   "oxir": 13.96
+  },
+  {
+   "matn": "Usually, these fairs take the form of a competition regarding the best of all farm products of that year.",
+   "bosh": 13.96,
+   "oxir": 21.14
+  },
+  {
+   "matn": "Depending on the part of the country, and its most important crop,",
+   "bosh": 21.14,
+   "oxir": 24.93
+  },
+  {
+   "matn": "fall fairs can begin as early as August or as late as November.",
+   "bosh": 24.93,
+   "oxir": 29.29
+  },
+  {
+   "matn": "They usually last several days.",
+   "bosh": 29.29,
+   "oxir": 31.95
+  },
+  {
+   "matn": "When the United States and Canada were organized, they were divided into small units called counties.",
+   "bosh": 31.95,
+   "oxir": 38.3
+  },
+  {
+   "matn": "Larger units were called states or provinces.",
+   "bosh": 38.3,
+   "oxir": 41.8
+  },
+  {
+   "matn": "Many of the best-known fairs are county fairs or state fairs.",
+   "bosh": 41.8,
+   "oxir": 46.38
+  },
+  {
+   "matn": "There are also smaller local fairs,",
+   "bosh": 46.38,
+   "oxir": 48.9
+  },
+  {
+   "matn": "and larger ones too, like the Canadian National Exhibition in Toronto, Ontario.",
+   "bosh": 48.9,
+   "oxir": 54.48
+  },
+  {
+   "matn": "Since these fairs are usually annual events,",
+   "bosh": 54.48,
+   "oxir": 57.68
+  },
+  {
+   "matn": "many have developed permanent buildings over the years.",
+   "bosh": 57.68,
+   "oxir": 61.13
+  },
+  {
+   "matn": "Most of these are large barn-like structures.",
+   "bosh": 61.13,
+   "oxir": 64.36
+  },
+  {
+   "matn": "These buildings are used to display new products for farm life,",
+   "bosh": 64.36,
+   "oxir": 68.25
+  },
+  {
+   "matn": "such as tractors, home furnishings and water systems.",
+   "bosh": 68.25,
+   "oxir": 72.25
+  },
+  {
+   "matn": "Several barns are usually necessary to house all the horses,",
+   "bosh": 72.25,
+   "oxir": 76.32
+  },
+  {
+   "matn": "cows, pigs, goats, sheep, chickens and other animals in competition.",
+   "bosh": 76.32,
+   "oxir": 82.27
+  },
+  {
+   "matn": "There must also be room to display all the vegetables, berries and fruits in competition.",
+   "bosh": 82.27,
+   "oxir": 88.39
+  },
+  {
+   "matn": "Finally, there is space for handicrafts, artwork, baked goods, and jams and jellies.",
+   "bosh": 88.39,
+   "oxir": 95.12
+  },
+  {
+   "matn": "Usually, there is a grandstand, which is a stage with wooden seats around it.",
+   "bosh": 95.12,
+   "oxir": 99.92
+  },
+  {
+   "matn": "Here entertainers perform for an audience during the fair.",
+   "bosh": 99.92,
+   "oxir": 103.87
+  },
+  {
+   "matn": "Country and western singers are usually popular at fairs,",
+   "bosh": 103.87,
+   "oxir": 107.57
+  },
+  {
+   "matn": "but so are comedians, clowns, dancers and musicians.",
+   "bosh": 107.57,
+   "oxir": 111.97
+  },
+  {
+   "matn": "There may also be other contests such as a beauty competition for queen of the fair,",
+   "bosh": 111.97,
+   "oxir": 117.26
+  },
+  {
+   "matn": "tests of strength for the men or pie-eating events.",
+   "bosh": 117.26,
+   "oxir": 121.24
+  },
+  {
+   "matn": "Most fairs also have a racetrack, which is used for horse racing, or, in some cases, auto-racing.",
+   "bosh": 121.24,
+   "oxir": 128.51
+  },
+  {
+   "matn": "Fairs have helped to improve animal breeds, and races encourage the breeding of fast horses.",
+   "bosh": 128.51,
+   "oxir": 134.94
+  },
+  {
+   "matn": "Ploughing contests test the strength and steadiness of horses, and so do pulling contests.",
+   "bosh": 134.94,
+   "oxir": 140.93
+  },
+  {
+   "matn": "This spirit of competition has led to improvements in all areas of farming.",
+   "bosh": 140.93,
+   "oxir": 145.8
+  },
+  {
+   "matn": "Every kind of grain, fruit, vegetable, berry and animal is tested, and only the best win a ribbon.",
+   "bosh": 145.8,
+   "oxir": 153.34
+  },
+  {
+   "matn": "This encourages fairness to improve their products.",
+   "bosh": 153.34,
+   "oxir": 157.02
+  },
+  {
+   "matn": "Farm women compete to produce the best homemade food and crafts.",
+   "bosh": 157.02,
+   "oxir": 161.52
+  },
+  {
+   "matn": "Many kinds of fruit and vegetables are stored in glass jars for the winter.",
+   "bosh": 161.52,
+   "oxir": 166.32
+  },
+  {
+   "matn": "The best of these also receive prizes.",
+   "bosh": 166.32,
+   "oxir": 169.46
+  },
+  {
+   "matn": "Most fairs have a dining area where there is good food served to the public.",
+   "bosh": 169.46,
+   "oxir": 174.39
+  },
+  {
+   "matn": "The goal of improving farming is sponsored by the governments of Canada and the U.S.A.",
+   "bosh": 174.39,
+   "oxir": 180.36
+  },
+  {
+   "matn": "Four-H Clubs are youth organizations that encourage farm children to take an interest in farming.",
+   "bosh": 180.36,
+   "oxir": 186.88
+  },
+  {
+   "matn": "Four-H Clubs aim at improving the heads, hearts, hands and health of their members.",
+   "bosh": 186.88,
+   "oxir": 193.24
+  },
+  {
+   "matn": "There are also women's organizations, such as the Women's Institutes in Canada,",
+   "bosh": 193.24,
+   "oxir": 198.4
+  },
+  {
+   "matn": "which work to make the life of farm families better.",
+   "bosh": 198.4,
+   "oxir": 202.31
+  },
+  {
+   "matn": "Fall fairs have taken over the idea of the midway from the circus.",
+   "bosh": 202.31,
+   "oxir": 207.07
+  },
+  {
+   "matn": "The midway has rides like Ferris wheels, merry-go-rounds, and roller coasters.",
+   "bosh": 207.07,
+   "oxir": 212.18
+  },
+  {
+   "matn": "It also has games of chance and skill, such as trying to throw a small hoop over a large bottle.",
+   "bosh": 212.18,
+   "oxir": 219.88
+  },
+  {
+   "matn": "One nice thing about fall fairs is that they are fun for the whole family.",
+   "bosh": 219.88,
+   "oxir": 225.18
+  },
+  {
+   "matn": "Children enjoy the midway and the farm animals.",
+   "bosh": 225.18,
+   "oxir": 228.08
+  },
+  {
+   "matn": "Women like the crafts, food and household exhibits.",
+   "bosh": 228.08,
+   "oxir": 231.24
+  },
+  {
+   "matn": "Men like the machinery, the horse races and the crop exhibits.",
+   "bosh": 231.24,
+   "oxir": 235.53
+  },
+  {
+   "matn": "Everyone likes the grandstand shows.",
+   "bosh": 235.53,
+   "oxir": 238.63
+  },
+  {
+   "matn": "Nowadays, not so many people live on farms.",
+   "bosh": 238.63,
+   "oxir": 242.19
+  },
+  {
+   "matn": "But people from towns and cities still enjoy going to fall fairs.",
+   "bosh": 242.19,
+   "oxir": 246.61
+  },
+  {
+   "matn": "They are part of our North American heritage.",
+   "bosh": 246.61,
+   "oxir": 249.41
+  }
+ ]
+}

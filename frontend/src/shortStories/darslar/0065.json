@@ -1,0 +1,127 @@
+{
+ "n": 65,
+ "nom": "My cat",
+ "daraja": "A2",
+ "qismlar": [
+  {
+   "matn": "I got my cat when she was just a tiny kitten.",
+   "bosh": 3.69,
+   "oxir": 7.72
+  },
+  {
+   "matn": "I named her Puff because her fur is soft and fluffy.",
+   "bosh": 7.72,
+   "oxir": 12.21
+  },
+  {
+   "matn": "She has white fur, but her tail, paws and ears are black.",
+   "bosh": 12.21,
+   "oxir": 18.03
+  },
+  {
+   "matn": "She has a little pink nose and yellow eyes.",
+   "bosh": 18.03,
+   "oxir": 21.74
+  },
+  {
+   "matn": "She says \"meow\" whenever she wants a bowl of milk.",
+   "bosh": 21.74,
+   "oxir": 26.03
+  },
+  {
+   "matn": "I feed her cat food and treats.",
+   "bosh": 26.03,
+   "oxir": 28.66
+  },
+  {
+   "matn": "She washes her face with her paw when she is finished eating.",
+   "bosh": 28.66,
+   "oxir": 33.21
+  },
+  {
+   "matn": "My whole family loves her, and we can tell that she loves us.",
+   "bosh": 33.21,
+   "oxir": 38.22
+  },
+  {
+   "matn": "She loves to curl up in our laps.",
+   "bosh": 38.22,
+   "oxir": 40.86
+  },
+  {
+   "matn": "She purrs whenever we pet her.",
+   "bosh": 40.86,
+   "oxir": 44.02
+  },
+  {
+   "matn": "She is very playful.",
+   "bosh": 44.02,
+   "oxir": 46.22
+  },
+  {
+   "matn": "We sometimes roll up a piece of paper and throw it to her.",
+   "bosh": 46.22,
+   "oxir": 50.06
+  },
+  {
+   "matn": "She loves to chase the paper and hit it with her paws.",
+   "bosh": 50.06,
+   "oxir": 54.0
+  },
+  {
+   "matn": "She also chases bugs.",
+   "bosh": 54.0,
+   "oxir": 56.38
+  },
+  {
+   "matn": "Last night she chased a spider,",
+   "bosh": 56.38,
+   "oxir": 58.68
+  },
+  {
+   "matn": "but she was afraid to touch it.",
+   "bosh": 58.68,
+   "oxir": 61.06
+  },
+  {
+   "matn": "At night she curls up in my bed with me.",
+   "bosh": 61.06,
+   "oxir": 64.43
+  },
+  {
+   "matn": "She likes to be warm.",
+   "bosh": 64.43,
+   "oxir": 66.3
+  },
+  {
+   "matn": "I have given her a blanket of her own,",
+   "bosh": 66.3,
+   "oxir": 68.78
+  },
+  {
+   "matn": "but when I put her on it her tail twitches.",
+   "bosh": 68.78,
+   "oxir": 72.01
+  },
+  {
+   "matn": "Her tail twitches whenever she is upset or angry.",
+   "bosh": 72.01,
+   "oxir": 76.27
+  },
+  {
+   "matn": "I know she doesn't want to be on her blanket.",
+   "bosh": 76.27,
+   "oxir": 79.34
+  },
+  {
+   "matn": "She wants to be in my bed.",
+   "bosh": 79.34,
+   "oxir": 81.55
+  },
+  {
+   "matn": "I let her into my bed, and she falls asleep purring loudly.",
+   "bosh": 81.55,
+   "oxir": 86.81
+  }
+ ]
+}

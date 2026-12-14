@@ -1,0 +1,217 @@
+{
+ "n": 164,
+ "nom": "Louis Pasteur",
+ "daraja": "B1",
+ "qismlar": [
+  {
+   "matn": "Louis Pasteur was one of the greatest scientists of all time.",
+   "bosh": 2.52,
+   "oxir": 6.39
+  },
+  {
+   "matn": "Pasteur made very important discoveries in biology and chemistry,",
+   "bosh": 6.39,
+   "oxir": 10.89
+  },
+  {
+   "matn": "and the techniques he developed helped greatly develop medical science and the agricultural and food industries.",
+   "bosh": 10.89,
+   "oxir": 17.8
+  },
+  {
+   "matn": "Pasteur was born in a small town in France during the year 1822.",
+   "bosh": 17.8,
+   "oxir": 22.95
+  },
+  {
+   "matn": "When he was a young man, Pasteur studied science at a university in the city of Paris.",
+   "bosh": 22.95,
+   "oxir": 29.47
+  },
+  {
+   "matn": "He soon did some excellent work in chemistry,",
+   "bosh": 29.47,
+   "oxir": 32.46
+  },
+  {
+   "matn": "and later began his famous study of germs.",
+   "bosh": 32.46,
+   "oxir": 36.41
+  },
+  {
+   "matn": "Pasteur was one of the first scientists to understand that many diseases",
+   "bosh": 36.41,
+   "oxir": 41.31
+  },
+  {
+   "matn": "could be caused by extremely small, invisible organisms.",
+   "bosh": 41.31,
+   "oxir": 45.62
+  },
+  {
+   "matn": "Only a few other scientists had believed this before Pasteur.",
+   "bosh": 45.62,
+   "oxir": 50.24
+  },
+  {
+   "matn": "He advised doctors to wash their hands thoroughly before treating patients.",
+   "bosh": 50.24,
+   "oxir": 55.52
+  },
+  {
+   "matn": "Pasteur also demonstrated that life forms did not arise spontaneously.",
+   "bosh": 55.52,
+   "oxir": 61.39
+  },
+  {
+   "matn": "His research confirmed the idea,",
+   "bosh": 61.39,
+   "oxir": 64.53
+  },
+  {
+   "matn": "developed by previous scientists,",
+   "bosh": 64.53,
+   "oxir": 66.9
+  },
+  {
+   "matn": "that a living organism would not appear unless other individuals of its kind were present.",
+   "bosh": 66.9,
+   "oxir": 72.81
+  },
+  {
+   "matn": "One of Pasteur's most important contributions",
+   "bosh": 72.81,
+   "oxir": 76.1
+  },
+  {
+   "matn": "was a technique that has been named after him: pasteurization.",
+   "bosh": 76.1,
+   "oxir": 81.61
+  },
+  {
+   "matn": "Pasteurization kills the germs that are found in drinks",
+   "bosh": 81.61,
+   "oxir": 85.79
+  },
+  {
+   "matn": "such as milk or beer.",
+   "bosh": 85.79,
+   "oxir": 88.11
+  },
+  {
+   "matn": "Because of Pasteur's technique,",
+   "bosh": 88.11,
+   "oxir": 90.71
+  },
+  {
+   "matn": "people are no longer infected with diseases by drinking these liquids.",
+   "bosh": 90.71,
+   "oxir": 95.73
+  },
+  {
+   "matn": "Just as important as pasteurization was a technique called immunization.",
+   "bosh": 95.73,
+   "oxir": 102.4
+  },
+  {
+   "matn": "Pasteur found that a person or animal could be made safe, or immune, from a disease",
+   "bosh": 102.4,
+   "oxir": 109.29
+  },
+  {
+   "matn": "by injecting the person with some weakened germs that cause the disease.",
+   "bosh": 109.29,
+   "oxir": 114.4
+  },
+  {
+   "matn": "The body can resist the disease after being immunized in this way.",
+   "bosh": 114.4,
+   "oxir": 119.23
+  },
+  {
+   "matn": "Today, many diseases are prevented by the use of this technique.",
+   "bosh": 119.23,
+   "oxir": 124.18
+  },
+  {
+   "matn": "Pasteur's discoveries also helped to save people who had already been infected with diseases.",
+   "bosh": 124.18,
+   "oxir": 130.42
+  },
+  {
+   "matn": "One such disease is rabies.",
+   "bosh": 130.42,
+   "oxir": 133.03
+  },
+  {
+   "matn": "Rabies is a disease that sometimes occurs in animals.",
+   "bosh": 133.03,
+   "oxir": 136.77
+  },
+  {
+   "matn": "This disease usually kills the animal,",
+   "bosh": 136.77,
+   "oxir": 139.79
+  },
+  {
+   "matn": "but before dying, the animal becomes very aggressive,",
+   "bosh": 139.79,
+   "oxir": 143.7
+  },
+  {
+   "matn": "and may spread the disease by biting a person or another animal.",
+   "bosh": 143.7,
+   "oxir": 147.97
+  },
+  {
+   "matn": "One day, the parents of a young boy came to Pasteur.",
+   "bosh": 147.97,
+   "oxir": 152.15
+  },
+  {
+   "matn": "Their son had been bitten by a dog that had the rabies disease.",
+   "bosh": 152.15,
+   "oxir": 156.36
+  },
+  {
+   "matn": "The parents knew that their son would die from the disease,",
+   "bosh": 156.36,
+   "oxir": 159.64
+  },
+  {
+   "matn": "unless something could be done to save him.",
+   "bosh": 159.64,
+   "oxir": 162.73
+  },
+  {
+   "matn": "Pasteur agreed to help the boy,",
+   "bosh": 162.73,
+   "oxir": 165.2
+  },
+  {
+   "matn": "and the immunization technique saved the boy's life.",
+   "bosh": 165.2,
+   "oxir": 169.22
+  },
+  {
+   "matn": "Pasteur died in 1895.",
+   "bosh": 169.22,
+   "oxir": 172.33
+  },
+  {
+   "matn": "He was greatly admired around the world for his achievements,",
+   "bosh": 172.33,
+   "oxir": 176.0
+  },
+  {
+   "matn": "which have helped all of mankind.",
+   "bosh": 176.0,
+   "oxir": 178.59
+  },
+  {
+   "matn": "Today, Pasteur is considered to be the greatest figure in the history of medicine.",
+   "bosh": 178.59,
+   "oxir": 184.18
+  }
+ ]
+}

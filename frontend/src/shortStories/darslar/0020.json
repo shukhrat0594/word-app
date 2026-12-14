@@ -1,0 +1,132 @@
+{
+ "n": 20,
+ "nom": "Working outside",
+ "daraja": "A1",
+ "qismlar": [
+  {
+   "matn": "Today I was working outside.",
+   "bosh": 1.8,
+   "oxir": 4.05
+  },
+  {
+   "matn": "It was a sunny day,",
+   "bosh": 4.05,
+   "oxir": 5.5
+  },
+  {
+   "matn": "and I was very hot.",
+   "bosh": 5.5,
+   "oxir": 7.24
+  },
+  {
+   "matn": "I wore a hat on my head.",
+   "bosh": 7.24,
+   "oxir": 9.18
+  },
+  {
+   "matn": "I watered all the plants.",
+   "bosh": 9.18,
+   "oxir": 11.52
+  },
+  {
+   "matn": "I weeded the flower beds.",
+   "bosh": 11.52,
+   "oxir": 13.73
+  },
+  {
+   "matn": "I cut back all of the plants that were growing too big.",
+   "bosh": 13.73,
+   "oxir": 17.5
+  },
+  {
+   "matn": "I gave some of the plants plant food.",
+   "bosh": 17.5,
+   "oxir": 20.43
+  },
+  {
+   "matn": "I cut the lawn.",
+   "bosh": 20.43,
+   "oxir": 21.83
+  },
+  {
+   "matn": "I raked the lawn.",
+   "bosh": 21.83,
+   "oxir": 23.3
+  },
+  {
+   "matn": "I filled up the bird baths with water.",
+   "bosh": 23.3,
+   "oxir": 26.27
+  },
+  {
+   "matn": "I swept the sidewalks and the paths.",
+   "bosh": 26.27,
+   "oxir": 29.43
+  },
+  {
+   "matn": "I took out the garbage.",
+   "bosh": 29.43,
+   "oxir": 31.66
+  },
+  {
+   "matn": "I filled the car up with gas.",
+   "bosh": 31.66,
+   "oxir": 34.33
+  },
+  {
+   "matn": "I washed the car.",
+   "bosh": 34.33,
+   "oxir": 36.25
+  },
+  {
+   "matn": "I hung out the clothes on the clothesline.",
+   "bosh": 36.25,
+   "oxir": 38.93
+  },
+  {
+   "matn": "I washed down the lawn furniture.",
+   "bosh": 38.93,
+   "oxir": 41.72
+  },
+  {
+   "matn": "I washed all of the windows on the house from the outside.",
+   "bosh": 41.72,
+   "oxir": 45.88
+  },
+  {
+   "matn": "I was so tired.",
+   "bosh": 45.88,
+   "oxir": 47.6
+  },
+  {
+   "matn": "So I had a glass of lemonade.",
+   "bosh": 47.6,
+   "oxir": 50.39
+  },
+  {
+   "matn": "I talked to my neighbor,",
+   "bosh": 50.39,
+   "oxir": 52.62
+  },
+  {
+   "matn": "and I helped her trim a tree.",
+   "bosh": 52.62,
+   "oxir": 55.02
+  },
+  {
+   "matn": "I planted some bulbs,",
+   "bosh": 55.02,
+   "oxir": 56.86
+  },
+  {
+   "matn": "and then I went into the house.",
+   "bosh": 56.86,
+   "oxir": 58.95
+  },
+  {
+   "matn": "I was exhausted.",
+   "bosh": 58.95,
+   "oxir": 60.57
+  }
+ ]
+}

@@ -1,0 +1,217 @@
+{
+ "n": 178,
+ "nom": "Alcohol",
+ "daraja": "B2",
+ "qismlar": [
+  {
+   "matn": "Alcohol is the oldest drug that is used in Western countries.",
+   "bosh": 2.95,
+   "oxir": 7.08
+  },
+  {
+   "matn": "For thousands of years, people have made alcoholic beverages.",
+   "bosh": 7.08,
+   "oxir": 10.9
+  },
+  {
+   "matn": "These beverages are made by allowing a process called fermentation to occur.",
+   "bosh": 10.9,
+   "oxir": 15.55
+  },
+  {
+   "matn": "Alcoholic fermentation happens when yeasts or bacteria break down the sugars that occur in some liquids,",
+   "bosh": 15.55,
+   "oxir": 22.16
+  },
+  {
+   "matn": "and convert some sugars into alcohol.",
+   "bosh": 22.16,
+   "oxir": 25.12
+  },
+  {
+   "matn": "Many liquids, such as fruit juices, can ferment.",
+   "bosh": 25.12,
+   "oxir": 28.69
+  },
+  {
+   "matn": "Thousands of years ago, alcoholic drinks were common in the Middle East.",
+   "bosh": 28.69,
+   "oxir": 33.13
+  },
+  {
+   "matn": "However, the Islamic religion forbids alcohol,",
+   "bosh": 33.13,
+   "oxir": 36.33
+  },
+  {
+   "matn": "so very little alcohol is consumed in this part of the world.",
+   "bosh": 36.33,
+   "oxir": 39.44
+  },
+  {
+   "matn": "In European countries, and in other parts of the world,",
+   "bosh": 39.44,
+   "oxir": 42.39
+  },
+  {
+   "matn": "many different kinds of alcoholic beverages are produced and consumed.",
+   "bosh": 42.39,
+   "oxir": 47.04
+  },
+  {
+   "matn": "In warmer areas of Europe, people make wine by allowing grape juice to ferment.",
+   "bosh": 47.04,
+   "oxir": 52.13
+  },
+  {
+   "matn": "In cooler areas of Europe, people make beer by fermenting liquids",
+   "bosh": 52.13,
+   "oxir": 56.29
+  },
+  {
+   "matn": "made from water and various grains.",
+   "bosh": 56.29,
+   "oxir": 58.7
+  },
+  {
+   "matn": "The process of fermentation is also used to make stronger drinks known as \"spirits\".",
+   "bosh": 58.7,
+   "oxir": 63.7
+  },
+  {
+   "matn": "These drinks include vodka, whiskey, and rum.",
+   "bosh": 63.7,
+   "oxir": 66.9
+  },
+  {
+   "matn": "The techniques for making good wine, beer, and spirits",
+   "bosh": 66.9,
+   "oxir": 70.13
+  },
+  {
+   "matn": "have been developed over hundreds of years, and require scientific precision.",
+   "bosh": 70.13,
+   "oxir": 74.79
+  },
+  {
+   "matn": "Some people have developed a great appreciation for well-made wine, beer, or spirits,",
+   "bosh": 74.79,
+   "oxir": 79.76
+  },
+  {
+   "matn": "and have become experts about the many different varieties of these beverages.",
+   "bosh": 79.76,
+   "oxir": 84.15
+  },
+  {
+   "matn": "Many people appreciate the taste of alcoholic beverages,",
+   "bosh": 84.15,
+   "oxir": 87.63
+  },
+  {
+   "matn": "but many also enjoy the feelings that alcohol causes.",
+   "bosh": 87.63,
+   "oxir": 91.21
+  },
+  {
+   "matn": "Alcohol belongs to a category of drugs called \"depressants\"",
+   "bosh": 91.21,
+   "oxir": 94.83
+  },
+  {
+   "matn": "because it \"depresses\" the central nervous system,",
+   "bosh": 94.83,
+   "oxir": 97.64
+  },
+  {
+   "matn": "causing a person to feel less inhibited or restrained.",
+   "bosh": 97.64,
+   "oxir": 100.94
+  },
+  {
+   "matn": "Many people enjoy this feeling, but when a person drinks a lot of alcohol,",
+   "bosh": 100.94,
+   "oxir": 105.04
+  },
+  {
+   "matn": "he or she loses co-ordination, balance, and judgment.",
+   "bosh": 105.04,
+   "oxir": 108.73
+  },
+  {
+   "matn": "Speech may become unclear, and the person may speak too much.",
+   "bosh": 108.73,
+   "oxir": 113.03
+  },
+  {
+   "matn": "Some people become aggressive or depressed.",
+   "bosh": 113.03,
+   "oxir": 116.31
+  },
+  {
+   "matn": "When a person is under the influence of alcohol, the person is said to be drunk.",
+   "bosh": 116.31,
+   "oxir": 121.33
+  },
+  {
+   "matn": "One of the problems that can result from alcohol consumption is known as \"drunk driving\".",
+   "bosh": 121.33,
+   "oxir": 126.53
+  },
+  {
+   "matn": "Some people try to drive a car after having consumed alcohol, but this is extremely dangerous.",
+   "bosh": 126.53,
+   "oxir": 132.64
+  },
+  {
+   "matn": "Each year, thousands of people are killed by drunk drivers who lose control of their cars.",
+   "bosh": 132.64,
+   "oxir": 137.67
+  },
+  {
+   "matn": "In recent years, attempts have been made to reduce this problem,",
+   "bosh": 137.67,
+   "oxir": 141.23
+  },
+  {
+   "matn": "by public education campaigns and by strict laws and punishments.",
+   "bosh": 141.23,
+   "oxir": 145.54
+  },
+  {
+   "matn": "If you drink, don't drive!",
+   "bosh": 145.54,
+   "oxir": 148.0
+  },
+  {
+   "matn": "Another problem associated with alcohol is addiction, and it's known as alcoholism.",
+   "bosh": 148.0,
+   "oxir": 153.47
+  },
+  {
+   "matn": "Some people drink so frequently that they develop a psychological addiction to alcohol.",
+   "bosh": 153.47,
+   "oxir": 158.77
+  },
+  {
+   "matn": "This problem can have terrible consequences for a person's health, personal relationships, and career.",
+   "bosh": 158.77,
+   "oxir": 164.98
+  },
+  {
+   "matn": "Alcoholic beverages are firmly a part of Western culture, and of many other cultures also.",
+   "bosh": 164.98,
+   "oxir": 170.83
+  },
+  {
+   "matn": "On one hand, drinks provide many people with much enjoyment and appreciation.",
+   "bosh": 170.83,
+   "oxir": 175.81
+  },
+  {
+   "matn": "On the other hand, alcohol is a drug that can be abused, leading to accidents and addiction.",
+   "bosh": 175.81,
+   "oxir": 182.02
+  }
+ ]
+}

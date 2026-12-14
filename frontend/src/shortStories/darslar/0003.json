@@ -1,0 +1,102 @@
+{
+ "n": 3,
+ "nom": "My flower garden",
+ "daraja": "A1",
+ "qismlar": [
+  {
+   "matn": "My name is Anne.",
+   "bosh": 3.33,
+   "oxir": 5.28
+  },
+  {
+   "matn": "I love flowers.",
+   "bosh": 5.28,
+   "oxir": 7.57
+  },
+  {
+   "matn": "I have a flower garden.",
+   "bosh": 7.57,
+   "oxir": 9.84
+  },
+  {
+   "matn": "My garden is in front of my house.",
+   "bosh": 9.84,
+   "oxir": 13.03
+  },
+  {
+   "matn": "My neighbor has a garden too.",
+   "bosh": 13.03,
+   "oxir": 15.83
+  },
+  {
+   "matn": "My garden has different types of flowers.",
+   "bosh": 15.83,
+   "oxir": 19.3
+  },
+  {
+   "matn": "I have roses in my garden.",
+   "bosh": 19.3,
+   "oxir": 21.83
+  },
+  {
+   "matn": "I have tulips in my garden.",
+   "bosh": 21.83,
+   "oxir": 24.51
+  },
+  {
+   "matn": "I have petunias in my garden.",
+   "bosh": 24.51,
+   "oxir": 27.45
+  },
+  {
+   "matn": "My garden has different colors.",
+   "bosh": 27.45,
+   "oxir": 30.1
+  },
+  {
+   "matn": "I plant red flowers.",
+   "bosh": 30.1,
+   "oxir": 32.28
+  },
+  {
+   "matn": "I plant orange flowers.",
+   "bosh": 32.28,
+   "oxir": 34.79
+  },
+  {
+   "matn": "I plant blue flowers.",
+   "bosh": 34.79,
+   "oxir": 37.36
+  },
+  {
+   "matn": "I plant purple flowers.",
+   "bosh": 37.36,
+   "oxir": 39.98
+  },
+  {
+   "matn": "I take care of my garden.",
+   "bosh": 39.98,
+   "oxir": 42.43
+  },
+  {
+   "matn": "I water my garden every day.",
+   "bosh": 42.43,
+   "oxir": 45.44
+  },
+  {
+   "matn": "I kill the weeds in my garden.",
+   "bosh": 45.44,
+   "oxir": 48.2
+  },
+  {
+   "matn": "I kill insects that eat my flowers.",
+   "bosh": 48.2,
+   "oxir": 51.68
+  },
+  {
+   "matn": "I love my beautiful garden.",
+   "bosh": 51.68,
+   "oxir": 54.51
+  }
+ ]
+}

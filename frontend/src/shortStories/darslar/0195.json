@@ -1,0 +1,202 @@
+{
+ "n": 195,
+ "nom": "The automobile (or car)",
+ "daraja": "B2",
+ "qismlar": [
+  {
+   "matn": "In many ways, the automobile has been one of the most important inventions of the modern age.",
+   "bosh": 3.42,
+   "oxir": 8.98
+  },
+  {
+   "matn": "People have been able to travel much more freely,",
+   "bosh": 8.98,
+   "oxir": 11.49
+  },
+  {
+   "matn": "and across much greater distances, than was possible in the past.",
+   "bosh": 11.49,
+   "oxir": 16.05
+  },
+  {
+   "matn": "The automobile, which most people refer to as the \"car\"",
+   "bosh": 16.05,
+   "oxir": 20.47
+  },
+  {
+   "matn": "has also had some harmful consequences, such as pollution and accidents.",
+   "bosh": 20.47,
+   "oxir": 25.58
+  },
+  {
+   "matn": "However, it is clear that life has changed profoundly as a result of the car.",
+   "bosh": 25.58,
+   "oxir": 31.17
+  },
+  {
+   "matn": "Modern cars are very complicated, but the basic idea of how a car works can be described briefly.",
+   "bosh": 31.17,
+   "oxir": 38.59
+  },
+  {
+   "matn": "When the keys are turned in the ignition of the car,",
+   "bosh": 38.59,
+   "oxir": 41.67
+  },
+  {
+   "matn": "this creates a spark that ignites some gasoline vapor inside a cylinder.",
+   "bosh": 41.67,
+   "oxir": 46.77
+  },
+  {
+   "matn": "Then, the rapid expansion of this vapor pushes against a part called a piston.",
+   "bosh": 46.77,
+   "oxir": 52.32
+  },
+  {
+   "matn": "The movement of the piston then causes a turning motion in a shaft that is connected to the wheels.",
+   "bosh": 52.32,
+   "oxir": 58.99
+  },
+  {
+   "matn": "The wheels turn, and the car moves.",
+   "bosh": 58.99,
+   "oxir": 62.29
+  },
+  {
+   "matn": "The invention of the car, and the engines used by cars,",
+   "bosh": 62.29,
+   "oxir": 66.1
+  },
+  {
+   "matn": "happened gradually in the late nineteenth century, mainly in France and Germany.",
+   "bosh": 66.1,
+   "oxir": 71.5
+  },
+  {
+   "matn": "In the early twentieth century, an American engineer named Henry Ford developed a new way of making cars.",
+   "bosh": 71.5,
+   "oxir": 79.25
+  },
+  {
+   "matn": "Instead of having one worker produce an entire car,",
+   "bosh": 79.25,
+   "oxir": 83.0
+  },
+  {
+   "matn": "he had each worker perform one part of the production of many different cars.",
+   "bosh": 83.0,
+   "oxir": 88.19
+  },
+  {
+   "matn": "This system was very efficient and allowed the mass production of cars.",
+   "bosh": 88.19,
+   "oxir": 93.42
+  },
+  {
+   "matn": "The first car to be produced in large numbers was called the \"Model T\".",
+   "bosh": 93.42,
+   "oxir": 98.75
+  },
+  {
+   "matn": "The Model T Ford and other cars that were soon produced in large numbers",
+   "bosh": 98.75,
+   "oxir": 103.91
+  },
+  {
+   "matn": "were cheap enough that many people could afford to buy them.",
+   "bosh": 103.91,
+   "oxir": 107.33
+  },
+  {
+   "matn": "Many new roads were built and paved throughout North America to allow cars to be driven from town to town.",
+   "bosh": 107.33,
+   "oxir": 115.28
+  },
+  {
+   "matn": "People were able to travel much more easily and to visit places that had previously been difficult to reach.",
+   "bosh": 115.28,
+   "oxir": 122.34
+  },
+  {
+   "matn": "Some problems also came with the widespread use of cars.",
+   "bosh": 122.34,
+   "oxir": 126.03
+  },
+  {
+   "matn": "One of these problems was air pollution, because car engines burn gasoline,",
+   "bosh": 126.03,
+   "oxir": 130.73
+  },
+  {
+   "matn": "which produces poisonous exhaust fumes.",
+   "bosh": 130.73,
+   "oxir": 134.07
+  },
+  {
+   "matn": "Gradually, new laws and new technology have led to reductions in the air pollution that is caused by cars.",
+   "bosh": 134.07,
+   "oxir": 141.24
+  },
+  {
+   "matn": "Moreover, cars today are much more \"fuel efficient\" than they were in the past,",
+   "bosh": 141.24,
+   "oxir": 146.7
+  },
+  {
+   "matn": "requiring less gasoline to travel a given distance.",
+   "bosh": 146.7,
+   "oxir": 150.6
+  },
+  {
+   "matn": "However, this pollution is still a problem because of the many millions of cars that are used each day.",
+   "bosh": 150.6,
+   "oxir": 157.36
+  },
+  {
+   "matn": "Another problem has been car accidents, which have caused many thousands of deaths each year.",
+   "bosh": 157.36,
+   "oxir": 163.26
+  },
+  {
+   "matn": "During the 1960s, some journalists brought attention to the unsafe features of many cars.",
+   "bosh": 163.26,
+   "oxir": 169.17
+  },
+  {
+   "matn": "As a result, the safety of cars has been greatly improved.",
+   "bosh": 169.17,
+   "oxir": 173.59
+  },
+  {
+   "matn": "In addition, the use of seat belts is now required by law.",
+   "bosh": 173.59,
+   "oxir": 178.03
+  },
+  {
+   "matn": "However, car accidents continue to be a serious problem.",
+   "bosh": 178.03,
+   "oxir": 182.57
+  },
+  {
+   "matn": "The future is likely to bring many interesting new changes to the car.",
+   "bosh": 182.57,
+   "oxir": 187.67
+  },
+  {
+   "matn": "Improvements in the safety of cars, in fuel efficiency,",
+   "bosh": 187.67,
+   "oxir": 191.9
+  },
+  {
+   "matn": "and in the cleanliness of car emissions are continuing to be made.",
+   "bosh": 191.9,
+   "oxir": 196.04
+  },
+  {
+   "matn": "Also, the increasing use of the car in economically developing countries will probably have important effects upon people's lives around the world.",
+   "bosh": 196.04,
+   "oxir": 205.52
+  }
+ ]
+}

@@ -1,0 +1,127 @@
+{
+ "n": 27,
+ "nom": "Subjects",
+ "daraja": "A2",
+ "qismlar": [
+  {
+   "matn": "There are many subjects that you can take at school.",
+   "bosh": 1.79,
+   "oxir": 5.16
+  },
+  {
+   "matn": "My favorite subject is music.",
+   "bosh": 5.16,
+   "oxir": 7.84
+  },
+  {
+   "matn": "I like to sing and to play the clarinet.",
+   "bosh": 7.84,
+   "oxir": 10.99
+  },
+  {
+   "matn": "I also like art.",
+   "bosh": 10.99,
+   "oxir": 13.15
+  },
+  {
+   "matn": "I am quite good at drawing and painting.",
+   "bosh": 13.15,
+   "oxir": 16.74
+  },
+  {
+   "matn": "History is a good subject.",
+   "bosh": 16.74,
+   "oxir": 19.17
+  },
+  {
+   "matn": "I like learning about the past.",
+   "bosh": 19.17,
+   "oxir": 21.81
+  },
+  {
+   "matn": "Geography is very interesting.",
+   "bosh": 21.81,
+   "oxir": 24.44
+  },
+  {
+   "matn": "We look at many maps in geography.",
+   "bosh": 24.44,
+   "oxir": 27.46
+  },
+  {
+   "matn": "We learn where there are deserts and mountains.",
+   "bosh": 27.46,
+   "oxir": 31.01
+  },
+  {
+   "matn": "I know the names of all the continents and all the oceans.",
+   "bosh": 31.01,
+   "oxir": 35.69
+  },
+  {
+   "matn": "Mathematics is my least favorite subject.",
+   "bosh": 35.69,
+   "oxir": 39.34
+  },
+  {
+   "matn": "I'm not very good with numbers.",
+   "bosh": 39.34,
+   "oxir": 41.67
+  },
+  {
+   "matn": "I am good at addition and subtraction,",
+   "bosh": 41.67,
+   "oxir": 44.66
+  },
+  {
+   "matn": "but I'm not good at division and multiplication.",
+   "bosh": 44.66,
+   "oxir": 48.95
+  },
+  {
+   "matn": "In my school, we learn to speak French.",
+   "bosh": 48.95,
+   "oxir": 52.55
+  },
+  {
+   "matn": "We learn French because Canada has French and English-speaking citizens.",
+   "bosh": 52.55,
+   "oxir": 58.84
+  },
+  {
+   "matn": "English literature is a good subject.",
+   "bosh": 58.84,
+   "oxir": 61.83
+  },
+  {
+   "matn": "I enjoy reading books.",
+   "bosh": 61.83,
+   "oxir": 64.59
+  },
+  {
+   "matn": "I also like to write compositions and poetry.",
+   "bosh": 64.59,
+   "oxir": 69.17
+  },
+  {
+   "matn": "Science is my brother's favorite subject.",
+   "bosh": 69.17,
+   "oxir": 72.67
+  },
+  {
+   "matn": "He is interested in plants, and he likes to do experiments.",
+   "bosh": 72.67,
+   "oxir": 77.55
+  },
+  {
+   "matn": "We also take drama at my school. I like to act.",
+   "bosh": 77.55,
+   "oxir": 81.78
+  },
+  {
+   "matn": "I got the lead role in the school play.",
+   "bosh": 81.78,
+   "oxir": 84.5
+  }
+ ]
+}
