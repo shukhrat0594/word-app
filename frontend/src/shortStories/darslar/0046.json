@@ -1,0 +1,152 @@
+{
+ "n": 46,
+ "nom": "Fruit",
+ "daraja": "A1",
+ "qismlar": [
+  {
+   "matn": "Some fruit grows on trees.",
+   "bosh": 2.54,
+   "oxir": 4.81
+  },
+  {
+   "matn": "Apples grow on trees.",
+   "bosh": 4.81,
+   "oxir": 7.08
+  },
+  {
+   "matn": "You can get red, yellow or green apples.",
+   "bosh": 7.08,
+   "oxir": 10.73
+  },
+  {
+   "matn": "Some apples are green until they ripen,",
+   "bosh": 10.73,
+   "oxir": 13.7
+  },
+  {
+   "matn": "then they turn red.",
+   "bosh": 13.7,
+   "oxir": 15.8
+  },
+  {
+   "matn": "Peaches grow on trees.",
+   "bosh": 15.8,
+   "oxir": 18.33
+  },
+  {
+   "matn": "Peaches have a fuzzy skin.",
+   "bosh": 18.33,
+   "oxir": 20.92
+  },
+  {
+   "matn": "Cherries grow on trees.",
+   "bosh": 20.92,
+   "oxir": 23.41
+  },
+  {
+   "matn": "You can climb a ladder and pick cherries from the tree.",
+   "bosh": 23.41,
+   "oxir": 27.22
+  },
+  {
+   "matn": "Cherries and peaches have pits inside them.",
+   "bosh": 27.22,
+   "oxir": 31.04
+  },
+  {
+   "matn": "The pits are not edible.",
+   "bosh": 31.04,
+   "oxir": 33.0
+  },
+  {
+   "matn": "Pears also grow on trees.",
+   "bosh": 33.0,
+   "oxir": 35.34
+  },
+  {
+   "matn": "Lemons grow on trees. They are very sour.",
+   "bosh": 35.34,
+   "oxir": 39.69
+  },
+  {
+   "matn": "Have you ever picked strawberries?",
+   "bosh": 39.69,
+   "oxir": 42.29
+  },
+  {
+   "matn": "Strawberries do not grow on trees.",
+   "bosh": 42.29,
+   "oxir": 44.86
+  },
+  {
+   "matn": "You have to bend down to pick strawberries.",
+   "bosh": 44.86,
+   "oxir": 47.92
+  },
+  {
+   "matn": "Have you ever tried strawberry shortcake? It is very good.",
+   "bosh": 47.92,
+   "oxir": 52.66
+  },
+  {
+   "matn": "Grapes grow on vines. People use grapes to make wine.",
+   "bosh": 52.66,
+   "oxir": 57.22
+  },
+  {
+   "matn": "There are many types of berries. There are blackberries,",
+   "bosh": 57.22,
+   "oxir": 60.92
+  },
+  {
+   "matn": "blueberries, raspberries and cranberries, just to name a few.",
+   "bosh": 60.92,
+   "oxir": 65.59
+  },
+  {
+   "matn": "Some fruits are more exotic.",
+   "bosh": 65.59,
+   "oxir": 67.87
+  },
+  {
+   "matn": "There are mangoes and papayas.",
+   "bosh": 67.87,
+   "oxir": 70.08
+  },
+  {
+   "matn": "They don't grow in Canada.",
+   "bosh": 70.08,
+   "oxir": 72.17
+  },
+  {
+   "matn": "Bananas and oranges don't grow in a Canadian climate either,",
+   "bosh": 72.17,
+   "oxir": 76.38
+  },
+  {
+   "matn": "but we are able to buy them here.",
+   "bosh": 76.38,
+   "oxir": 78.66
+  },
+  {
+   "matn": "Some fruits have to be peeled, and some can be eaten as they are.",
+   "bosh": 78.66,
+   "oxir": 83.97
+  },
+  {
+   "matn": "It is always a good idea to wash fruit before you eat it.",
+   "bosh": 83.97,
+   "oxir": 88.15
+  },
+  {
+   "matn": "The farmers spray the crops with pesticides to kill bugs,",
+   "bosh": 88.15,
+   "oxir": 92.06
+  },
+  {
+   "matn": "so it is good to wash that off.",
+   "bosh": 92.06,
+   "oxir": 94.62
+  }
+ ]
+}

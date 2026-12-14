@@ -1,0 +1,217 @@
+{
+ "n": 181,
+ "nom": "Charles Darwin",
+ "daraja": "B2",
+ "qismlar": [
+  {
+   "matn": "Charles Darwin made what might be the most important scientific discovery of all time",
+   "bosh": 0.46,
+   "oxir": 9.48
+  },
+  {
+   "matn": "\"the theory of evolution by natural selection\".",
+   "bosh": 9.48,
+   "oxir": 13.02
+  },
+  {
+   "matn": "It was Darwin who first understood how it was that plants and animals evolved over time",
+   "bosh": 13.02,
+   "oxir": 19.14
+  },
+  {
+   "matn": "to produce new and different species.",
+   "bosh": 19.14,
+   "oxir": 22.08
+  },
+  {
+   "matn": "At first, this theory faced much opposition,",
+   "bosh": 22.08,
+   "oxir": 25.84
+  },
+  {
+   "matn": "but since that time it has been supported by evidence from many areas of science.",
+   "bosh": 25.84,
+   "oxir": 31.8
+  },
+  {
+   "matn": "Darwin was born in a small town in England in 1809.",
+   "bosh": 31.8,
+   "oxir": 36.11
+  },
+  {
+   "matn": "When he was a young man, he went to university,",
+   "bosh": 36.11,
+   "oxir": 39.13
+  },
+  {
+   "matn": "first to study medicine, and later to study religion.",
+   "bosh": 39.13,
+   "oxir": 43.16
+  },
+  {
+   "matn": "However, Darwin found his schoolwork to be very boring.",
+   "bosh": 43.16,
+   "oxir": 47.22
+  },
+  {
+   "matn": "Instead, he preferred outdoor activities and was very interested in nature.",
+   "bosh": 47.22,
+   "oxir": 53.15
+  },
+  {
+   "matn": "While Darwin was at university,",
+   "bosh": 53.15,
+   "oxir": 55.69
+  },
+  {
+   "matn": "the British navy was planning to send one of its ships, called the Beagle, on a voyage of exploration.",
+   "bosh": 55.69,
+   "oxir": 62.28
+  },
+  {
+   "matn": "As part of this voyage, the ship would need a naturalist,",
+   "bosh": 62.28,
+   "oxir": 66.16
+  },
+  {
+   "matn": "who could study the various plants and animals that might be found.",
+   "bosh": 66.16,
+   "oxir": 70.15
+  },
+  {
+   "matn": "Darwin was recommended for this job by one of his professors, who had been impressed by Darwin.",
+   "bosh": 70.15,
+   "oxir": 76.57
+  },
+  {
+   "matn": "Darwin was chosen as the naturalist of the Beagle,",
+   "bosh": 76.57,
+   "oxir": 79.96
+  },
+  {
+   "matn": "and the ship left England in 1831.",
+   "bosh": 79.96,
+   "oxir": 82.94
+  },
+  {
+   "matn": "The ship's voyage took Darwin around the world,",
+   "bosh": 82.94,
+   "oxir": 85.9
+  },
+  {
+   "matn": "and he observed many species of plants and animals on his trip.",
+   "bosh": 85.9,
+   "oxir": 90.41
+  },
+  {
+   "matn": "In one place near South America, known as the Galapagos Islands,",
+   "bosh": 90.41,
+   "oxir": 94.96
+  },
+  {
+   "matn": "Darwin observed many unusual species of birds.",
+   "bosh": 94.96,
+   "oxir": 98.65
+  },
+  {
+   "matn": "Several of these birds seemed closely related to each other, but they differed in interesting ways.",
+   "bosh": 98.65,
+   "oxir": 104.46
+  },
+  {
+   "matn": "For example, some birds had long beaks that could reach insects hidden in the bark of trees,",
+   "bosh": 104.46,
+   "oxir": 110.55
+  },
+  {
+   "matn": "but other birds had thick beaks that could break open the shells of nuts.",
+   "bosh": 110.55,
+   "oxir": 115.89
+  },
+  {
+   "matn": "What Darwin realized was that certain characteristics could help an animal or a plant to survive and reproduce.",
+   "bosh": 115.89,
+   "oxir": 123.78
+  },
+  {
+   "matn": "Individuals that lacked those characteristics would become more likely to die without reproducing.",
+   "bosh": 123.78,
+   "oxir": 129.87
+  },
+  {
+   "matn": "Over many generations, the useful characteristics would then become more and more common,",
+   "bosh": 129.87,
+   "oxir": 135.52
+  },
+  {
+   "matn": "as the surviving individuals passed the characteristics on to their offspring.",
+   "bosh": 135.52,
+   "oxir": 140.35
+  },
+  {
+   "matn": "Eventually, after many generations,",
+   "bosh": 140.35,
+   "oxir": 143.02
+  },
+  {
+   "matn": "the changes would be so great that a new species would exist.",
+   "bosh": 143.02,
+   "oxir": 146.94
+  },
+  {
+   "matn": "In this way, a single species could divide into two or more new ones.",
+   "bosh": 146.94,
+   "oxir": 152.35
+  },
+  {
+   "matn": "This was called the \"process of evolution by natural selection\".",
+   "bosh": 152.35,
+   "oxir": 157.31
+  },
+  {
+   "matn": "When Darwin returned to England, he studied plants and animals in more detail.",
+   "bosh": 157.31,
+   "oxir": 162.51
+  },
+  {
+   "matn": "After much research, he began writing a book about his theory of evolution by natural selection.",
+   "bosh": 162.51,
+   "oxir": 168.78
+  },
+  {
+   "matn": "When the book, The Origin of Species, was published in 1859,",
+   "bosh": 168.78,
+   "oxir": 173.64
+  },
+  {
+   "matn": "it was very popular and very controversial.",
+   "bosh": 173.64,
+   "oxir": 177.56
+  },
+  {
+   "matn": "During the next twenty years, Darwin continued his scientific research,",
+   "bosh": 177.56,
+   "oxir": 182.18
+  },
+  {
+   "matn": "and he wrote several more books.",
+   "bosh": 182.18,
+   "oxir": 184.28
+  },
+  {
+   "matn": "By the time of his death, in 1882,",
+   "bosh": 184.28,
+   "oxir": 187.06
+  },
+  {
+   "matn": "many biologists had realized that Darwin had made one of the most important scientific discoveries of all time.",
+   "bosh": 187.06,
+   "oxir": 194.06
+  },
+  {
+   "matn": "For the first time, scientists could understand the origin of the many different species of plants and animals.",
+   "bosh": 194.06,
+   "oxir": 200.73
+  }
+ ]
+}

@@ -1,0 +1,212 @@
+{
+ "n": 71,
+ "nom": "My house (1)",
+ "daraja": "A2",
+ "qismlar": [
+  {
+   "matn": "I live in a two-storey house.",
+   "bosh": 2.51,
+   "oxir": 5.07
+  },
+  {
+   "matn": "The bottom of the house is painted white.",
+   "bosh": 5.07,
+   "oxir": 7.86
+  },
+  {
+   "matn": "The upper part of the house is made of red brick.",
+   "bosh": 7.86,
+   "oxir": 11.26
+  },
+  {
+   "matn": "The chimney is also made of red brick.",
+   "bosh": 11.26,
+   "oxir": 14.32
+  },
+  {
+   "matn": "If you go through the front door and turn right you'll see the living room.",
+   "bosh": 14.32,
+   "oxir": 18.82
+  },
+  {
+   "matn": "The living room is very large and comfortable.",
+   "bosh": 18.82,
+   "oxir": 22.15
+  },
+  {
+   "matn": "There are easy chairs, a coffee table and a sofa in there.",
+   "bosh": 22.15,
+   "oxir": 26.3
+  },
+  {
+   "matn": "I like to sit in there and relax.",
+   "bosh": 26.3,
+   "oxir": 28.98
+  },
+  {
+   "matn": "Next to the living room is the dining room.",
+   "bosh": 28.98,
+   "oxir": 32.05
+  },
+  {
+   "matn": "There are a dining table and chairs in there.",
+   "bosh": 32.05,
+   "oxir": 35.03
+  },
+  {
+   "matn": "We use this room whenever we have visitors over for dinner.",
+   "bosh": 35.03,
+   "oxir": 38.7
+  },
+  {
+   "matn": "Beside the dining room is the kitchen.",
+   "bosh": 38.7,
+   "oxir": 41.36
+  },
+  {
+   "matn": "The kitchen has a stove and a refrigerator in it",
+   "bosh": 41.36,
+   "oxir": 44.78
+  },
+  {
+   "matn": "There's also a kitchen table with some benches at it.",
+   "bosh": 44.78,
+   "oxir": 48.24
+  },
+  {
+   "matn": "Most of the time we eat in the kitchen.",
+   "bosh": 48.24,
+   "oxir": 51.32
+  },
+  {
+   "matn": "Upstairs there are three bedrooms.",
+   "bosh": 51.32,
+   "oxir": 54.29
+  },
+  {
+   "matn": "My parents' bedroom is very big.",
+   "bosh": 54.29,
+   "oxir": 56.71
+  },
+  {
+   "matn": "They have a large queen-sized bed in there,",
+   "bosh": 56.71,
+   "oxir": 59.54
+  },
+  {
+   "matn": "and there are two closets for their clothes.",
+   "bosh": 59.54,
+   "oxir": 62.04
+  },
+  {
+   "matn": "My room is smaller.",
+   "bosh": 62.04,
+   "oxir": 64.07
+  },
+  {
+   "matn": "My room is painted pink,",
+   "bosh": 64.07,
+   "oxir": 65.75
+  },
+  {
+   "matn": "and I have ruffled curtains on the windows.",
+   "bosh": 65.75,
+   "oxir": 68.48
+  },
+  {
+   "matn": "From my bedroom window, you can see the front yard.",
+   "bosh": 68.48,
+   "oxir": 71.79
+  },
+  {
+   "matn": "There is a pine tree in the front yard.",
+   "bosh": 71.79,
+   "oxir": 73.92
+  },
+  {
+   "matn": "My brother's bedroom is painted blue.",
+   "bosh": 73.92,
+   "oxir": 76.74
+  },
+  {
+   "matn": "He has blinds on the windows.",
+   "bosh": 76.74,
+   "oxir": 78.83
+  },
+  {
+   "matn": "He has a bunk bed in his room.",
+   "bosh": 78.83,
+   "oxir": 80.85
+  },
+  {
+   "matn": "If he has a friend stay over,",
+   "bosh": 80.85,
+   "oxir": 82.85
+  },
+  {
+   "matn": "one of them can sleep on the top bunk,",
+   "bosh": 82.85,
+   "oxir": 85.06
+  },
+  {
+   "matn": "and the other can sleep on the bottom bunk.",
+   "bosh": 85.06,
+   "oxir": 87.67
+  },
+  {
+   "matn": "You can see the backyard from his bedroom window.",
+   "bosh": 87.67,
+   "oxir": 90.82
+  },
+  {
+   "matn": "There are rose bushes and a picnic table in the backyard.",
+   "bosh": 90.82,
+   "oxir": 94.52
+  },
+  {
+   "matn": "There is also a white fence that has a gate in it.",
+   "bosh": 94.52,
+   "oxir": 98.23
+  },
+  {
+   "matn": "In the basement there is a recreation room.",
+   "bosh": 98.23,
+   "oxir": 101.9
+  },
+  {
+   "matn": "This is where we watch television and have friends over to visit.",
+   "bosh": 101.9,
+   "oxir": 105.99
+  },
+  {
+   "matn": "The laundry room is also in the basement.",
+   "bosh": 105.99,
+   "oxir": 109.07
+  },
+  {
+   "matn": "There's a washing machine and a dryer in there.",
+   "bosh": 109.07,
+   "oxir": 112.29
+  },
+  {
+   "matn": "Beside our house is a garage.",
+   "bosh": 112.29,
+   "oxir": 114.84
+  },
+  {
+   "matn": "We keep the car in the garage whenever the weather is bad.",
+   "bosh": 114.84,
+   "oxir": 118.74
+  },
+  {
+   "matn": "Our house is just the right size for our family.",
+   "bosh": 118.74,
+   "oxir": 122.54
+  },
+  {
+   "matn": "Friends are always welcome at our house.",
+   "bosh": 122.54,
+   "oxir": 125.92
+  }
+ ]
+}

@@ -1,0 +1,142 @@
+{
+ "n": 79,
+ "nom": "Emotions",
+ "daraja": "B1",
+ "qismlar": [
+  {
+   "matn": "Do you ever think about your emotions?",
+   "bosh": 3.44,
+   "oxir": 5.73
+  },
+  {
+   "matn": "What kinds of things make you sad?",
+   "bosh": 5.73,
+   "oxir": 7.67
+  },
+  {
+   "matn": "I get sad when I get a bad mark in school",
+   "bosh": 7.67,
+   "oxir": 10.29
+  },
+  {
+   "matn": "or when someone that I like moves away.",
+   "bosh": 10.29,
+   "oxir": 12.87
+  },
+  {
+   "matn": "I sometimes see sad movies that make me cry.",
+   "bosh": 12.87,
+   "oxir": 15.97
+  },
+  {
+   "matn": "I don't like to be sad.",
+   "bosh": 15.97,
+   "oxir": 17.67
+  },
+  {
+   "matn": "I don't like to have a frown on my face.",
+   "bosh": 17.67,
+   "oxir": 20.21
+  },
+  {
+   "matn": "I like to be happy. I'm happy most of the time.",
+   "bosh": 20.21,
+   "oxir": 23.83
+  },
+  {
+   "matn": "Parties make me happy.",
+   "bosh": 23.83,
+   "oxir": 25.47
+  },
+  {
+   "matn": "Being with my friends makes me happy.",
+   "bosh": 25.47,
+   "oxir": 27.75
+  },
+  {
+   "matn": "Lots of things make me happy.",
+   "bosh": 27.75,
+   "oxir": 29.79
+  },
+  {
+   "matn": "If someone tells me a joke, I laugh.",
+   "bosh": 29.79,
+   "oxir": 32.37
+  },
+  {
+   "matn": "I enjoy laughing.",
+   "bosh": 32.37,
+   "oxir": 34.13
+  },
+  {
+   "matn": "Funny movies make me laugh.",
+   "bosh": 34.13,
+   "oxir": 36.0
+  },
+  {
+   "matn": "I think that people look the best when they smile.",
+   "bosh": 36.0,
+   "oxir": 39.22
+  },
+  {
+   "matn": "What kinds of things make you mad?",
+   "bosh": 39.22,
+   "oxir": 41.33
+  },
+  {
+   "matn": "I get mad when my brother breaks one of my toys.",
+   "bosh": 41.33,
+   "oxir": 44.42
+  },
+  {
+   "matn": "I try not to show it when I get mad.",
+   "bosh": 44.42,
+   "oxir": 46.9
+  },
+  {
+   "matn": "My parents get mad at me if I come home late.",
+   "bosh": 46.9,
+   "oxir": 50.12
+  },
+  {
+   "matn": "I don't think anger is a good emotion.",
+   "bosh": 50.12,
+   "oxir": 52.74
+  },
+  {
+   "matn": "It is best to stay calm and talk things over.",
+   "bosh": 52.74,
+   "oxir": 56.48
+  },
+  {
+   "matn": "Emotions come from inside you,",
+   "bosh": 56.48,
+   "oxir": 58.8
+  },
+  {
+   "matn": "but they show on your face.",
+   "bosh": 58.8,
+   "oxir": 60.66
+  },
+  {
+   "matn": "People can tell when you're mad, or sad or happy.",
+   "bosh": 60.66,
+   "oxir": 64.55
+  },
+  {
+   "matn": "I prefer to look happy.",
+   "bosh": 64.55,
+   "oxir": 66.66
+  },
+  {
+   "matn": "Sometimes I even smile when I'm feeling sad,",
+   "bosh": 66.66,
+   "oxir": 70.28
+  },
+  {
+   "matn": "and the smile makes me feel a little better.",
+   "bosh": 70.28,
+   "oxir": 73.45
+  }
+ ]
+}

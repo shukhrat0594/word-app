@@ -1,0 +1,122 @@
+{
+ "n": 54,
+ "nom": "Differences",
+ "daraja": "A1",
+ "qismlar": [
+  {
+   "matn": "Are you tall or short?",
+   "bosh": 2.39,
+   "oxir": 4.21
+  },
+  {
+   "matn": "Are you big or small?",
+   "bosh": 4.21,
+   "oxir": 5.78
+  },
+  {
+   "matn": "People come in many different shapes and sizes.",
+   "bosh": 5.78,
+   "oxir": 8.54
+  },
+  {
+   "matn": "Some people wear size small clothes.",
+   "bosh": 8.54,
+   "oxir": 10.7
+  },
+  {
+   "matn": "Other people wear size medium clothes.",
+   "bosh": 10.7,
+   "oxir": 13.36
+  },
+  {
+   "matn": "There are people who wear large size clothes.",
+   "bosh": 13.36,
+   "oxir": 15.87
+  },
+  {
+   "matn": "Some people even wear extra large clothes.",
+   "bosh": 15.87,
+   "oxir": 19.04
+  },
+  {
+   "matn": "Some people are thin. Some people are fat.",
+   "bosh": 19.04,
+   "oxir": 22.25
+  },
+  {
+   "matn": "Some people are in between.",
+   "bosh": 22.25,
+   "oxir": 24.35
+  },
+  {
+   "matn": "There are people with short hair.",
+   "bosh": 24.35,
+   "oxir": 26.35
+  },
+  {
+   "matn": "Other people have long hair.",
+   "bosh": 26.35,
+   "oxir": 28.0
+  },
+  {
+   "matn": "Some people have no hair at all.",
+   "bosh": 28.0,
+   "oxir": 30.28
+  },
+  {
+   "matn": "No two people are exactly alike.",
+   "bosh": 30.28,
+   "oxir": 32.88
+  },
+  {
+   "matn": "Some people have long legs.",
+   "bosh": 32.88,
+   "oxir": 34.62
+  },
+  {
+   "matn": "I have short legs.",
+   "bosh": 34.62,
+   "oxir": 35.89
+  },
+  {
+   "matn": "I don't walk as fast as a person with long legs.",
+   "bosh": 35.89,
+   "oxir": 38.84
+  },
+  {
+   "matn": "I am not a tall person. In fact, I am quite short.",
+   "bosh": 38.84,
+   "oxir": 42.7
+  },
+  {
+   "matn": "My feet are a size seven.",
+   "bosh": 42.7,
+   "oxir": 45.02
+  },
+  {
+   "matn": "My mother has size five feet.",
+   "bosh": 45.02,
+   "oxir": 47.03
+  },
+  {
+   "matn": "My father has size twelve feet.",
+   "bosh": 47.03,
+   "oxir": 49.3
+  },
+  {
+   "matn": "We are all different sizes.",
+   "bosh": 49.3,
+   "oxir": 51.27
+  },
+  {
+   "matn": "It is not a bad thing.",
+   "bosh": 51.27,
+   "oxir": 52.82
+  },
+  {
+   "matn": "It is a good thing that we are all unique.",
+   "bosh": 52.82,
+   "oxir": 55.43
+  }
+ ]
+}

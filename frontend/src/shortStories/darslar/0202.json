@@ -1,0 +1,227 @@
+{
+ "n": 202,
+ "nom": "North American Indians",
+ "daraja": "B1",
+ "qismlar": [
+  {
+   "matn": "The first people who lived in North America were the Indians.",
+   "bosh": 2.44,
+   "oxir": 7.0
+  },
+  {
+   "matn": "The name \"Indians\" is actually not very accurate, because the people are not from India.",
+   "bosh": 7.0,
+   "oxir": 13.04
+  },
+  {
+   "matn": "But when the first Europeans came to North America,",
+   "bosh": 13.04,
+   "oxir": 16.1
+  },
+  {
+   "matn": "they mistakenly believed that they had reached India,",
+   "bosh": 16.1,
+   "oxir": 19.33
+  },
+  {
+   "matn": "so they referred to the people as Indians.",
+   "bosh": 19.33,
+   "oxir": 22.72
+  },
+  {
+   "matn": "In different parts of North America,",
+   "bosh": 22.72,
+   "oxir": 24.92
+  },
+  {
+   "matn": "the Indians had very different cultures and very different ways of making a living.",
+   "bosh": 24.92,
+   "oxir": 30.29
+  },
+  {
+   "matn": "On the west coast of North America, many large rivers flow into the Pacific Ocean.",
+   "bosh": 30.29,
+   "oxir": 35.76
+  },
+  {
+   "matn": "In these rivers is an abundance of fish, such as salmon.",
+   "bosh": 35.76,
+   "oxir": 40.17
+  },
+  {
+   "matn": "The Indians in these areas obtained much of their food by fishing.",
+   "bosh": 40.17,
+   "oxir": 44.49
+  },
+  {
+   "matn": "They lived in settled villages, and became experts in carving wood from the tall trees of the area.",
+   "bosh": 44.49,
+   "oxir": 51.34
+  },
+  {
+   "matn": "They carved large canoes for traveling on the rivers and oceans,",
+   "bosh": 51.34,
+   "oxir": 55.2
+  },
+  {
+   "matn": "and they also carved tall \"totem poles\".",
+   "bosh": 55.2,
+   "oxir": 58.54
+  },
+  {
+   "matn": "Totem poles were carvings of various animal or human figures,",
+   "bosh": 58.54,
+   "oxir": 62.95
+  },
+  {
+   "matn": "and often the poles had a mythical or spiritual significance for the people who carved them.",
+   "bosh": 62.95,
+   "oxir": 69.38
+  },
+  {
+   "matn": "Many beautiful totem poles can be seen in cities",
+   "bosh": 69.38,
+   "oxir": 72.64
+  },
+  {
+   "matn": "such as Vancouver or Victoria, in the Canadian state of British Columbia;",
+   "bosh": 72.64,
+   "oxir": 77.56
+  },
+  {
+   "matn": "or Seattle, in the American state of Washington.",
+   "bosh": 77.56,
+   "oxir": 81.41
+  },
+  {
+   "matn": "The Plains Indians lived in the central prairie of North America.",
+   "bosh": 81.41,
+   "oxir": 85.83
+  },
+  {
+   "matn": "The various nations of the Plains lived by hunting large animals called buffalo, or bison.",
+   "bosh": 85.83,
+   "oxir": 92.46
+  },
+  {
+   "matn": "Horses were brought to North America in the sixteenth century by the Spanish.",
+   "bosh": 92.46,
+   "oxir": 97.01
+  },
+  {
+   "matn": "The Indians who lived in the prairie areas had learned to become experts at riding horses,",
+   "bosh": 97.01,
+   "oxir": 102.47
+  },
+  {
+   "matn": "and on horseback they could hunt the giant herds of bison.",
+   "bosh": 102.47,
+   "oxir": 106.43
+  },
+  {
+   "matn": "They followed the buffalo from place to place.",
+   "bosh": 106.43,
+   "oxir": 109.98
+  },
+  {
+   "matn": "The Plains Indians lived in portable houses called \"teepees\",",
+   "bosh": 109.98,
+   "oxir": 114.31
+  },
+  {
+   "matn": "which were made by sewing together buffalo skins, and holding them in place with wooden poles.",
+   "bosh": 114.31,
+   "oxir": 121.34
+  },
+  {
+   "matn": "In the southwestern United States, some Indians lived by farming.",
+   "bosh": 121.34,
+   "oxir": 126.02
+  },
+  {
+   "matn": "In this dry area, the Indians raised several crops, such as corns, beans, and squash.",
+   "bosh": 126.02,
+   "oxir": 132.6
+  },
+  {
+   "matn": "Many of the Indians in these areas lived in large settlements,",
+   "bosh": 132.6,
+   "oxir": 136.5
+  },
+  {
+   "matn": "where the houses were made from stone or dried mud.",
+   "bosh": 136.5,
+   "oxir": 140.32
+  },
+  {
+   "matn": "The people were experts at weaving,",
+   "bosh": 140.32,
+   "oxir": 142.74
+  },
+  {
+   "matn": "and they made clothing and blankets that had beautiful artistic designs.",
+   "bosh": 142.74,
+   "oxir": 147.95
+  },
+  {
+   "matn": "Near the eastern coast of North America,",
+   "bosh": 147.95,
+   "oxir": 150.83
+  },
+  {
+   "matn": "many Indians lived by a combination of farming and hunting.",
+   "bosh": 150.83,
+   "oxir": 154.97
+  },
+  {
+   "matn": "These people lived in fortified villages,",
+   "bosh": 154.97,
+   "oxir": 157.65
+  },
+  {
+   "matn": "some of which were inhabited for many years at a time.",
+   "bosh": 157.65,
+   "oxir": 160.93
+  },
+  {
+   "matn": "In some places, they built large earthworks that can still be seen today.",
+   "bosh": 160.93,
+   "oxir": 166.96
+  },
+  {
+   "matn": "In the forests of northern Canada, the Indians lived primarily by hunting, fishing, and gathering.",
+   "bosh": 166.96,
+   "oxir": 174.3
+  },
+  {
+   "matn": "Like the Indians of the prairie regions,",
+   "bosh": 174.3,
+   "oxir": 176.84
+  },
+  {
+   "matn": "they often moved from place to place in search of game animals to hunt.",
+   "bosh": 176.84,
+   "oxir": 182.33
+  },
+  {
+   "matn": "Today, the Indians of North America no longer live in their traditional ways.",
+   "bosh": 182.33,
+   "oxir": 188.31
+  },
+  {
+   "matn": "However, several Indian languages are still spoken by many thousands of people.",
+   "bosh": 188.31,
+   "oxir": 193.83
+  },
+  {
+   "matn": "Also, many Indians in the United States and Canada",
+   "bosh": 193.83,
+   "oxir": 197.62
+  },
+  {
+   "matn": "are very interested in maintaining the cultural traditions of their ancestors.",
+   "bosh": 197.62,
+   "oxir": 202.31
+  }
+ ]
+}

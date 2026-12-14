@@ -1,0 +1,237 @@
+{
+ "n": 199,
+ "nom": "Charles Dickens",
+ "daraja": "B2",
+ "qismlar": [
+  {
+   "matn": "Charles Dickens is considered one of the greatest writers in the history of English literature.",
+   "bosh": 2.18,
+   "oxir": 8.0
+  },
+  {
+   "matn": "Dickens wrote his many novels during the nineteenth century,",
+   "bosh": 8.0,
+   "oxir": 11.82
+  },
+  {
+   "matn": "but those novels remain popular even today.",
+   "bosh": 11.82,
+   "oxir": 15.18
+  },
+  {
+   "matn": "Literary experts admire his genius at describing the lives and personalities of the many characters in his books.",
+   "bosh": 15.18,
+   "oxir": 22.91
+  },
+  {
+   "matn": "Charles Dickens was born in England in 1812.",
+   "bosh": 22.91,
+   "oxir": 26.61
+  },
+  {
+   "matn": "His father was a clerk who worked for the Navy.",
+   "bosh": 26.61,
+   "oxir": 29.73
+  },
+  {
+   "matn": "Unfortunately, his father was not good at managing money,",
+   "bosh": 29.73,
+   "oxir": 33.31
+  },
+  {
+   "matn": "and the family soon went deeply into debt.",
+   "bosh": 33.31,
+   "oxir": 36.69
+  },
+  {
+   "matn": "In those days, people who owed money were sent to prison,",
+   "bosh": 36.69,
+   "oxir": 40.52
+  },
+  {
+   "matn": "and their families were sent to places called \"workhouses\".",
+   "bosh": 40.52,
+   "oxir": 44.84
+  },
+  {
+   "matn": "When Charles' father was unable to pay the debts, Charles was sent to a workhouse,",
+   "bosh": 44.84,
+   "oxir": 50.36
+  },
+  {
+   "matn": "where he had to work long hours, and Charles' father was sent to prison.",
+   "bosh": 50.36,
+   "oxir": 55.35
+  },
+  {
+   "matn": "After a few years, the family regained its freedom,",
+   "bosh": 55.35,
+   "oxir": 59.27
+  },
+  {
+   "matn": "but the experience had a lasting effect upon Charles.",
+   "bosh": 59.27,
+   "oxir": 63.57
+  },
+  {
+   "matn": "As a young man, Charles Dickens worked as a journalist in the law courts and in Parliament.",
+   "bosh": 63.57,
+   "oxir": 69.49
+  },
+  {
+   "matn": "But he soon began writing stories for newspapers.",
+   "bosh": 69.49,
+   "oxir": 73.16
+  },
+  {
+   "matn": "These stories were very popular with the readers.",
+   "bosh": 73.16,
+   "oxir": 76.3
+  },
+  {
+   "matn": "Soon, Dickens began writing entire novels for the newspapers.",
+   "bosh": 76.3,
+   "oxir": 80.47
+  },
+  {
+   "matn": "Each month, the newspaper would publish another chapter of Dickens' latest novel.",
+   "bosh": 80.47,
+   "oxir": 86.96
+  },
+  {
+   "matn": "One of Dickens' most famous early novels is called Oliver Twist.",
+   "bosh": 86.96,
+   "oxir": 92.12
+  },
+  {
+   "matn": "This is the story of a young man who is poor and alone in the city of London,",
+   "bosh": 92.12,
+   "oxir": 96.97
+  },
+  {
+   "matn": "and becomes involved in criminal activities to support himself.",
+   "bosh": 96.97,
+   "oxir": 101.01
+  },
+  {
+   "matn": "The characters in this novel have a very wide range of personalities,",
+   "bosh": 101.01,
+   "oxir": 105.89
+  },
+  {
+   "matn": "but seem very real to the reader.",
+   "bosh": 105.89,
+   "oxir": 108.69
+  },
+  {
+   "matn": "The book exposed the conditions that faced the poor people of London,",
+   "bosh": 108.69,
+   "oxir": 112.72
+  },
+  {
+   "matn": "and helped to encourage reforms aimed at improving those conditions.",
+   "bosh": 112.72,
+   "oxir": 117.61
+  },
+  {
+   "matn": "Perhaps Dickens' most popular novel is A Christmas Carol.",
+   "bosh": 117.61,
+   "oxir": 122.22
+  },
+  {
+   "matn": "In this story, a rich but stingy old man, Ebenezer Scrooge,",
+   "bosh": 122.22,
+   "oxir": 127.34
+  },
+  {
+   "matn": "refuses to give his employee a day off at Christmas,",
+   "bosh": 127.34,
+   "oxir": 131.7
+  },
+  {
+   "matn": "and refuses to donate money to help the poor.",
+   "bosh": 131.7,
+   "oxir": 135.18
+  },
+  {
+   "matn": "But, while sleeping, Scrooge is visited by ghosts from his past, present and future.",
+   "bosh": 135.18,
+   "oxir": 141.27
+  },
+  {
+   "matn": "These ghosts show Scrooge how badly he has behaved.",
+   "bosh": 141.27,
+   "oxir": 145.01
+  },
+  {
+   "matn": "When Scrooge wakes up, he becomes a kind and generous man",
+   "bosh": 145.01,
+   "oxir": 149.63
+  },
+  {
+   "matn": "who fully appreciates the spirit of the Christmas holiday.",
+   "bosh": 149.63,
+   "oxir": 153.91
+  },
+  {
+   "matn": "Another famous novel of Dickens is A Tale of Two Cities.",
+   "bosh": 153.91,
+   "oxir": 158.4
+  },
+  {
+   "matn": "This is a story of the violence and upheaval during the French Revolution.",
+   "bosh": 158.4,
+   "oxir": 163.48
+  },
+  {
+   "matn": "The story is famous for the heroic act of sacrifice",
+   "bosh": 163.48,
+   "oxir": 167.27
+  },
+  {
+   "matn": "that is made by one character for the benefit of the others.",
+   "bosh": 167.27,
+   "oxir": 171.52
+  },
+  {
+   "matn": "Dickens was famous as a public speaker,",
+   "bosh": 171.52,
+   "oxir": 174.71
+  },
+  {
+   "matn": "and large crowds assembled to hear his performances.",
+   "bosh": 174.71,
+   "oxir": 178.45
+  },
+  {
+   "matn": "When he died in 1870, he was a very famous man.",
+   "bosh": 178.45,
+   "oxir": 183.11
+  },
+  {
+   "matn": "The novels of Charles Dickens allow the reader to experience the life of nineteenth century London,",
+   "bosh": 183.11,
+   "oxir": 189.88
+  },
+  {
+   "matn": "showing the poverty and injustice that were so common.",
+   "bosh": 189.88,
+   "oxir": 193.88
+  },
+  {
+   "matn": "The characters of these novels show the range of human behavior,",
+   "bosh": 193.88,
+   "oxir": 198.05
+  },
+  {
+   "matn": "from cruelty and selfishness to kindness and love.",
+   "bosh": 198.05,
+   "oxir": 202.56
+  },
+  {
+   "matn": "It is no surprise that Dickens is viewed as one of the great figures of English literature.",
+   "bosh": 202.56,
+   "oxir": 209.73
+  }
+ ]
+}

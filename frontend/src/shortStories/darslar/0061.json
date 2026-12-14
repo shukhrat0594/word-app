@@ -1,0 +1,107 @@
+{
+ "n": 61,
+ "nom": "Money",
+ "daraja": "A1",
+ "qismlar": [
+  {
+   "matn": "I keep my money in the bank.",
+   "bosh": 2.02,
+   "oxir": 4.04
+  },
+  {
+   "matn": "I have saved up my money.",
+   "bosh": 4.04,
+   "oxir": 5.94
+  },
+  {
+   "matn": "I saved all my pennies in a jar.",
+   "bosh": 5.94,
+   "oxir": 8.55
+  },
+  {
+   "matn": "A penny is only worth one cent.",
+   "bosh": 8.55,
+   "oxir": 11.04
+  },
+  {
+   "matn": "I have nickels. A nickel is worth five cents.",
+   "bosh": 11.04,
+   "oxir": 14.35
+  },
+  {
+   "matn": "A dime is worth ten cents.",
+   "bosh": 14.35,
+   "oxir": 16.34
+  },
+  {
+   "matn": "A quarter is worth twenty-five cents.",
+   "bosh": 16.34,
+   "oxir": 18.85
+  },
+  {
+   "matn": "A quarter is a quarter of a dollar.",
+   "bosh": 18.85,
+   "oxir": 21.45
+  },
+  {
+   "matn": "Four quarters make up a dollar.",
+   "bosh": 21.45,
+   "oxir": 23.53
+  },
+  {
+   "matn": "A dollar is worth 100 cents.",
+   "bosh": 23.53,
+   "oxir": 26.12
+  },
+  {
+   "matn": "I saved up all of my dollars.",
+   "bosh": 26.12,
+   "oxir": 28.86
+  },
+  {
+   "matn": "Our dollars used to be paper, but now they are coins.",
+   "bosh": 28.86,
+   "oxir": 32.44
+  },
+  {
+   "matn": "We call our dollars loonies. It's a funny name.",
+   "bosh": 32.44,
+   "oxir": 36.17
+  },
+  {
+   "matn": "We also have 2 dollar coins. We call those toonies.",
+   "bosh": 36.17,
+   "oxir": 39.8
+  },
+  {
+   "matn": "We have 5 dollar bills and 10 dollar bills.",
+   "bosh": 39.8,
+   "oxir": 42.91
+  },
+  {
+   "matn": "If you are lucky you will have 20 dollar bills, 50 dollar bills and even hundred dollar bills.",
+   "bosh": 42.91,
+   "oxir": 48.51
+  },
+  {
+   "matn": "Our bills in Canada are different colors.",
+   "bosh": 48.51,
+   "oxir": 51.71
+  },
+  {
+   "matn": "That makes them easy to recognize if you go somewhere to spend them.",
+   "bosh": 51.71,
+   "oxir": 55.27
+  },
+  {
+   "matn": "It is wise to save your money.",
+   "bosh": 55.27,
+   "oxir": 57.33
+  },
+  {
+   "matn": "If you save enough, you could have hundreds or thousands of dollars.",
+   "bosh": 57.33,
+   "oxir": 61.16
+  }
+ ]
+}

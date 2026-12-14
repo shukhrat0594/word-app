@@ -1,0 +1,127 @@
+{
+ "n": 17,
+ "nom": "Thanksgiving",
+ "daraja": "A1",
+ "qismlar": [
+  {
+   "matn": "We are having Thanksgiving at our house.",
+   "bosh": 2.79,
+   "oxir": 5.64
+  },
+  {
+   "matn": "My whole family is coming.",
+   "bosh": 5.64,
+   "oxir": 8.12
+  },
+  {
+   "matn": "My parents bought a turkey.",
+   "bosh": 8.12,
+   "oxir": 10.6
+  },
+  {
+   "matn": "It weighs 30 pounds.",
+   "bosh": 10.6,
+   "oxir": 13.21
+  },
+  {
+   "matn": "It takes a long time to cook.",
+   "bosh": 13.21,
+   "oxir": 15.96
+  },
+  {
+   "matn": "My mom wakes up early to cook the turkey.",
+   "bosh": 15.96,
+   "oxir": 19.22
+  },
+  {
+   "matn": "I clean the house with my dad.",
+   "bosh": 19.22,
+   "oxir": 22.01
+  },
+  {
+   "matn": "The house smells good.",
+   "bosh": 22.01,
+   "oxir": 24.58
+  },
+  {
+   "matn": "We help Mom in the kitchen.",
+   "bosh": 24.58,
+   "oxir": 26.95
+  },
+  {
+   "matn": "I peel potatoes and carrots.",
+   "bosh": 26.95,
+   "oxir": 29.97
+  },
+  {
+   "matn": "My dad makes pumpkin pies.",
+   "bosh": 29.97,
+   "oxir": 32.66
+  },
+  {
+   "matn": "My mom cooks squash.",
+   "bosh": 32.66,
+   "oxir": 35.05
+  },
+  {
+   "matn": "I help my mom make stuffing.",
+   "bosh": 35.05,
+   "oxir": 37.68
+  },
+  {
+   "matn": "I mix the bread and spices.",
+   "bosh": 37.68,
+   "oxir": 40.68
+  },
+  {
+   "matn": "We make good stuffing.",
+   "bosh": 40.68,
+   "oxir": 42.91
+  },
+  {
+   "matn": "It goes inside the turkey.",
+   "bosh": 42.91,
+   "oxir": 45.66
+  },
+  {
+   "matn": "We put on nice clothes.",
+   "bosh": 45.66,
+   "oxir": 48.2
+  },
+  {
+   "matn": "I set the table.",
+   "bosh": 48.2,
+   "oxir": 49.89
+  },
+  {
+   "matn": "My dad carves the turkey.",
+   "bosh": 49.89,
+   "oxir": 52.24
+  },
+  {
+   "matn": "My mom makes the gravy.",
+   "bosh": 52.24,
+   "oxir": 55.02
+  },
+  {
+   "matn": "Our relatives arrive.",
+   "bosh": 55.02,
+   "oxir": 57.34
+  },
+  {
+   "matn": "We say \"thank you\" for all we have.",
+   "bosh": 57.34,
+   "oxir": 60.59
+  },
+  {
+   "matn": "We eat and eat.",
+   "bosh": 60.59,
+   "oxir": 62.98
+  },
+  {
+   "matn": "It is a good Thanksgiving.",
+   "bosh": 62.98,
+   "oxir": 65.26
+  }
+ ]
+}

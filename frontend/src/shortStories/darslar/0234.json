@@ -1,0 +1,217 @@
+{
+ "n": 234,
+ "nom": "Telephone systems",
+ "daraja": "B2",
+ "qismlar": [
+  {
+   "matn": "When Alexander Graham Bell developed the telephone in the 1870s, it was fairly simple to use.",
+   "bosh": 2.01,
+   "oxir": 8.02
+  },
+  {
+   "matn": "You talked into the mouthpiece and then held it to your ear to listen.",
+   "bosh": 8.02,
+   "oxir": 11.68
+  },
+  {
+   "matn": "For a century or so, using the telephone meant either contacting the operator to dial a number, or dialing yourself.",
+   "bosh": 11.68,
+   "oxir": 18.6
+  },
+  {
+   "matn": "After that, all you had to do was talk or listen.",
+   "bosh": 18.6,
+   "oxir": 22.33
+  },
+  {
+   "matn": "Nowadays, the telephone has become a very complex instrument;",
+   "bosh": 22.33,
+   "oxir": 25.88
+  },
+  {
+   "matn": "it rivals the computer as to the number of possible uses.",
+   "bosh": 25.88,
+   "oxir": 29.56
+  },
+  {
+   "matn": "Answering machines have been around for several decades, but they are now being replaced by voicemail.",
+   "bosh": 29.56,
+   "oxir": 35.05
+  },
+  {
+   "matn": "Voicemail does away with the need for an answering machine.",
+   "bosh": 35.05,
+   "oxir": 38.03
+  },
+  {
+   "matn": "Messages are stored on the system.",
+   "bosh": 38.03,
+   "oxir": 40.24
+  },
+  {
+   "matn": "That means it's possible to forward the message to someone else's phone,",
+   "bosh": 40.24,
+   "oxir": 44.19
+  },
+  {
+   "matn": "or transfer the call to a more convenient phone of your own.",
+   "bosh": 44.19,
+   "oxir": 47.63
+  },
+  {
+   "matn": "You can also use \"call pickup\"",
+   "bosh": 47.63,
+   "oxir": 49.71
+  },
+  {
+   "matn": "so that anyone on your group can answer another's phone.",
+   "bosh": 49.71,
+   "oxir": 53.08
+  },
+  {
+   "matn": "Conference calls have become very common.",
+   "bosh": 53.08,
+   "oxir": 55.4
+  },
+  {
+   "matn": "This is when one person phones first one person, then another,",
+   "bosh": 55.4,
+   "oxir": 59.28
+  },
+  {
+   "matn": "and keeps adding people to the telephone conversation.",
+   "bosh": 59.28,
+   "oxir": 62.54
+  },
+  {
+   "matn": "This can regularly be done with up to six people.",
+   "bosh": 62.54,
+   "oxir": 65.66
+  },
+  {
+   "matn": "It is very useful for business discussions where different people need to talk about the same thing.",
+   "bosh": 65.66,
+   "oxir": 71.13
+  },
+  {
+   "matn": "It also speeds up the process of consensus, and allows everybody to be in on the decision or discussion.",
+   "bosh": 71.13,
+   "oxir": 77.82
+  },
+  {
+   "matn": "The modern phone has many more features.",
+   "bosh": 77.82,
+   "oxir": 80.44
+  },
+  {
+   "matn": "If you don't want the caller to know what is being said in your office, you can push the \"mute\" button.",
+   "bosh": 80.44,
+   "oxir": 85.43
+  },
+  {
+   "matn": "If you want to hang up without putting the receiver down, press \"goodbye\".",
+   "bosh": 85.43,
+   "oxir": 89.62
+  },
+  {
+   "matn": "If you don't want to receive calls, just forward them all into your voicemail.",
+   "bosh": 89.62,
+   "oxir": 94.46
+  },
+  {
+   "matn": "Newer phones will indicate when you have voicemail messages.",
+   "bosh": 94.46,
+   "oxir": 97.9
+  },
+  {
+   "matn": "If you have trouble with these features, an automatic voice will tell you your options.",
+   "bosh": 97.9,
+   "oxir": 102.86
+  },
+  {
+   "matn": "This help-system is built into the telephone.",
+   "bosh": 102.86,
+   "oxir": 105.65
+  },
+  {
+   "matn": "For example, the help-voice will tell you how to set up a distribution list,",
+   "bosh": 105.65,
+   "oxir": 110.05
+  },
+  {
+   "matn": "so that you can send the same voice message to a number of people.",
+   "bosh": 110.05,
+   "oxir": 113.68
+  },
+  {
+   "matn": "It will also tell you how to send a message directly into someone's voicemail.",
+   "bosh": 113.68,
+   "oxir": 117.74
+  },
+  {
+   "matn": "You can designate your message to go to the top of the recipient's voicemail list.",
+   "bosh": 117.74,
+   "oxir": 122.23
+  },
+  {
+   "matn": "You can also program it so that the recipient cannot forward it.",
+   "bosh": 122.23,
+   "oxir": 126.4
+  },
+  {
+   "matn": "Some systems have limits on how much space can be used for individual voicemail.",
+   "bosh": 126.4,
+   "oxir": 131.06
+  },
+  {
+   "matn": "There are a number of courtesies that voicemail users should follow.",
+   "bosh": 131.06,
+   "oxir": 134.72
+  },
+  {
+   "matn": "Your greeting on your voicemail should be simple.",
+   "bosh": 134.72,
+   "oxir": 137.4
+  },
+  {
+   "matn": "If you are unable to take calls for any reason,",
+   "bosh": 137.4,
+   "oxir": 140.06
+  },
+  {
+   "matn": "you might want to explain that in your recorded greeting.",
+   "bosh": 140.06,
+   "oxir": 143.0
+  },
+  {
+   "matn": "If you are on vacation, you might want to include that information in your greeting.",
+   "bosh": 143.0,
+   "oxir": 147.79
+  },
+  {
+   "matn": "Don't use voicemail as a way to avoid answering the telephone.",
+   "bosh": 147.79,
+   "oxir": 151.24
+  },
+  {
+   "matn": "Some people use voicemail to screen calls;",
+   "bosh": 151.24,
+   "oxir": 154.06
+  },
+  {
+   "matn": "this can be annoying to someone who can never contact you directly.",
+   "bosh": 154.06,
+   "oxir": 157.88
+  },
+  {
+   "matn": "Check your messages regularly and reply to them promptly.",
+   "bosh": 157.88,
+   "oxir": 161.88
+  },
+  {
+   "matn": "Enjoy the telecommunications revolution!",
+   "bosh": 161.88,
+   "oxir": 164.72
+  }
+ ]
+}

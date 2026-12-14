@@ -1,0 +1,137 @@
+{
+ "n": 50,
+ "nom": "Vegetables",
+ "daraja": "A2",
+ "qismlar": [
+  {
+   "matn": "Vegetables are very good for you.",
+   "bosh": 3.03,
+   "oxir": 5.57
+  },
+  {
+   "matn": "They say that you should have three servings of vegetables every day.",
+   "bosh": 5.57,
+   "oxir": 10.09
+  },
+  {
+   "matn": "I like green peas. Peas come in pods.",
+   "bosh": 10.09,
+   "oxir": 14.02
+  },
+  {
+   "matn": "I also like snow peas. You eat the pods on the snow peas.",
+   "bosh": 14.02,
+   "oxir": 18.98
+  },
+  {
+   "matn": "I like corn when it is on the cob.",
+   "bosh": 18.98,
+   "oxir": 22.08
+  },
+  {
+   "matn": "Carrots are good to eat raw.",
+   "bosh": 22.08,
+   "oxir": 24.72
+  },
+  {
+   "matn": "Beans are good for you.",
+   "bosh": 24.72,
+   "oxir": 26.76
+  },
+  {
+   "matn": "There are many different types of beans.",
+   "bosh": 26.76,
+   "oxir": 29.35
+  },
+  {
+   "matn": "There are string beans, kidney beans, baked beans and lots of other types of beans.",
+   "bosh": 29.35,
+   "oxir": 35.31
+  },
+  {
+   "matn": "Some people don't like green vegetables like broccoli and Brussels sprouts.",
+   "bosh": 35.31,
+   "oxir": 39.91
+  },
+  {
+   "matn": "I like broccoli and Brussels sprouts.",
+   "bosh": 39.91,
+   "oxir": 42.31
+  },
+  {
+   "matn": "You can make a salad and put lots of different vegetables into the salad.",
+   "bosh": 42.31,
+   "oxir": 47.09
+  },
+  {
+   "matn": "In my salads, I like lettuce, tomatoes, celery,",
+   "bosh": 47.09,
+   "oxir": 50.86
+  },
+  {
+   "matn": "cucumber, radishes, cauliflower and spring onions.",
+   "bosh": 50.86,
+   "oxir": 54.75
+  },
+  {
+   "matn": "I try to have a salad with dressing on it every day.",
+   "bosh": 54.75,
+   "oxir": 58.55
+  },
+  {
+   "matn": "My dad likes root vegetables like beets and parsnips.",
+   "bosh": 58.55,
+   "oxir": 62.48
+  },
+  {
+   "matn": "My brother will only eat potatoes.",
+   "bosh": 62.48,
+   "oxir": 65.24
+  },
+  {
+   "matn": "He likes his potatoes baked.",
+   "bosh": 65.24,
+   "oxir": 67.71
+  },
+  {
+   "matn": "My mother likes to buy her vegetables at the market.",
+   "bosh": 67.71,
+   "oxir": 70.74
+  },
+  {
+   "matn": "She says they are fresher there.",
+   "bosh": 70.74,
+   "oxir": 73.02
+  },
+  {
+   "matn": "My mother buys a lot of onions.",
+   "bosh": 73.02,
+   "oxir": 75.33
+  },
+  {
+   "matn": "She puts onions in almost all the meals that she cooks.",
+   "bosh": 75.33,
+   "oxir": 79.23
+  },
+  {
+   "matn": "Some children won't eat their vegetables.",
+   "bosh": 79.23,
+   "oxir": 81.95
+  },
+  {
+   "matn": "I didn't like some vegetables at first,",
+   "bosh": 81.95,
+   "oxir": 84.64
+  },
+  {
+   "matn": "but I have become used to them.",
+   "bosh": 84.64,
+   "oxir": 86.56
+  },
+  {
+   "matn": "I like having vegetables with my meals.",
+   "bosh": 86.56,
+   "oxir": 88.95
+  }
+ ]
+}

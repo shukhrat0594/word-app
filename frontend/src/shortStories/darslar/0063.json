@@ -1,0 +1,102 @@
+{
+ "n": 63,
+ "nom": "The two sexes",
+ "daraja": "A2",
+ "qismlar": [
+  {
+   "matn": "There are two sexes or genders.",
+   "bosh": 3.48,
+   "oxir": 5.92
+  },
+  {
+   "matn": "There is the male gender, and there is the female gender.",
+   "bosh": 5.92,
+   "oxir": 9.36
+  },
+  {
+   "matn": "Males and females are different, both physically and mentally.",
+   "bosh": 9.36,
+   "oxir": 13.77
+  },
+  {
+   "matn": "Humans are both male and female, and animals are both male and female.",
+   "bosh": 13.77,
+   "oxir": 18.56
+  },
+  {
+   "matn": "If you have a dog, it is either a girl dog or a boy dog.",
+   "bosh": 18.56,
+   "oxir": 22.31
+  },
+  {
+   "matn": "Boys grow up to be men.",
+   "bosh": 22.31,
+   "oxir": 24.43
+  },
+  {
+   "matn": "Men grow hair on their faces.",
+   "bosh": 24.43,
+   "oxir": 26.4
+  },
+  {
+   "matn": "Men are usually more muscular than women.",
+   "bosh": 26.4,
+   "oxir": 28.78
+  },
+  {
+   "matn": "Men dress differently than women.",
+   "bosh": 28.78,
+   "oxir": 30.83
+  },
+  {
+   "matn": "Men are males. Males are masculine.",
+   "bosh": 30.83,
+   "oxir": 34.22
+  },
+  {
+   "matn": "Girls grow up to be women.",
+   "bosh": 34.22,
+   "oxir": 36.54
+  },
+  {
+   "matn": "Only women can have babies.",
+   "bosh": 36.54,
+   "oxir": 38.65
+  },
+  {
+   "matn": "Women are females. Females are feminine.",
+   "bosh": 38.65,
+   "oxir": 41.73
+  },
+  {
+   "matn": "Another word for women is ladies.",
+   "bosh": 41.73,
+   "oxir": 44.83
+  },
+  {
+   "matn": "It is good that we have males and females.",
+   "bosh": 44.83,
+   "oxir": 47.83
+  },
+  {
+   "matn": "Your father is a male.",
+   "bosh": 47.83,
+   "oxir": 49.32
+  },
+  {
+   "matn": "Your grandfather, brother and uncle are males.",
+   "bosh": 49.32,
+   "oxir": 52.6
+  },
+  {
+   "matn": "Your mother is a female.",
+   "bosh": 52.6,
+   "oxir": 54.25
+  },
+  {
+   "matn": "Your grandmother, sister and aunt are females.",
+   "bosh": 54.25,
+   "oxir": 57.68
+  }
+ ]
+}

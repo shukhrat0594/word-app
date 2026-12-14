@@ -1,0 +1,242 @@
+{
+ "n": 280,
+ "nom": "Alexander Graham Bell",
+ "daraja": "B2",
+ "qismlar": [
+  {
+   "matn": "The Victorian period was a time of many new inventions.",
+   "bosh": 4.35,
+   "oxir": 7.69
+  },
+  {
+   "matn": "Earlier discoveries, such as the steam engine, the screw propeller,",
+   "bosh": 7.69,
+   "oxir": 11.34
+  },
+  {
+   "matn": "the power of electricity, and the possibility of sending messages along a wire, were now applied to everyday life.",
+   "bosh": 11.34,
+   "oxir": 17.45
+  },
+  {
+   "matn": "Inventors such as Thomas Edison and Nicholas Tesla explored new methods for harnessing electric power.",
+   "bosh": 17.45,
+   "oxir": 23.45
+  },
+  {
+   "matn": "Some of the greatest discoveries were made by Alexander Graham Bell.",
+   "bosh": 23.45,
+   "oxir": 27.12
+  },
+  {
+   "matn": "Bell was born in Scotland in 1847.",
+   "bosh": 27.12,
+   "oxir": 30.01
+  },
+  {
+   "matn": "Both his father and grandmother taught speech methods and worked with deaf and dumb children.",
+   "bosh": 30.01,
+   "oxir": 34.93
+  },
+  {
+   "matn": "Alexander was also interested in this work, especially as his mother was almost deaf.",
+   "bosh": 34.93,
+   "oxir": 39.64
+  },
+  {
+   "matn": "Alexander's two brothers died of tuberculosis, and he himself contracted the disease,",
+   "bosh": 39.64,
+   "oxir": 44.8
+  },
+  {
+   "matn": "so his parents decided to leave Scotland for a drier, healthier climate.",
+   "bosh": 44.8,
+   "oxir": 48.92
+  },
+  {
+   "matn": "They moved to Brantford, Ontario, Canada, and lived in a roomy, comfortable house overlooking the Grand River.",
+   "bosh": 48.92,
+   "oxir": 54.99
+  },
+  {
+   "matn": "Today, the Bell Homestead is an historical museum that attracts visitors from all over the world.",
+   "bosh": 54.99,
+   "oxir": 61.22
+  },
+  {
+   "matn": "At that time, Canada did not have a lot of business opportunities,",
+   "bosh": 61.22,
+   "oxir": 64.83
+  },
+  {
+   "matn": "so Alexander found a job teaching speech in Boston, U.S.A.",
+   "bosh": 64.83,
+   "oxir": 68.4
+  },
+  {
+   "matn": "But he returned to Brantford every summer.",
+   "bosh": 68.4,
+   "oxir": 70.48
+  },
+  {
+   "matn": "In Boston, Bell married one of his deaf students.",
+   "bosh": 70.48,
+   "oxir": 73.02
+  },
+  {
+   "matn": "His father-in-law suggested that there were good business opportunities in inventing communication devices.",
+   "bosh": 73.02,
+   "oxir": 78.67
+  },
+  {
+   "matn": "Bell soon developed a method for sending more than one telegraph message at the same time.",
+   "bosh": 78.67,
+   "oxir": 83.41
+  },
+  {
+   "matn": "While working on improving the telegraph, Bell and his assistant, Thomas Watson,",
+   "bosh": 83.41,
+   "oxir": 87.98
+  },
+  {
+   "matn": "found a way to send the human voice over wires.",
+   "bosh": 87.98,
+   "oxir": 90.5
+  },
+  {
+   "matn": "On August 10, 1876,",
+   "bosh": 90.5,
+   "oxir": 92.88
+  },
+  {
+   "matn": "Bell sent the first telephone message over wires strung between Brantford and Paris, Ontario - eight miles away.",
+   "bosh": 92.88,
+   "oxir": 99.5
+  },
+  {
+   "matn": "The telephone caused an international sensation, with government leaders asking to have one.",
+   "bosh": 99.5,
+   "oxir": 104.73
+  },
+  {
+   "matn": "But Bell didn't stop there.",
+   "bosh": 104.73,
+   "oxir": 106.3
+  },
+  {
+   "matn": "He worked on the recording properties of wax cylinders and other approaches to flat phonograph records.",
+   "bosh": 106.3,
+   "oxir": 112.88
+  },
+  {
+   "matn": "He also developed the photophone, which later led to the development of the motion picture sound track.",
+   "bosh": 112.88,
+   "oxir": 118.69
+  },
+  {
+   "matn": "Bell worked on these inventions at his laboratory in Washington, D.C.,",
+   "bosh": 118.69,
+   "oxir": 122.56
+  },
+  {
+   "matn": "but he didn't like the hot humid summer weather there.",
+   "bosh": 122.56,
+   "oxir": 124.98
+  },
+  {
+   "matn": "So Bell began looking for a new place to spend his summers.",
+   "bosh": 124.98,
+   "oxir": 127.77
+  },
+  {
+   "matn": "He decided to build a summer home in Cape Breton Island, Nova Scotia.",
+   "bosh": 127.77,
+   "oxir": 131.32
+  },
+  {
+   "matn": "The Island reminded Bell of his native Scotland.",
+   "bosh": 131.32,
+   "oxir": 134.35
+  },
+  {
+   "matn": "Now he had space during the summer to do experiments outside.",
+   "bosh": 134.35,
+   "oxir": 137.79
+  },
+  {
+   "matn": "He soon began to experiment with flying machines.",
+   "bosh": 137.79,
+   "oxir": 140.53
+  },
+  {
+   "matn": "Bell designed and tested huge kites, hoping to come up with a frame for a flying machine.",
+   "bosh": 140.53,
+   "oxir": 145.31
+  },
+  {
+   "matn": "Along with some enthusiastic friends, Bell also experimented with airplanes.",
+   "bosh": 145.31,
+   "oxir": 149.88
+  },
+  {
+   "matn": "On February 23, 1909, one of these planes flew through the air for half a mile.",
+   "bosh": 149.88,
+   "oxir": 155.22
+  },
+  {
+   "matn": "This was the first airplane flight in the British Empire.",
+   "bosh": 155.22,
+   "oxir": 158.12
+  },
+  {
+   "matn": "Alexander Graham Bell Museum in Baddeck, Nova Scotia, displays many of these inventions.",
+   "bosh": 158.12,
+   "oxir": 163.21
+  },
+  {
+   "matn": "Bell was also interested in making a faster boat.",
+   "bosh": 163.21,
+   "oxir": 166.02
+  },
+  {
+   "matn": "Since much of a boat stays under water, the water resistance slows the boat down.",
+   "bosh": 166.02,
+   "oxir": 170.48
+  },
+  {
+   "matn": "Bell thought that if you could raise the boat out of the water it would go much faster.",
+   "bosh": 170.48,
+   "oxir": 174.66
+  },
+  {
+   "matn": "Working on Cape Breton Island, Bell and his friends developed the hydrofoil,",
+   "bosh": 174.66,
+   "oxir": 178.98
+  },
+  {
+   "matn": "a boat that would skim the surface of the water at high speeds.",
+   "bosh": 178.98,
+   "oxir": 182.27
+  },
+  {
+   "matn": "Hydrofoils are in use in many places today.",
+   "bosh": 182.27,
+   "oxir": 185.34
+  },
+  {
+   "matn": "Every time people use the telephone, listen to a recording,",
+   "bosh": 185.34,
+   "oxir": 188.49
+  },
+  {
+   "matn": "watch a movie or television, or ride on a hydrofoil,",
+   "bosh": 188.49,
+   "oxir": 191.91
+  },
+  {
+   "matn": "they owe a debt to that great inventor, Alexander Graham Bell.",
+   "bosh": 191.91,
+   "oxir": 195.75
+  }
+ ]
+}

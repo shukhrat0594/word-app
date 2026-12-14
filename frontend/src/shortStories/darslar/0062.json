@@ -1,0 +1,122 @@
+{
+ "n": 62,
+ "nom": "Manners",
+ "daraja": "A1",
+ "qismlar": [
+  {
+   "matn": "It is good to be polite.",
+   "bosh": 2.27,
+   "oxir": 4.26
+  },
+  {
+   "matn": "People like you more when you are polite.",
+   "bosh": 4.26,
+   "oxir": 6.62
+  },
+  {
+   "matn": "Always say please and thank you.",
+   "bosh": 6.62,
+   "oxir": 8.99
+  },
+  {
+   "matn": "If you ask for some milk, you should say,",
+   "bosh": 8.99,
+   "oxir": 11.38
+  },
+  {
+   "matn": "\"Please, may I have a glass of milk?\"",
+   "bosh": 11.38,
+   "oxir": 13.71
+  },
+  {
+   "matn": "When someone gives you the milk, you should respond with \"Thank you\".",
+   "bosh": 13.71,
+   "oxir": 17.79
+  },
+  {
+   "matn": "It is not difficult to be polite.",
+   "bosh": 17.79,
+   "oxir": 20.31
+  },
+  {
+   "matn": "You should not push or shove people.",
+   "bosh": 20.31,
+   "oxir": 22.54
+  },
+  {
+   "matn": "You should cover your mouth when you cough or sneeze.",
+   "bosh": 22.54,
+   "oxir": 25.49
+  },
+  {
+   "matn": "You should address people properly.",
+   "bosh": 25.49,
+   "oxir": 27.49
+  },
+  {
+   "matn": "If you are trying to get someone's attention, you would say, \"excuse me\".",
+   "bosh": 27.49,
+   "oxir": 31.3
+  },
+  {
+   "matn": "You wouldn't say, \"hey you\".",
+   "bosh": 31.3,
+   "oxir": 33.4
+  },
+  {
+   "matn": "There are table manners.",
+   "bosh": 33.4,
+   "oxir": 35.41
+  },
+  {
+   "matn": "That is where you eat properly and politely at the dinner table.",
+   "bosh": 35.41,
+   "oxir": 39.15
+  },
+  {
+   "matn": "You don't shove food into your mouth.",
+   "bosh": 39.15,
+   "oxir": 41.17
+  },
+  {
+   "matn": "You don't reach over other people's plates.",
+   "bosh": 41.17,
+   "oxir": 43.78
+  },
+  {
+   "matn": "You don't talk with your mouth full.",
+   "bosh": 43.78,
+   "oxir": 45.83
+  },
+  {
+   "matn": "All of these things are common sense.",
+   "bosh": 45.83,
+   "oxir": 48.25
+  },
+  {
+   "matn": "Being polite is mostly thinking about how you would like to be treated.",
+   "bosh": 48.25,
+   "oxir": 52.45
+  },
+  {
+   "matn": "You wouldn't want people to be impolite to you.",
+   "bosh": 52.45,
+   "oxir": 55.71
+  },
+  {
+   "matn": "It is not polite to point at people. It is not polite to burp out loud.",
+   "bosh": 55.71,
+   "oxir": 60.49
+  },
+  {
+   "matn": "It is not polite to use someone else's things without asking first.",
+   "bosh": 60.49,
+   "oxir": 64.43
+  },
+  {
+   "matn": "Being polite just comes naturally if you have been brought up in a home where everyone was polite.",
+   "bosh": 64.43,
+   "oxir": 70.05
+  }
+ ]
+}

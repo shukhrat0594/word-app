@@ -1,0 +1,232 @@
+{
+ "n": 242,
+ "nom": "Student newspapers",
+ "daraja": "B2",
+ "qismlar": [
+  {
+   "matn": "In North America, most colleges and universities, as well as many high schools, have a student newspaper.",
+   "bosh": 2.75,
+   "oxir": 10.2
+  },
+  {
+   "matn": "These newspapers focus on happenings at the school.",
+   "bosh": 10.2,
+   "oxir": 13.65
+  },
+  {
+   "matn": "They inform the student population about activities on campus",
+   "bosh": 13.65,
+   "oxir": 17.47
+  },
+  {
+   "matn": "and often include world news, which is relevant to student interests.",
+   "bosh": 17.47,
+   "oxir": 21.48
+  },
+  {
+   "matn": "In addition, there are opinion pieces by the student editors,",
+   "bosh": 21.48,
+   "oxir": 25.14
+  },
+  {
+   "matn": "which reflect their views on the school and the world.",
+   "bosh": 25.14,
+   "oxir": 28.05
+  },
+  {
+   "matn": "Sometimes these editorials oppose the way that the school is being run.",
+   "bosh": 28.05,
+   "oxir": 32.2
+  },
+  {
+   "matn": "Occasionally, school officials will try to shut down or censor student papers,",
+   "bosh": 32.2,
+   "oxir": 36.84
+  },
+  {
+   "matn": "if they find their writing embarrassing or offensive.",
+   "bosh": 36.84,
+   "oxir": 39.91
+  },
+  {
+   "matn": "But usually these disagreements are resolved by discussion.",
+   "bosh": 39.91,
+   "oxir": 43.59
+  },
+  {
+   "matn": "At some colleges, the student newspaper is connected to a professional program in journalism.",
+   "bosh": 43.59,
+   "oxir": 49.15
+  },
+  {
+   "matn": "But, most of the time, the idea behind the paper is to get students to research the facts,",
+   "bosh": 49.15,
+   "oxir": 54.57
+  },
+  {
+   "matn": "debate the issues, and learn how to get their opinions expressed.",
+   "bosh": 54.57,
+   "oxir": 58.61
+  },
+  {
+   "matn": "If these students go on to become professional journalists that is fine,",
+   "bosh": 58.61,
+   "oxir": 62.71
+  },
+  {
+   "matn": "but it is not really expected.",
+   "bosh": 62.71,
+   "oxir": 64.94
+  },
+  {
+   "matn": "You might wonder whether enough things happen at a college to fill out a weekly paper.",
+   "bosh": 64.94,
+   "oxir": 69.95
+  },
+  {
+   "matn": "Yes, indeed! Schools and universities reflect the real world.",
+   "bosh": 69.95,
+   "oxir": 74.45
+  },
+  {
+   "matn": "There are often problems with the budget and cuts to programs.",
+   "bosh": 74.45,
+   "oxir": 78.17
+  },
+  {
+   "matn": "New buildings go up, or are torn down.",
+   "bosh": 78.17,
+   "oxir": 80.99
+  },
+  {
+   "matn": "Policies change; tuition goes up;",
+   "bosh": 80.99,
+   "oxir": 83.73
+  },
+  {
+   "matn": "classrooms become crowded; and personnel come and go.",
+   "bosh": 83.73,
+   "oxir": 87.43
+  },
+  {
+   "matn": "University morale and funding often reflect government policies and social attitudes.",
+   "bosh": 87.43,
+   "oxir": 92.94
+  },
+  {
+   "matn": "These tie the college to the larger world.",
+   "bosh": 92.94,
+   "oxir": 95.75
+  },
+  {
+   "matn": "Editorials often comment on how national and world events affect the university.",
+   "bosh": 95.75,
+   "oxir": 101.29
+  },
+  {
+   "matn": "At the same time, there are many things going on within the university.",
+   "bosh": 101.29,
+   "oxir": 105.72
+  },
+  {
+   "matn": "Construction disturbs classes; offices are broken into;",
+   "bosh": 105.72,
+   "oxir": 109.73
+  },
+  {
+   "matn": "computers are stolen; accidents happen in the parking lot;",
+   "bosh": 109.73,
+   "oxir": 113.08
+  },
+  {
+   "matn": "students die on the roads during the holidays;",
+   "bosh": 113.08,
+   "oxir": 115.83
+  },
+  {
+   "matn": "sports teams win or lose; graduation takes place;",
+   "bosh": 115.83,
+   "oxir": 119.5
+  },
+  {
+   "matn": "students and instructors win awards;",
+   "bosh": 119.5,
+   "oxir": 122.0
+  },
+  {
+   "matn": "plays are put on; distinguished visitors speak;",
+   "bosh": 122.0,
+   "oxir": 124.62
+  },
+  {
+   "matn": "rock bands are in concert.",
+   "bosh": 124.62,
+   "oxir": 126.84
+  },
+  {
+   "matn": "Then there is always the question of student rights and responsibilities.",
+   "bosh": 126.84,
+   "oxir": 131.34
+  },
+  {
+   "matn": "What kinds of student behavior are unacceptable?",
+   "bosh": 131.34,
+   "oxir": 134.3
+  },
+  {
+   "matn": "Should the university pay attention to student activities off-campus?",
+   "bosh": 134.3,
+   "oxir": 138.38
+  },
+  {
+   "matn": "Committees meet, with student representation, to set guidelines for these matters.",
+   "bosh": 138.38,
+   "oxir": 143.33
+  },
+  {
+   "matn": "Another issue is who sets the agenda for the university.",
+   "bosh": 143.33,
+   "oxir": 147.02
+  },
+  {
+   "matn": "Corporate sponsors today are buying exclusive rights to distribute their products on campus.",
+   "bosh": 147.02,
+   "oxir": 152.66
+  },
+  {
+   "matn": "Governments are expecting universities to follow official policies in order to receive funding.",
+   "bosh": 152.66,
+   "oxir": 158.37
+  },
+  {
+   "matn": "Social groups are demanding that university policies reflect their special interests.",
+   "bosh": 158.37,
+   "oxir": 163.55
+  },
+  {
+   "matn": "So there is no shortage of topics for student journalists to address.",
+   "bosh": 163.55,
+   "oxir": 167.55
+  },
+  {
+   "matn": "Of course, they also write about everything that young people are interested in,",
+   "bosh": 167.55,
+   "oxir": 171.86
+  },
+  {
+   "matn": "music, movies, computers, sports, travel and pop culture.",
+   "bosh": 171.86,
+   "oxir": 176.1
+  },
+  {
+   "matn": "Student newspapers are an important training group for democracy.",
+   "bosh": 176.1,
+   "oxir": 180.17
+  },
+  {
+   "matn": "They are also very interesting to read.",
+   "bosh": 180.17,
+   "oxir": 183.16
+  }
+ ]
+}

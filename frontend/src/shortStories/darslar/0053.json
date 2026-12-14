@@ -1,0 +1,167 @@
+{
+ "n": 53,
+ "nom": "Grocery shopping",
+ "daraja": "A2",
+ "qismlar": [
+  {
+   "matn": "What do you see when you go to the grocery store?",
+   "bosh": 3.19,
+   "oxir": 6.48
+  },
+  {
+   "matn": "The aisles are filled with food.",
+   "bosh": 6.48,
+   "oxir": 8.92
+  },
+  {
+   "matn": "There are also refrigerators and freezers filled with food.",
+   "bosh": 8.92,
+   "oxir": 13.32
+  },
+  {
+   "matn": "There are sometimes things in bins in the middle of the aisles.",
+   "bosh": 13.32,
+   "oxir": 17.44
+  },
+  {
+   "matn": "There are different departments in the grocery store.",
+   "bosh": 17.44,
+   "oxir": 20.91
+  },
+  {
+   "matn": "There is the bakery.",
+   "bosh": 20.91,
+   "oxir": 22.67
+  },
+  {
+   "matn": "In the bakery, there are sweet things such as cakes, pies, cookies and tarts.",
+   "bosh": 22.67,
+   "oxir": 28.99
+  },
+  {
+   "matn": "There are also things that you would eat with your dinner like bread and buns.",
+   "bosh": 28.99,
+   "oxir": 34.45
+  },
+  {
+   "matn": "There are other things in the bakery department like bagels and biscuits.",
+   "bosh": 34.45,
+   "oxir": 39.32
+  },
+  {
+   "matn": "The baker works in the bakery.",
+   "bosh": 39.32,
+   "oxir": 42.35
+  },
+  {
+   "matn": "There is the canned goods section.",
+   "bosh": 42.35,
+   "oxir": 45.05
+  },
+  {
+   "matn": "This is where you might find sauces and soups.",
+   "bosh": 45.05,
+   "oxir": 48.88
+  },
+  {
+   "matn": "Vegetables and fruits also come in cans.",
+   "bosh": 48.88,
+   "oxir": 53.03
+  },
+  {
+   "matn": "There is the section for dairy products.",
+   "bosh": 53.03,
+   "oxir": 55.98
+  },
+  {
+   "matn": "Here you would find milk and cream.",
+   "bosh": 55.98,
+   "oxir": 58.77
+  },
+  {
+   "matn": "The dairy section would also have cheese and butter.",
+   "bosh": 58.77,
+   "oxir": 62.81
+  },
+  {
+   "matn": "Yogurt is also found in the dairy section.",
+   "bosh": 62.81,
+   "oxir": 67.15
+  },
+  {
+   "matn": "In the meat department, there is beef and pork.",
+   "bosh": 67.15,
+   "oxir": 71.24
+  },
+  {
+   "matn": "Poultry is also found in the meat department.",
+   "bosh": 71.24,
+   "oxir": 74.54
+  },
+  {
+   "matn": "Poultry is chicken, duck and goose.",
+   "bosh": 74.54,
+   "oxir": 77.55
+  },
+  {
+   "matn": "There are also cold cuts in the meat department.",
+   "bosh": 77.55,
+   "oxir": 80.62
+  },
+  {
+   "matn": "Cold cuts are the meats that are sliced up for sandwiches.",
+   "bosh": 80.62,
+   "oxir": 84.01
+  },
+  {
+   "matn": "Some examples of cold cuts are ham and baloney.",
+   "bosh": 84.01,
+   "oxir": 87.75
+  },
+  {
+   "matn": "The butcher works in the meat department.",
+   "bosh": 87.75,
+   "oxir": 91.22
+  },
+  {
+   "matn": "The produce department is full of fruits and vegetables.",
+   "bosh": 91.22,
+   "oxir": 95.24
+  },
+  {
+   "matn": "Clerks spray water on the fruits and vegetables to keep them fresh.",
+   "bosh": 95.24,
+   "oxir": 100.26
+  },
+  {
+   "matn": "There is a section in the grocery store for personal hygiene.",
+   "bosh": 100.26,
+   "oxir": 104.41
+  },
+  {
+   "matn": "This is where you would find shampoo and toothpaste.",
+   "bosh": 104.41,
+   "oxir": 107.9
+  },
+  {
+   "matn": "Soap and skin products would also be in this section.",
+   "bosh": 107.9,
+   "oxir": 112.01
+  },
+  {
+   "matn": "There is even a section for your pets.",
+   "bosh": 112.01,
+   "oxir": 115.17
+  },
+  {
+   "matn": "You can buy cat food and dog food.",
+   "bosh": 115.17,
+   "oxir": 118.02
+  },
+  {
+   "matn": "There are toys for cats and dogs.",
+   "bosh": 118.02,
+   "oxir": 120.71
+  }
+ ]
+}

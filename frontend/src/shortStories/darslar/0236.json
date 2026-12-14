@@ -1,0 +1,192 @@
+{
+ "n": 236,
+ "nom": "The Ford Pinto case",
+ "daraja": "C1",
+ "qismlar": [
+  {
+   "matn": "Businessmen often complain that their profits are negatively affected by government regulations.",
+   "bosh": 3.59,
+   "oxir": 9.5
+  },
+  {
+   "matn": "On the other hand, history has proven that it is necessary to regulate business in at least one area - public safety.",
+   "bosh": 9.5,
+   "oxir": 17.22
+  },
+  {
+   "matn": "There is ample evidence that consideration for the safety of the public is not always a priority in business decisions.",
+   "bosh": 17.22,
+   "oxir": 24.85
+  },
+  {
+   "matn": "Back in 1912, the Titanic smashed into an iceberg, killing hundreds of people.",
+   "bosh": 24.85,
+   "oxir": 30.79
+  },
+  {
+   "matn": "It was going too fast through a large collection of icebergs, while attempting to set a speed record.",
+   "bosh": 30.79,
+   "oxir": 36.54
+  },
+  {
+   "matn": "Unfortunately, there were not enough lifeboats to accommodate the passengers.",
+   "bosh": 36.54,
+   "oxir": 41.15
+  },
+  {
+   "matn": "Usually when such a tragedy occurs, the company is not found guilty.",
+   "bosh": 41.15,
+   "oxir": 45.27
+  },
+  {
+   "matn": "Instead, safety regulations are enacted for future cases.",
+   "bosh": 45.27,
+   "oxir": 49.91
+  },
+  {
+   "matn": "In the future, ships were ordered to carry a sufficient supply of lifeboats.",
+   "bosh": 49.91,
+   "oxir": 55.27
+  },
+  {
+   "matn": "In 1978, the Ford Motor Company was indicted on the charge of homicide.",
+   "bosh": 55.27,
+   "oxir": 61.09
+  },
+  {
+   "matn": "This was the first time such a charge had been brought against an American corporation.",
+   "bosh": 61.09,
+   "oxir": 66.21
+  },
+  {
+   "matn": "It related to the deaths of three teenage girls who were burned up when their Ford Pinto was hit from behind.",
+   "bosh": 66.21,
+   "oxir": 73.36
+  },
+  {
+   "matn": "The prosecution charged that the Ford Company knowingly manufactured a dangerous car.",
+   "bosh": 73.36,
+   "oxir": 79.0
+  },
+  {
+   "matn": "Behind this story is the pressure on Ford to produce a small car to compete with imported vehicles.",
+   "bosh": 79.0,
+   "oxir": 85.37
+  },
+  {
+   "matn": "The Pinto was rushed into production in spite of warnings that the gas tank was in a dangerous position.",
+   "bosh": 85.37,
+   "oxir": 91.58
+  },
+  {
+   "matn": "It would have cost Ford an additional $11 per car to fix the problem.",
+   "bosh": 91.58,
+   "oxir": 96.38
+  },
+  {
+   "matn": "Ford decided not to.",
+   "bosh": 96.38,
+   "oxir": 98.57
+  },
+  {
+   "matn": "Later, Ford produced a cost-benefit analysis to justify their position.",
+   "bosh": 98.57,
+   "oxir": 103.85
+  },
+  {
+   "matn": "Estimating that the faulty design would cause 180 additional deaths,",
+   "bosh": 103.85,
+   "oxir": 108.94
+  },
+  {
+   "matn": "Ford valued these at $200,000 per person.",
+   "bosh": 108.94,
+   "oxir": 112.7
+  },
+  {
+   "matn": "This cost was far less than equipping 12.5 million vehicles with $11 protectors.",
+   "bosh": 112.7,
+   "oxir": 119.52
+  },
+  {
+   "matn": "So Ford felt that they had made the right decision.",
+   "bosh": 119.52,
+   "oxir": 123.18
+  },
+  {
+   "matn": "Ford executives were acquitted on the charge of homicide.",
+   "bosh": 123.18,
+   "oxir": 126.88
+  },
+  {
+   "matn": "Nonetheless, Ford had to pay out millions of dollars in out-of-court settlements.",
+   "bosh": 126.88,
+   "oxir": 131.32
+  },
+  {
+   "matn": "These were paid to families who had lost relatives in Pinto accidents.",
+   "bosh": 131.32,
+   "oxir": 136.06
+  },
+  {
+   "matn": "This case shows how far a company will go to protect its profits.",
+   "bosh": 136.06,
+   "oxir": 140.65
+  },
+  {
+   "matn": "For more than eight years, Ford lobbied the government not to tighten safety standards on cars.",
+   "bosh": 140.65,
+   "oxir": 146.05
+  },
+  {
+   "matn": "As long as the Pinto was profitable, Ford did not want to change the design.",
+   "bosh": 146.05,
+   "oxir": 150.61
+  },
+  {
+   "matn": "Although Ford made a lot of money on the Pinto, their reputation was tarnished.",
+   "bosh": 150.61,
+   "oxir": 155.55
+  },
+  {
+   "matn": "The Ford Pinto case is one of many which point to the need for governments to set safety standards.",
+   "bosh": 155.55,
+   "oxir": 161.37
+  },
+  {
+   "matn": "No business wants to recall its products, or leave them sitting idly in a warehouse,",
+   "bosh": 161.37,
+   "oxir": 166.31
+  },
+  {
+   "matn": "or expend large sums of money for upgrading and repairs.",
+   "bosh": 166.31,
+   "oxir": 169.89
+  },
+  {
+   "matn": "No airplane company wants to have its planes in the hangar when they could be in the air making money for the corporation.",
+   "bosh": 169.89,
+   "oxir": 176.52
+  },
+  {
+   "matn": "As a result, commercial companies are seldom motivated to look closely at product or service safety.",
+   "bosh": 176.52,
+   "oxir": 182.65
+  },
+  {
+   "matn": "This is especially true today when the \"bottom line\" in business is seen as a justification for every decision.",
+   "bosh": 182.65,
+   "oxir": 189.37
+  },
+  {
+   "matn": "For this reason, governments have to oversee issues of public safety.",
+   "bosh": 189.37,
+   "oxir": 193.67
+  },
+  {
+   "matn": "Most businesses are too busy working on profits to have much time or concern for doing so.",
+   "bosh": 193.67,
+   "oxir": 199.93
+  }
+ ]
+}

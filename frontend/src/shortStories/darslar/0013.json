@@ -1,0 +1,112 @@
+{
+ "n": 13,
+ "nom": "Susan's wedding day",
+ "daraja": "A1",
+ "qismlar": [
+  {
+   "matn": "Susan is getting married.",
+   "bosh": 3.54,
+   "oxir": 5.72
+  },
+  {
+   "matn": "Her fiancé's name is Michael.",
+   "bosh": 5.72,
+   "oxir": 8.8
+  },
+  {
+   "matn": "They are in love.",
+   "bosh": 8.8,
+   "oxir": 10.82
+  },
+  {
+   "matn": "They are getting married today.",
+   "bosh": 10.82,
+   "oxir": 13.48
+  },
+  {
+   "matn": "Susan wakes up early.",
+   "bosh": 13.48,
+   "oxir": 16.0
+  },
+  {
+   "matn": "She is getting her hair done.",
+   "bosh": 16.0,
+   "oxir": 18.52
+  },
+  {
+   "matn": "Susan is having her makeup done too.",
+   "bosh": 18.52,
+   "oxir": 21.62
+  },
+  {
+   "matn": "Susan looks beautiful.",
+   "bosh": 21.62,
+   "oxir": 24.17
+  },
+  {
+   "matn": "She puts on her white wedding dress.",
+   "bosh": 24.17,
+   "oxir": 26.92
+  },
+  {
+   "matn": "She puts on her veil.",
+   "bosh": 26.92,
+   "oxir": 29.38
+  },
+  {
+   "matn": "Susan needs something blue.",
+   "bosh": 29.38,
+   "oxir": 32.29
+  },
+  {
+   "matn": "Her garter is blue.",
+   "bosh": 32.29,
+   "oxir": 34.6
+  },
+  {
+   "matn": "Susan needs something old.",
+   "bosh": 34.6,
+   "oxir": 37.1
+  },
+  {
+   "matn": "Her grandmother's ring is old.",
+   "bosh": 37.1,
+   "oxir": 40.19
+  },
+  {
+   "matn": "Susan needs something borrowed.",
+   "bosh": 40.19,
+   "oxir": 42.98
+  },
+  {
+   "matn": "She is wearing her mother's jewellery.",
+   "bosh": 42.98,
+   "oxir": 45.83
+  },
+  {
+   "matn": "Susan needs something new.",
+   "bosh": 45.83,
+   "oxir": 48.54
+  },
+  {
+   "matn": "Her shoes and dress are new.",
+   "bosh": 48.54,
+   "oxir": 51.42
+  },
+  {
+   "matn": "Susan needs a penny for her shoe.",
+   "bosh": 51.42,
+   "oxir": 54.22
+  },
+  {
+   "matn": "It will bring her good luck.",
+   "bosh": 54.22,
+   "oxir": 56.51
+  },
+  {
+   "matn": "Susan is ready to get married.",
+   "bosh": 56.51,
+   "oxir": 59.31
+  }
+ ]
+}

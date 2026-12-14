@@ -1,0 +1,122 @@
+{
+ "n": 9,
+ "nom": "The Easter Egg Hunt",
+ "daraja": "A1",
+ "qismlar": [
+  {
+   "matn": "Samantha is going to an Easter egg hunt.",
+   "bosh": 3.31,
+   "oxir": 6.36
+  },
+  {
+   "matn": "Tracey is going to an Easter egg hunt.",
+   "bosh": 6.36,
+   "oxir": 9.49
+  },
+  {
+   "matn": "The Easter egg hunt is at Sydney's house.",
+   "bosh": 9.49,
+   "oxir": 12.58
+  },
+  {
+   "matn": "It is going to be fun.",
+   "bosh": 12.58,
+   "oxir": 14.77
+  },
+  {
+   "matn": "Sydney's mom hid chocolate eggs.",
+   "bosh": 14.77,
+   "oxir": 18.15
+  },
+  {
+   "matn": "Sydney's mom hid chocolate bunnies.",
+   "bosh": 18.15,
+   "oxir": 21.2
+  },
+  {
+   "matn": "Everybody is here.",
+   "bosh": 21.2,
+   "oxir": 23.35
+  },
+  {
+   "matn": "Everybody has an Easter basket.",
+   "bosh": 23.35,
+   "oxir": 26.49
+  },
+  {
+   "matn": "The Easter egg hunt can start.",
+   "bosh": 26.49,
+   "oxir": 29.56
+  },
+  {
+   "matn": "Everybody must close their eyes.",
+   "bosh": 29.56,
+   "oxir": 32.77
+  },
+  {
+   "matn": "One, two, three, go!",
+   "bosh": 32.77,
+   "oxir": 36.28
+  },
+  {
+   "matn": "Samantha finds an Easter egg.",
+   "bosh": 36.28,
+   "oxir": 39.16
+  },
+  {
+   "matn": "The Easter egg is behind a table.",
+   "bosh": 39.16,
+   "oxir": 41.88
+  },
+  {
+   "matn": "She puts it in her basket.",
+   "bosh": 41.88,
+   "oxir": 44.26
+  },
+  {
+   "matn": "Tracey finds a chocolate Easter bunny.",
+   "bosh": 44.26,
+   "oxir": 47.16
+  },
+  {
+   "matn": "It's under the couch.",
+   "bosh": 47.16,
+   "oxir": 49.35
+  },
+  {
+   "matn": "Tracey puts it in her basket.",
+   "bosh": 49.35,
+   "oxir": 52.09
+  },
+  {
+   "matn": "Sydney finds a chocolate Easter bunny too.",
+   "bosh": 52.09,
+   "oxir": 55.62
+  },
+  {
+   "matn": "It's in front of the television.",
+   "bosh": 55.62,
+   "oxir": 58.25
+  },
+  {
+   "matn": "She puts it in her basket.",
+   "bosh": 58.25,
+   "oxir": 60.91
+  },
+  {
+   "matn": "Everybody finds lots of chocolate.",
+   "bosh": 60.91,
+   "oxir": 64.22
+  },
+  {
+   "matn": "Everybody shares their chocolate.",
+   "bosh": 64.22,
+   "oxir": 67.01
+  },
+  {
+   "matn": "Samantha, Tracey, and Sydney love Easter.",
+   "bosh": 67.01,
+   "oxir": 70.78
+  }
+ ]
+}

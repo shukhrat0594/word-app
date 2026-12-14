@@ -1,0 +1,112 @@
+{
+ "n": 10,
+ "nom": "Joe's first car",
+ "daraja": "A1",
+ "qismlar": [
+  {
+   "matn": "Joe is 18 years old.",
+   "bosh": 3.47,
+   "oxir": 6.23
+  },
+  {
+   "matn": "Joe works at McDonald's.",
+   "bosh": 6.23,
+   "oxir": 8.84
+  },
+  {
+   "matn": "Joe saves all his money.",
+   "bosh": 8.84,
+   "oxir": 11.77
+  },
+  {
+   "matn": "Joe has $2500 in the bank.",
+   "bosh": 11.77,
+   "oxir": 15.98
+  },
+  {
+   "matn": "He wants to buy a sports car.",
+   "bosh": 15.98,
+   "oxir": 19.23
+  },
+  {
+   "matn": "Joe starts to look for a new car.",
+   "bosh": 19.23,
+   "oxir": 22.59
+  },
+  {
+   "matn": "Joe looks in the newspaper.",
+   "bosh": 22.59,
+   "oxir": 25.11
+  },
+  {
+   "matn": "Joe looks in magazines.",
+   "bosh": 25.11,
+   "oxir": 28.1
+  },
+  {
+   "matn": "Joe finds a car he likes.",
+   "bosh": 28.1,
+   "oxir": 31.24
+  },
+  {
+   "matn": "Joe goes to see the car with his dad.",
+   "bosh": 31.24,
+   "oxir": 34.8
+  },
+  {
+   "matn": "He really likes it.",
+   "bosh": 34.8,
+   "oxir": 37.36
+  },
+  {
+   "matn": "Joe doesn't have enough money.",
+   "bosh": 37.36,
+   "oxir": 40.39
+  },
+  {
+   "matn": "Joe's dad tells him to keep saving his money.",
+   "bosh": 40.39,
+   "oxir": 44.34
+  },
+  {
+   "matn": "Joe wants this car a lot.",
+   "bosh": 44.34,
+   "oxir": 47.5
+  },
+  {
+   "matn": "Joe asks his dad to help him.",
+   "bosh": 47.5,
+   "oxir": 50.75
+  },
+  {
+   "matn": "Joe and his dad make a deal.",
+   "bosh": 50.75,
+   "oxir": 54.16
+  },
+  {
+   "matn": "Joe's dad will lend him the money.",
+   "bosh": 54.16,
+   "oxir": 57.41
+  },
+  {
+   "matn": "Joe must work hard.",
+   "bosh": 57.41,
+   "oxir": 59.71
+  },
+  {
+   "matn": "He must pay the money back to his dad.",
+   "bosh": 59.71,
+   "oxir": 62.82
+  },
+  {
+   "matn": "Joe is very happy.",
+   "bosh": 62.82,
+   "oxir": 65.22
+  },
+  {
+   "matn": "Joe owns his first car.",
+   "bosh": 65.22,
+   "oxir": 67.92
+  }
+ ]
+}

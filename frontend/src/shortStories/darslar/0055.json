@@ -1,0 +1,107 @@
+{
+ "n": 55,
+ "nom": "The restaurant",
+ "daraja": "B1",
+ "qismlar": [
+  {
+   "matn": "When you go to a restaurant you might see a sign that says,",
+   "bosh": 3.12,
+   "oxir": 6.35
+  },
+  {
+   "matn": "\"Please wait to be seated\".",
+   "bosh": 6.35,
+   "oxir": 8.26
+  },
+  {
+   "matn": "A host or hostess will ask you how many people are in your party.",
+   "bosh": 8.26,
+   "oxir": 12.06
+  },
+  {
+   "matn": "Then they will want to know if you want to sit in the smoking or non-smoking section.",
+   "bosh": 12.06,
+   "oxir": 16.91
+  },
+  {
+   "matn": "The host or hostess will take you to your seat.",
+   "bosh": 16.91,
+   "oxir": 19.73
+  },
+  {
+   "matn": "You might sit at a table or at a booth.",
+   "bosh": 19.73,
+   "oxir": 22.51
+  },
+  {
+   "matn": "The host or hostess will give you a menu to look at.",
+   "bosh": 22.51,
+   "oxir": 25.45
+  },
+  {
+   "matn": "Sometimes, there are different menus for different meals.",
+   "bosh": 25.45,
+   "oxir": 28.72
+  },
+  {
+   "matn": "There can be a breakfast menu, a lunch menu and a dinner menu.",
+   "bosh": 28.72,
+   "oxir": 32.69
+  },
+  {
+   "matn": "Sometimes, there is also a wine list and a dessert menu.",
+   "bosh": 32.69,
+   "oxir": 36.45
+  },
+  {
+   "matn": "The food and the prices of the food are listed on the menu.",
+   "bosh": 36.45,
+   "oxir": 40.0
+  },
+  {
+   "matn": "On your table, there will be cutlery.",
+   "bosh": 40.0,
+   "oxir": 42.21
+  },
+  {
+   "matn": "Cutlery is the knives, forks and spoons.",
+   "bosh": 42.21,
+   "oxir": 45.38
+  },
+  {
+   "matn": "There will also be a napkin.",
+   "bosh": 45.38,
+   "oxir": 47.43
+  },
+  {
+   "matn": "You are supposed to put your napkin on your lap when you eat.",
+   "bosh": 47.43,
+   "oxir": 50.56
+  },
+  {
+   "matn": "Your waiter or waitress will take your order.",
+   "bosh": 50.56,
+   "oxir": 53.32
+  },
+  {
+   "matn": "You might want an appetizer before your meal.",
+   "bosh": 53.32,
+   "oxir": 55.79
+  },
+  {
+   "matn": "Some people want a salad or soup before their meal.",
+   "bosh": 55.79,
+   "oxir": 59.12
+  },
+  {
+   "matn": "After your meal, you might have a dessert, or tea, or coffee.",
+   "bosh": 59.12,
+   "oxir": 63.23
+  },
+  {
+   "matn": "When it is time to go, you will pay your bill and leave a tip for the waiter or waitress.",
+   "bosh": 63.23,
+   "oxir": 68.66
+  }
+ ]
+}

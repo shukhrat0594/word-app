@@ -1,0 +1,322 @@
+{
+ "n": 245,
+ "nom": "Medical Missionary",
+ "daraja": "B2",
+ "qismlar": [
+  {
+   "matn": "During the reign of Queen Victoria (1837-1901), British people traveled around the whole world.",
+   "bosh": 2.03,
+   "oxir": 9.23
+  },
+  {
+   "matn": "They charted the seas, mapped out distant countries and studied plants, animals and people.",
+   "bosh": 9.23,
+   "oxir": 15.27
+  },
+  {
+   "matn": "They also claimed many lands for England.",
+   "bosh": 15.27,
+   "oxir": 18.08
+  },
+  {
+   "matn": "This kind of international travel was made easier by improved transportation and communication.",
+   "bosh": 18.08,
+   "oxir": 23.94
+  },
+  {
+   "matn": "New inventions such as steamships, trains,",
+   "bosh": 23.94,
+   "oxir": 26.93
+  },
+  {
+   "matn": "telegraphs and telephones made long distances seem smaller.",
+   "bosh": 26.93,
+   "oxir": 31.67
+  },
+  {
+   "matn": "Of course, people had different reasons for going to distant lands.",
+   "bosh": 31.67,
+   "oxir": 36.08
+  },
+  {
+   "matn": "Some were businessmen who saw economic opportunities overseas.",
+   "bosh": 36.08,
+   "oxir": 40.41
+  },
+  {
+   "matn": "Soldiers wanted fame and a chance to enlarge the British Empire.",
+   "bosh": 40.41,
+   "oxir": 44.82
+  },
+  {
+   "matn": "Big-game hunters wanted to be the first to shoot strange animals and bring back trophies to England.",
+   "bosh": 44.82,
+   "oxir": 51.26
+  },
+  {
+   "matn": "Scientists intended to study unknown animals and plants.",
+   "bosh": 51.26,
+   "oxir": 55.42
+  },
+  {
+   "matn": "Missionaries planned to be the first to introduce Christianity to faraway people.",
+   "bosh": 55.42,
+   "oxir": 60.73
+  },
+  {
+   "matn": "In 1836 a young Scotsman called David Livingstone began to study medicine in Glasgow.",
+   "bosh": 60.73,
+   "oxir": 68.26
+  },
+  {
+   "matn": "Livingstone intended to become a medical missionary.",
+   "bosh": 68.26,
+   "oxir": 71.52
+  },
+  {
+   "matn": "This means that he would be a doctor, as well as a preacher and teacher.",
+   "bosh": 71.52,
+   "oxir": 76.57
+  },
+  {
+   "matn": "Livingstone (1813-1873) came from a poor family.",
+   "bosh": 76.57,
+   "oxir": 82.15
+  },
+  {
+   "matn": "From an early age, he had worked 14 hours a day in a clothing factory for very little pay.",
+   "bosh": 82.15,
+   "oxir": 88.26
+  },
+  {
+   "matn": "But he was determined to learn.",
+   "bosh": 88.26,
+   "oxir": 90.48
+  },
+  {
+   "matn": "He took his books with him to the factory and read as he worked.",
+   "bosh": 90.48,
+   "oxir": 94.65
+  },
+  {
+   "matn": "Then, after work, he would go to his teacher to learn more.",
+   "bosh": 94.65,
+   "oxir": 99.45
+  },
+  {
+   "matn": "Livingstone's goal was to teach faraway people about Jesus.",
+   "bosh": 99.45,
+   "oxir": 103.57
+  },
+  {
+   "matn": "However, unlike some missionaries, he was also interested in science, geography and exploring.",
+   "bosh": 103.57,
+   "oxir": 110.46
+  },
+  {
+   "matn": "He had planned to go to China in 1839,",
+   "bosh": 110.46,
+   "oxir": 113.63
+  },
+  {
+   "matn": "but because of the Opium Wars no missionaries were being sent there.",
+   "bosh": 113.63,
+   "oxir": 117.99
+  },
+  {
+   "matn": "Instead, he asked to go to South Africa.",
+   "bosh": 117.99,
+   "oxir": 121.88
+  },
+  {
+   "matn": "Europeans had traveled around the coasts of Africa for hundreds of years.",
+   "bosh": 121.88,
+   "oxir": 127.32
+  },
+  {
+   "matn": "But very few white people had traveled inland.",
+   "bosh": 127.32,
+   "oxir": 130.19
+  },
+  {
+   "matn": "A missionary named Robert Moffatt who had begun a mission at Kuruman in the interior inspired Livingstone.",
+   "bosh": 130.19,
+   "oxir": 137.04
+  },
+  {
+   "matn": "Livingstone arrived in Kuruman in 1841.",
+   "bosh": 137.04,
+   "oxir": 140.68
+  },
+  {
+   "matn": "This was the farthest outpost of white settlement, and no one seemed to want to go further inland.",
+   "bosh": 140.68,
+   "oxir": 146.79
+  },
+  {
+   "matn": "Livingstone felt that the missionaries should go to the Africans,",
+   "bosh": 146.79,
+   "oxir": 150.27
+  },
+  {
+   "matn": "rather than waiting for the Africans to come to them.",
+   "bosh": 150.27,
+   "oxir": 153.29
+  },
+  {
+   "matn": "With a fellow missionary he set out.",
+   "bosh": 153.29,
+   "oxir": 156.07
+  },
+  {
+   "matn": "When they came to an African tribe, they would talk to the chief and ask permission to preach to his people.",
+   "bosh": 156.07,
+   "oxir": 162.46
+  },
+  {
+   "matn": "Livingstone would also set up a tent and treat the people who had diseases.",
+   "bosh": 162.46,
+   "oxir": 167.44
+  },
+  {
+   "matn": "After a while, he would move on to the next tribe.",
+   "bosh": 167.44,
+   "oxir": 171.16
+  },
+  {
+   "matn": "Once Livingstone learned the Bantu language he would talk to many Africans.",
+   "bosh": 171.16,
+   "oxir": 176.34
+  },
+  {
+   "matn": "But sometimes he needed interpreters.",
+   "bosh": 176.34,
+   "oxir": 178.9
+  },
+  {
+   "matn": "There were many diseases, including malaria and sleeping sickness.",
+   "bosh": 178.9,
+   "oxir": 183.35
+  },
+  {
+   "matn": "Livingstone suffered much of his life from river fever.",
+   "bosh": 183.35,
+   "oxir": 186.99
+  },
+  {
+   "matn": "He was also so weak that he rode on the back of an ox.",
+   "bosh": 186.99,
+   "oxir": 191.21
+  },
+  {
+   "matn": "Livingstone wanted to stop the slave trade.",
+   "bosh": 191.21,
+   "oxir": 194.16
+  },
+  {
+   "matn": "At this time, the slave trade was the most profitable business in Africa.",
+   "bosh": 194.16,
+   "oxir": 198.95
+  },
+  {
+   "matn": "Livingstone hoped that if other kinds of trade were developed,",
+   "bosh": 198.95,
+   "oxir": 202.56
+  },
+  {
+   "matn": "then slavery could be abolished.",
+   "bosh": 202.56,
+   "oxir": 204.76
+  },
+  {
+   "matn": "In order to open up trade, he wanted to find an easy route into the center of Africa.",
+   "bosh": 204.76,
+   "oxir": 210.46
+  },
+  {
+   "matn": "Livingstone kept going further into the interior.",
+   "bosh": 210.46,
+   "oxir": 213.73
+  },
+  {
+   "matn": "He was probably the first European to cross the Kalahari Desert before reaching Lake Ngami in present-day Botswana.",
+   "bosh": 213.73,
+   "oxir": 221.7
+  },
+  {
+   "matn": "Not long after, he traveled further inland.",
+   "bosh": 221.7,
+   "oxir": 225.11
+  },
+  {
+   "matn": "He explored the sources of the Zambezi",
+   "bosh": 225.11,
+   "oxir": 227.64
+  },
+  {
+   "matn": "and Kasai rivers and eventually reached the west coast of Africa and Luanda, Angola.",
+   "bosh": 227.64,
+   "oxir": 233.46
+  },
+  {
+   "matn": "Livingstone was being criticized for neglecting missionary work in order to explore.",
+   "bosh": 233.46,
+   "oxir": 238.75
+  },
+  {
+   "matn": "Livingstone replied that he was opening up the continent for missionaries.",
+   "bosh": 238.75,
+   "oxir": 242.88
+  },
+  {
+   "matn": "Meanwhile, he was becoming famous as a great explorer.",
+   "bosh": 242.88,
+   "oxir": 247.21
+  },
+  {
+   "matn": "The British government commissioned him to explore the Zambezi River.",
+   "bosh": 247.21,
+   "oxir": 251.61
+  },
+  {
+   "matn": "They hoped that ships could sail up the river into the interior.",
+   "bosh": 251.61,
+   "oxir": 255.01
+  },
+  {
+   "matn": "Unfortunately, the Zambezi had too many rapids.",
+   "bosh": 255.01,
+   "oxir": 258.51
+  },
+  {
+   "matn": "However, Livingstone did find a route up the Shire River to Lake Nyassa.",
+   "bosh": 258.51,
+   "oxir": 263.08
+  },
+  {
+   "matn": "He continued to struggle against the slave trade, which was now being taken over by Arabs.",
+   "bosh": 263.08,
+   "oxir": 268.79
+  },
+  {
+   "matn": "Livingstone died in Africa in 1873.",
+   "bosh": 268.79,
+   "oxir": 272.5
+  },
+  {
+   "matn": "He was the first white man to explore Botswana, Zimbabwe, Zambia, Malawi and surrounding areas.",
+   "bosh": 272.5,
+   "oxir": 280.2
+  },
+  {
+   "matn": "He was not only a great explorer, but also a fine doctor and a good missionary.",
+   "bosh": 280.2,
+   "oxir": 286.05
+  },
+  {
+   "matn": "Nowadays, the countries that Livingstone visited are nearly all Christian, just as he had hoped they would be.",
+   "bosh": 286.05,
+   "oxir": 293.27
+  }
+ ]
+}

@@ -1,0 +1,152 @@
+{
+ "n": 15,
+ "nom": "Halloween Night",
+ "daraja": "A1",
+ "qismlar": [
+  {
+   "matn": "Halloween is fun.",
+   "bosh": 2.94,
+   "oxir": 4.96
+  },
+  {
+   "matn": "My mom buys candy.",
+   "bosh": 4.96,
+   "oxir": 7.21
+  },
+  {
+   "matn": "My mom buys potato chips.",
+   "bosh": 7.21,
+   "oxir": 9.91
+  },
+  {
+   "matn": "My mom buys chocolate bars.",
+   "bosh": 9.91,
+   "oxir": 12.95
+  },
+  {
+   "matn": "It is for the trick-or-treaters.",
+   "bosh": 12.95,
+   "oxir": 15.52
+  },
+  {
+   "matn": "My mom buys me a costume.",
+   "bosh": 15.52,
+   "oxir": 18.11
+  },
+  {
+   "matn": "It is a ghost costume.",
+   "bosh": 18.11,
+   "oxir": 20.55
+  },
+  {
+   "matn": "I am going to be scary.",
+   "bosh": 20.55,
+   "oxir": 23.2
+  },
+  {
+   "matn": "My sister is going to dress up as a princess.",
+   "bosh": 23.2,
+   "oxir": 27.07
+  },
+  {
+   "matn": "She will have a wand.",
+   "bosh": 27.07,
+   "oxir": 29.12
+  },
+  {
+   "matn": "She will have a crown.",
+   "bosh": 29.12,
+   "oxir": 31.19
+  },
+  {
+   "matn": "She will look beautiful.",
+   "bosh": 31.19,
+   "oxir": 33.75
+  },
+  {
+   "matn": "My dad buys a pumpkin.",
+   "bosh": 33.75,
+   "oxir": 36.27
+  },
+  {
+   "matn": "It is going to be a Jack O'Lantern.",
+   "bosh": 36.27,
+   "oxir": 39.12
+  },
+  {
+   "matn": "We draw a face on the pumpkin.",
+   "bosh": 39.12,
+   "oxir": 41.87
+  },
+  {
+   "matn": "We carve the face with a knife.",
+   "bosh": 41.87,
+   "oxir": 44.83
+  },
+  {
+   "matn": "Our Jack O'Lantern looks funny.",
+   "bosh": 44.83,
+   "oxir": 48.18
+  },
+  {
+   "matn": "We go trick-or-treating.",
+   "bosh": 48.18,
+   "oxir": 50.04
+  },
+  {
+   "matn": "We knock on the neighbor's door.",
+   "bosh": 50.04,
+   "oxir": 52.91
+  },
+  {
+   "matn": "We say, \"trick or treat\".",
+   "bosh": 52.91,
+   "oxir": 55.58
+  },
+  {
+   "matn": "Our neighbors give us candy.",
+   "bosh": 55.58,
+   "oxir": 58.03
+  },
+  {
+   "matn": "We say \"Thanks\".",
+   "bosh": 58.03,
+   "oxir": 60.1
+  },
+  {
+   "matn": "We go to many houses.",
+   "bosh": 60.1,
+   "oxir": 62.39
+  },
+  {
+   "matn": "We go home.",
+   "bosh": 62.39,
+   "oxir": 63.9
+  },
+  {
+   "matn": "Our parents check our candy.",
+   "bosh": 63.9,
+   "oxir": 66.49
+  },
+  {
+   "matn": "It's safe.",
+   "bosh": 66.49,
+   "oxir": 67.98
+  },
+  {
+   "matn": "We eat lots of candy.",
+   "bosh": 67.98,
+   "oxir": 70.4
+  },
+  {
+   "matn": "We don't feel very good.",
+   "bosh": 70.4,
+   "oxir": 72.58
+  },
+  {
+   "matn": "We go to bed.",
+   "bosh": 72.58,
+   "oxir": 74.06
+  }
+ ]
+}

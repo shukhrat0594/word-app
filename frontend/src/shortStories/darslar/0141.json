@@ -1,0 +1,287 @@
+{
+ "n": 141,
+ "nom": "Babies",
+ "daraja": "B1",
+ "qismlar": [
+  {
+   "matn": "My baby is asleep in my arms.",
+   "bosh": 2.09,
+   "oxir": 4.5
+  },
+  {
+   "matn": "Her soft cheek rests against my chest,",
+   "bosh": 4.5,
+   "oxir": 7.67
+  },
+  {
+   "matn": "while her sweet breath puffs gently on my skin.",
+   "bosh": 7.67,
+   "oxir": 11.45
+  },
+  {
+   "matn": "Her tiny lips are puckered a bit.",
+   "bosh": 11.45,
+   "oxir": 13.7
+  },
+  {
+   "matn": "Her little eyelids flutter.",
+   "bosh": 13.7,
+   "oxir": 15.59
+  },
+  {
+   "matn": "I wonder what she dreams about as she sleeps.",
+   "bosh": 15.59,
+   "oxir": 18.68
+  },
+  {
+   "matn": "Does she dream?",
+   "bosh": 18.68,
+   "oxir": 20.38
+  },
+  {
+   "matn": "I have heard her whimper in her sleep.",
+   "bosh": 20.38,
+   "oxir": 22.68
+  },
+  {
+   "matn": "Sometimes she awakens with a scream.",
+   "bosh": 22.68,
+   "oxir": 25.72
+  },
+  {
+   "matn": "What is so scary in her little baby dreams?",
+   "bosh": 25.72,
+   "oxir": 28.97
+  },
+  {
+   "matn": "Once I heard her giggle as she slept.",
+   "bosh": 28.97,
+   "oxir": 31.81
+  },
+  {
+   "matn": "Her dreams must have been sweet that day.",
+   "bosh": 31.81,
+   "oxir": 34.7
+  },
+  {
+   "matn": "I have had three babies.",
+   "bosh": 34.7,
+   "oxir": 36.96
+  },
+  {
+   "matn": "The one I am holding now is my last one.",
+   "bosh": 36.96,
+   "oxir": 40.3
+  },
+  {
+   "matn": "My other babies are grown up more and now at school.",
+   "bosh": 40.3,
+   "oxir": 44.18
+  },
+  {
+   "matn": "I love their childish play and laughter.",
+   "bosh": 44.18,
+   "oxir": 47.18
+  },
+  {
+   "matn": "I miss their baby dimples and their baby sounds and smells.",
+   "bosh": 47.18,
+   "oxir": 52.0
+  },
+  {
+   "matn": "There is such joy in the birth of a new baby.",
+   "bosh": 52.0,
+   "oxir": 55.39
+  },
+  {
+   "matn": "We hear their first little cry,",
+   "bosh": 55.39,
+   "oxir": 57.89
+  },
+  {
+   "matn": "telling us all is well with their small world.",
+   "bosh": 57.89,
+   "oxir": 60.61
+  },
+  {
+   "matn": "We feel their newborn skin, wrinkled, soft and slightly damp.",
+   "bosh": 60.61,
+   "oxir": 65.69
+  },
+  {
+   "matn": "We feel each little limb and are filled with wonder and humility.",
+   "bosh": 65.69,
+   "oxir": 70.79
+  },
+  {
+   "matn": "Life is good as baby takes its first food from its mother.",
+   "bosh": 70.79,
+   "oxir": 75.36
+  },
+  {
+   "matn": "Family gathers around, each waiting to hold and love this newest member.",
+   "bosh": 75.36,
+   "oxir": 80.48
+  },
+  {
+   "matn": "Each time the baby cries, its mom worries, and their bond becomes stronger.",
+   "bosh": 80.48,
+   "oxir": 86.19
+  },
+  {
+   "matn": "Babies have their own special smell.",
+   "bosh": 86.19,
+   "oxir": 89.55
+  },
+  {
+   "matn": "Some have described it as \"milk and innocence\".",
+   "bosh": 89.55,
+   "oxir": 92.86
+  },
+  {
+   "matn": "It is the sweetest smell on earth, I think.",
+   "bosh": 92.86,
+   "oxir": 95.96
+  },
+  {
+   "matn": "It cannot be copied.",
+   "bosh": 95.96,
+   "oxir": 98.44
+  },
+  {
+   "matn": "Somehow, it disappears as baby grows.",
+   "bosh": 98.44,
+   "oxir": 102.55
+  },
+  {
+   "matn": "I love to hear my baby talk.",
+   "bosh": 102.55,
+   "oxir": 105.37
+  },
+  {
+   "matn": "Once in a while I can even understand a little bit!",
+   "bosh": 105.37,
+   "oxir": 108.97
+  },
+  {
+   "matn": "She is so serious in her baby talk that I just have to pick her up and hug her.",
+   "bosh": 108.97,
+   "oxir": 114.23
+  },
+  {
+   "matn": "I love to hear her say \"Mommy\".",
+   "bosh": 114.23,
+   "oxir": 117.38
+  },
+  {
+   "matn": "When my baby is tickled, or when the dog or her big brothers do something funny,",
+   "bosh": 117.38,
+   "oxir": 122.77
+  },
+  {
+   "matn": "it is so sweet to hear her baby laugh.",
+   "bosh": 122.77,
+   "oxir": 126.06
+  },
+  {
+   "matn": "It's such a cute little giggle!",
+   "bosh": 126.06,
+   "oxir": 128.18
+  },
+  {
+   "matn": "Sometimes she laughs so hard,",
+   "bosh": 128.18,
+   "oxir": 130.54
+  },
+  {
+   "matn": "her face turns red, tears come to her eyes,",
+   "bosh": 130.54,
+   "oxir": 133.59
+  },
+  {
+   "matn": "and she falls down weak with the laughter.",
+   "bosh": 133.59,
+   "oxir": 136.11
+  },
+  {
+   "matn": "Those who watch her can't help but laugh, too.",
+   "bosh": 136.11,
+   "oxir": 139.75
+  },
+  {
+   "matn": "I hope she always laughs so easily.",
+   "bosh": 139.75,
+   "oxir": 143.09
+  },
+  {
+   "matn": "The parents watch with pride and joy as baby grows and has many \"firsts\".",
+   "bosh": 143.09,
+   "oxir": 148.59
+  },
+  {
+   "matn": "There is the first time baby sleeps through the night,",
+   "bosh": 148.59,
+   "oxir": 151.82
+  },
+  {
+   "matn": "rolls over, smiles, laughs, hugs and kisses.",
+   "bosh": 151.82,
+   "oxir": 156.78
+  },
+  {
+   "matn": "Then there is the first tooth, crawling, first step and first word.",
+   "bosh": 156.78,
+   "oxir": 162.3
+  },
+  {
+   "matn": "With each new first, the baby becomes less a baby!",
+   "bosh": 162.3,
+   "oxir": 166.82
+  },
+  {
+   "matn": "These steps are a little sad to parents, too,",
+   "bosh": 166.82,
+   "oxir": 170.2
+  },
+  {
+   "matn": "because they know they're \"losing their baby\".",
+   "bosh": 170.2,
+   "oxir": 173.33
+  },
+  {
+   "matn": "However, to a mother, even an adult child is still her baby!",
+   "bosh": 173.33,
+   "oxir": 178.2
+  },
+  {
+   "matn": "My baby is not perfect.",
+   "bosh": 178.2,
+   "oxir": 180.53
+  },
+  {
+   "matn": "Sometimes she gets mad or whines for no reason.",
+   "bosh": 180.53,
+   "oxir": 183.87
+  },
+  {
+   "matn": "But, to me, she is still beautiful.",
+   "bosh": 183.87,
+   "oxir": 187.04
+  },
+  {
+   "matn": "Her smiles more than make up for her tears.",
+   "bosh": 187.04,
+   "oxir": 190.09
+  },
+  {
+   "matn": "Her hugs wipe away when she's been bad.",
+   "bosh": 190.09,
+   "oxir": 193.7
+  },
+  {
+   "matn": "I intend to cherish each moment with my baby while I can!",
+   "bosh": 193.7,
+   "oxir": 197.56
+  }
+ ]
+}

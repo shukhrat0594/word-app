@@ -1,0 +1,137 @@
+{
+ "n": 76,
+ "nom": "The doctor",
+ "daraja": "A2",
+ "qismlar": [
+  {
+   "matn": "I didn't feel very well last week. I had a sore throat and a fever.",
+   "bosh": 2.77,
+   "oxir": 7.15
+  },
+  {
+   "matn": "My mother took me to see the doctor.",
+   "bosh": 7.15,
+   "oxir": 9.54
+  },
+  {
+   "matn": "When we got there, the nurse took my name",
+   "bosh": 9.54,
+   "oxir": 12.15
+  },
+  {
+   "matn": "and said that the doctor would be with me soon.",
+   "bosh": 12.15,
+   "oxir": 14.85
+  },
+  {
+   "matn": "The doctor was a very nice man in a white jacket.",
+   "bosh": 14.85,
+   "oxir": 18.21
+  },
+  {
+   "matn": "I had seen the doctor before when I had my tonsils out at the hospital.",
+   "bosh": 18.21,
+   "oxir": 22.67
+  },
+  {
+   "matn": "The doctor took a light and looked in my ears.",
+   "bosh": 22.67,
+   "oxir": 25.6
+  },
+  {
+   "matn": "He put a stick on my tongue,",
+   "bosh": 25.6,
+   "oxir": 27.48
+  },
+  {
+   "matn": "and he shone his light into my mouth.",
+   "bosh": 27.48,
+   "oxir": 30.04
+  },
+  {
+   "matn": "He looked at my throat.",
+   "bosh": 30.04,
+   "oxir": 31.88
+  },
+  {
+   "matn": "He said that my throat was a bit swollen and red.",
+   "bosh": 31.88,
+   "oxir": 35.49
+  },
+  {
+   "matn": "He felt my neck and said my glands were swollen.",
+   "bosh": 35.49,
+   "oxir": 38.94
+  },
+  {
+   "matn": "He took my temperature and said that it was quite high.",
+   "bosh": 38.94,
+   "oxir": 42.33
+  },
+  {
+   "matn": "He listened to my heart, and he made me cough.",
+   "bosh": 42.33,
+   "oxir": 45.71
+  },
+  {
+   "matn": "He asked me some questions.",
+   "bosh": 45.71,
+   "oxir": 47.75
+  },
+  {
+   "matn": "He said he might have to do some tests.",
+   "bosh": 47.75,
+   "oxir": 50.39
+  },
+  {
+   "matn": "He sent me to get some blood taken out of my arm.",
+   "bosh": 50.39,
+   "oxir": 53.37
+  },
+  {
+   "matn": "I was scared, but it didn't really hurt.",
+   "bosh": 53.37,
+   "oxir": 56.47
+  },
+  {
+   "matn": "The doctor gave me some pills",
+   "bosh": 56.47,
+   "oxir": 58.45
+  },
+  {
+   "matn": "and told me to take one in the morning and one at night.",
+   "bosh": 58.45,
+   "oxir": 61.86
+  },
+  {
+   "matn": "He told me to drink lots of fluids.",
+   "bosh": 61.86,
+   "oxir": 64.24
+  },
+  {
+   "matn": "He told me to get plenty of sleep.",
+   "bosh": 64.24,
+   "oxir": 66.34
+  },
+  {
+   "matn": "I did exactly what the doctor told me to do.",
+   "bosh": 66.34,
+   "oxir": 69.47
+  },
+  {
+   "matn": "It wasn't very long before I was feeling well again.",
+   "bosh": 69.47,
+   "oxir": 72.83
+  },
+  {
+   "matn": "I think that I might like to be a doctor when I grow up.",
+   "bosh": 72.83,
+   "oxir": 76.21
+  },
+  {
+   "matn": "I would like to make people feel better.",
+   "bosh": 76.21,
+   "oxir": 78.62
+  }
+ ]
+}

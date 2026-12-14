@@ -1,0 +1,212 @@
+{
+ "n": 134,
+ "nom": "First date",
+ "daraja": "A2",
+ "qismlar": [
+  {
+   "matn": "\"Ring, ring.\" The phone is ringing.",
+   "bosh": 1.66,
+   "oxir": 4.69
+  },
+  {
+   "matn": "My mother answers it.",
+   "bosh": 4.69,
+   "oxir": 6.21
+  },
+  {
+   "matn": "\"Hello,\" she says. It is for me.",
+   "bosh": 6.21,
+   "oxir": 9.28
+  },
+  {
+   "matn": "When I pick up the phone, I hear a boy's voice.",
+   "bosh": 9.28,
+   "oxir": 12.98
+  },
+  {
+   "matn": "It is a boy I go to school with.",
+   "bosh": 12.98,
+   "oxir": 15.05
+  },
+  {
+   "matn": "This boy is very nice, and he is cute, too.",
+   "bosh": 15.05,
+   "oxir": 19.34
+  },
+  {
+   "matn": "He asks me if I want to go out for dinner with him tonight.",
+   "bosh": 19.34,
+   "oxir": 22.86
+  },
+  {
+   "matn": "I say yes.",
+   "bosh": 22.86,
+   "oxir": 24.38
+  },
+  {
+   "matn": "He's going to pick me up at 5:30 p.m. in the evening.",
+   "bosh": 24.38,
+   "oxir": 28.63
+  },
+  {
+   "matn": "He has a nice red car.",
+   "bosh": 28.63,
+   "oxir": 30.8
+  },
+  {
+   "matn": "Before he picks me up, I have to find an outfit to wear.",
+   "bosh": 30.8,
+   "oxir": 36.08
+  },
+  {
+   "matn": "I am nervous and don't know what to wear.",
+   "bosh": 36.08,
+   "oxir": 39.19
+  },
+  {
+   "matn": "So my sister picks out an outfit for me.",
+   "bosh": 39.19,
+   "oxir": 42.12
+  },
+  {
+   "matn": "I feel excited and have the sensation of butterflies in my stomach.",
+   "bosh": 42.12,
+   "oxir": 47.57
+  },
+  {
+   "matn": "The inside of my hands are damp, too.",
+   "bosh": 47.57,
+   "oxir": 50.51
+  },
+  {
+   "matn": "I put on my outfit and do my hair.",
+   "bosh": 50.51,
+   "oxir": 54.17
+  },
+  {
+   "matn": "My sister gives me some nice clips to put in my hair.",
+   "bosh": 54.17,
+   "oxir": 58.77
+  },
+  {
+   "matn": "\"Ding dong,\" the doorbell buzzes.",
+   "bosh": 58.77,
+   "oxir": 61.98
+  },
+  {
+   "matn": "My date is here!",
+   "bosh": 61.98,
+   "oxir": 63.97
+  },
+  {
+   "matn": "I hurry to the door, so I can greet him.",
+   "bosh": 63.97,
+   "oxir": 67.23
+  },
+  {
+   "matn": "He tells me that I look nice",
+   "bosh": 67.23,
+   "oxir": 69.5
+  },
+  {
+   "matn": "and that we are going to a place called M-T Bellies.",
+   "bosh": 69.5,
+   "oxir": 73.04
+  },
+  {
+   "matn": "When we arrive at M-T Bellies,",
+   "bosh": 73.04,
+   "oxir": 75.71
+  },
+  {
+   "matn": "there is loud music playing.",
+   "bosh": 75.71,
+   "oxir": 78.0
+  },
+  {
+   "matn": "A smiling waitress comes who serves us our food.",
+   "bosh": 78.0,
+   "oxir": 81.76
+  },
+  {
+   "matn": "I order a large caesar salad.",
+   "bosh": 81.76,
+   "oxir": 84.66
+  },
+  {
+   "matn": "My date orders steak.",
+   "bosh": 84.66,
+   "oxir": 87.02
+  },
+  {
+   "matn": "When it arrives, the food looks and is delicious!",
+   "bosh": 87.02,
+   "oxir": 91.63
+  },
+  {
+   "matn": "The waitress asks us if we want dessert after we've finished.",
+   "bosh": 91.63,
+   "oxir": 95.17
+  },
+  {
+   "matn": "But we are too full.",
+   "bosh": 95.17,
+   "oxir": 97.5
+  },
+  {
+   "matn": "So we ask for our bill to pay.",
+   "bosh": 97.5,
+   "oxir": 99.76
+  },
+  {
+   "matn": "My date pays for the meal.",
+   "bosh": 99.76,
+   "oxir": 101.92
+  },
+  {
+   "matn": "I brought money just in case we would share the cost.",
+   "bosh": 101.92,
+   "oxir": 105.61
+  },
+  {
+   "matn": "When we leave the restaurant, we go for a walk by the river.",
+   "bosh": 105.61,
+   "oxir": 109.4
+  },
+  {
+   "matn": "It is a beautiful night.",
+   "bosh": 109.4,
+   "oxir": 111.49
+  },
+  {
+   "matn": "I am enjoying my first date.",
+   "bosh": 111.49,
+   "oxir": 114.33
+  },
+  {
+   "matn": "I am laughing and having fun.",
+   "bosh": 114.33,
+   "oxir": 117.54
+  },
+  {
+   "matn": "It is time for us to go home.",
+   "bosh": 117.54,
+   "oxir": 119.63
+  },
+  {
+   "matn": "So my date takes me home.",
+   "bosh": 119.63,
+   "oxir": 122.2
+  },
+  {
+   "matn": "I smile and thank him for the great time.",
+   "bosh": 122.2,
+   "oxir": 125.76
+  },
+  {
+   "matn": "I hope he'll ask me out again!",
+   "bosh": 125.76,
+   "oxir": 127.99
+  }
+ ]
+}

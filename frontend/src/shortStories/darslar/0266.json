@@ -1,0 +1,277 @@
+{
+ "n": 266,
+ "nom": "Gilbert and Sullivan",
+ "daraja": "B2",
+ "qismlar": [
+  {
+   "matn": "Gilbert and Sullivan are the authors of many lively and humorous operettas.",
+   "bosh": 2.38,
+   "oxir": 7.19
+  },
+  {
+   "matn": "These works are the most popular of their kind, and are regularly performed today.",
+   "bosh": 7.19,
+   "oxir": 12.14
+  },
+  {
+   "matn": "But the two authors are known almost as well for their arguments and disagreements.",
+   "bosh": 12.14,
+   "oxir": 16.61
+  },
+  {
+   "matn": "The famous partners were very different people with very different interests.",
+   "bosh": 16.61,
+   "oxir": 21.25
+  },
+  {
+   "matn": "William S. Gilbert wrote the words that Sullivan set to music.",
+   "bosh": 21.25,
+   "oxir": 25.3
+  },
+  {
+   "matn": "Gilbert had a special talent for humorous verse.",
+   "bosh": 25.3,
+   "oxir": 28.07
+  },
+  {
+   "matn": "He loved puns, and had a very quick wit.",
+   "bosh": 28.07,
+   "oxir": 31.2
+  },
+  {
+   "matn": "Personally though, he was very businesslike.",
+   "bosh": 31.2,
+   "oxir": 34.3
+  },
+  {
+   "matn": "He had wanted to enter the military and always had the look of a soldier about him.",
+   "bosh": 34.3,
+   "oxir": 38.47
+  },
+  {
+   "matn": "He was fond of giving orders and disliked criticism of anything he did.",
+   "bosh": 38.47,
+   "oxir": 43.8
+  },
+  {
+   "matn": "Arthur S. Sullivan, on the other hand, was a sensitive, emotional person,",
+   "bosh": 43.8,
+   "oxir": 49.03
+  },
+  {
+   "matn": "whose main interest was music.",
+   "bosh": 49.03,
+   "oxir": 51.19
+  },
+  {
+   "matn": "Sullivan came from a poor family, but his musical talents and good looks had helped him to succeed.",
+   "bosh": 51.19,
+   "oxir": 57.4
+  },
+  {
+   "matn": "Sullivan wanted to write serious classical music.",
+   "bosh": 57.4,
+   "oxir": 60.58
+  },
+  {
+   "matn": "But, as a poor man, he needed a source of income.",
+   "bosh": 60.58,
+   "oxir": 64.21
+  },
+  {
+   "matn": "Sullivan also needed someone to direct him.",
+   "bosh": 64.21,
+   "oxir": 67.01
+  },
+  {
+   "matn": "On his own, he had trouble deciding what to do.",
+   "bosh": 67.01,
+   "oxir": 70.65
+  },
+  {
+   "matn": "Gilbert and Sullivan never became really good friends",
+   "bosh": 70.65,
+   "oxir": 73.56
+  },
+  {
+   "matn": "and, at the end of their lives, they had little contact with each other.",
+   "bosh": 73.56,
+   "oxir": 77.41
+  },
+  {
+   "matn": "But the writer and musician needed each other.",
+   "bosh": 77.41,
+   "oxir": 80.51
+  },
+  {
+   "matn": "Gilbert needed a composer who could enliven his writings for the stage.",
+   "bosh": 80.51,
+   "oxir": 84.84
+  },
+  {
+   "matn": "Sullivan needed someone to write a text for his music.",
+   "bosh": 84.84,
+   "oxir": 87.81
+  },
+  {
+   "matn": "Sullivan, who tended to be lazy, needed someone to push him.",
+   "bosh": 87.81,
+   "oxir": 92.78
+  },
+  {
+   "matn": "A theatrical manager named Richard D'Oyly Carte arranged their first collaboration.",
+   "bosh": 92.78,
+   "oxir": 97.97
+  },
+  {
+   "matn": "Gilbert visited Sullivan and read him his satire on the legal system, \"Trial by Jury\".",
+   "bosh": 97.97,
+   "oxir": 103.22
+  },
+  {
+   "matn": "Sullivan loved the piece and quickly wrote the music.",
+   "bosh": 103.22,
+   "oxir": 106.33
+  },
+  {
+   "matn": "\"Trial by Jury\" was produced in 1875 and became the first triumph for the partners.",
+   "bosh": 106.33,
+   "oxir": 112.21
+  },
+  {
+   "matn": "D'Oyly Carte decided to form an acting company, which would stage future works by Gilbert and Sullivan.",
+   "bosh": 112.21,
+   "oxir": 118.08
+  },
+  {
+   "matn": "A string of successes follows:",
+   "bosh": 118.08,
+   "oxir": 120.26
+  },
+  {
+   "matn": "\"The Sorcerer\" in 1877;",
+   "bosh": 120.26,
+   "oxir": 123.05
+  },
+  {
+   "matn": "\"H. M. S. Pinafore\" in May 1878;",
+   "bosh": 123.05,
+   "oxir": 126.57
+  },
+  {
+   "matn": "\"The Pirates of Penzance\" in December 1878;",
+   "bosh": 126.57,
+   "oxir": 130.37
+  },
+  {
+   "matn": "\"Patience\" in 1881;",
+   "bosh": 130.37,
+   "oxir": 132.81
+  },
+  {
+   "matn": "\"Iolanthe\" in 1882;",
+   "bosh": 132.81,
+   "oxir": 135.2
+  },
+  {
+   "matn": "\"The Mikado\" in 1885;",
+   "bosh": 135.2,
+   "oxir": 138.29
+  },
+  {
+   "matn": "\"The Yeomen of the Guard\" in 1888;",
+   "bosh": 138.29,
+   "oxir": 141.2
+  },
+  {
+   "matn": "and \"The Gondoliers\" in 1889.",
+   "bosh": 141.2,
+   "oxir": 144.24
+  },
+  {
+   "matn": "In spite of these successes, the two partners were not happy.",
+   "bosh": 144.24,
+   "oxir": 148.02
+  },
+  {
+   "matn": "Sullivan did not like the way Gilbert dominated their relationship.",
+   "bosh": 148.02,
+   "oxir": 151.79
+  },
+  {
+   "matn": "Sullivan had to write music for Gilbert's scripts.",
+   "bosh": 151.79,
+   "oxir": 154.49
+  },
+  {
+   "matn": "Why couldn't Gilbert write words for Sullivan's music?",
+   "bosh": 154.49,
+   "oxir": 157.41
+  },
+  {
+   "matn": "Gilbert, on the other hand, thought that Sullivan got the most of the credit for the success of their operettas and that he was overlooked.",
+   "bosh": 157.41,
+   "oxir": 164.1
+  },
+  {
+   "matn": "Gilbert was the driving force in the relationship.",
+   "bosh": 164.1,
+   "oxir": 167.13
+  },
+  {
+   "matn": "He was always writing new scripts and taking them to Sullivan.",
+   "bosh": 167.13,
+   "oxir": 170.67
+  },
+  {
+   "matn": "It was Gilbert who rehearsed the actors and supervised the productions.",
+   "bosh": 170.67,
+   "oxir": 174.5
+  },
+  {
+   "matn": "Sullivan had little to do with the actual performance.",
+   "bosh": 174.5,
+   "oxir": 177.48
+  },
+  {
+   "matn": "He usually did conduct the orchestra on opening night.",
+   "bosh": 177.48,
+   "oxir": 180.75
+  },
+  {
+   "matn": "The amazing thing is how these two different people produced such wonderful work.",
+   "bosh": 180.75,
+   "oxir": 186.17
+  },
+  {
+   "matn": "Each separately had difficulty writing something that the public wanted.",
+   "bosh": 186.17,
+   "oxir": 189.95
+  },
+  {
+   "matn": "Together they were unbeatable.",
+   "bosh": 189.95,
+   "oxir": 192.19
+  },
+  {
+   "matn": "Gilbert's sharp and often cutting remarks were made acceptable by Sullivan's beautiful music.",
+   "bosh": 192.19,
+   "oxir": 197.88
+  },
+  {
+   "matn": "Gilbert's satire might have made people angry, but Sullivan's music calmed them down.",
+   "bosh": 197.88,
+   "oxir": 202.7
+  },
+  {
+   "matn": "Even when the English people were the targets of Gilbert's criticisms,",
+   "bosh": 202.7,
+   "oxir": 206.38
+  },
+  {
+   "matn": "the audience went out of the theatre humming these criticisms to Sullivan's music.",
+   "bosh": 206.38,
+   "oxir": 210.66
+  }
+ ]
+}

@@ -1,0 +1,112 @@
+{
+ "n": 1,
+ "nom": "First snowfall",
+ "daraja": "A1",
+ "qismlar": [
+  {
+   "matn": "Today is November 26th.",
+   "bosh": 3.77,
+   "oxir": 6.33
+  },
+  {
+   "matn": "It snowed all day today.",
+   "bosh": 6.33,
+   "oxir": 8.89
+  },
+  {
+   "matn": "The snow is beautiful.",
+   "bosh": 8.89,
+   "oxir": 11.6
+  },
+  {
+   "matn": "The snow finally stopped.",
+   "bosh": 11.6,
+   "oxir": 14.59
+  },
+  {
+   "matn": "My sister and I are excited.",
+   "bosh": 14.59,
+   "oxir": 17.68
+  },
+  {
+   "matn": "My mom doesn't like the snow.",
+   "bosh": 17.68,
+   "oxir": 20.59
+  },
+  {
+   "matn": "My mom has to shovel the driveway.",
+   "bosh": 20.59,
+   "oxir": 23.79
+  },
+  {
+   "matn": "My sister and I get to play.",
+   "bosh": 23.79,
+   "oxir": 26.73
+  },
+  {
+   "matn": "I put on my hat and mittens.",
+   "bosh": 26.73,
+   "oxir": 29.83
+  },
+  {
+   "matn": "My mom puts on my scarf.",
+   "bosh": 29.83,
+   "oxir": 32.35
+  },
+  {
+   "matn": "My mom zippers my jacket.",
+   "bosh": 32.35,
+   "oxir": 35.14
+  },
+  {
+   "matn": "My sister puts on her hat and mittens.",
+   "bosh": 35.14,
+   "oxir": 38.75
+  },
+  {
+   "matn": "My mom puts on her scarf.",
+   "bosh": 38.75,
+   "oxir": 41.61
+  },
+  {
+   "matn": "My mom zippers her jacket.",
+   "bosh": 41.61,
+   "oxir": 44.61
+  },
+  {
+   "matn": "My sister and I go outside.",
+   "bosh": 44.61,
+   "oxir": 47.69
+  },
+  {
+   "matn": "We begin to make a snowman.",
+   "bosh": 47.69,
+   "oxir": 50.5
+  },
+  {
+   "matn": "My mom starts to shovel the snow.",
+   "bosh": 50.5,
+   "oxir": 53.52
+  },
+  {
+   "matn": "My sister and I make snow angels.",
+   "bosh": 53.52,
+   "oxir": 56.86
+  },
+  {
+   "matn": "My sister and I throw snowballs.",
+   "bosh": 56.86,
+   "oxir": 59.97
+  },
+  {
+   "matn": "It starts to snow again.",
+   "bosh": 59.97,
+   "oxir": 62.31
+  },
+  {
+   "matn": "We go inside for hot chocolate.",
+   "bosh": 62.31,
+   "oxir": 65.26
+  }
+ ]
+}

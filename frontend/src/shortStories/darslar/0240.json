@@ -1,0 +1,227 @@
+{
+ "n": 240,
+ "nom": "The Welland Canal",
+ "daraja": "B2",
+ "qismlar": [
+  {
+   "matn": "Before railways and automobiles became common,",
+   "bosh": 2.04,
+   "oxir": 5.37
+  },
+  {
+   "matn": "transporting goods over long distances was a difficult chore.",
+   "bosh": 5.37,
+   "oxir": 9.37
+  },
+  {
+   "matn": "In early North America, roads were often bad or non-existent.",
+   "bosh": 9.37,
+   "oxir": 13.57
+  },
+  {
+   "matn": "In the winter, snow and cold weather made travel difficult.",
+   "bosh": 13.57,
+   "oxir": 17.14
+  },
+  {
+   "matn": "Frontier farmers had trouble selling their crops because it was hard to get them to the cities.",
+   "bosh": 17.14,
+   "oxir": 22.23
+  },
+  {
+   "matn": "Often rivers and lakes were the best ways to travel.",
+   "bosh": 22.23,
+   "oxir": 25.84
+  },
+  {
+   "matn": "Fur traders carried their furs and other supplies in canoes.",
+   "bosh": 25.84,
+   "oxir": 29.74
+  },
+  {
+   "matn": "But even large canoes were not big enough to hold a shipment of wheat.",
+   "bosh": 29.74,
+   "oxir": 33.79
+  },
+  {
+   "matn": "Rapids and waterfalls meant that goods had to be taken out of the canoe and carried to the next body of calm water.",
+   "bosh": 33.79,
+   "oxir": 40.95
+  },
+  {
+   "matn": "One way to improve water transportation was to build a canal.",
+   "bosh": 40.95,
+   "oxir": 44.94
+  },
+  {
+   "matn": "In New York State, Governor DeWitt Clinton had constructed the Erie Canal from the Niagara River to the Hudson River,",
+   "bosh": 44.94,
+   "oxir": 51.64
+  },
+  {
+   "matn": "soon after the War of 1812.",
+   "bosh": 51.64,
+   "oxir": 54.5
+  },
+  {
+   "matn": "Because relations between the United States and Canada were still not very friendly,",
+   "bosh": 54.5,
+   "oxir": 60.04
+  },
+  {
+   "matn": "this was another reason to build a canal on the Canadian side.",
+   "bosh": 60.04,
+   "oxir": 64.02
+  },
+  {
+   "matn": "Canals could be used to move supplies and troops during wartime.",
+   "bosh": 64.02,
+   "oxir": 68.16
+  },
+  {
+   "matn": "Sometimes the British government would forbid Canadian farmers to sell food to the U.S.A.",
+   "bosh": 68.16,
+   "oxir": 73.89
+  },
+  {
+   "matn": "Without a canal to move their farm produce, crops were sometimes left to rot.",
+   "bosh": 73.89,
+   "oxir": 79.52
+  },
+  {
+   "matn": "A St. Catharines, Ontario, merchant named William Hamilton Merritt",
+   "bosh": 79.52,
+   "oxir": 84.39
+  },
+  {
+   "matn": "thought about all these things in the 1820s.",
+   "bosh": 84.39,
+   "oxir": 87.45
+  },
+  {
+   "matn": "He also thought that flourmills needed a more reliable source of water to operate.",
+   "bosh": 87.45,
+   "oxir": 93.03
+  },
+  {
+   "matn": "St. Catharines is on Twelve Mile Creek below the Niagara Escarpment.",
+   "bosh": 93.03,
+   "oxir": 97.45
+  },
+  {
+   "matn": "This creek runs towards Lake Ontario.",
+   "bosh": 97.45,
+   "oxir": 100.26
+  },
+  {
+   "matn": "It rises above the Escarpment, which stands from 150 to 300 feet high,",
+   "bosh": 100.26,
+   "oxir": 105.85
+  },
+  {
+   "matn": "then runs towards Lake Ontario.",
+   "bosh": 105.85,
+   "oxir": 108.25
+  },
+  {
+   "matn": "If Merritt could join the Twelve Mile Creek to one of the rivers, which ran to Lake Erie,",
+   "bosh": 108.25,
+   "oxir": 113.15
+  },
+  {
+   "matn": "the canal would provide transportation and waterpower.",
+   "bosh": 113.15,
+   "oxir": 116.77
+  },
+  {
+   "matn": "The problem was to find a way to move boats up the escarpment.",
+   "bosh": 116.77,
+   "oxir": 120.54
+  },
+  {
+   "matn": "From 1824 to 1829, Merritt and his friends hired laborers to dig away tons of dirt and rock.",
+   "bosh": 120.54,
+   "oxir": 128.15
+  },
+  {
+   "matn": "Nearly all the work was done with shovels, pickaxes, horses and wagons.",
+   "bosh": 128.15,
+   "oxir": 132.55
+  },
+  {
+   "matn": "In places, the ground was soft and landslides occurred.",
+   "bosh": 132.55,
+   "oxir": 135.93
+  },
+  {
+   "matn": "In other places, the men had to dig through solid granite rock.",
+   "bosh": 135.93,
+   "oxir": 139.82
+  },
+  {
+   "matn": "Merritt's main problem, however, was raising the money to pay for the construction.",
+   "bosh": 139.82,
+   "oxir": 144.85
+  },
+  {
+   "matn": "After sinking all the money that he, his family and friends had into the canal, more was needed.",
+   "bosh": 144.85,
+   "oxir": 150.72
+  },
+  {
+   "matn": "Merritt went to Toronto, New York and finally London, England to get the financial support he needed.",
+   "bosh": 150.72,
+   "oxir": 156.59
+  },
+  {
+   "matn": "The problem of getting the boats to climb the escarpment was solved by a series of 35 wooden locks.",
+   "bosh": 156.59,
+   "oxir": 163.23
+  },
+  {
+   "matn": "These carried a ship 327 feet upwards.",
+   "bosh": 163.23,
+   "oxir": 167.37
+  },
+  {
+   "matn": "The ship would enter a lock with a small amount of water.",
+   "bosh": 167.37,
+   "oxir": 170.59
+  },
+  {
+   "matn": "More water would come into the lock, lifting the boat another ten or fifteen feet.",
+   "bosh": 170.59,
+   "oxir": 175.59
+  },
+  {
+   "matn": "Then the ship would move into the next lock, and be lifted up again.",
+   "bosh": 175.59,
+   "oxir": 179.63
+  },
+  {
+   "matn": "Boats going in the opposite direction were lowered instead of lifted.",
+   "bosh": 179.63,
+   "oxir": 184.2
+  },
+  {
+   "matn": "The Welland Canal has been rebuilt three times since the first canal opened in 1829.",
+   "bosh": 184.2,
+   "oxir": 190.06
+  },
+  {
+   "matn": "Now large sea-going and lake vessels cross the Niagara Peninsula from Lake Ontario to Lake Erie.",
+   "bosh": 190.06,
+   "oxir": 196.25
+  },
+  {
+   "matn": "They carry grain, coal, iron ore, oil and many other bulk products.",
+   "bosh": 196.25,
+   "oxir": 201.81
+  },
+  {
+   "matn": "The Welland Canal remains one of the most important commercial waterways in the world.",
+   "bosh": 201.81,
+   "oxir": 206.98
+  }
+ ]
+}

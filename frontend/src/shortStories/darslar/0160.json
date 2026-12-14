@@ -1,0 +1,97 @@
+{
+ "n": 160,
+ "nom": "Personal computers",
+ "daraja": "B2",
+ "qismlar": [
+  {
+   "matn": "Over the past few decades, personal computers have become an essential part of daily life.",
+   "bosh": 2.63,
+   "oxir": 8.45
+  },
+  {
+   "matn": "Since the early 2000s, the role of computers has evolved dramatically.",
+   "bosh": 8.45,
+   "oxir": 14.14
+  },
+  {
+   "matn": "While computers were once mainly used for tasks like word processing and basic calculations,",
+   "bosh": 14.14,
+   "oxir": 20.43
+  },
+  {
+   "matn": "today's devices are used for everything from work to entertainment.",
+   "bosh": 20.43,
+   "oxir": 25.3
+  },
+  {
+   "matn": "In the early 2000s, many homes had a single computer.",
+   "bosh": 25.3,
+   "oxir": 29.55
+  },
+  {
+   "matn": "Now, most people have multiple devices,",
+   "bosh": 29.55,
+   "oxir": 32.81
+  },
+  {
+   "matn": "including laptops, tablets, and smartphones.",
+   "bosh": 32.81,
+   "oxir": 36.88
+  },
+  {
+   "matn": "Computing power has increased, and cloud storage allows people to access their files from anywhere.",
+   "bosh": 36.88,
+   "oxir": 43.73
+  },
+  {
+   "matn": "Gaming has also advanced.",
+   "bosh": 43.73,
+   "oxir": 46.78
+  },
+  {
+   "matn": "What began with simple games has transformed into an industry with immersive graphics,",
+   "bosh": 46.78,
+   "oxir": 52.61
+  },
+  {
+   "matn": "online multiplayer features, and virtual reality experiences.",
+   "bosh": 52.61,
+   "oxir": 57.88
+  },
+  {
+   "matn": "Communication has shifted from just email to instant messaging, video calls, and social media,",
+   "bosh": 57.88,
+   "oxir": 64.79
+  },
+  {
+   "matn": "allowing people to connect instantly with others worldwide.",
+   "bosh": 64.79,
+   "oxir": 68.77
+  },
+  {
+   "matn": "The Internet has become even more central to our lives,",
+   "bosh": 68.77,
+   "oxir": 72.82
+  },
+  {
+   "matn": "offering endless resources, online shopping, streaming services,",
+   "bosh": 72.82,
+   "oxir": 78.4
+  },
+  {
+   "matn": "and platforms for work and learning.",
+   "bosh": 78.4,
+   "oxir": 81.56
+  },
+  {
+   "matn": "Personal computers and technology continue to shape how we live, work, and interact,",
+   "bosh": 81.56,
+   "oxir": 88.25
+  },
+  {
+   "matn": "making them indispensable in the modern world.",
+   "bosh": 88.25,
+   "oxir": 91.34
+  }
+ ]
+}

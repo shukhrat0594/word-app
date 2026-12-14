@@ -1,0 +1,107 @@
+{
+ "n": 8,
+ "nom": "Mark's big game",
+ "daraja": "A1",
+ "qismlar": [
+  {
+   "matn": "Mark's favorite sport is hockey.",
+   "bosh": 2.95,
+   "oxir": 5.76
+  },
+  {
+   "matn": "He is 15 years old.",
+   "bosh": 5.76,
+   "oxir": 8.21
+  },
+  {
+   "matn": "Mark practices 3 times a week.",
+   "bosh": 8.21,
+   "oxir": 11.54
+  },
+  {
+   "matn": "Practices are two hours long.",
+   "bosh": 11.54,
+   "oxir": 14.23
+  },
+  {
+   "matn": "Mark plays one game a week.",
+   "bosh": 14.23,
+   "oxir": 17.16
+  },
+  {
+   "matn": "Mark is a good hockey player.",
+   "bosh": 17.16,
+   "oxir": 20.04
+  },
+  {
+   "matn": "He plays on Friday nights.",
+   "bosh": 20.04,
+   "oxir": 22.82
+  },
+  {
+   "matn": "Friday night hockey games are popular.",
+   "bosh": 22.82,
+   "oxir": 26.16
+  },
+  {
+   "matn": "Mark's family watches him play.",
+   "bosh": 26.16,
+   "oxir": 29.08
+  },
+  {
+   "matn": "Mark's friends watch him play too.",
+   "bosh": 29.08,
+   "oxir": 32.36
+  },
+  {
+   "matn": "There are always many fans.",
+   "bosh": 32.36,
+   "oxir": 35.25
+  },
+  {
+   "matn": "Tonight is the big game.",
+   "bosh": 35.25,
+   "oxir": 38.09
+  },
+  {
+   "matn": "Coaches are coming to watch Mark play.",
+   "bosh": 38.09,
+   "oxir": 41.3
+  },
+  {
+   "matn": "Mark wants to play in the National Hockey League.",
+   "bosh": 41.3,
+   "oxir": 45.03
+  },
+  {
+   "matn": "Mark wants to make a lot of money.",
+   "bosh": 45.03,
+   "oxir": 48.33
+  },
+  {
+   "matn": "It is very hard to play in the NHL.",
+   "bosh": 48.33,
+   "oxir": 52.17
+  },
+  {
+   "matn": "Mark's parents want him to go to college.",
+   "bosh": 52.17,
+   "oxir": 55.73
+  },
+  {
+   "matn": "They want him to have an education.",
+   "bosh": 55.73,
+   "oxir": 58.84
+  },
+  {
+   "matn": "They want Mark to be successful.",
+   "bosh": 58.84,
+   "oxir": 61.64
+  },
+  {
+   "matn": "They want Mark to be happy.",
+   "bosh": 61.64,
+   "oxir": 64.09
+  }
+ ]
+}

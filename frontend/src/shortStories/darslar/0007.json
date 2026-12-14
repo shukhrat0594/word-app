@@ -1,0 +1,92 @@
+{
+ "n": 7,
+ "nom": "Jennifer the firefighter",
+ "daraja": "A1",
+ "qismlar": [
+  {
+   "matn": "Jennifer Smith is a firefighter.",
+   "bosh": 4.01,
+   "oxir": 7.0
+  },
+  {
+   "matn": "She is one of the first female firefighters.",
+   "bosh": 7.0,
+   "oxir": 10.64
+  },
+  {
+   "matn": "Jennifer works hard every day.",
+   "bosh": 10.64,
+   "oxir": 13.77
+  },
+  {
+   "matn": "Jennifer exercises every day.",
+   "bosh": 13.77,
+   "oxir": 17.25
+  },
+  {
+   "matn": "She lifts weights.",
+   "bosh": 17.25,
+   "oxir": 19.54
+  },
+  {
+   "matn": "She wants her muscles to be very strong.",
+   "bosh": 19.54,
+   "oxir": 23.21
+  },
+  {
+   "matn": "She saves people's lives every day.",
+   "bosh": 23.21,
+   "oxir": 26.78
+  },
+  {
+   "matn": "She is very strong.",
+   "bosh": 26.78,
+   "oxir": 29.34
+  },
+  {
+   "matn": "Jennifer is married.",
+   "bosh": 29.34,
+   "oxir": 31.71
+  },
+  {
+   "matn": "Her husband is a school teacher.",
+   "bosh": 31.71,
+   "oxir": 34.83
+  },
+  {
+   "matn": "Jennifer's husband is proud of her.",
+   "bosh": 34.83,
+   "oxir": 37.99
+  },
+  {
+   "matn": "Jennifer is a mother.",
+   "bosh": 37.99,
+   "oxir": 40.36
+  },
+  {
+   "matn": "She has two daughters.",
+   "bosh": 40.36,
+   "oxir": 43.0
+  },
+  {
+   "matn": "Jennifer's daughters are proud of her too.",
+   "bosh": 43.0,
+   "oxir": 46.62
+  },
+  {
+   "matn": "Jennifer is happy being a firefighter.",
+   "bosh": 46.62,
+   "oxir": 49.95
+  },
+  {
+   "matn": "Jennifer is happy being a wife.",
+   "bosh": 49.95,
+   "oxir": 53.11
+  },
+  {
+   "matn": "Jennifer is happy being a mother.",
+   "bosh": 53.11,
+   "oxir": 56.08
+  }
+ ]
+}

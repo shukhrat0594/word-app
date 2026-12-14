@@ -1,0 +1,232 @@
+{
+ "n": 288,
+ "nom": "Business ethics",
+ "daraja": "C1",
+ "qismlar": [
+  {
+   "matn": "What do business and ethics have to do with each other?",
+   "bosh": 2.61,
+   "oxir": 5.8
+  },
+  {
+   "matn": "Business is about making profits.",
+   "bosh": 5.8,
+   "oxir": 8.22
+  },
+  {
+   "matn": "Ethics is about right and wrong.",
+   "bosh": 8.22,
+   "oxir": 10.69
+  },
+  {
+   "matn": "How are they connected?",
+   "bosh": 10.69,
+   "oxir": 12.45
+  },
+  {
+   "matn": "Well, business ethics is the study of right and wrong as applied to business actions.",
+   "bosh": 12.45,
+   "oxir": 18.65
+  },
+  {
+   "matn": "Some businessmen would say that there is no need for business ethics.",
+   "bosh": 18.65,
+   "oxir": 23.36
+  },
+  {
+   "matn": "If we don't break the laws of the country, we have nothing to worry about.",
+   "bosh": 23.36,
+   "oxir": 28.04
+  },
+  {
+   "matn": "However, we can do many bad things without breaking laws.",
+   "bosh": 28.04,
+   "oxir": 32.34
+  },
+  {
+   "matn": "In some countries, it would be legal for a businessman to pollute the land, sea and air,",
+   "bosh": 32.34,
+   "oxir": 38.08
+  },
+  {
+   "matn": "to confine his workers to barracks and to hire children to work in factories.",
+   "bosh": 38.08,
+   "oxir": 42.36
+  },
+  {
+   "matn": "But, these things may not be right.",
+   "bosh": 42.36,
+   "oxir": 45.49
+  },
+  {
+   "matn": "On the other hand, it may be illegal for a businessman to do some good things.",
+   "bosh": 45.49,
+   "oxir": 50.02
+  },
+  {
+   "matn": "For example, his society may expect him to treat people unequally and discriminate against some ethnic or religious groups.",
+   "bosh": 50.02,
+   "oxir": 58.01
+  },
+  {
+   "matn": "In order to know what is right or wrong, we need a moral rule.",
+   "bosh": 58.01,
+   "oxir": 62.36
+  },
+  {
+   "matn": "This rule does not come from business itself, but from ethics.",
+   "bosh": 62.36,
+   "oxir": 66.8
+  },
+  {
+   "matn": "So we need a statement of what we believe to be right.",
+   "bosh": 66.8,
+   "oxir": 70.27
+  },
+  {
+   "matn": "The American Declaration of Independence in 1776 states an ethical principle:",
+   "bosh": 70.27,
+   "oxir": 76.35
+  },
+  {
+   "matn": "\"We hold these truths to be self-evident that all men are created equal\".",
+   "bosh": 76.35,
+   "oxir": 81.13
+  },
+  {
+   "matn": "The Declaration further tells us that all men have a right to \"life, liberty and the pursuit of happiness\".",
+   "bosh": 81.13,
+   "oxir": 88.45
+  },
+  {
+   "matn": "Principles such as these can be used in American politics and law to decide whether an action is right or wrong.",
+   "bosh": 88.45,
+   "oxir": 95.81
+  },
+  {
+   "matn": "Many companies have their own ethical guidelines.",
+   "bosh": 95.81,
+   "oxir": 99.53
+  },
+  {
+   "matn": "IBM, for example, outlines its corporate ethics under headings such as, \"Tips, Gifts and Entertainment\",",
+   "bosh": 99.53,
+   "oxir": 107.06
+  },
+  {
+   "matn": "\"Accurate Reporting\", \"Fair Competition\", and \"Not boasting\".",
+   "bosh": 107.06,
+   "oxir": 113.09
+  },
+  {
+   "matn": "So each employee knows what to do or not to do in various situations.",
+   "bosh": 113.09,
+   "oxir": 118.44
+  },
+  {
+   "matn": "Ethical choices are made on three levels.",
+   "bosh": 118.44,
+   "oxir": 121.38
+  },
+  {
+   "matn": "Individuals, by companies and by societies, make them.",
+   "bosh": 121.38,
+   "oxir": 126.03
+  },
+  {
+   "matn": "An individual might choose whether or not to accept a bribe.",
+   "bosh": 126.03,
+   "oxir": 130.15
+  },
+  {
+   "matn": "A company might decide whether or not to bribe government officials.",
+   "bosh": 130.15,
+   "oxir": 133.97
+  },
+  {
+   "matn": "A government or society might decide whether or not to outlaw bribery.",
+   "bosh": 133.97,
+   "oxir": 139.45
+  },
+  {
+   "matn": "Similar principles of right and wrong might be used at all three levels.",
+   "bosh": 139.45,
+   "oxir": 144.56
+  },
+  {
+   "matn": "For example, it might be decided that bribery is simply wrong in all situations.",
+   "bosh": 144.56,
+   "oxir": 150.17
+  },
+  {
+   "matn": "On the other hand, it might be decided to view the situation case by case.",
+   "bosh": 150.17,
+   "oxir": 155.62
+  },
+  {
+   "matn": "In other words, there is a strong ethical stand and a more tentative ethical stand.",
+   "bosh": 155.62,
+   "oxir": 161.69
+  },
+  {
+   "matn": "The strong ethical stand applies when you have a basic moral principle and apply it to all situations.",
+   "bosh": 161.69,
+   "oxir": 169.47
+  },
+  {
+   "matn": "For example, you might believe that it was always wrong to let workers handle hazardous substances without any protection.",
+   "bosh": 169.47,
+   "oxir": 177.9
+  },
+  {
+   "matn": "The weaker stand would consider whether it is legal to do so.",
+   "bosh": 177.9,
+   "oxir": 181.64
+  },
+  {
+   "matn": "If it is legal to let workers handle dangerous materials,",
+   "bosh": 181.64,
+   "oxir": 184.93
+  },
+  {
+   "matn": "and this conforms to social expectations,",
+   "bosh": 184.93,
+   "oxir": 187.82
+  },
+  {
+   "matn": "then the weak ethical stand would say, \"No problem\".",
+   "bosh": 187.82,
+   "oxir": 191.34
+  },
+  {
+   "matn": "As long as the law is not broken, and no one strenuously objects, then everything is okay.",
+   "bosh": 191.34,
+   "oxir": 197.93
+  },
+  {
+   "matn": "However, in ethics there is a principle called the \"moral minimum\".",
+   "bosh": 197.93,
+   "oxir": 202.88
+  },
+  {
+   "matn": "This principle means that you should never harm another person knowingly.",
+   "bosh": 202.88,
+   "oxir": 207.72
+  },
+  {
+   "matn": "The only exception would be to protect some other people, or yourself.",
+   "bosh": 207.72,
+   "oxir": 212.52
+  },
+  {
+   "matn": "So business ethics would say that the businessman who exposes his workers to hazardous chemicals is wrong.",
+   "bosh": 212.52,
+   "oxir": 218.57
+  },
+  {
+   "matn": "He is not practicing the moral minimum.",
+   "bosh": 218.57,
+   "oxir": 221.35
+  }
+ ]
+}

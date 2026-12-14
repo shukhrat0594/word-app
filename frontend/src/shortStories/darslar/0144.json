@@ -1,0 +1,222 @@
+{
+ "n": 144,
+ "nom": "The planets of our Solar System",
+ "daraja": "B1",
+ "qismlar": [
+  {
+   "matn": "The planet on which we live is called the Earth.",
+   "bosh": 3.34,
+   "oxir": 6.99
+  },
+  {
+   "matn": "Our planet is constantly moving around the sun,",
+   "bosh": 6.99,
+   "oxir": 10.56
+  },
+  {
+   "matn": "and each year, the Earth travels all the way around the sun.",
+   "bosh": 10.56,
+   "oxir": 15.34
+  },
+  {
+   "matn": "But there are many other planets that also travel around the sun.",
+   "bosh": 15.34,
+   "oxir": 19.62
+  },
+  {
+   "matn": "Together with the sun, the planets, and various other bodies,",
+   "bosh": 19.62,
+   "oxir": 23.79
+  },
+  {
+   "matn": "the Earth is part of our \"solar system\".",
+   "bosh": 23.79,
+   "oxir": 26.58
+  },
+  {
+   "matn": "The planet that is closest to the sun is Mercury.",
+   "bosh": 26.58,
+   "oxir": 30.74
+  },
+  {
+   "matn": "Mercury is extremely hot, and it is much smaller than the Earth.",
+   "bosh": 30.74,
+   "oxir": 36.1
+  },
+  {
+   "matn": "The second planet from the sun is Venus.",
+   "bosh": 36.1,
+   "oxir": 39.56
+  },
+  {
+   "matn": "Venus is about the same size as the Earth.",
+   "bosh": 39.56,
+   "oxir": 42.93
+  },
+  {
+   "matn": "Venus is also very hot.",
+   "bosh": 42.93,
+   "oxir": 45.96
+  },
+  {
+   "matn": "The Earth is the third planet from the sun.",
+   "bosh": 45.96,
+   "oxir": 49.47
+  },
+  {
+   "matn": "The Earth is unusual among the planets, because it has such a large moon.",
+   "bosh": 49.47,
+   "oxir": 54.94
+  },
+  {
+   "matn": "The Earth is bigger than the moon, but the moon is still quite large.",
+   "bosh": 54.94,
+   "oxir": 59.52
+  },
+  {
+   "matn": "It takes about one month for the moon to travel around the Earth.",
+   "bosh": 59.52,
+   "oxir": 64.44
+  },
+  {
+   "matn": "The fourth planet from the sun is Mars.",
+   "bosh": 64.44,
+   "oxir": 67.97
+  },
+  {
+   "matn": "Mars is known for its red color.",
+   "bosh": 67.97,
+   "oxir": 70.87
+  },
+  {
+   "matn": "Mars is smaller and colder than the Earth.",
+   "bosh": 70.87,
+   "oxir": 73.59
+  },
+  {
+   "matn": "Mars has two very small moons.",
+   "bosh": 73.59,
+   "oxir": 76.69
+  },
+  {
+   "matn": "After the planet Mars, there are many small bodies called the asteroids.",
+   "bosh": 76.69,
+   "oxir": 81.88
+  },
+  {
+   "matn": "These rocky objects are much smaller than the planets.",
+   "bosh": 81.88,
+   "oxir": 86.09
+  },
+  {
+   "matn": "The first four planets are all made of rock and metal.",
+   "bosh": 86.09,
+   "oxir": 90.17
+  },
+  {
+   "matn": "The remaining planets, however, are mostly made of frozen gases.",
+   "bosh": 90.17,
+   "oxir": 95.12
+  },
+  {
+   "matn": "The fifth planet is called Jupiter.",
+   "bosh": 95.12,
+   "oxir": 98.28
+  },
+  {
+   "matn": "Jupiter is the largest planet.",
+   "bosh": 98.28,
+   "oxir": 100.88
+  },
+  {
+   "matn": "It has many moons that travel around it,",
+   "bosh": 100.88,
+   "oxir": 103.71
+  },
+  {
+   "matn": "and it also has a large red spot.",
+   "bosh": 103.71,
+   "oxir": 106.56
+  },
+  {
+   "matn": "The sixth planet is called Saturn.",
+   "bosh": 106.56,
+   "oxir": 109.49
+  },
+  {
+   "matn": "Saturn is the second-largest planet, and it is famous for the wide \"rings\" that surround it.",
+   "bosh": 109.49,
+   "oxir": 115.94
+  },
+  {
+   "matn": "These rings are made up of many smaller objects that are found in the same area.",
+   "bosh": 115.94,
+   "oxir": 121.49
+  },
+  {
+   "matn": "The seventh planet is called Uranus.",
+   "bosh": 121.49,
+   "oxir": 124.74
+  },
+  {
+   "matn": "The eighth planet is called Neptune.",
+   "bosh": 124.74,
+   "oxir": 127.69
+  },
+  {
+   "matn": "These planets are also gas giants, but they are smaller than Jupiter and Saturn.",
+   "bosh": 127.69,
+   "oxir": 133.76
+  },
+  {
+   "matn": "Both Uranus and Neptune are so far from the sun",
+   "bosh": 133.76,
+   "oxir": 137.93
+  },
+  {
+   "matn": "that scientists only discovered these planets during the past few hundred years, using telescopes.",
+   "bosh": 137.93,
+   "oxir": 144.48
+  },
+  {
+   "matn": "The other planets had all been visible to curious people for many thousands of years.",
+   "bosh": 144.48,
+   "oxir": 150.7
+  },
+  {
+   "matn": "The ninth planet is called Pluto.",
+   "bosh": 150.7,
+   "oxir": 153.79
+  },
+  {
+   "matn": "Pluto is very small, and it is much more rocky than the gas giants.",
+   "bosh": 153.79,
+   "oxir": 158.91
+  },
+  {
+   "matn": "Some scientists believe that Pluto is not really a planet at all.",
+   "bosh": 158.91,
+   "oxir": 163.64
+  },
+  {
+   "matn": "They suggest that Pluto is the largest of many asteroids that are found at the edge of the solar system.",
+   "bosh": 163.64,
+   "oxir": 170.56
+  },
+  {
+   "matn": "The solar system is a vast place.",
+   "bosh": 170.56,
+   "oxir": 173.48
+  },
+  {
+   "matn": "So far, people have not travelled beyond the moon.",
+   "bosh": 173.48,
+   "oxir": 177.08
+  },
+  {
+   "matn": "But perhaps someday, human astronauts will visit the other planets of our solar system!",
+   "bosh": 177.08,
+   "oxir": 183.2
+  }
+ ]
+}

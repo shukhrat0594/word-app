@@ -1,0 +1,122 @@
+{
+ "n": 56,
+ "nom": "Traffic",
+ "daraja": "A2",
+ "qismlar": [
+  {
+   "matn": "Traffic moves along on the streets and highways.",
+   "bosh": 2.58,
+   "oxir": 6.03
+  },
+  {
+   "matn": "There are rules that drivers must follow to make the traffic flow smoothly.",
+   "bosh": 6.03,
+   "oxir": 10.89
+  },
+  {
+   "matn": "You must wear a seatbelt.",
+   "bosh": 10.89,
+   "oxir": 13.13
+  },
+  {
+   "matn": "The seatbelt helps to keep you safe.",
+   "bosh": 13.13,
+   "oxir": 15.85
+  },
+  {
+   "matn": "You must stop at all stop signs.",
+   "bosh": 15.85,
+   "oxir": 18.47
+  },
+  {
+   "matn": "You must also stop at a red light.",
+   "bosh": 18.47,
+   "oxir": 21.32
+  },
+  {
+   "matn": "A green light means go,",
+   "bosh": 21.32,
+   "oxir": 23.31
+  },
+  {
+   "matn": "and a yellow light means to be careful.",
+   "bosh": 23.31,
+   "oxir": 25.92
+  },
+  {
+   "matn": "If you see a sign that says school crossing,",
+   "bosh": 25.92,
+   "oxir": 28.91
+  },
+  {
+   "matn": "you have to be careful because you are near a school,",
+   "bosh": 28.91,
+   "oxir": 31.74
+  },
+  {
+   "matn": "and children might be crossing the street.",
+   "bosh": 31.74,
+   "oxir": 34.4
+  },
+  {
+   "matn": "Some places are crosswalks.",
+   "bosh": 34.4,
+   "oxir": 36.97
+  },
+  {
+   "matn": "Those are places where people cross the street.",
+   "bosh": 36.97,
+   "oxir": 40.32
+  },
+  {
+   "matn": "People who are walking have the right of way.",
+   "bosh": 40.32,
+   "oxir": 42.84
+  },
+  {
+   "matn": "If you hear a siren behind you, you must pull over.",
+   "bosh": 42.84,
+   "oxir": 46.6
+  },
+  {
+   "matn": "An emergency vehicle like a police car or an ambulance might need to get somewhere fast.",
+   "bosh": 46.6,
+   "oxir": 52.88
+  },
+  {
+   "matn": "When a school bus puts on its flashing signals, you have to stop.",
+   "bosh": 52.88,
+   "oxir": 57.95
+  },
+  {
+   "matn": "You can't go past the school bus because children may be crossing the street from the bus.",
+   "bosh": 57.95,
+   "oxir": 63.91
+  },
+  {
+   "matn": "You should always obey the speed limit.",
+   "bosh": 63.91,
+   "oxir": 67.11
+  },
+  {
+   "matn": "It is not good to drive too fast.",
+   "bosh": 67.11,
+   "oxir": 70.43
+  },
+  {
+   "matn": "People should never drink and drive.",
+   "bosh": 70.43,
+   "oxir": 73.43
+  },
+  {
+   "matn": "Driving is a serious business.",
+   "bosh": 73.43,
+   "oxir": 76.03
+  },
+  {
+   "matn": "You have to obey all the rules to be a good driver.",
+   "bosh": 76.03,
+   "oxir": 80.19
+  }
+ ]
+}

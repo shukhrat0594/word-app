@@ -1,0 +1,147 @@
+{
+ "n": 49,
+ "nom": "Questions and answers",
+ "daraja": "A2",
+ "qismlar": [
+  {
+   "matn": "Here are some questions that you might be asked.",
+   "bosh": 3.19,
+   "oxir": 6.02
+  },
+  {
+   "matn": "And some responses that you might make.",
+   "bosh": 6.02,
+   "oxir": 9.32
+  },
+  {
+   "matn": "Hello, how are you today?",
+   "bosh": 9.32,
+   "oxir": 12.27
+  },
+  {
+   "matn": "I am fine, thanks! How are you?",
+   "bosh": 12.27,
+   "oxir": 15.75
+  },
+  {
+   "matn": "It is a beautiful day today, isn't it?",
+   "bosh": 15.75,
+   "oxir": 19.64
+  },
+  {
+   "matn": "Yes, it is a lovely day.",
+   "bosh": 19.64,
+   "oxir": 23.26
+  },
+  {
+   "matn": "I wish the weather would clear up, don't you?",
+   "bosh": 23.26,
+   "oxir": 27.6
+  },
+  {
+   "matn": "Yes, I'm getting tired of all this rain.",
+   "bosh": 27.6,
+   "oxir": 31.76
+  },
+  {
+   "matn": "How old are you?",
+   "bosh": 31.76,
+   "oxir": 34.12
+  },
+  {
+   "matn": "I am 12 years old.",
+   "bosh": 34.12,
+   "oxir": 36.89
+  },
+  {
+   "matn": "Where are you going?",
+   "bosh": 36.89,
+   "oxir": 39.4
+  },
+  {
+   "matn": "I am going to my friend's house.",
+   "bosh": 39.4,
+   "oxir": 42.75
+  },
+  {
+   "matn": "Do you know how much this costs?",
+   "bosh": 42.75,
+   "oxir": 46.24
+  },
+  {
+   "matn": "Yes, it costs $12.",
+   "bosh": 46.24,
+   "oxir": 50.0
+  },
+  {
+   "matn": "What is your name?",
+   "bosh": 50.0,
+   "oxir": 52.61
+  },
+  {
+   "matn": "My name is Mary Jones.",
+   "bosh": 52.61,
+   "oxir": 55.85
+  },
+  {
+   "matn": "Would you like a ride to school?",
+   "bosh": 55.85,
+   "oxir": 58.86
+  },
+  {
+   "matn": "No, thank you. I never accept rides from strangers.",
+   "bosh": 58.86,
+   "oxir": 63.68
+  },
+  {
+   "matn": "How do I get to main street?",
+   "bosh": 63.68,
+   "oxir": 66.7
+  },
+  {
+   "matn": "Turn right at the next corner, walk about two blocks and you will see main street.",
+   "bosh": 66.7,
+   "oxir": 73.14
+  },
+  {
+   "matn": "Have you seen that movie?",
+   "bosh": 73.14,
+   "oxir": 76.2
+  },
+  {
+   "matn": "No, but I have heard that it is very good.",
+   "bosh": 76.2,
+   "oxir": 80.62
+  },
+  {
+   "matn": "What is your favorite color?",
+   "bosh": 80.62,
+   "oxir": 83.88
+  },
+  {
+   "matn": "My favorite color is blue.",
+   "bosh": 83.88,
+   "oxir": 87.35
+  },
+  {
+   "matn": "Is your father home?",
+   "bosh": 87.35,
+   "oxir": 89.92
+  },
+  {
+   "matn": "Yes, just a minute, I will get him for you.",
+   "bosh": 89.92,
+   "oxir": 93.84
+  },
+  {
+   "matn": "May I help you?",
+   "bosh": 93.84,
+   "oxir": 95.96
+  },
+  {
+   "matn": "Yes, I am looking for the shoe department.",
+   "bosh": 95.96,
+   "oxir": 98.91
+  }
+ ]
+}

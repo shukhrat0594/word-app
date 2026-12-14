@@ -1,0 +1,117 @@
+{
+ "n": 41,
+ "nom": "Colors",
+ "daraja": "A1",
+ "qismlar": [
+  {
+   "matn": "Red is a vibrant color.",
+   "bosh": 2.24,
+   "oxir": 4.49
+  },
+  {
+   "matn": "Roses are sometimes red.",
+   "bosh": 4.49,
+   "oxir": 6.79
+  },
+  {
+   "matn": "Blood is red.",
+   "bosh": 6.79,
+   "oxir": 8.55
+  },
+  {
+   "matn": "White is the color of snow.",
+   "bosh": 8.55,
+   "oxir": 11.23
+  },
+  {
+   "matn": "Clouds are very often white.",
+   "bosh": 11.23,
+   "oxir": 13.99
+  },
+  {
+   "matn": "Blue is the color of the sky and the ocean.",
+   "bosh": 13.99,
+   "oxir": 18.03
+  },
+  {
+   "matn": "Black isn't really a color at all.",
+   "bosh": 18.03,
+   "oxir": 21.05
+  },
+  {
+   "matn": "Tar is black, a crow is black.",
+   "bosh": 21.05,
+   "oxir": 24.72
+  },
+  {
+   "matn": "Green is the color of grass.",
+   "bosh": 24.72,
+   "oxir": 27.49
+  },
+  {
+   "matn": "It is also the color of leaves on the trees in the summer.",
+   "bosh": 27.49,
+   "oxir": 31.76
+  },
+  {
+   "matn": "Brown is the color of dirt.",
+   "bosh": 31.76,
+   "oxir": 34.82
+  },
+  {
+   "matn": "Many people have brown hair.",
+   "bosh": 34.82,
+   "oxir": 37.75
+  },
+  {
+   "matn": "Yellow is a bright color.",
+   "bosh": 37.75,
+   "oxir": 40.55
+  },
+  {
+   "matn": "Most people use yellow",
+   "bosh": 40.55,
+   "oxir": 42.65
+  },
+  {
+   "matn": "when they draw a picture of the sun.",
+   "bosh": 42.65,
+   "oxir": 45.51
+  },
+  {
+   "matn": "Orange is an easy color to remember,",
+   "bosh": 45.51,
+   "oxir": 49.05
+  },
+  {
+   "matn": "that is because an orange is orange.",
+   "bosh": 49.05,
+   "oxir": 52.64
+  },
+  {
+   "matn": "Pink is the color that we dress baby girls in.",
+   "bosh": 52.64,
+   "oxir": 56.73
+  },
+  {
+   "matn": "We dress baby boys in blue.",
+   "bosh": 56.73,
+   "oxir": 59.57
+  },
+  {
+   "matn": "Purple is the color of some violets.",
+   "bosh": 59.57,
+   "oxir": 62.87
+  },
+  {
+   "matn": "The Canadian flag is red and white.",
+   "bosh": 62.87,
+   "oxir": 66.21
+  },
+  {
+   "matn": "What color is your flag?",
+   "bosh": 66.21,
+   "oxir": 68.46
+  }
+ ]
+}

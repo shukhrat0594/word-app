@@ -1,0 +1,157 @@
+{
+ "n": 107,
+ "nom": "A trip to the hospital",
+ "daraja": "B1",
+ "qismlar": [
+  {
+   "matn": "I have to get my tonsils out.",
+   "bosh": 3.25,
+   "oxir": 5.5
+  },
+  {
+   "matn": "I'm not really happy about it, but I'm tired of being sick and having sore throats.",
+   "bosh": 5.5,
+   "oxir": 10.64
+  },
+  {
+   "matn": "I have to go to the hospital two hours before my surgery.",
+   "bosh": 10.64,
+   "oxir": 14.14
+  },
+  {
+   "matn": "My mother will go with me.",
+   "bosh": 14.14,
+   "oxir": 16.13
+  },
+  {
+   "matn": "The nurses will take my temperature and check my blood pressure.",
+   "bosh": 16.13,
+   "oxir": 19.68
+  },
+  {
+   "matn": "They will make sure that I am ready for my operation.",
+   "bosh": 19.68,
+   "oxir": 23.37
+  },
+  {
+   "matn": "I will be dressed in a white gown, and I will be wheeled down the hall to the operating room.",
+   "bosh": 23.37,
+   "oxir": 29.05
+  },
+  {
+   "matn": "I can't have anything to eat or drink for a long time before my surgery.",
+   "bosh": 29.05,
+   "oxir": 34.11
+  },
+  {
+   "matn": "My mother will walk down the hall with me;",
+   "bosh": 34.11,
+   "oxir": 36.61
+  },
+  {
+   "matn": "then she will wave goodbye as they wheel me into the operating room.",
+   "bosh": 36.61,
+   "oxir": 40.81
+  },
+  {
+   "matn": "The doctor and the nurses will be busy in the operating room.",
+   "bosh": 40.81,
+   "oxir": 44.32
+  },
+  {
+   "matn": "They will be getting ready to perform my surgery.",
+   "bosh": 44.32,
+   "oxir": 47.58
+  },
+  {
+   "matn": "The doctor will say hello to me and tell me that he is going to put me to sleep.",
+   "bosh": 47.58,
+   "oxir": 52.86
+  },
+  {
+   "matn": "He will put something into my arm.",
+   "bosh": 52.86,
+   "oxir": 54.94
+  },
+  {
+   "matn": "He will tell me to count backwards from ten.",
+   "bosh": 54.94,
+   "oxir": 57.69
+  },
+  {
+   "matn": "I think that I will only say \"ten, nine\" and then I will be fast asleep.",
+   "bosh": 57.69,
+   "oxir": 63.62
+  },
+  {
+   "matn": "I won't be awake for the surgery.",
+   "bosh": 63.62,
+   "oxir": 66.11
+  },
+  {
+   "matn": "When I wake up, I will be surprised that the surgery is over.",
+   "bosh": 66.11,
+   "oxir": 69.77
+  },
+  {
+   "matn": "My throat will hurt, and I probably won't feel very good.",
+   "bosh": 69.77,
+   "oxir": 73.31
+  },
+  {
+   "matn": "My mother will be there with me.",
+   "bosh": 73.31,
+   "oxir": 75.0
+  },
+  {
+   "matn": "The nurses will give me a drink and try to make me comfortable.",
+   "bosh": 75.0,
+   "oxir": 79.2
+  },
+  {
+   "matn": "I won't be in the hospital overnight.",
+   "bosh": 79.2,
+   "oxir": 81.59
+  },
+  {
+   "matn": "I will go home later in the day.",
+   "bosh": 81.59,
+   "oxir": 83.99
+  },
+  {
+   "matn": "My parents will have to make sure that I have a lot to drink.",
+   "bosh": 83.99,
+   "oxir": 87.32
+  },
+  {
+   "matn": "I can't eat any hard foods or they will hurt my throat.",
+   "bosh": 87.32,
+   "oxir": 90.83
+  },
+  {
+   "matn": "I will sleep a lot, because I will not feel very well for a couple of days.",
+   "bosh": 90.83,
+   "oxir": 95.5
+  },
+  {
+   "matn": "It won't take long before I recover from my surgery.",
+   "bosh": 95.5,
+   "oxir": 98.59
+  },
+  {
+   "matn": "Sometimes, we need surgery to make us feel better.",
+   "bosh": 98.59,
+   "oxir": 101.85
+  },
+  {
+   "matn": "Hospitals can be a bit frightening,",
+   "bosh": 101.85,
+   "oxir": 104.31
+  },
+  {
+   "matn": "but the doctors and nurses are very nice, and their job is to make you better.",
+   "bosh": 104.31,
+   "oxir": 109.21
+  }
+ ]
+}

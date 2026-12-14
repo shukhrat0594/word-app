@@ -1,0 +1,222 @@
+{
+ "n": 220,
+ "nom": "Niagara Falls",
+ "daraja": "B2",
+ "qismlar": [
+  {
+   "matn": "Niagara Falls is one of the world's leading tourist attractions.",
+   "bosh": 3.04,
+   "oxir": 6.97
+  },
+  {
+   "matn": "Millions of people around the world visit here each year.",
+   "bosh": 6.97,
+   "oxir": 10.94
+  },
+  {
+   "matn": "Summers at the Falls are especially busy, with traffic jams and parking problems.",
+   "bosh": 10.94,
+   "oxir": 16.33
+  },
+  {
+   "matn": "However, the Falls are beautiful in winter too.",
+   "bosh": 16.33,
+   "oxir": 20.38
+  },
+  {
+   "matn": "Many have asked why people travel so far to see water falling over a cliff.",
+   "bosh": 20.38,
+   "oxir": 26.0
+  },
+  {
+   "matn": "The size and beauty of Niagara Falls help to make it special.",
+   "bosh": 26.0,
+   "oxir": 30.66
+  },
+  {
+   "matn": "While many falls are higher than Niagara, very few are as wide or have such a volume of water.",
+   "bosh": 30.66,
+   "oxir": 37.29
+  },
+  {
+   "matn": "It also helps that Niagara is relatively easy to travel to.",
+   "bosh": 37.29,
+   "oxir": 42.31
+  },
+  {
+   "matn": "When the first Europeans came to Niagara, the Falls were surrounded by forest.",
+   "bosh": 42.31,
+   "oxir": 47.81
+  },
+  {
+   "matn": "The noise of the Falls could be heard miles away, before they were actually seen.",
+   "bosh": 47.81,
+   "oxir": 52.62
+  },
+  {
+   "matn": "The first visitors were filled with horror at the sight.",
+   "bosh": 52.62,
+   "oxir": 56.69
+  },
+  {
+   "matn": "Later, fear ceased to be the main emotion inspired by the Falls.",
+   "bosh": 56.69,
+   "oxir": 61.41
+  },
+  {
+   "matn": "Later, visitors were impressed by the beauty and grandeur of the Falls, which overwhelmed them with wonder.",
+   "bosh": 61.41,
+   "oxir": 68.09
+  },
+  {
+   "matn": "By the 1830s, people were able to come to the Falls by railway.",
+   "bosh": 68.09,
+   "oxir": 72.94
+  },
+  {
+   "matn": "As more and more people came, the tourist industry developed.",
+   "bosh": 72.94,
+   "oxir": 76.77
+  },
+  {
+   "matn": "Early tourism was not well regulated, and there were many complaints about cheats and swindles.",
+   "bosh": 76.77,
+   "oxir": 82.41
+  },
+  {
+   "matn": "Today, there are similar complaints about tourist junk and high prices.",
+   "bosh": 82.41,
+   "oxir": 87.44
+  },
+  {
+   "matn": "The majority of tourists stay on the Canadian side.",
+   "bosh": 87.44,
+   "oxir": 91.14
+  },
+  {
+   "matn": "There are two falls, separated by an island.",
+   "bosh": 91.14,
+   "oxir": 94.48
+  },
+  {
+   "matn": "Since the Niagara River forms the boundary here between Canada and the United States,",
+   "bosh": 94.48,
+   "oxir": 99.53
+  },
+  {
+   "matn": "each country has one of the falls.",
+   "bosh": 99.53,
+   "oxir": 102.06
+  },
+  {
+   "matn": "The Canadian Horseshoe Falls is wider and more impressive than the American Rainbow Falls.",
+   "bosh": 102.06,
+   "oxir": 107.55
+  },
+  {
+   "matn": "About nine times more water goes over the Canadian Falls.",
+   "bosh": 107.55,
+   "oxir": 111.51
+  },
+  {
+   "matn": "Nonetheless, there is much to be seen on the American side.",
+   "bosh": 111.51,
+   "oxir": 115.51
+  },
+  {
+   "matn": "The island in the middle, Goat Island, is one of the best places to view the falls and rapids.",
+   "bosh": 115.51,
+   "oxir": 121.45
+  },
+  {
+   "matn": "It is on the American side.",
+   "bosh": 121.45,
+   "oxir": 124.09
+  },
+  {
+   "matn": "Newly married couples began coming to Niagara Falls when it was still a secluded, peaceful and romantic spot.",
+   "bosh": 124.09,
+   "oxir": 131.06
+  },
+  {
+   "matn": "It is still popular with newly-weds as a relatively inexpensive and convenient place to spend their honeymoon.",
+   "bosh": 131.06,
+   "oxir": 138.06
+  },
+  {
+   "matn": "Besides being beautiful, Niagara Falls is also very useful.",
+   "bosh": 138.06,
+   "oxir": 142.82
+  },
+  {
+   "matn": "Their falling water is the power behind several of the largest hydroelectric stations in the world.",
+   "bosh": 142.82,
+   "oxir": 148.78
+  },
+  {
+   "matn": "Much of the electric power used in this part of North America comes from Niagara Falls.",
+   "bosh": 148.78,
+   "oxir": 154.37
+  },
+  {
+   "matn": "In order to harness this power,",
+   "bosh": 154.37,
+   "oxir": 156.37
+  },
+  {
+   "matn": "half of the flow of water is channeled away from the falls during the night,",
+   "bosh": 156.37,
+   "oxir": 160.36
+  },
+  {
+   "matn": "and during the non-tourist season.",
+   "bosh": 160.36,
+   "oxir": 162.61
+  },
+  {
+   "matn": "Probably most visitors don't notice the difference.",
+   "bosh": 162.61,
+   "oxir": 166.55
+  },
+  {
+   "matn": "Niagara has attracted many kinds of people over the years.",
+   "bosh": 166.55,
+   "oxir": 170.56
+  },
+  {
+   "matn": "Businessmen have come to profit from the tourists.",
+   "bosh": 170.56,
+   "oxir": 173.31
+  },
+  {
+   "matn": "Daredevils have come to make a name for themselves.",
+   "bosh": 173.31,
+   "oxir": 176.37
+  },
+  {
+   "matn": "Some have gone over the falls in a barrel,",
+   "bosh": 176.37,
+   "oxir": 179.45
+  },
+  {
+   "matn": "while others have walked above the falls on a tightrope.",
+   "bosh": 179.45,
+   "oxir": 183.22
+  },
+  {
+   "matn": "Poets and artists have visited here to capture its beauty.",
+   "bosh": 183.22,
+   "oxir": 187.09
+  },
+  {
+   "matn": "Lovers have come to gaze on its romantic scenery.",
+   "bosh": 187.09,
+   "oxir": 190.35
+  },
+  {
+   "matn": "All of these, and many others, have helped to make Niagara Falls world famous.",
+   "bosh": 190.35,
+   "oxir": 195.66
+  }
+ ]
+}

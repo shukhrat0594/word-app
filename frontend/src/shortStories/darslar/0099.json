@@ -1,0 +1,117 @@
+{
+ "n": 99,
+ "nom": "Places to live",
+ "daraja": "A1",
+ "qismlar": [
+  {
+   "matn": "I live in a house.",
+   "bosh": 1.63,
+   "oxir": 3.05
+  },
+  {
+   "matn": "My house is in a town.",
+   "bosh": 3.05,
+   "oxir": 5.21
+  },
+  {
+   "matn": "My uncle lives in an apartment building.",
+   "bosh": 5.21,
+   "oxir": 8.07
+  },
+  {
+   "matn": "His apartment building is in a busy city.",
+   "bosh": 8.07,
+   "oxir": 11.32
+  },
+  {
+   "matn": "My cousin lives in a dormitory in a school.",
+   "bosh": 11.32,
+   "oxir": 15.07
+  },
+  {
+   "matn": "He shares his room with a classmate.",
+   "bosh": 15.07,
+   "oxir": 17.78
+  },
+  {
+   "matn": "My uncle lives out in the country.",
+   "bosh": 17.78,
+   "oxir": 20.4
+  },
+  {
+   "matn": "He lives on a farm.",
+   "bosh": 20.4,
+   "oxir": 22.49
+  },
+  {
+   "matn": "The police caught a criminal.",
+   "bosh": 22.49,
+   "oxir": 24.89
+  },
+  {
+   "matn": "Now the criminal lives in prison.",
+   "bosh": 24.89,
+   "oxir": 27.28
+  },
+  {
+   "matn": "When I go to summer camp,",
+   "bosh": 27.28,
+   "oxir": 29.14
+  },
+  {
+   "matn": "I live in a tent.",
+   "bosh": 29.14,
+   "oxir": 31.02
+  },
+  {
+   "matn": "When my parents go on vacation, they live in a motel or a hotel.",
+   "bosh": 31.02,
+   "oxir": 36.2
+  },
+  {
+   "matn": "A motel only has one or two floors.",
+   "bosh": 36.2,
+   "oxir": 39.84
+  },
+  {
+   "matn": "A hotel usually has many floors.",
+   "bosh": 39.84,
+   "oxir": 43.12
+  },
+  {
+   "matn": "My aunt and uncle live in a trailer.",
+   "bosh": 43.12,
+   "oxir": 46.41
+  },
+  {
+   "matn": "They like to move around from place to place.",
+   "bosh": 46.41,
+   "oxir": 49.8
+  },
+  {
+   "matn": "My friends live in a cottage by a lake.",
+   "bosh": 49.8,
+   "oxir": 53.13
+  },
+  {
+   "matn": "My grandfather lives in a retirement home.",
+   "bosh": 53.13,
+   "oxir": 56.44
+  },
+  {
+   "matn": "Many people who are about the same age as he live there.",
+   "bosh": 56.44,
+   "oxir": 61.19
+  },
+  {
+   "matn": "I would like to live in a palace.",
+   "bosh": 61.19,
+   "oxir": 63.73
+  },
+  {
+   "matn": "I think you have to be a king or a queen, or a prince or a princess to live in a palace.",
+   "bosh": 63.73,
+   "oxir": 69.81
+  }
+ ]
+}

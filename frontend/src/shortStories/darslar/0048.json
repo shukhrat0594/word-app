@@ -1,0 +1,182 @@
+{
+ "n": 48,
+ "nom": "The Kitchen",
+ "daraja": "A1",
+ "qismlar": [
+  {
+   "matn": "The kitchen is where we make and eat our meals.",
+   "bosh": 2.39,
+   "oxir": 5.73
+  },
+  {
+   "matn": "There is a stove in the kitchen.",
+   "bosh": 5.73,
+   "oxir": 7.72
+  },
+  {
+   "matn": "Inside the stove there is an oven where you bake things.",
+   "bosh": 7.72,
+   "oxir": 11.34
+  },
+  {
+   "matn": "You can put a cake into the oven to bake.",
+   "bosh": 11.34,
+   "oxir": 14.13
+  },
+  {
+   "matn": "On top of the stove are burners.",
+   "bosh": 14.13,
+   "oxir": 16.85
+  },
+  {
+   "matn": "The burners get hot.",
+   "bosh": 16.85,
+   "oxir": 18.86
+  },
+  {
+   "matn": "You put pots or pans on the burners.",
+   "bosh": 18.86,
+   "oxir": 22.23
+  },
+  {
+   "matn": "The refrigerator is where we store the food that needs to be kept cold.",
+   "bosh": 22.23,
+   "oxir": 27.1
+  },
+  {
+   "matn": "We keep milk, eggs, cheese and vegetables in the refrigerator.",
+   "bosh": 27.1,
+   "oxir": 32.23
+  },
+  {
+   "matn": "At the top of the refrigerator is the freezer.",
+   "bosh": 32.23,
+   "oxir": 35.56
+  },
+  {
+   "matn": "The freezer keeps things frozen.",
+   "bosh": 35.56,
+   "oxir": 38.23
+  },
+  {
+   "matn": "We have frozen vegetables, ice cream and ice cubes in the freezer.",
+   "bosh": 38.23,
+   "oxir": 43.14
+  },
+  {
+   "matn": "We have a toaster in the kitchen.",
+   "bosh": 43.14,
+   "oxir": 45.44
+  },
+  {
+   "matn": "You put the bread in the toaster, and it turns into toast.",
+   "bosh": 45.44,
+   "oxir": 49.16
+  },
+  {
+   "matn": "We have an electric kettle.",
+   "bosh": 49.16,
+   "oxir": 51.3
+  },
+  {
+   "matn": "We boil water to make tea in the kettle.",
+   "bosh": 51.3,
+   "oxir": 54.11
+  },
+  {
+   "matn": "There is a double sink in the kitchen.",
+   "bosh": 54.11,
+   "oxir": 56.58
+  },
+  {
+   "matn": "That is where we wash the dishes.",
+   "bosh": 56.58,
+   "oxir": 58.8
+  },
+  {
+   "matn": "We turn on the hot tap, and put some dish detergent into the sink to wash the dishes.",
+   "bosh": 58.8,
+   "oxir": 64.18
+  },
+  {
+   "matn": "Sometimes we put the dishes into the dishwasher,",
+   "bosh": 64.18,
+   "oxir": 67.29
+  },
+  {
+   "matn": "and the dishwasher washes the dishes.",
+   "bosh": 67.29,
+   "oxir": 70.24
+  },
+  {
+   "matn": "There are other things in the kitchen.",
+   "bosh": 70.24,
+   "oxir": 72.33
+  },
+  {
+   "matn": "There are utensils like knives, forks and spoons.",
+   "bosh": 72.33,
+   "oxir": 76.28
+  },
+  {
+   "matn": "There are tea towels and dish cloths.",
+   "bosh": 76.28,
+   "oxir": 79.17
+  },
+  {
+   "matn": "There are oven mitts and pot holders to take hot things out of the oven.",
+   "bosh": 79.17,
+   "oxir": 83.6
+  },
+  {
+   "matn": "There are pots to cook and boil things in.",
+   "bosh": 83.6,
+   "oxir": 86.45
+  },
+  {
+   "matn": "There are pans to fry things.",
+   "bosh": 86.45,
+   "oxir": 88.71
+  },
+  {
+   "matn": "We have dishes that we eat from.",
+   "bosh": 88.71,
+   "oxir": 90.83
+  },
+  {
+   "matn": "We have plates for our dinner, and bowls that we can put our soup in.",
+   "bosh": 90.83,
+   "oxir": 95.1
+  },
+  {
+   "matn": "We drink from cups or coffee mugs or glasses",
+   "bosh": 95.1,
+   "oxir": 98.6
+  },
+  {
+   "matn": "We keep our juice in a pitcher or a jug.",
+   "bosh": 98.6,
+   "oxir": 101.97
+  },
+  {
+   "matn": "There is a timer that you can set when you are cooking.",
+   "bosh": 101.97,
+   "oxir": 104.92
+  },
+  {
+   "matn": "The timer buzzes when the food is ready.",
+   "bosh": 104.92,
+   "oxir": 108.12
+  },
+  {
+   "matn": "We also have a microwave oven in the kitchen.",
+   "bosh": 108.12,
+   "oxir": 111.57
+  },
+  {
+   "matn": "If we are in a hurry, we cook our food in the microwave.",
+   "bosh": 111.57,
+   "oxir": 115.75
+  }
+ ]
+}

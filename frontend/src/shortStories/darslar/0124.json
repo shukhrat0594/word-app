@@ -1,0 +1,237 @@
+{
+ "n": 124,
+ "nom": "Career choices",
+ "daraja": "B1",
+ "qismlar": [
+  {
+   "matn": "What do you want to be when you grow up?",
+   "bosh": 2.69,
+   "oxir": 4.96
+  },
+  {
+   "matn": "There are so many things that you can be.",
+   "bosh": 4.96,
+   "oxir": 8.73
+  },
+  {
+   "matn": "You might want to work in the field of law.",
+   "bosh": 8.73,
+   "oxir": 11.64
+  },
+  {
+   "matn": "You could be a police officer.",
+   "bosh": 11.64,
+   "oxir": 13.86
+  },
+  {
+   "matn": "You could be a judge or a lawyer.",
+   "bosh": 13.86,
+   "oxir": 17.17
+  },
+  {
+   "matn": "Maybe you'd like to work in the food industry.",
+   "bosh": 17.17,
+   "oxir": 20.3
+  },
+  {
+   "matn": "You could be a cook or a waitress.",
+   "bosh": 20.3,
+   "oxir": 23.22
+  },
+  {
+   "matn": "You might want to manage a hotel dining room.",
+   "bosh": 23.22,
+   "oxir": 26.37
+  },
+  {
+   "matn": "Perhaps you would want to do room service in a hotel.",
+   "bosh": 26.37,
+   "oxir": 30.17
+  },
+  {
+   "matn": "You could be a chef and make fancy meals for people.",
+   "bosh": 30.17,
+   "oxir": 33.99
+  },
+  {
+   "matn": "Maybe show business is what you'd like to be involved in.",
+   "bosh": 33.99,
+   "oxir": 37.76
+  },
+  {
+   "matn": "You could act in television shows or movies.",
+   "bosh": 37.76,
+   "oxir": 41.17
+  },
+  {
+   "matn": "You could sing or play an instrument in a band.",
+   "bosh": 41.17,
+   "oxir": 44.65
+  },
+  {
+   "matn": "If you like to help people, you could go into medicine.",
+   "bosh": 44.65,
+   "oxir": 48.65
+  },
+  {
+   "matn": "You could be a doctor or a nurse.",
+   "bosh": 48.65,
+   "oxir": 51.33
+  },
+  {
+   "matn": "You might be a surgeon and operate on people.",
+   "bosh": 51.33,
+   "oxir": 54.36
+  },
+  {
+   "matn": "There are other jobs in the field of medicine too.",
+   "bosh": 54.36,
+   "oxir": 57.19
+  },
+  {
+   "matn": "You could be an x-ray technician or a lab technician.",
+   "bosh": 57.19,
+   "oxir": 60.91
+  },
+  {
+   "matn": "It takes a lot of education to be a doctor.",
+   "bosh": 60.91,
+   "oxir": 64.43
+  },
+  {
+   "matn": "Maybe you would rather be a teacher.",
+   "bosh": 64.43,
+   "oxir": 67.12
+  },
+  {
+   "matn": "You could teach in a primary school or a high school.",
+   "bosh": 67.12,
+   "oxir": 70.96
+  },
+  {
+   "matn": "If you don't want to work with children,",
+   "bosh": 70.96,
+   "oxir": 73.27
+  },
+  {
+   "matn": "you could become a professor at a university.",
+   "bosh": 73.27,
+   "oxir": 76.53
+  },
+  {
+   "matn": "There are hundreds of other jobs to choose from too.",
+   "bosh": 76.53,
+   "oxir": 79.93
+  },
+  {
+   "matn": "You might want to fix cars or work in a store.",
+   "bosh": 79.93,
+   "oxir": 83.66
+  },
+  {
+   "matn": "You could be a dentist or a veterinarian.",
+   "bosh": 83.66,
+   "oxir": 86.86
+  },
+  {
+   "matn": "You could be a janitor or a zookeeper.",
+   "bosh": 86.86,
+   "oxir": 89.55
+  },
+  {
+   "matn": "There are so many jobs that I just can't name them all.",
+   "bosh": 89.55,
+   "oxir": 93.98
+  },
+  {
+   "matn": "Maybe you'd like to be a minister or an organist at a church.",
+   "bosh": 93.98,
+   "oxir": 98.4
+  },
+  {
+   "matn": "You could be a babysitter or a shop clerk.",
+   "bosh": 98.4,
+   "oxir": 101.84
+  },
+  {
+   "matn": "You might be interested in being an astronaut or a baker.",
+   "bosh": 101.84,
+   "oxir": 105.8
+  },
+  {
+   "matn": "You could work in a bank or at a shop.",
+   "bosh": 105.8,
+   "oxir": 108.61
+  },
+  {
+   "matn": "You could work on a construction crew and build roads and houses.",
+   "bosh": 108.61,
+   "oxir": 113.35
+  },
+  {
+   "matn": "Maybe you'd rather decorate the houses,",
+   "bosh": 113.35,
+   "oxir": 116.11
+  },
+  {
+   "matn": "so you could become an interior decorator.",
+   "bosh": 116.11,
+   "oxir": 119.26
+  },
+  {
+   "matn": "You could cut hair or be a driving instructor.",
+   "bosh": 119.26,
+   "oxir": 122.96
+  },
+  {
+   "matn": "The list is endless.",
+   "bosh": 122.96,
+   "oxir": 125.19
+  },
+  {
+   "matn": "There are even jobs that you may never have heard about.",
+   "bosh": 125.19,
+   "oxir": 129.04
+  },
+  {
+   "matn": "The choice is yours.",
+   "bosh": 129.04,
+   "oxir": 130.98
+  },
+  {
+   "matn": "You just choose whatever you want to be and do your best to become that.",
+   "bosh": 130.98,
+   "oxir": 136.37
+  },
+  {
+   "matn": "I could go on forever.",
+   "bosh": 136.37,
+   "oxir": 138.55
+  },
+  {
+   "matn": "you could work in a library.",
+   "bosh": 138.55,
+   "oxir": 140.65
+  },
+  {
+   "matn": "You could be a factory worker or a fisherman.",
+   "bosh": 140.65,
+   "oxir": 143.78
+  },
+  {
+   "matn": "You could make clothes or build bridges.",
+   "bosh": 143.78,
+   "oxir": 147.06
+  },
+  {
+   "matn": "You could wash windows or be a bricklayer.",
+   "bosh": 147.06,
+   "oxir": 149.79
+  },
+  {
+   "matn": "The possibilities are endless.",
+   "bosh": 149.79,
+   "oxir": 153.11
+  }
+ ]
+}

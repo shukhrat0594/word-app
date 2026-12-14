@@ -1,0 +1,167 @@
+{
+ "n": 22,
+ "nom": "Meals",
+ "daraja": "A2",
+ "qismlar": [
+  {
+   "matn": "Breakfast is very rushed at our house.",
+   "bosh": 2.41,
+   "oxir": 5.15
+  },
+  {
+   "matn": "My brothers and sisters and I have toast or cereal.",
+   "bosh": 5.15,
+   "oxir": 9.79
+  },
+  {
+   "matn": "We also have orange juice.",
+   "bosh": 9.79,
+   "oxir": 12.41
+  },
+  {
+   "matn": "On weekends my mother makes bacon and eggs for us.",
+   "bosh": 12.41,
+   "oxir": 17.03
+  },
+  {
+   "matn": "My father just has a cup of coffee for breakfast.",
+   "bosh": 17.03,
+   "oxir": 20.92
+  },
+  {
+   "matn": "My mother packs a lunch for all of us.",
+   "bosh": 20.92,
+   "oxir": 24.51
+  },
+  {
+   "matn": "We usually have a sandwich",
+   "bosh": 24.51,
+   "oxir": 26.75
+  },
+  {
+   "matn": "a piece of fruit and a drink of juice or milk.",
+   "bosh": 26.75,
+   "oxir": 30.48
+  },
+  {
+   "matn": "My favorite sandwiches are egg salad, tuna, roast beef, and ham.",
+   "bosh": 30.48,
+   "oxir": 37.42
+  },
+  {
+   "matn": "My brother always wants peanut butter and jam sandwiches.",
+   "bosh": 37.42,
+   "oxir": 41.33
+  },
+  {
+   "matn": "My mother sometimes packs a treat for us.",
+   "bosh": 41.33,
+   "oxir": 44.31
+  },
+  {
+   "matn": "Today we had cookies with our lunch.",
+   "bosh": 44.31,
+   "oxir": 47.22
+  },
+  {
+   "matn": "At supper time, the family sits around the table and talks about what they did all day.",
+   "bosh": 47.22,
+   "oxir": 53.88
+  },
+  {
+   "matn": "My mother makes good suppers.",
+   "bosh": 53.88,
+   "oxir": 56.25
+  },
+  {
+   "matn": "We sometimes have spaghetti.",
+   "bosh": 56.25,
+   "oxir": 58.49
+  },
+  {
+   "matn": "My mother makes a roast of beef with potatoes and vegetables quite often.",
+   "bosh": 58.49,
+   "oxir": 63.68
+  },
+  {
+   "matn": "She makes many different dishes out of chicken.",
+   "bosh": 63.68,
+   "oxir": 66.82
+  },
+  {
+   "matn": "She makes soups or stews.",
+   "bosh": 66.82,
+   "oxir": 69.41
+  },
+  {
+   "matn": "She also makes casseroles.",
+   "bosh": 69.41,
+   "oxir": 71.87
+  },
+  {
+   "matn": "My brothers and sisters and I have milk with our dinner.",
+   "bosh": 71.87,
+   "oxir": 76.39
+  },
+  {
+   "matn": "My parents sometimes have wine with their dinner.",
+   "bosh": 76.39,
+   "oxir": 80.34
+  },
+  {
+   "matn": "Sometimes we have salad before our dinner.",
+   "bosh": 80.34,
+   "oxir": 83.93
+  },
+  {
+   "matn": "I set the table for my mother.",
+   "bosh": 83.93,
+   "oxir": 86.43
+  },
+  {
+   "matn": "I put out the forks, the knives and spoons.",
+   "bosh": 86.43,
+   "oxir": 89.81
+  },
+  {
+   "matn": "I also put out glasses and fill them full of milk or water.",
+   "bosh": 89.81,
+   "oxir": 95.01
+  },
+  {
+   "matn": "For dessert, we sometimes have ice cream, cake or pie.",
+   "bosh": 95.01,
+   "oxir": 100.13
+  },
+  {
+   "matn": "My mother says that it is better to have fruit because it is better for you.",
+   "bosh": 100.13,
+   "oxir": 105.53
+  },
+  {
+   "matn": "Tonight I ate a peach for dessert.",
+   "bosh": 105.53,
+   "oxir": 108.84
+  },
+  {
+   "matn": "My favorite fruits are apples, peaches, plums and bananas.",
+   "bosh": 108.84,
+   "oxir": 114.99
+  },
+  {
+   "matn": "After supper, my mother always has a cup of tea with sugar and cream in it.",
+   "bosh": 114.99,
+   "oxir": 122.15
+  },
+  {
+   "matn": "After dinner, I help my mother with the dishes.",
+   "bosh": 122.15,
+   "oxir": 126.37
+  },
+  {
+   "matn": "Usually she washes the dishes, and I will dry them.",
+   "bosh": 126.37,
+   "oxir": 130.24
+  }
+ ]
+}

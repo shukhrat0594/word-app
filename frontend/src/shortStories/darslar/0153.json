@@ -1,0 +1,132 @@
+{
+ "n": 153,
+ "nom": "Reading the newspapers",
+ "daraja": "B1",
+ "qismlar": [
+  {
+   "matn": "I often enjoy reading the newspaper.",
+   "bosh": 3.21,
+   "oxir": 5.87
+  },
+  {
+   "matn": "In my city, there are three different newspapers,",
+   "bosh": 5.87,
+   "oxir": 9.04
+  },
+  {
+   "matn": "and I look at different newspapers on different days.",
+   "bosh": 9.04,
+   "oxir": 12.01
+  },
+  {
+   "matn": "I find that each section of a newspaper has some interesting information.",
+   "bosh": 12.01,
+   "oxir": 16.28
+  },
+  {
+   "matn": "Most newspapers contain several sections that can be easily removed from the rest of the newspaper.",
+   "bosh": 16.28,
+   "oxir": 22.15
+  },
+  {
+   "matn": "The main section is found at the front of the newspaper.",
+   "bosh": 22.15,
+   "oxir": 25.18
+  },
+  {
+   "matn": "This section usually contains the most important news from around the world,",
+   "bosh": 25.18,
+   "oxir": 29.67
+  },
+  {
+   "matn": "from around the nation, and from the local area.",
+   "bosh": 29.67,
+   "oxir": 32.92
+  },
+  {
+   "matn": "Sometimes the main section also includes some pages that contain opinions about the news.",
+   "bosh": 32.92,
+   "oxir": 38.46
+  },
+  {
+   "matn": "The editors of the newspaper write an editorial opinion.",
+   "bosh": 38.46,
+   "oxir": 42.24
+  },
+  {
+   "matn": "Other writers provide many different opinions about current events.",
+   "bosh": 42.24,
+   "oxir": 46.04
+  },
+  {
+   "matn": "Also, some readers of the newspaper write letters to the editor, in which they express their opinions.",
+   "bosh": 46.04,
+   "oxir": 52.01
+  },
+  {
+   "matn": "Another popular section of the newspaper is the sports section.",
+   "bosh": 52.01,
+   "oxir": 56.11
+  },
+  {
+   "matn": "This section contains information about many different sports events.",
+   "bosh": 56.11,
+   "oxir": 60.12
+  },
+  {
+   "matn": "The sports section provides scores and results from many games and competitions.",
+   "bosh": 60.12,
+   "oxir": 65.27
+  },
+  {
+   "matn": "Another section of the newspaper contains information about entertainment and the arts.",
+   "bosh": 65.27,
+   "oxir": 70.05
+  },
+  {
+   "matn": "The arts and entertainment section tells readers about new movies and plays.",
+   "bosh": 70.05,
+   "oxir": 75.03
+  },
+  {
+   "matn": "It also describes new books, music concerts, and art exhibits.",
+   "bosh": 75.03,
+   "oxir": 79.03
+  },
+  {
+   "matn": "Most newspapers also have a business section.",
+   "bosh": 79.03,
+   "oxir": 82.15
+  },
+  {
+   "matn": "This section provides information about new business deals, and about the stock market.",
+   "bosh": 82.15,
+   "oxir": 86.97
+  },
+  {
+   "matn": "Many people read the business section of the newspaper to gain information and advice about investing their money.",
+   "bosh": 86.97,
+   "oxir": 93.07
+  },
+  {
+   "matn": "Finally, newspapers usually have a section for classified advertisements.",
+   "bosh": 93.07,
+   "oxir": 97.9
+  },
+  {
+   "matn": "This section allows people to advertise about things they want to buy or sell.",
+   "bosh": 97.9,
+   "oxir": 102.73
+  },
+  {
+   "matn": "It also gives notices about job openings.",
+   "bosh": 102.73,
+   "oxir": 105.62
+  },
+  {
+   "matn": "Reading the newspaper's surely a good way to keep informed about many different events in the world around us.",
+   "bosh": 105.62,
+   "oxir": 111.33
+  }
+ ]
+}

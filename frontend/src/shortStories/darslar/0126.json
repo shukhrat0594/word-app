@@ -1,0 +1,157 @@
+{
+ "n": 126,
+ "nom": "I am clumsy",
+ "daraja": "A2",
+ "qismlar": [
+  {
+   "matn": "My mother says that I am clumsy.",
+   "bosh": 2.48,
+   "oxir": 4.86
+  },
+  {
+   "matn": "My father says that I am clumsy.",
+   "bosh": 4.86,
+   "oxir": 7.79
+  },
+  {
+   "matn": "I know that I am clumsy.",
+   "bosh": 7.79,
+   "oxir": 10.38
+  },
+  {
+   "matn": "I do things all the time that are clumsy.",
+   "bosh": 10.38,
+   "oxir": 13.39
+  },
+  {
+   "matn": "I fall down for no reason at all.",
+   "bosh": 13.39,
+   "oxir": 16.37
+  },
+  {
+   "matn": "If there is a crack in the sidewalk,",
+   "bosh": 16.37,
+   "oxir": 18.74
+  },
+  {
+   "matn": "I will be sure to trip on it and fall down.",
+   "bosh": 18.74,
+   "oxir": 22.1
+  },
+  {
+   "matn": "If I carry a plate of food in the cafeteria,",
+   "bosh": 22.1,
+   "oxir": 25.46
+  },
+  {
+   "matn": "I almost always either drop it or bump into someone with it.",
+   "bosh": 25.46,
+   "oxir": 30.54
+  },
+  {
+   "matn": "I don't try to do these things, it just happens.",
+   "bosh": 30.54,
+   "oxir": 34.05
+  },
+  {
+   "matn": "When I drink juice, I miss my mouth and get juice all over my shirt.",
+   "bosh": 34.05,
+   "oxir": 39.34
+  },
+  {
+   "matn": "I always have something spilled on my clothes.",
+   "bosh": 39.34,
+   "oxir": 42.21
+  },
+  {
+   "matn": "Last week I opened a jar of peanut butter.",
+   "bosh": 42.21,
+   "oxir": 44.99
+  },
+  {
+   "matn": "The jar flew out of my hands and landed upside down on the floor.",
+   "bosh": 44.99,
+   "oxir": 49.53
+  },
+  {
+   "matn": "There was a big glob of peanut butter on the floor.",
+   "bosh": 49.53,
+   "oxir": 53.2
+  },
+  {
+   "matn": "Yesterday I knocked over the sugar bowl.",
+   "bosh": 53.2,
+   "oxir": 55.73
+  },
+  {
+   "matn": "There was a big sticky mess on the floor.",
+   "bosh": 55.73,
+   "oxir": 58.86
+  },
+  {
+   "matn": "I bump my head when I get into the car.",
+   "bosh": 58.86,
+   "oxir": 61.71
+  },
+  {
+   "matn": "I rip my pants on things.",
+   "bosh": 61.71,
+   "oxir": 63.86
+  },
+  {
+   "matn": "I lose my money out of my pockets.",
+   "bosh": 63.86,
+   "oxir": 66.36
+  },
+  {
+   "matn": "I step on the cat's tail.",
+   "bosh": 66.36,
+   "oxir": 68.55
+  },
+  {
+   "matn": "I always feel bad when I do that because the cat thinks I don't love her.",
+   "bosh": 68.55,
+   "oxir": 72.62
+  },
+  {
+   "matn": "I don't mean to do these things.",
+   "bosh": 72.62,
+   "oxir": 74.94
+  },
+  {
+   "matn": "I am just a clumsy person.",
+   "bosh": 74.94,
+   "oxir": 77.51
+  },
+  {
+   "matn": "My parents tell me to slow down.",
+   "bosh": 77.51,
+   "oxir": 80.68
+  },
+  {
+   "matn": "I am always in a hurry;",
+   "bosh": 80.68,
+   "oxir": 82.52
+  },
+  {
+   "matn": "maybe that's why I'm so clumsy.",
+   "bosh": 82.52,
+   "oxir": 84.51
+  },
+  {
+   "matn": "Maybe it's just a stage that I am going through.",
+   "bosh": 84.51,
+   "oxir": 87.88
+  },
+  {
+   "matn": "If it is, I hope it is over soon.",
+   "bosh": 87.88,
+   "oxir": 91.48
+  },
+  {
+   "matn": "Being clumsy is no fun at all.",
+   "bosh": 91.48,
+   "oxir": 95.05
+  }
+ ]
+}

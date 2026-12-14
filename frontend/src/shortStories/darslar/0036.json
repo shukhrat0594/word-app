@@ -1,0 +1,172 @@
+{
+ "n": 36,
+ "nom": "Holidays",
+ "daraja": "A2",
+ "qismlar": [
+  {
+   "matn": "In Canada, we have many different days that we celebrate.",
+   "bosh": 3.21,
+   "oxir": 7.31
+  },
+  {
+   "matn": "On the first day of January, there is New Year's Day.",
+   "bosh": 7.31,
+   "oxir": 11.86
+  },
+  {
+   "matn": "That is when we ring in the new year, and say goodbye to the old year.",
+   "bosh": 11.86,
+   "oxir": 16.86
+  },
+  {
+   "matn": "In February, there is Valentine's day.",
+   "bosh": 16.86,
+   "oxir": 20.94
+  },
+  {
+   "matn": "That is the day when you tell your girlfriend or boyfriend that you love them.",
+   "bosh": 20.94,
+   "oxir": 25.57
+  },
+  {
+   "matn": "You can buy them flowers or candy, or take them out to dinner.",
+   "bosh": 25.57,
+   "oxir": 31.26
+  },
+  {
+   "matn": "In March, there is Saint Patrick's Day.",
+   "bosh": 31.26,
+   "oxir": 35.14
+  },
+  {
+   "matn": "Everyone pretends that they are Irish on Saint Patrick's day.",
+   "bosh": 35.14,
+   "oxir": 39.76
+  },
+  {
+   "matn": "They all wear green.",
+   "bosh": 39.76,
+   "oxir": 42.86
+  },
+  {
+   "matn": "Easter comes in the spring.",
+   "bosh": 42.86,
+   "oxir": 46.2
+  },
+  {
+   "matn": "Easter is a religious holiday.",
+   "bosh": 46.2,
+   "oxir": 49.69
+  },
+  {
+   "matn": "Some people celebrate by going to church.",
+   "bosh": 49.69,
+   "oxir": 53.46
+  },
+  {
+   "matn": "Some people think that the Easter bunny comes and leaves chocolate eggs for them.",
+   "bosh": 53.46,
+   "oxir": 58.94
+  },
+  {
+   "matn": "In May, there is Victoria Day.",
+   "bosh": 58.94,
+   "oxir": 62.43
+  },
+  {
+   "matn": "We celebrate this day in honor of England's Queen Victoria.",
+   "bosh": 62.43,
+   "oxir": 67.25
+  },
+  {
+   "matn": "There are fireworks on Victoria Day.",
+   "bosh": 67.25,
+   "oxir": 70.8
+  },
+  {
+   "matn": "July the first is Canada Day.",
+   "bosh": 70.8,
+   "oxir": 74.67
+  },
+  {
+   "matn": "In September, there is Labor Day.",
+   "bosh": 74.67,
+   "oxir": 78.47
+  },
+  {
+   "matn": "This is the day that we honor the working man or woman.",
+   "bosh": 78.47,
+   "oxir": 83.14
+  },
+  {
+   "matn": "In October, there is Thanksgiving.",
+   "bosh": 83.14,
+   "oxir": 86.96
+  },
+  {
+   "matn": "We give thanks for all the things that we are fortunate enough to have.",
+   "bosh": 86.96,
+   "oxir": 92.06
+  },
+  {
+   "matn": "We usually have a turkey dinner on Thanksgiving day.",
+   "bosh": 92.06,
+   "oxir": 96.22
+  },
+  {
+   "matn": "On the last day of October, there is Halloween.",
+   "bosh": 96.22,
+   "oxir": 100.4
+  },
+  {
+   "matn": "The children dress up in costumes, and go from door to door collecting candies.",
+   "bosh": 100.4,
+   "oxir": 106.28
+  },
+  {
+   "matn": "Remembrance day is in November.",
+   "bosh": 106.28,
+   "oxir": 110.11
+  },
+  {
+   "matn": "People wear red poppies, and they remember all the people that died for their country.",
+   "bosh": 110.11,
+   "oxir": 115.93
+  },
+  {
+   "matn": "Christmas comes in December.",
+   "bosh": 115.93,
+   "oxir": 119.17
+  },
+  {
+   "matn": "Christmas is also a religious holiday,",
+   "bosh": 119.17,
+   "oxir": 122.1
+  },
+  {
+   "matn": "but many children believe that Santa Claus arrives on Christmas Eve in a sleigh pulled by reindeer.",
+   "bosh": 122.1,
+   "oxir": 128.0
+  },
+  {
+   "matn": "They believe that Santa Claus fills up their stockings with toys and goodies.",
+   "bosh": 128.0,
+   "oxir": 133.06
+  },
+  {
+   "matn": "He gets in and out of people's houses through their chimneys.",
+   "bosh": 133.06,
+   "oxir": 137.16
+  },
+  {
+   "matn": "We don't get off work or school for all these days,",
+   "bosh": 137.16,
+   "oxir": 140.95
+  },
+  {
+   "matn": "but many of them are holidays from work and school.",
+   "bosh": 140.95,
+   "oxir": 144.12
+  }
+ ]
+}

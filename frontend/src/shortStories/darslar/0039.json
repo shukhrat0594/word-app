@@ -1,0 +1,162 @@
+{
+ "n": 39,
+ "nom": "My body",
+ "daraja": "A1",
+ "qismlar": [
+  {
+   "matn": "On the top of my head, I have hair.",
+   "bosh": 4.11,
+   "oxir": 7.47
+  },
+  {
+   "matn": "Below my hair is my face.",
+   "bosh": 7.47,
+   "oxir": 11.01
+  },
+  {
+   "matn": "I have two eyes.",
+   "bosh": 11.01,
+   "oxir": 14.17
+  },
+  {
+   "matn": "I have eyebrows and eyelashes.",
+   "bosh": 14.17,
+   "oxir": 18.26
+  },
+  {
+   "matn": "Below my eyes, I have a nose.",
+   "bosh": 18.26,
+   "oxir": 22.5
+  },
+  {
+   "matn": "My mouth is below my nose.",
+   "bosh": 22.5,
+   "oxir": 26.01
+  },
+  {
+   "matn": "I have lips.",
+   "bosh": 26.01,
+   "oxir": 28.58
+  },
+  {
+   "matn": "If I open my lips, you will see my teeth and my tongue.",
+   "bosh": 28.58,
+   "oxir": 33.77
+  },
+  {
+   "matn": "Below my mouth is my chin.",
+   "bosh": 33.77,
+   "oxir": 37.43
+  },
+  {
+   "matn": "On the sides of my head, I have two ears.",
+   "bosh": 37.43,
+   "oxir": 41.97
+  },
+  {
+   "matn": "My cheeks are on either side of my nose.",
+   "bosh": 41.97,
+   "oxir": 46.27
+  },
+  {
+   "matn": "My neck holds up my head.",
+   "bosh": 46.27,
+   "oxir": 50.02
+  },
+  {
+   "matn": "My neck attaches my head to my chest.",
+   "bosh": 50.02,
+   "oxir": 54.36
+  },
+  {
+   "matn": "On either side of my chest are my shoulders.",
+   "bosh": 54.36,
+   "oxir": 58.62
+  },
+  {
+   "matn": "My arms hang down from my shoulders.",
+   "bosh": 58.62,
+   "oxir": 62.7
+  },
+  {
+   "matn": "I have wrists on my arms.",
+   "bosh": 62.7,
+   "oxir": 66.24
+  },
+  {
+   "matn": "My hands are attached to my wrists.",
+   "bosh": 66.24,
+   "oxir": 70.23
+  },
+  {
+   "matn": "My fingers are part of my hands.",
+   "bosh": 70.23,
+   "oxir": 74.12
+  },
+  {
+   "matn": "I have ten fingers and ten fingernails.",
+   "bosh": 74.12,
+   "oxir": 78.4
+  },
+  {
+   "matn": "My back is at the back of me.",
+   "bosh": 78.4,
+   "oxir": 82.18
+  },
+  {
+   "matn": "Further down, there is my waist.",
+   "bosh": 82.18,
+   "oxir": 85.81
+  },
+  {
+   "matn": "If I wear a belt, I put it on my waist.",
+   "bosh": 85.81,
+   "oxir": 90.51
+  },
+  {
+   "matn": "My hips are below my waist.",
+   "bosh": 90.51,
+   "oxir": 94.24
+  },
+  {
+   "matn": "My legs come down from my hips.",
+   "bosh": 94.24,
+   "oxir": 98.16
+  },
+  {
+   "matn": "My legs are made up of my thighs, my knees and my calves.",
+   "bosh": 98.16,
+   "oxir": 103.72
+  },
+  {
+   "matn": "My knees can bend.",
+   "bosh": 103.72,
+   "oxir": 106.8
+  },
+  {
+   "matn": "My ankles are below my legs.",
+   "bosh": 106.8,
+   "oxir": 110.42
+  },
+  {
+   "matn": "My feet are attached to my ankles.",
+   "bosh": 110.42,
+   "oxir": 114.29
+  },
+  {
+   "matn": "My toes are part of my feet.",
+   "bosh": 114.29,
+   "oxir": 117.84
+  },
+  {
+   "matn": "I have ten toes and ten toenails.",
+   "bosh": 117.84,
+   "oxir": 121.72
+  },
+  {
+   "matn": "I am me from the top of my head to the tip of my toes.",
+   "bosh": 121.72,
+   "oxir": 126.23
+  }
+ ]
+}

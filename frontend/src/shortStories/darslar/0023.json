@@ -1,0 +1,152 @@
+{
+ "n": 23,
+ "nom": "Seasons",
+ "daraja": "A2",
+ "qismlar": [
+  {
+   "matn": "There are four seasons.",
+   "bosh": 1.72,
+   "oxir": 3.85
+  },
+  {
+   "matn": "Winter is the cold season.",
+   "bosh": 3.85,
+   "oxir": 6.37
+  },
+  {
+   "matn": "It snows in the winter.",
+   "bosh": 6.37,
+   "oxir": 8.87
+  },
+  {
+   "matn": "The winds blow,",
+   "bosh": 8.87,
+   "oxir": 10.7
+  },
+  {
+   "matn": "and ice forms on the water.",
+   "bosh": 10.7,
+   "oxir": 13.24
+  },
+  {
+   "matn": "We play hockey on the ice.",
+   "bosh": 13.24,
+   "oxir": 15.74
+  },
+  {
+   "matn": "We play in the snow.",
+   "bosh": 15.74,
+   "oxir": 17.62
+  },
+  {
+   "matn": "After winter is the spring.",
+   "bosh": 17.62,
+   "oxir": 20.85
+  },
+  {
+   "matn": "That is when it begins to get warmer.",
+   "bosh": 20.85,
+   "oxir": 23.84
+  },
+  {
+   "matn": "Trees get buds on them.",
+   "bosh": 23.84,
+   "oxir": 26.6
+  },
+  {
+   "matn": "Flowers start to bloom.",
+   "bosh": 26.6,
+   "oxir": 28.53
+  },
+  {
+   "matn": "It rains a lot in the spring.",
+   "bosh": 28.53,
+   "oxir": 31.03
+  },
+  {
+   "matn": "Spring is followed by the summer.",
+   "bosh": 31.03,
+   "oxir": 33.88
+  },
+  {
+   "matn": "It can get very hot in the summertime.",
+   "bosh": 33.88,
+   "oxir": 37.02
+  },
+  {
+   "matn": "The sun shines brightly.",
+   "bosh": 37.02,
+   "oxir": 39.05
+  },
+  {
+   "matn": "We go swimming in the summer.",
+   "bosh": 39.05,
+   "oxir": 40.95
+  },
+  {
+   "matn": "We spend a lot of time outdoors.",
+   "bosh": 40.95,
+   "oxir": 43.82
+  },
+  {
+   "matn": "Many people go on vacations in the summer.",
+   "bosh": 43.82,
+   "oxir": 47.6
+  },
+  {
+   "matn": "We get a summer vacation from school.",
+   "bosh": 47.6,
+   "oxir": 50.47
+  },
+  {
+   "matn": "Summer is followed by the fall or autumn.",
+   "bosh": 50.47,
+   "oxir": 54.77
+  },
+  {
+   "matn": "The leaves on the trees change colors.",
+   "bosh": 54.77,
+   "oxir": 58.78
+  },
+  {
+   "matn": "They change from green to red,",
+   "bosh": 58.78,
+   "oxir": 62.17
+  },
+  {
+   "matn": "orange and brown.",
+   "bosh": 62.17,
+   "oxir": 64.42
+  },
+  {
+   "matn": "The leaves fall off the trees.",
+   "bosh": 64.42,
+   "oxir": 67.31
+  },
+  {
+   "matn": "The weather gets cooler.",
+   "bosh": 67.31,
+   "oxir": 69.84
+  },
+  {
+   "matn": "The days get shorter.",
+   "bosh": 69.84,
+   "oxir": 72.09
+  },
+  {
+   "matn": "We go back to school in the fall.",
+   "bosh": 72.09,
+   "oxir": 74.6
+  },
+  {
+   "matn": "Then, winter comes again.",
+   "bosh": 74.6,
+   "oxir": 76.81
+  },
+  {
+   "matn": "The seasons follow one after each other.",
+   "bosh": 76.81,
+   "oxir": 80.59
+  }
+ ]
+}

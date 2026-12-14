@@ -1,0 +1,217 @@
+{
+ "n": 235,
+ "nom": "Texas",
+ "daraja": "B1",
+ "qismlar": [
+  {
+   "matn": "The state of Texas is famous for having the biggest and best of everything.",
+   "bosh": 0.93,
+   "oxir": 5.36
+  },
+  {
+   "matn": "Before Alaska became a state, Texas was the largest American state.",
+   "bosh": 5.36,
+   "oxir": 9.84
+  },
+  {
+   "matn": "It was also famous for its huge cattle ranches.",
+   "bosh": 9.84,
+   "oxir": 12.79
+  },
+  {
+   "matn": "Cotton is a major crop, but much of the wealth comes from oil and gas.",
+   "bosh": 12.79,
+   "oxir": 17.22
+  },
+  {
+   "matn": "People think of Texans as being wealthy because there have been lots of cattle and oil millionaires.",
+   "bosh": 17.22,
+   "oxir": 22.4
+  },
+  {
+   "matn": "In the late nineteenth century, Texas cattlemen used to drive their herds north to Kansas.",
+   "bosh": 22.4,
+   "oxir": 27.77
+  },
+  {
+   "matn": "There a train to the east shipped the cows.",
+   "bosh": 27.77,
+   "oxir": 30.77
+  },
+  {
+   "matn": "Eventually, the railroad came to Texas and the great cattle drive stopped.",
+   "bosh": 30.77,
+   "oxir": 35.56
+  },
+  {
+   "matn": "By then, many Texans owned large ranches and were quite wealthy.",
+   "bosh": 35.56,
+   "oxir": 40.13
+  },
+  {
+   "matn": "In the twentieth century, oil has made many Texans wealthy.",
+   "bosh": 40.13,
+   "oxir": 44.0
+  },
+  {
+   "matn": "Oil refining has led to chemical industries and synthetic products.",
+   "bosh": 44.0,
+   "oxir": 48.15
+  },
+  {
+   "matn": "Most Texans now live in cities.",
+   "bosh": 48.15,
+   "oxir": 50.46
+  },
+  {
+   "matn": "Many oil companies have their headquarters in Dallas.",
+   "bosh": 50.46,
+   "oxir": 53.38
+  },
+  {
+   "matn": "Other large manufacturing cities are Houston, Corpus Christi,",
+   "bosh": 53.38,
+   "oxir": 57.34
+  },
+  {
+   "matn": "Fort Worth and Austin, which is the Capital of Texas.",
+   "bosh": 57.34,
+   "oxir": 61.4
+  },
+  {
+   "matn": "Several cities, such as San Antonio and El Paso, have a strong Spanish influence.",
+   "bosh": 61.4,
+   "oxir": 66.88
+  },
+  {
+   "matn": "This dates back to the first Spanish visitors in the sixteenth century.",
+   "bosh": 66.88,
+   "oxir": 70.59
+  },
+  {
+   "matn": "The old mission at San Antonio is famous as the Alamo,",
+   "bosh": 70.59,
+   "oxir": 74.52
+  },
+  {
+   "matn": "where an important battle for Texas independence was fought.",
+   "bosh": 74.52,
+   "oxir": 78.28
+  },
+  {
+   "matn": "Texas is a huge area with mountains, deserts, prairies, rivers and islands.",
+   "bosh": 78.28,
+   "oxir": 84.59
+  },
+  {
+   "matn": "The rugged beauty of its grasslands and deserts attracts many tourists.",
+   "bosh": 84.59,
+   "oxir": 88.65
+  },
+  {
+   "matn": "For a state that is mostly dry, Texas has a remarkable variety of wildflowers in the spring.",
+   "bosh": 88.65,
+   "oxir": 94.46
+  },
+  {
+   "matn": "Its animals and birds differ from other parts of the U.S.A.",
+   "bosh": 94.46,
+   "oxir": 98.15
+  },
+  {
+   "matn": "Texas has the armored insect eater, the Armadillo;",
+   "bosh": 98.15,
+   "oxir": 101.83
+  },
+  {
+   "matn": "the swift running bird, the Roadrunner; prairie dogs, jackrabbits,",
+   "bosh": 101.83,
+   "oxir": 106.74
+  },
+  {
+   "matn": "kangaroo rats, wild pigs, horned lizards, and 100 species of snakes!",
+   "bosh": 106.74,
+   "oxir": 112.97
+  },
+  {
+   "matn": "As might be expected also, it has many beautiful kinds of cacti and other desert plants.",
+   "bosh": 112.97,
+   "oxir": 119.14
+  },
+  {
+   "matn": "At its largest, Texas is more than 600 miles wide by 600 miles long.",
+   "bosh": 119.14,
+   "oxir": 125.66
+  },
+  {
+   "matn": "Such a large area develops a distinct culture of its own.",
+   "bosh": 125.66,
+   "oxir": 129.06
+  },
+  {
+   "matn": "And Texans are widely recognized by their accent and manner of speaking,",
+   "bosh": 129.06,
+   "oxir": 133.34
+  },
+  {
+   "matn": "their attitudes and interests and their sense of independence and self-reliance.",
+   "bosh": 133.34,
+   "oxir": 138.7
+  },
+  {
+   "matn": "Texas is also known for its beautiful women, who regularly win national beauty contests.",
+   "bosh": 138.7,
+   "oxir": 143.99
+  },
+  {
+   "matn": "Its men have a reputation for being rugged,",
+   "bosh": 143.99,
+   "oxir": 146.43
+  },
+  {
+   "matn": "for not talking more than they have to and for being straightforward and honest.",
+   "bosh": 146.43,
+   "oxir": 151.6
+  },
+  {
+   "matn": "Although many people think of cowboys and Indians when they think of Texas, it is a center for high-tech industries.",
+   "bosh": 151.6,
+   "oxir": 157.96
+  },
+  {
+   "matn": "The American space program has its headquarters in Houston, and Mission Control Center is there.",
+   "bosh": 157.96,
+   "oxir": 163.58
+  },
+  {
+   "matn": "Texas is also an important manufacturer of computers and other high-tech products.",
+   "bosh": 163.58,
+   "oxir": 168.81
+  },
+  {
+   "matn": "Oil production is still important in Texas, but it ranks third as a source of revenue behind manufacturing and tourism.",
+   "bosh": 168.81,
+   "oxir": 176.86
+  },
+  {
+   "matn": "The colorful history of Texas and its wonderful scenery contribute to a thriving tourist industry.",
+   "bosh": 176.86,
+   "oxir": 182.91
+  },
+  {
+   "matn": "Texas is also an important business and financial area.",
+   "bosh": 182.91,
+   "oxir": 186.62
+  },
+  {
+   "matn": "Yes, even though times have changed,",
+   "bosh": 186.62,
+   "oxir": 188.88
+  },
+  {
+   "matn": "Texans proudly maintain that their state still has the biggest and best of everything.",
+   "bosh": 188.88,
+   "oxir": 194.31
+  }
+ ]
+}

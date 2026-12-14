@@ -1,0 +1,127 @@
+{
+ "n": 12,
+ "nom": "Cleaning up leaves",
+ "daraja": "A1",
+ "qismlar": [
+  {
+   "matn": "The leaves are changing colors.",
+   "bosh": 2.95,
+   "oxir": 5.29
+  },
+  {
+   "matn": "I see red maple leaves.",
+   "bosh": 5.29,
+   "oxir": 7.67
+  },
+  {
+   "matn": "I see orange maple leaves.",
+   "bosh": 7.67,
+   "oxir": 10.2
+  },
+  {
+   "matn": "I see yellow maple leaves.",
+   "bosh": 10.2,
+   "oxir": 12.95
+  },
+  {
+   "matn": "The leaves are beautiful.",
+   "bosh": 12.95,
+   "oxir": 15.37
+  },
+  {
+   "matn": "It is starting to get cold.",
+   "bosh": 15.37,
+   "oxir": 17.7
+  },
+  {
+   "matn": "The wind is strong.",
+   "bosh": 17.7,
+   "oxir": 19.94
+  },
+  {
+   "matn": "Winter is coming.",
+   "bosh": 19.94,
+   "oxir": 21.89
+  },
+  {
+   "matn": "The leaves fall off the trees.",
+   "bosh": 21.89,
+   "oxir": 24.82
+  },
+  {
+   "matn": "On Saturday we will clean them up.",
+   "bosh": 24.82,
+   "oxir": 27.88
+  },
+  {
+   "matn": "The whole family helps.",
+   "bosh": 27.88,
+   "oxir": 30.36
+  },
+  {
+   "matn": "My dad gets the rake.",
+   "bosh": 30.36,
+   "oxir": 32.69
+  },
+  {
+   "matn": "My mom gets the garbage bags.",
+   "bosh": 32.69,
+   "oxir": 35.38
+  },
+  {
+   "matn": "My brother and I help too.",
+   "bosh": 35.38,
+   "oxir": 37.92
+  },
+  {
+   "matn": "We gather leaves with our hands.",
+   "bosh": 37.92,
+   "oxir": 40.6
+  },
+  {
+   "matn": "We make a big pile.",
+   "bosh": 40.6,
+   "oxir": 42.99
+  },
+  {
+   "matn": "My brother and I jump in the leaves.",
+   "bosh": 42.99,
+   "oxir": 45.86
+  },
+  {
+   "matn": "We make a big mess.",
+   "bosh": 45.86,
+   "oxir": 48.07
+  },
+  {
+   "matn": "Our parents don't mind.",
+   "bosh": 48.07,
+   "oxir": 50.24
+  },
+  {
+   "matn": "Our parents fill our coats with leaves.",
+   "bosh": 50.24,
+   "oxir": 53.61
+  },
+  {
+   "matn": "We look really big.",
+   "bosh": 53.61,
+   "oxir": 55.73
+  },
+  {
+   "matn": "Everyone laughs.",
+   "bosh": 55.73,
+   "oxir": 57.7
+  },
+  {
+   "matn": "Play time is over.",
+   "bosh": 57.7,
+   "oxir": 59.66
+  },
+  {
+   "matn": "Back to work.",
+   "bosh": 59.66,
+   "oxir": 61.12
+  }
+ ]
+}

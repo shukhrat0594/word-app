@@ -1,0 +1,157 @@
+{
+ "n": 158,
+ "nom": "Visiting the doctor",
+ "daraja": "B1",
+ "qismlar": [
+  {
+   "matn": "When people feel sick, they go to a doctor.",
+   "bosh": 3.48,
+   "oxir": 6.51
+  },
+  {
+   "matn": "But sometimes people visit the doctor even when they are not sick.",
+   "bosh": 6.51,
+   "oxir": 10.93
+  },
+  {
+   "matn": "Doctors can perform a medical \"check-up\", to find out if a person is healthy.",
+   "bosh": 10.93,
+   "oxir": 15.77
+  },
+  {
+   "matn": "By performing this physical examination,",
+   "bosh": 15.77,
+   "oxir": 18.5
+  },
+  {
+   "matn": "the doctor can identify any health problems that might be developing.",
+   "bosh": 18.5,
+   "oxir": 22.76
+  },
+  {
+   "matn": "During a check-up, the doctor examines your eyes, ears, and throat.",
+   "bosh": 22.76,
+   "oxir": 28.04
+  },
+  {
+   "matn": "The doctor uses a small flashlight to examine the eyes, ears, and throat.",
+   "bosh": 28.04,
+   "oxir": 33.53
+  },
+  {
+   "matn": "It is important to make sure that the eyes react normally to changes in light.",
+   "bosh": 33.53,
+   "oxir": 38.36
+  },
+  {
+   "matn": "It is also important to make sure that the ears and throat have a normal appearance.",
+   "bosh": 38.36,
+   "oxir": 43.38
+  },
+  {
+   "matn": "When the doctor examines your throat,",
+   "bosh": 43.38,
+   "oxir": 45.56
+  },
+  {
+   "matn": "he or she will ask you to open your mouth wide and say \"ah\".",
+   "bosh": 45.56,
+   "oxir": 50.24
+  },
+  {
+   "matn": "The doctor uses a stethoscope to examine the patient's heartbeat.",
+   "bosh": 50.24,
+   "oxir": 54.35
+  },
+  {
+   "matn": "The stethoscope hangs around the doctor's neck.",
+   "bosh": 54.35,
+   "oxir": 57.5
+  },
+  {
+   "matn": "By using a stethoscope, a doctor can hear the patient's heartbeat very clearly.",
+   "bosh": 57.5,
+   "oxir": 62.76
+  },
+  {
+   "matn": "While checking the patient's heart,",
+   "bosh": 62.76,
+   "oxir": 64.82
+  },
+  {
+   "matn": "the doctor also listens carefully to make sure that the patient's breathing is normal.",
+   "bosh": 64.82,
+   "oxir": 69.61
+  },
+  {
+   "matn": "The doctor also checks the patient's blood pressure.",
+   "bosh": 69.61,
+   "oxir": 72.98
+  },
+  {
+   "matn": "Blood pressure is measured by placing a cuff around the arm.",
+   "bosh": 72.98,
+   "oxir": 77.11
+  },
+  {
+   "matn": "Air is then pumped into the cuff,",
+   "bosh": 77.11,
+   "oxir": 79.61
+  },
+  {
+   "matn": "and this allows blood pressure to be measured.",
+   "bosh": 79.61,
+   "oxir": 82.32
+  },
+  {
+   "matn": "Having very high blood pressure, or very low blood pressure, is not good for one's health;",
+   "bosh": 82.32,
+   "oxir": 88.6
+  },
+  {
+   "matn": "it is better to be \"in between\".",
+   "bosh": 88.6,
+   "oxir": 91.04
+  },
+  {
+   "matn": "Another part of the examination is a test of the reflexes.",
+   "bosh": 91.04,
+   "oxir": 95.51
+  },
+  {
+   "matn": "The doctor tests the patient's reflexes by gently hitting his or her knee with a small hammer.",
+   "bosh": 95.51,
+   "oxir": 101.78
+  },
+  {
+   "matn": "If a person has normal reflexes, the leg will extend suddenly.",
+   "bosh": 101.78,
+   "oxir": 106.22
+  },
+  {
+   "matn": "Sometimes a doctor may give injections using a needle, as an extra part of the check-up.",
+   "bosh": 106.22,
+   "oxir": 111.56
+  },
+  {
+   "matn": "These injections, called vaccinations,",
+   "bosh": 111.56,
+   "oxir": 114.54
+  },
+  {
+   "matn": "prevent the patient from developing certain illnesses.",
+   "bosh": 114.54,
+   "oxir": 117.95
+  },
+  {
+   "matn": "Medical check-ups can help to maintain health,",
+   "bosh": 117.95,
+   "oxir": 121.03
+  },
+  {
+   "matn": "but people should also maintain their health by leading a healthy lifestyle.",
+   "bosh": 121.03,
+   "oxir": 125.25
+  }
+ ]
+}

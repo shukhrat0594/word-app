@@ -1,0 +1,132 @@
+{
+ "n": 2,
+ "nom": "Jessica's first day of school",
+ "daraja": "A1",
+ "qismlar": [
+  {
+   "matn": "Today is Jessica's first day of kindergarten.",
+   "bosh": 4.28,
+   "oxir": 8.34
+  },
+  {
+   "matn": "Jessica and her parents walk to school.",
+   "bosh": 8.34,
+   "oxir": 12.2
+  },
+  {
+   "matn": "Jessica's mom walks with her to her classroom.",
+   "bosh": 12.2,
+   "oxir": 16.88
+  },
+  {
+   "matn": "Jessica meets her teacher.",
+   "bosh": 16.88,
+   "oxir": 20.09
+  },
+  {
+   "matn": "His name is Mr. Parker.",
+   "bosh": 20.09,
+   "oxir": 23.39
+  },
+  {
+   "matn": "The school bell rings at 8:45 a.m.",
+   "bosh": 23.39,
+   "oxir": 28.56
+  },
+  {
+   "matn": "Jessica hugs and kisses her mom goodbye.",
+   "bosh": 28.56,
+   "oxir": 33.12
+  },
+  {
+   "matn": "Jessica's mom says \"I love you!\".",
+   "bosh": 33.12,
+   "oxir": 37.72
+  },
+  {
+   "matn": "At 9 a.m, Jessica stands for the national anthem.",
+   "bosh": 37.72,
+   "oxir": 43.83
+  },
+  {
+   "matn": "Mr. Parker calls out children's names.",
+   "bosh": 43.83,
+   "oxir": 47.84
+  },
+  {
+   "matn": "Each child yells back \"here!\".",
+   "bosh": 47.84,
+   "oxir": 51.75
+  },
+  {
+   "matn": "Mr. Parker teaches them about letters.",
+   "bosh": 51.75,
+   "oxir": 56.21
+  },
+  {
+   "matn": "Mr. Parker teaches them about numbers.",
+   "bosh": 56.21,
+   "oxir": 61.0
+  },
+  {
+   "matn": "At 10:15 a.m, the students have recess.",
+   "bosh": 61.0,
+   "oxir": 66.66
+  },
+  {
+   "matn": "Recess is fun.",
+   "bosh": 66.66,
+   "oxir": 69.43
+  },
+  {
+   "matn": "The students get to play and eat.",
+   "bosh": 69.43,
+   "oxir": 73.12
+  },
+  {
+   "matn": "At 10:30 a.m.",
+   "bosh": 73.12,
+   "oxir": 75.83
+  },
+  {
+   "matn": "the students go to gym class.",
+   "bosh": 75.83,
+   "oxir": 78.98
+  },
+  {
+   "matn": "At 11:15 a.m.",
+   "bosh": 78.98,
+   "oxir": 81.86
+  },
+  {
+   "matn": "the students return to Mr. Parker's classroom.",
+   "bosh": 81.86,
+   "oxir": 85.8
+  },
+  {
+   "matn": "Mr. Parker tells the students to sit on the carpet.",
+   "bosh": 85.8,
+   "oxir": 90.5
+  },
+  {
+   "matn": "Mr. Parker reads the students a story.",
+   "bosh": 90.5,
+   "oxir": 94.56
+  },
+  {
+   "matn": "Mr. Parker teaches the students a song.",
+   "bosh": 94.56,
+   "oxir": 98.76
+  },
+  {
+   "matn": "The lunch bell rings.",
+   "bosh": 98.76,
+   "oxir": 101.61
+  },
+  {
+   "matn": "Jessica's first day of school is over.",
+   "bosh": 101.61,
+   "oxir": 105.35
+  }
+ ]
+}

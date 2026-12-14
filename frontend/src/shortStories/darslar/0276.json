@@ -1,0 +1,277 @@
+{
+ "n": 276,
+ "nom": "The Florida Everglades",
+ "daraja": "B2",
+ "qismlar": [
+  {
+   "matn": "Southern Florida stretches south, dividing the Atlantic Ocean from the Gulf of Mexico.",
+   "bosh": 3.42,
+   "oxir": 7.8
+  },
+  {
+   "matn": "Stretching further south is the Florida Keys.",
+   "bosh": 7.8,
+   "oxir": 10.31
+  },
+  {
+   "matn": "These coral islands are the southernmost part of the United States.",
+   "bosh": 10.31,
+   "oxir": 13.91
+  },
+  {
+   "matn": "Since much of southern Florida is close to sea level, it's very swampy.",
+   "bosh": 13.91,
+   "oxir": 18.16
+  },
+  {
+   "matn": "The famous Everglades are wetlands where tall grass and bunches of trees grow.",
+   "bosh": 18.16,
+   "oxir": 22.51
+  },
+  {
+   "matn": "Part of these swamps has been drained for agricultural land.",
+   "bosh": 22.51,
+   "oxir": 25.9
+  },
+  {
+   "matn": "The soil is rich and market gardening is an important activity.",
+   "bosh": 25.9,
+   "oxir": 29.8
+  },
+  {
+   "matn": "The Everglades that remain are too wet to be used for farming.",
+   "bosh": 29.8,
+   "oxir": 33.21
+  },
+  {
+   "matn": "The Everglades are a \"river of grass\".",
+   "bosh": 33.21,
+   "oxir": 35.53
+  },
+  {
+   "matn": "The deeper water areas stay wet all year, but the shallower pools dry up in the dry season.",
+   "bosh": 35.53,
+   "oxir": 40.46
+  },
+  {
+   "matn": "Some of the water has been drained off for agricultural purposes, making the Everglades drier.",
+   "bosh": 40.46,
+   "oxir": 45.72
+  },
+  {
+   "matn": "Nonetheless, the best way to travel in this region is by airboats.",
+   "bosh": 45.72,
+   "oxir": 49.2
+  },
+  {
+   "matn": "These high boats can go through water and sail over clumps of grass.",
+   "bosh": 49.2,
+   "oxir": 53.55
+  },
+  {
+   "matn": "Besides the wet grasslands, southern Florida has smaller areas of tropical forest.",
+   "bosh": 53.55,
+   "oxir": 58.54
+  },
+  {
+   "matn": "These areas of hardwood trees are called hammocks,",
+   "bosh": 58.54,
+   "oxir": 61.31
+  },
+  {
+   "matn": "and they are rich in animal and plant life.",
+   "bosh": 61.31,
+   "oxir": 63.48
+  },
+  {
+   "matn": "Along much of the coast are mangrove trees,",
+   "bosh": 63.48,
+   "oxir": 66.2
+  },
+  {
+   "matn": "which provide important nesting grounds for wild birds.",
+   "bosh": 66.2,
+   "oxir": 69.77
+  },
+  {
+   "matn": "The Florida Keys stretch 200 miles from Miami southwest.",
+   "bosh": 69.77,
+   "oxir": 73.63
+  },
+  {
+   "matn": "These islands are tropical in climate.",
+   "bosh": 73.63,
+   "oxir": 75.72
+  },
+  {
+   "matn": "Fishing and tourism are important industries.",
+   "bosh": 75.72,
+   "oxir": 78.64
+  },
+  {
+   "matn": "Because of its sub-tropical nature,",
+   "bosh": 78.64,
+   "oxir": 81.08
+  },
+  {
+   "matn": "the animal and plant life of southern Florida differs from other parts of the United States.",
+   "bosh": 81.08,
+   "oxir": 85.87
+  },
+  {
+   "matn": "Characteristic animals are alligators and crocodiles.",
+   "bosh": 85.87,
+   "oxir": 89.11
+  },
+  {
+   "matn": "Alligators prefer fresh water and usually live inland, while crocodiles live in salt water along the coast.",
+   "bosh": 89.11,
+   "oxir": 95.14
+  },
+  {
+   "matn": "Both animals are considered dangerous.",
+   "bosh": 95.14,
+   "oxir": 97.35
+  },
+  {
+   "matn": "Alligator wrestling is considered a sport for the brave or foolhardy.",
+   "bosh": 97.35,
+   "oxir": 101.46
+  },
+  {
+   "matn": "Probably Florida is the most famous for its birds.",
+   "bosh": 101.46,
+   "oxir": 104.64
+  },
+  {
+   "matn": "At one time, many species were almost extinct.",
+   "bosh": 104.64,
+   "oxir": 107.6
+  },
+  {
+   "matn": "Their long feathers were used on women's hats.",
+   "bosh": 107.6,
+   "oxir": 110.17
+  },
+  {
+   "matn": "Now the law protects them.",
+   "bosh": 110.17,
+   "oxir": 111.78
+  },
+  {
+   "matn": "Florida has at least six species of herons, several egrets, wood storks, white ibises and cormorants.",
+   "bosh": 111.78,
+   "oxir": 118.04
+  },
+  {
+   "matn": "Characteristic Florida birds are the purple gallinule, the anhinga,",
+   "bosh": 118.04,
+   "oxir": 122.03
+  },
+  {
+   "matn": "the limpkin, flamingoes and roseate spoonbills.",
+   "bosh": 122.03,
+   "oxir": 125.69
+  },
+  {
+   "matn": "Many of these birds are notable for their size, coloring and interesting habits.",
+   "bosh": 125.69,
+   "oxir": 129.9
+  },
+  {
+   "matn": "Notable animals include the key deer, a miniature form of the white-tailed deer.",
+   "bosh": 129.9,
+   "oxir": 134.28
+  },
+  {
+   "matn": "There are also panthers or cougars, bobcats, marsh rabbits,",
+   "bosh": 134.28,
+   "oxir": 138.13
+  },
+  {
+   "matn": "mangrove squirrels, round-tailed muskrats and the manatee.",
+   "bosh": 138.13,
+   "oxir": 142.38
+  },
+  {
+   "matn": "Naturally, the Everglades are home to many reptiles.",
+   "bosh": 142.38,
+   "oxir": 145.25
+  },
+  {
+   "matn": "Snakes are common, both water snakes and land species.",
+   "bosh": 145.25,
+   "oxir": 148.52
+  },
+  {
+   "matn": "There are four poisonous varieties.",
+   "bosh": 148.52,
+   "oxir": 150.72
+  },
+  {
+   "matn": "Both land and sea turtles abound and lizards are fairly common.",
+   "bosh": 150.72,
+   "oxir": 154.47
+  },
+  {
+   "matn": "Fishing is a major industry.",
+   "bosh": 154.47,
+   "oxir": 156.5
+  },
+  {
+   "matn": "Sports fishermen go to sea in search of trophies, such as marlin, sailfish and tarpon.",
+   "bosh": 156.5,
+   "oxir": 161.48
+  },
+  {
+   "matn": "Smaller fish are caught commercially.",
+   "bosh": 161.48,
+   "oxir": 163.63
+  },
+  {
+   "matn": "Fresh water sport fish include bass and gar.",
+   "bosh": 163.63,
+   "oxir": 166.3
+  },
+  {
+   "matn": "After many decades of work to protect the animals and plants of the Everglades,",
+   "bosh": 166.3,
+   "oxir": 170.2
+  },
+  {
+   "matn": "the region finally became a National Park in 1947.",
+   "bosh": 170.2,
+   "oxir": 174.08
+  },
+  {
+   "matn": "It is the third largest park in the U.S.A. and covers 1.5 million acres.",
+   "bosh": 174.08,
+   "oxir": 178.79
+  },
+  {
+   "matn": "Within the park live 300 kinds of birds,",
+   "bosh": 178.79,
+   "oxir": 181.5
+  },
+  {
+   "matn": "30 kinds of mammals,",
+   "bosh": 181.5,
+   "oxir": 182.99
+  },
+  {
+   "matn": "65 kinds of reptiles and amphibians,",
+   "bosh": 182.99,
+   "oxir": 185.64
+  },
+  {
+   "matn": "and nearly 1,000 species of flowering plants.",
+   "bosh": 185.64,
+   "oxir": 188.68
+  },
+  {
+   "matn": "Of course, it is a major tourist attraction.",
+   "bosh": 188.68,
+   "oxir": 191.46
+  }
+ ]
+}

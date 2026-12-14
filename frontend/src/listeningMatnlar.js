@@ -1,10 +1,13 @@
-// Listening trainer (2026-11-12, TZ 712) uchun diktant matnlari.
+// Listening trainer (2026-11-12, TZ 712) uchun «Diktant» darslari.
 //
-// TZ "dailydictation.com saytidan kontentni olib joylashtir" degan edi.
-// O'sha saytning audio va matnlari uning mulki (mualliflik huquqi), shuning
-// uchun ular KO'CHIRILMADI — format (qisqa darslar, gapma-gap diktant,
-// darajalar) o'sha saytdagidek, lekin gaplar shu yerda yangidan yozilgan.
-// Ovozni brauzer o'zi o'qiydi (Web Speech API), alohida audio fayl yo'q.
+// Bu darslar shu yerda yozilgan (format dailydictation.com'dagidek: qisqa
+// darslar, gapma-gap diktant, darajalar). Ovozni brauzer o'zi o'qiydi
+// (Web Speech API), alohida audio fayl yo'q.
+//
+// 2026-12-14: dailydictation.com kontentidan foydalanishga ruxsat olindi —
+// uning «Short Stories» darslari (289 ta, haqiqiy audio bilan) alohida
+// manba sifatida qo'shildi: `listeningShortStories.js`. Bu fayldagi
+// darslar o'zgarmagan holda yonida qoladi.
 //
 // Yangi dars qo'shish: tegishli darajaning `darslar` ro'yxatiga
 // { nom, gaplar: [...] } qo'shish kifoya.

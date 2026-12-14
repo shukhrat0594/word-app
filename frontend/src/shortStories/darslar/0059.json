@@ -1,0 +1,112 @@
+{
+ "n": 59,
+ "nom": "Which direction?",
+ "daraja": "B1",
+ "qismlar": [
+  {
+   "matn": "Which direction should I go in?",
+   "bosh": 3.17,
+   "oxir": 5.35
+  },
+  {
+   "matn": "Should I go up?",
+   "bosh": 5.35,
+   "oxir": 6.54
+  },
+  {
+   "matn": "If I go up, I will head toward the sky.",
+   "bosh": 6.54,
+   "oxir": 9.38
+  },
+  {
+   "matn": "I can go up the stairs.",
+   "bosh": 9.38,
+   "oxir": 11.5
+  },
+  {
+   "matn": "Should I go down?",
+   "bosh": 11.5,
+   "oxir": 12.99
+  },
+  {
+   "matn": "I can go down the stairs to the basement.",
+   "bosh": 12.99,
+   "oxir": 15.41
+  },
+  {
+   "matn": "I can climb down into a hole.",
+   "bosh": 15.41,
+   "oxir": 17.94
+  },
+  {
+   "matn": "Should I go left or right?",
+   "bosh": 17.94,
+   "oxir": 20.26
+  },
+  {
+   "matn": "I am right-handed, so I know which way right is.",
+   "bosh": 20.26,
+   "oxir": 23.91
+  },
+  {
+   "matn": "Should I go backwards?",
+   "bosh": 23.91,
+   "oxir": 25.61
+  },
+  {
+   "matn": "I would be going away from the things that I am facing now if I went backwards.",
+   "bosh": 25.61,
+   "oxir": 31.08
+  },
+  {
+   "matn": "If I went backwards from the thing that I am facing,",
+   "bosh": 31.08,
+   "oxir": 34.11
+  },
+  {
+   "matn": "I would go away from it.",
+   "bosh": 34.11,
+   "oxir": 36.16
+  },
+  {
+   "matn": "Should I go forward?",
+   "bosh": 36.16,
+   "oxir": 37.93
+  },
+  {
+   "matn": "I will just go straight ahead if I go forward.",
+   "bosh": 37.93,
+   "oxir": 40.81
+  },
+  {
+   "matn": "If I am facing something and I go forward,",
+   "bosh": 40.81,
+   "oxir": 43.78
+  },
+  {
+   "matn": "then I will go toward the thing that I am facing.",
+   "bosh": 43.78,
+   "oxir": 47.25
+  },
+  {
+   "matn": "Maybe I should go sideways,",
+   "bosh": 47.25,
+   "oxir": 49.75
+  },
+  {
+   "matn": "but which side, left or right?",
+   "bosh": 49.75,
+   "oxir": 52.63
+  },
+  {
+   "matn": "It sounds very complicated, but it is not.",
+   "bosh": 52.63,
+   "oxir": 56.45
+  },
+  {
+   "matn": "Directions are very easy to follow if you just stop and think about them.",
+   "bosh": 56.45,
+   "oxir": 61.42
+  }
+ ]
+}

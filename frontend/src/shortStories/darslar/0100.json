@@ -1,0 +1,127 @@
+{
+ "n": 100,
+ "nom": "Bathroom",
+ "daraja": "A1",
+ "qismlar": [
+  {
+   "matn": "There is a bathtub in my bathroom.",
+   "bosh": 1.83,
+   "oxir": 4.64
+  },
+  {
+   "matn": "On the wall over the bathtub there is a shower head.",
+   "bosh": 4.64,
+   "oxir": 8.79
+  },
+  {
+   "matn": "We have a shower curtain hanging on the rod over the bathtub.",
+   "bosh": 8.79,
+   "oxir": 13.54
+  },
+  {
+   "matn": "If you want to take a shower, we close the curtain.",
+   "bosh": 13.54,
+   "oxir": 17.59
+  },
+  {
+   "matn": "There is soap and shampoo in the bathroom.",
+   "bosh": 17.59,
+   "oxir": 20.97
+  },
+  {
+   "matn": "The soap is used for washing yourself,",
+   "bosh": 20.97,
+   "oxir": 23.92
+  },
+  {
+   "matn": "and the shampoo is used to wash your hair.",
+   "bosh": 23.92,
+   "oxir": 27.11
+  },
+  {
+   "matn": "Towels are hanging on the racks.",
+   "bosh": 27.11,
+   "oxir": 30.42
+  },
+  {
+   "matn": "There are washcloths or face cloths to wash yourself with.",
+   "bosh": 30.42,
+   "oxir": 34.91
+  },
+  {
+   "matn": "The sink has hot and cold taps.",
+   "bosh": 34.91,
+   "oxir": 38.06
+  },
+  {
+   "matn": "There is a plug for the drain.",
+   "bosh": 38.06,
+   "oxir": 40.35
+  },
+  {
+   "matn": "When you pull the plug, the water runs out of the sink.",
+   "bosh": 40.35,
+   "oxir": 44.66
+  },
+  {
+   "matn": "There is a toilet in the bathroom.",
+   "bosh": 44.66,
+   "oxir": 47.15
+  },
+  {
+   "matn": "When you flush the toilet,",
+   "bosh": 47.15,
+   "oxir": 49.13
+  },
+  {
+   "matn": "the water swooshes out of it.",
+   "bosh": 49.13,
+   "oxir": 51.73
+  },
+  {
+   "matn": "There is toilet tissue hanging beside the toilet.",
+   "bosh": 51.73,
+   "oxir": 55.52
+  },
+  {
+   "matn": "We keep other things in the bathroom too.",
+   "bosh": 55.52,
+   "oxir": 58.84
+  },
+  {
+   "matn": "There is a medicine cabinet which holds pain killers, toothpaste and makeup.",
+   "bosh": 58.84,
+   "oxir": 64.31
+  },
+  {
+   "matn": "My mother likes to wear a lot of makeup on her face.",
+   "bosh": 64.31,
+   "oxir": 68.13
+  },
+  {
+   "matn": "There is also hair spray and gel.",
+   "bosh": 68.13,
+   "oxir": 71.02
+  },
+  {
+   "matn": "There are brushes and combs for our hair.",
+   "bosh": 71.02,
+   "oxir": 74.59
+  },
+  {
+   "matn": "There are toothbrushes and dental floss for our teeth.",
+   "bosh": 74.59,
+   "oxir": 79.33
+  },
+  {
+   "matn": "We only have one bathroom, so we line up to use it.",
+   "bosh": 79.33,
+   "oxir": 83.79
+  },
+  {
+   "matn": "It is good to have more than one bathroom in a house.",
+   "bosh": 83.79,
+   "oxir": 87.28
+  }
+ ]
+}

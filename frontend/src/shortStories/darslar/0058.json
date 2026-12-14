@@ -1,0 +1,127 @@
+{
+ "n": 58,
+ "nom": "Who What Where and Why",
+ "daraja": "A2",
+ "qismlar": [
+  {
+   "matn": "These are important words.",
+   "bosh": 4.38,
+   "oxir": 6.34
+  },
+  {
+   "matn": "They're all words that begin questions.",
+   "bosh": 6.34,
+   "oxir": 9.0
+  },
+  {
+   "matn": "\"Who\" is about a person.",
+   "bosh": 9.0,
+   "oxir": 11.17
+  },
+  {
+   "matn": "Who is the girl with the blue dress on?",
+   "bosh": 11.17,
+   "oxir": 13.56
+  },
+  {
+   "matn": "Who stole my watch?",
+   "bosh": 13.56,
+   "oxir": 15.17
+  },
+  {
+   "matn": "Who will come with me to the game?",
+   "bosh": 15.17,
+   "oxir": 17.35
+  },
+  {
+   "matn": "Who is driving us to the party?",
+   "bosh": 17.35,
+   "oxir": 20.05
+  },
+  {
+   "matn": "\"What\" is about a thing.",
+   "bosh": 20.05,
+   "oxir": 22.59
+  },
+  {
+   "matn": "What is that big thing on the sidewalk?",
+   "bosh": 22.59,
+   "oxir": 25.69
+  },
+  {
+   "matn": "What should I do when I get to your house?",
+   "bosh": 25.69,
+   "oxir": 28.44
+  },
+  {
+   "matn": "What kind of clothes should I wear to the party?",
+   "bosh": 28.44,
+   "oxir": 31.81
+  },
+  {
+   "matn": "What shall I buy you for your birthday?",
+   "bosh": 31.81,
+   "oxir": 35.19
+  },
+  {
+   "matn": "\"Where\" is about a place.",
+   "bosh": 35.19,
+   "oxir": 37.64
+  },
+  {
+   "matn": "Where are you going for your vacation?",
+   "bosh": 37.64,
+   "oxir": 40.34
+  },
+  {
+   "matn": "Where did I leave my glasses?",
+   "bosh": 40.34,
+   "oxir": 42.57
+  },
+  {
+   "matn": "Where did my brother go?",
+   "bosh": 42.57,
+   "oxir": 44.19
+  },
+  {
+   "matn": "Where on earth is Timmins?",
+   "bosh": 44.19,
+   "oxir": 46.8
+  },
+  {
+   "matn": "\"Why\" is the word that asks for an explanation.",
+   "bosh": 46.8,
+   "oxir": 50.81
+  },
+  {
+   "matn": "Why did you take the last piece of pie?",
+   "bosh": 50.81,
+   "oxir": 53.7
+  },
+  {
+   "matn": "Why is the world round?",
+   "bosh": 53.7,
+   "oxir": 55.9
+  },
+  {
+   "matn": "Why should I give you any money?",
+   "bosh": 55.9,
+   "oxir": 58.13
+  },
+  {
+   "matn": "Why did the chicken cross the street?",
+   "bosh": 58.13,
+   "oxir": 61.27
+  },
+  {
+   "matn": "They say that you should answer all of these questions if you are writing a good story.",
+   "bosh": 61.27,
+   "oxir": 66.32
+  },
+  {
+   "matn": "You have to give the who, what, where and why to write a good story.",
+   "bosh": 66.32,
+   "oxir": 71.69
+  }
+ ]
+}

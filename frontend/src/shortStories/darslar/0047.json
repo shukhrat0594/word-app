@@ -1,0 +1,132 @@
+{
+ "n": 47,
+ "nom": "Bugs",
+ "daraja": "A2",
+ "qismlar": [
+  {
+   "matn": "Many people are afraid of bugs.",
+   "bosh": 3.12,
+   "oxir": 5.83
+  },
+  {
+   "matn": "Some bugs do bad things like eating crops or clothes.",
+   "bosh": 5.83,
+   "oxir": 9.96
+  },
+  {
+   "matn": "Some bugs, such as termites, even eat wood.",
+   "bosh": 9.96,
+   "oxir": 13.65
+  },
+  {
+   "matn": "Other bugs can be good.",
+   "bosh": 13.65,
+   "oxir": 15.85
+  },
+  {
+   "matn": "Spiders catch flies.",
+   "bosh": 15.85,
+   "oxir": 18.12
+  },
+  {
+   "matn": "Flies are not good because they carry germs.",
+   "bosh": 18.12,
+   "oxir": 21.84
+  },
+  {
+   "matn": "Insects get caught in the web that the spider builds.",
+   "bosh": 21.84,
+   "oxir": 25.4
+  },
+  {
+   "matn": "Ants get into homes and eat food.",
+   "bosh": 25.4,
+   "oxir": 28.2
+  },
+  {
+   "matn": "Bees are good because honey comes from bees.",
+   "bosh": 28.2,
+   "oxir": 32.42
+  },
+  {
+   "matn": "It is not good if you get stung by a bee.",
+   "bosh": 32.42,
+   "oxir": 35.51
+  },
+  {
+   "matn": "A caterpillar turns into a butterfly.",
+   "bosh": 35.51,
+   "oxir": 38.43
+  },
+  {
+   "matn": "Butterflies can be very beautiful.",
+   "bosh": 38.43,
+   "oxir": 41.15
+  },
+  {
+   "matn": "You can find grasshoppers outside on a sunny day.",
+   "bosh": 41.15,
+   "oxir": 45.06
+  },
+  {
+   "matn": "Grasshoppers hop through the grass.",
+   "bosh": 45.06,
+   "oxir": 47.8
+  },
+  {
+   "matn": "Crickets make a noise by rubbing their legs together.",
+   "bosh": 47.8,
+   "oxir": 51.29
+  },
+  {
+   "matn": "Dragonflies usually live near water.",
+   "bosh": 51.29,
+   "oxir": 54.56
+  },
+  {
+   "matn": "They have large, colorful wings.",
+   "bosh": 54.56,
+   "oxir": 56.71
+  },
+  {
+   "matn": "Ladybugs are red with little black dots.",
+   "bosh": 56.71,
+   "oxir": 60.15
+  },
+  {
+   "matn": "There are many types of beetles.",
+   "bosh": 60.15,
+   "oxir": 62.23
+  },
+  {
+   "matn": "Nobody wants to have cockroaches in their house.",
+   "bosh": 62.23,
+   "oxir": 65.45
+  },
+  {
+   "matn": "Centipedes have many legs.",
+   "bosh": 65.45,
+   "oxir": 67.48
+  },
+  {
+   "matn": "Fleas get onto your pets and bite them.",
+   "bosh": 67.48,
+   "oxir": 70.29
+  },
+  {
+   "matn": "They make your dog or cat itchy.",
+   "bosh": 70.29,
+   "oxir": 73.06
+  },
+  {
+   "matn": "Mosquitoes can make you itchy when they bite you.",
+   "bosh": 73.06,
+   "oxir": 76.36
+  },
+  {
+   "matn": "Have you ever had a mosquito bite?",
+   "bosh": 76.36,
+   "oxir": 78.71
+  }
+ ]
+}

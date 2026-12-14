@@ -1,0 +1,157 @@
+{
+ "n": 69,
+ "nom": "My classroom",
+ "daraja": "A2",
+ "qismlar": [
+  {
+   "matn": "My classroom is a large room.",
+   "bosh": 3.4,
+   "oxir": 5.95
+  },
+  {
+   "matn": "It's full of brightly colored pictures.",
+   "bosh": 5.95,
+   "oxir": 8.43
+  },
+  {
+   "matn": "My teacher hangs pictures up all over the walls.",
+   "bosh": 8.43,
+   "oxir": 11.54
+  },
+  {
+   "matn": "There are blackboards at the front of the room.",
+   "bosh": 11.54,
+   "oxir": 14.17
+  },
+  {
+   "matn": "My teacher always has writing all over the blackboards.",
+   "bosh": 14.17,
+   "oxir": 17.87
+  },
+  {
+   "matn": "Sometimes the chalk squeaks when she writes on the blackboard.",
+   "bosh": 17.87,
+   "oxir": 21.47
+  },
+  {
+   "matn": "We cover our ears when that happens.",
+   "bosh": 21.47,
+   "oxir": 24.11
+  },
+  {
+   "matn": "Our classroom is full of desks.",
+   "bosh": 24.11,
+   "oxir": 26.72
+  },
+  {
+   "matn": "There are a lot of students in our class.",
+   "bosh": 26.72,
+   "oxir": 29.42
+  },
+  {
+   "matn": "Our desks are full of books, notebooks and pens.",
+   "bosh": 29.42,
+   "oxir": 33.09
+  },
+  {
+   "matn": "I try to keep my desk neat,",
+   "bosh": 33.09,
+   "oxir": 35.24
+  },
+  {
+   "matn": "but I have a lot of things in there.",
+   "bosh": 35.24,
+   "oxir": 37.48
+  },
+  {
+   "matn": "My ruler and pencils are always falling out of my desk.",
+   "bosh": 37.48,
+   "oxir": 41.58
+  },
+  {
+   "matn": "At the back of the room is a bookcase full of books.",
+   "bosh": 41.58,
+   "oxir": 45.21
+  },
+  {
+   "matn": "We can sign those books out and take them home to read.",
+   "bosh": 45.21,
+   "oxir": 48.94
+  },
+  {
+   "matn": "I have read a lot of the books.",
+   "bosh": 48.94,
+   "oxir": 51.15
+  },
+  {
+   "matn": "I like mysteries and biographies,",
+   "bosh": 51.15,
+   "oxir": 53.97
+  },
+  {
+   "matn": "so I have taken many of those home.",
+   "bosh": 53.97,
+   "oxir": 56.39
+  },
+  {
+   "matn": "There are also tables at the back of the room.",
+   "bosh": 56.39,
+   "oxir": 59.55
+  },
+  {
+   "matn": "That's where we do our artwork.",
+   "bosh": 59.55,
+   "oxir": 61.48
+  },
+  {
+   "matn": "We spread out big sheets of paper,",
+   "bosh": 61.48,
+   "oxir": 63.64
+  },
+  {
+   "matn": "and use paints or crayons to make pictures.",
+   "bosh": 63.64,
+   "oxir": 66.5
+  },
+  {
+   "matn": "Sometimes we cut things out of magazines with scissors",
+   "bosh": 66.5,
+   "oxir": 69.98
+  },
+  {
+   "matn": "and we glue pictures to the paper.",
+   "bosh": 69.98,
+   "oxir": 72.08
+  },
+  {
+   "matn": "I like art class.",
+   "bosh": 72.08,
+   "oxir": 73.88
+  },
+  {
+   "matn": "After school, my friends and I often erase the blackboards for the teacher.",
+   "bosh": 73.88,
+   "oxir": 78.25
+  },
+  {
+   "matn": "Then we take the erasers outside and clap them together to get the chalk dust out of them.",
+   "bosh": 78.25,
+   "oxir": 83.75
+  },
+  {
+   "matn": "My friends and I walk home together",
+   "bosh": 83.75,
+   "oxir": 85.73
+  },
+  {
+   "matn": "and talk about what we did in school",
+   "bosh": 85.73,
+   "oxir": 88.13
+  },
+  {
+   "matn": "and what we're going to do after supper.",
+   "bosh": 88.13,
+   "oxir": 90.59
+  }
+ ]
+}

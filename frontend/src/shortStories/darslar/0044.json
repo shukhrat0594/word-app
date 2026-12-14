@@ -1,0 +1,117 @@
+{
+ "n": 44,
+ "nom": "Days of the week",
+ "daraja": "A2",
+ "qismlar": [
+  {
+   "matn": "There are seven days of the week.",
+   "bosh": 2.21,
+   "oxir": 5.31
+  },
+  {
+   "matn": "Sunday is a day of rest for some people",
+   "bosh": 5.31,
+   "oxir": 8.14
+  },
+  {
+   "matn": "but many people still have to work.",
+   "bosh": 8.14,
+   "oxir": 10.79
+  },
+  {
+   "matn": "Quite a few people go to church on a Sunday.",
+   "bosh": 10.79,
+   "oxir": 13.98
+  },
+  {
+   "matn": "On Monday morning, we go back to school after the weekend.",
+   "bosh": 13.98,
+   "oxir": 18.37
+  },
+  {
+   "matn": "Many people say they don't like Monday because it is the beginning of the work week.",
+   "bosh": 18.37,
+   "oxir": 24.0
+  },
+  {
+   "matn": "Tuesday is a school day and a working day.",
+   "bosh": 24.0,
+   "oxir": 28.0
+  },
+  {
+   "matn": "I don't think that there is anything special about a Tuesday.",
+   "bosh": 28.0,
+   "oxir": 32.47
+  },
+  {
+   "matn": "Wednesday is the middle of the work week.",
+   "bosh": 32.47,
+   "oxir": 35.94
+  },
+  {
+   "matn": "On Thursday, many of the stores and malls stay open later.",
+   "bosh": 35.94,
+   "oxir": 40.64
+  },
+  {
+   "matn": "It gives you a chance to run some errands on a Thursday night.",
+   "bosh": 40.64,
+   "oxir": 44.52
+  },
+  {
+   "matn": "On Friday, you feel like the work week is nearly over.",
+   "bosh": 44.52,
+   "oxir": 48.49
+  },
+  {
+   "matn": "Some people say, \"thank goodness it is Friday\".",
+   "bosh": 48.49,
+   "oxir": 51.99
+  },
+  {
+   "matn": "They look forward to the weekend.",
+   "bosh": 51.99,
+   "oxir": 54.12
+  },
+  {
+   "matn": "On Saturday, many people can sleep in late.",
+   "bosh": 54.12,
+   "oxir": 57.9
+  },
+  {
+   "matn": "People get errands done on Saturday.",
+   "bosh": 57.9,
+   "oxir": 60.67
+  },
+  {
+   "matn": "You see a lot of people in the grocery store on a Saturday.",
+   "bosh": 60.67,
+   "oxir": 64.5
+  },
+  {
+   "matn": "Most children look forward to Saturday",
+   "bosh": 64.5,
+   "oxir": 67.1
+  },
+  {
+   "matn": "so that they can play with their friends.",
+   "bosh": 67.1,
+   "oxir": 69.39
+  },
+  {
+   "matn": "Then, Sunday comes again.",
+   "bosh": 69.39,
+   "oxir": 71.97
+  },
+  {
+   "matn": "The weeks turn into months, and the months turn into years.",
+   "bosh": 71.97,
+   "oxir": 75.73
+  },
+  {
+   "matn": "Time goes by quite quickly.",
+   "bosh": 75.73,
+   "oxir": 78.26
+  }
+ ]
+}

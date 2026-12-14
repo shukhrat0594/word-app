@@ -1,0 +1,147 @@
+{
+ "n": 40,
+ "nom": "Clothing",
+ "daraja": "A2",
+ "qismlar": [
+  {
+   "matn": "I change my clothes a lot.",
+   "bosh": 3.71,
+   "oxir": 6.36
+  },
+  {
+   "matn": "If I am going somewhere fancy, I wear a dress.",
+   "bosh": 6.36,
+   "oxir": 11.17
+  },
+  {
+   "matn": "I wear stockings on my legs, and I wear a pair of nice shoes.",
+   "bosh": 11.17,
+   "oxir": 16.81
+  },
+  {
+   "matn": "If I am going to play sports, I wear a sweatshirt and jeans.",
+   "bosh": 16.81,
+   "oxir": 22.33
+  },
+  {
+   "matn": "If I am going to the beach, I wear a bathing suit or a bikini.",
+   "bosh": 22.33,
+   "oxir": 27.79
+  },
+  {
+   "matn": "My brother wears swimming trunks to the beach.",
+   "bosh": 27.79,
+   "oxir": 31.78
+  },
+  {
+   "matn": "At work, I wear a skirt and a blouse.",
+   "bosh": 31.78,
+   "oxir": 35.9
+  },
+  {
+   "matn": "Underneath my clothes, I wear underwear.",
+   "bosh": 35.9,
+   "oxir": 40.14
+  },
+  {
+   "matn": "A lady wears a bra and panties as underwear.",
+   "bosh": 40.14,
+   "oxir": 44.35
+  },
+  {
+   "matn": "A man wears boxer or jockey shorts as underwear.",
+   "bosh": 44.35,
+   "oxir": 48.78
+  },
+  {
+   "matn": "Today, I am wearing a blouse and a pair of jeans over my underwear.",
+   "bosh": 48.78,
+   "oxir": 54.0
+  },
+  {
+   "matn": "I have socks and shoes on my feet.",
+   "bosh": 54.0,
+   "oxir": 57.66
+  },
+  {
+   "matn": "In the summer, I often wear sandals on my feet.",
+   "bosh": 57.66,
+   "oxir": 62.09
+  },
+  {
+   "matn": "In the summer, the tops that I wear are usually sleeveless.",
+   "bosh": 62.09,
+   "oxir": 67.31
+  },
+  {
+   "matn": "I usually wear shorts in the summer.",
+   "bosh": 67.31,
+   "oxir": 71.11
+  },
+  {
+   "matn": "Sometimes, I wear a sweater or a jacket if the weather is cool.",
+   "bosh": 71.11,
+   "oxir": 76.37
+  },
+  {
+   "matn": "I wear a cap or a hat on my head.",
+   "bosh": 76.37,
+   "oxir": 80.3
+  },
+  {
+   "matn": "I wear a belt to hold up my jeans or my slacks.",
+   "bosh": 80.3,
+   "oxir": 84.91
+  },
+  {
+   "matn": "Women sometimes wear a dress or a skirt.",
+   "bosh": 84.91,
+   "oxir": 89.32
+  },
+  {
+   "matn": "Men wear a pair of slacks and a shirt.",
+   "bosh": 89.32,
+   "oxir": 93.46
+  },
+  {
+   "matn": "Some men wear a suit and a shirt and tie.",
+   "bosh": 93.46,
+   "oxir": 97.84
+  },
+  {
+   "matn": "If it is very cold outside, I wear a winter coat.",
+   "bosh": 97.84,
+   "oxir": 102.64
+  },
+  {
+   "matn": "If it is cold, I like to wear gloves or mittens on my hands.",
+   "bosh": 102.64,
+   "oxir": 108.29
+  },
+  {
+   "matn": "Sometimes, I wrap a scarf around my neck to keep warm.",
+   "bosh": 108.29,
+   "oxir": 113.2
+  },
+  {
+   "matn": "I wear a tuque on my head in cold weather.",
+   "bosh": 113.2,
+   "oxir": 117.04
+  },
+  {
+   "matn": "I wear boots on my feet in the winter.",
+   "bosh": 117.04,
+   "oxir": 120.71
+  },
+  {
+   "matn": "If it is raining, I wear a raincoat.",
+   "bosh": 120.71,
+   "oxir": 124.73
+  },
+  {
+   "matn": "The way that I dress depends a lot on the weather.",
+   "bosh": 124.73,
+   "oxir": 128.45
+  }
+ ]
+}

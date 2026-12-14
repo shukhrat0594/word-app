@@ -1,0 +1,117 @@
+{
+ "n": 4,
+ "nom": "Going camping",
+ "daraja": "A1",
+ "qismlar": [
+  {
+   "matn": "The Bright family went camping on the weekend.",
+   "bosh": 3.17,
+   "oxir": 6.48
+  },
+  {
+   "matn": "The Bright family went to Silent Lake.",
+   "bosh": 6.48,
+   "oxir": 9.61
+  },
+  {
+   "matn": "The Bright family left on Friday.",
+   "bosh": 9.61,
+   "oxir": 12.56
+  },
+  {
+   "matn": "They camped for three days.",
+   "bosh": 12.56,
+   "oxir": 15.28
+  },
+  {
+   "matn": "The Bright family brought a big tent.",
+   "bosh": 15.28,
+   "oxir": 18.31
+  },
+  {
+   "matn": "They brought a lot of food.",
+   "bosh": 18.31,
+   "oxir": 20.4
+  },
+  {
+   "matn": "They brought insect repellent.",
+   "bosh": 20.4,
+   "oxir": 22.93
+  },
+  {
+   "matn": "The Bright family had a campfire on Friday.",
+   "bosh": 22.93,
+   "oxir": 26.29
+  },
+  {
+   "matn": "They roasted marshmallows.",
+   "bosh": 26.29,
+   "oxir": 28.5
+  },
+  {
+   "matn": "They sang campfire songs.",
+   "bosh": 28.5,
+   "oxir": 31.43
+  },
+  {
+   "matn": "On Saturday they went canoeing.",
+   "bosh": 31.43,
+   "oxir": 34.6
+  },
+  {
+   "matn": "On Saturday they went fishing.",
+   "bosh": 34.6,
+   "oxir": 37.8
+  },
+  {
+   "matn": "On Saturday they went swimming.",
+   "bosh": 37.8,
+   "oxir": 41.11
+  },
+  {
+   "matn": "They went hiking on Sunday.",
+   "bosh": 41.11,
+   "oxir": 43.77
+  },
+  {
+   "matn": "The Bright family saw many birds.",
+   "bosh": 43.77,
+   "oxir": 46.63
+  },
+  {
+   "matn": "They saw blue jays.",
+   "bosh": 46.63,
+   "oxir": 48.52
+  },
+  {
+   "matn": "They saw hummingbirds.",
+   "bosh": 48.52,
+   "oxir": 50.71
+  },
+  {
+   "matn": "The Bright family saw many animals.",
+   "bosh": 50.71,
+   "oxir": 53.69
+  },
+  {
+   "matn": "They saw a raccoon.",
+   "bosh": 53.69,
+   "oxir": 55.61
+  },
+  {
+   "matn": "They saw a squirrel.",
+   "bosh": 55.61,
+   "oxir": 57.44
+  },
+  {
+   "matn": "But they didn't see a bear.",
+   "bosh": 57.44,
+   "oxir": 60.08
+  },
+  {
+   "matn": "The Bright family had a fun vacation.",
+   "bosh": 60.08,
+   "oxir": 63.09
+  }
+ ]
+}

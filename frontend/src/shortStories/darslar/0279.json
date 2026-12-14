@@ -1,0 +1,202 @@
+{
+ "n": 279,
+ "nom": "The Planetarium",
+ "daraja": "B2",
+ "qismlar": [
+  {
+   "matn": "All around the world stargazing is a popular activity.",
+   "bosh": 3.39,
+   "oxir": 6.89
+  },
+  {
+   "matn": "The night sky lit up with stars is one of the most impressive scenes in nature.",
+   "bosh": 6.89,
+   "oxir": 10.95
+  },
+  {
+   "matn": "Besides its natural beauty, people study the night sky for many reasons.",
+   "bosh": 10.95,
+   "oxir": 15.0
+  },
+  {
+   "matn": "Some believe that they can read the future in the stars.",
+   "bosh": 15.0,
+   "oxir": 17.77
+  },
+  {
+   "matn": "Others think that the stars influence the weather,",
+   "bosh": 17.77,
+   "oxir": 20.2
+  },
+  {
+   "matn": "while some people worship the stars and the planets.",
+   "bosh": 20.2,
+   "oxir": 23.09
+  },
+  {
+   "matn": "There is a problem with stargazing.",
+   "bosh": 23.09,
+   "oxir": 25.21
+  },
+  {
+   "matn": "If the night is cloudy, people on the ground cannot see the stars,",
+   "bosh": 25.21,
+   "oxir": 28.57
+  },
+  {
+   "matn": "also bad weather makes being outside at night uncomfortable.",
+   "bosh": 28.57,
+   "oxir": 31.97
+  },
+  {
+   "matn": "Besides, not everybody wants to stay up late at night.",
+   "bosh": 31.97,
+   "oxir": 35.11
+  },
+  {
+   "matn": "A planetarium is an ideal solution to all these problems.",
+   "bosh": 35.11,
+   "oxir": 38.61
+  },
+  {
+   "matn": "A planetarium is usually a large dome-covered building.",
+   "bosh": 38.61,
+   "oxir": 41.7
+  },
+  {
+   "matn": "It has seating like a theatre. The program here is a star show.",
+   "bosh": 41.7,
+   "oxir": 45.56
+  },
+  {
+   "matn": "A special projector throws a picture of the night sky on the ceiling of the planetarium theatre.",
+   "bosh": 45.56,
+   "oxir": 50.53
+  },
+  {
+   "matn": "Like a movie projector, the planetarium projector can show a constantly changing program.",
+   "bosh": 50.53,
+   "oxir": 55.58
+  },
+  {
+   "matn": "It can show how the stars look right now,",
+   "bosh": 55.58,
+   "oxir": 57.73
+  },
+  {
+   "matn": "how they looked thousands of years ago, and how they will look in the future.",
+   "bosh": 57.73,
+   "oxir": 61.65
+  },
+  {
+   "matn": "Planetariums can be both entertaining and educational.",
+   "bosh": 61.65,
+   "oxir": 65.05
+  },
+  {
+   "matn": "School children can go to learn about the nine planets of the solar system,",
+   "bosh": 65.05,
+   "oxir": 68.79
+  },
+  {
+   "matn": "or about the various groupings of stars.",
+   "bosh": 68.79,
+   "oxir": 71.04
+  },
+  {
+   "matn": "Planetariums can teach you how to find the stars and planets yourself when you're out at night.",
+   "bosh": 71.04,
+   "oxir": 75.39
+  },
+  {
+   "matn": "There can also be dramatic showings about changes to the universe over time.",
+   "bosh": 75.39,
+   "oxir": 79.32
+  },
+  {
+   "matn": "This is also a way to view special phenomena,",
+   "bosh": 79.32,
+   "oxir": 82.01
+  },
+  {
+   "matn": "like Halley's Comet, which only appears once in a lifetime.",
+   "bosh": 82.01,
+   "oxir": 85.62
+  },
+  {
+   "matn": "Planetariums can also show how ancient people viewed the skies.",
+   "bosh": 85.62,
+   "oxir": 89.18
+  },
+  {
+   "matn": "Shepherds, living out under the sky, imagined that groups of stars represented wonderful people and huge animals.",
+   "bosh": 89.18,
+   "oxir": 95.49
+  },
+  {
+   "matn": "Stories were told about these constellations.",
+   "bosh": 95.49,
+   "oxir": 97.85
+  },
+  {
+   "matn": "Sometimes, the story explained how the people or animals became stars.",
+   "bosh": 97.85,
+   "oxir": 101.83
+  },
+  {
+   "matn": "For example, why Orion, the mighty hunter, is chasing Taurus the Bull.",
+   "bosh": 101.83,
+   "oxir": 106.61
+  },
+  {
+   "matn": "Planetariums can project these figures on their screen.",
+   "bosh": 106.61,
+   "oxir": 109.98
+  },
+  {
+   "matn": "They can also speed up changes in the heavens.",
+   "bosh": 109.98,
+   "oxir": 114.21
+  },
+  {
+   "matn": "It takes about 28 days for the moon to travel through all its phases.",
+   "bosh": 114.21,
+   "oxir": 116.06
+  },
+  {
+   "matn": "Changes in the moon, or in the sun, can be shown easily.",
+   "bosh": 116.06,
+   "oxir": 119.23
+  },
+  {
+   "matn": "Planetariums can also show the sky the way it appears in another part of the world.",
+   "bosh": 119.23,
+   "oxir": 123.78
+  },
+  {
+   "matn": "Or the way it appeared on a famous historical occasion.",
+   "bosh": 123.78,
+   "oxir": 127.18
+  },
+  {
+   "matn": "Special heavenly phenomena, such as a meteor shower, can also be demonstrated.",
+   "bosh": 127.18,
+   "oxir": 131.85
+  },
+  {
+   "matn": "Things that appear only rarely in the real sky can be shown every night.",
+   "bosh": 131.85,
+   "oxir": 135.88
+  },
+  {
+   "matn": "A planetarium is usually concerned to put in special programs to keep its audience coming back.",
+   "bosh": 135.88,
+   "oxir": 141.44
+  },
+  {
+   "matn": "Since the heavens are always moving and changing, there is no shortage of ideas for programmers.",
+   "bosh": 141.44,
+   "oxir": 147.38
+  }
+ ]
+}

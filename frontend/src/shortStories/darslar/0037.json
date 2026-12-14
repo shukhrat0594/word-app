@@ -1,0 +1,127 @@
+{
+ "n": 37,
+ "nom": "Diseases",
+ "daraja": "A2",
+ "qismlar": [
+  {
+   "matn": "There are many diseases.",
+   "bosh": 3.71,
+   "oxir": 6.42
+  },
+  {
+   "matn": "Some diseases are very deadly, and some are not so serious.",
+   "bosh": 6.42,
+   "oxir": 11.62
+  },
+  {
+   "matn": "Most people catch a cold sometimes.",
+   "bosh": 11.62,
+   "oxir": 15.11
+  },
+  {
+   "matn": "A cold makes you cough and sneeze.",
+   "bosh": 15.11,
+   "oxir": 18.7
+  },
+  {
+   "matn": "Colds can be passed on from person to person.",
+   "bosh": 18.7,
+   "oxir": 22.96
+  },
+  {
+   "matn": "Some people get the flu.",
+   "bosh": 22.96,
+   "oxir": 25.87
+  },
+  {
+   "matn": "With the flu, you get chills and a fever.",
+   "bosh": 25.87,
+   "oxir": 29.88
+  },
+  {
+   "matn": "A fever is a high temperature.",
+   "bosh": 29.88,
+   "oxir": 33.41
+  },
+  {
+   "matn": "If you have the flu, you will feel very bad.",
+   "bosh": 33.41,
+   "oxir": 37.83
+  },
+  {
+   "matn": "You have to stay home in bed.",
+   "bosh": 37.83,
+   "oxir": 40.99
+  },
+  {
+   "matn": "There are diseases that children get.",
+   "bosh": 40.99,
+   "oxir": 44.56
+  },
+  {
+   "matn": "The mumps makes you have lumps in your neck.",
+   "bosh": 44.56,
+   "oxir": 48.67
+  },
+  {
+   "matn": "Chicken pox and measles leave you with red itchy dots on your skin.",
+   "bosh": 48.67,
+   "oxir": 54.2
+  },
+  {
+   "matn": "Older people sometimes get arthritis.",
+   "bosh": 54.2,
+   "oxir": 57.8
+  },
+  {
+   "matn": "Their bones get stiff and sore.",
+   "bosh": 57.8,
+   "oxir": 61.47
+  },
+  {
+   "matn": "There are people who get heart disease.",
+   "bosh": 61.47,
+   "oxir": 64.86
+  },
+  {
+   "matn": "In many cases, a healthy lifestyle can prevent heart disease.",
+   "bosh": 64.86,
+   "oxir": 69.97
+  },
+  {
+   "matn": "Cancer can attack different parts of the body.",
+   "bosh": 69.97,
+   "oxir": 73.94
+  },
+  {
+   "matn": "Many smokers get lung cancer.",
+   "bosh": 73.94,
+   "oxir": 77.58
+  },
+  {
+   "matn": "Some diseases are treated with pills or medicine.",
+   "bosh": 77.58,
+   "oxir": 82.08
+  },
+  {
+   "matn": "Other diseases need to be treated in the hospital.",
+   "bosh": 82.08,
+   "oxir": 86.51
+  },
+  {
+   "matn": "Sometimes doctors need to give you tests to find out what kind of disease you have.",
+   "bosh": 86.51,
+   "oxir": 92.62
+  },
+  {
+   "matn": "The doctor might have to do a blood test or an x-ray to find out what is wrong with you.",
+   "bosh": 92.62,
+   "oxir": 99.08
+  },
+  {
+   "matn": "Most diseases can be cured by a doctor.",
+   "bosh": 99.08,
+   "oxir": 102.47
+  }
+ ]
+}
