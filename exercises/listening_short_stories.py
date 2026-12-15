@@ -12,11 +12,17 @@ Ma'lumot qayerda:
     `manage.py listening_short_stories_import`.
   * Audio — `default_storage`da (`audio_kaliti(n)`; prod'da yopiq R2,
     lokalda disk). Yuklovchi: `manage.py listening_short_stories_audio`.
-    Talabaga faqat `ShortStoriesAudioView` (autentifikatsiyalangan
+    Talabaga faqat `ListeningAudioView` (autentifikatsiyalangan
     endpoint) orqali beriladi — `.url` ishlatilmaydi (settings.py, B3.2).
 
 Bo'lim hozirgi Listening trainer kabi ishlaydi: natija saqlanmaydi, model
 yo'q, baho yo'q.
+
+2026-12-16: shu sxema bo'yicha yana uch to'plam (`TOPLAMLAR`) — dailydictation
+«Conversations» (100), «Spelling names» (6), «Numbers» (9). Har biri o'z
+papkasida (`frontend/src/listeningToplamlar/<to'plam>/`) va o'z audio kalitida
+(`listening/<to'plam>/NNNN.mp3`). Short Stories'ning papkasi, kaliti va URL'i
+o'zgarmagan.
 """
 
 import json
@@ -34,6 +40,17 @@ DARAJALAR = ("A1", "A2", "B1", "B2", "C1")
 
 # Frontend shu papkadan o'qiydi (frontend/src/listeningShortStories.js).
 SHORT_STORIES_PAPKA = Path(settings.BASE_DIR) / "frontend" / "src" / "shortStories"
+_TOPLAMLAR_PAPKA = Path(settings.BASE_DIR) / "frontend" / "src" / "listeningToplamlar"
+
+# To'plam -> darslar soni va matnlar papkasi (frontend/src/listeningToplamlar.js
+# bilan bir xil ro'yxat). Kalit URL'da va audio kalitida ishlatiladi.
+TOPLAMLAR = {
+    "short-stories": {"soni": DARSLAR_SONI, "papka": SHORT_STORIES_PAPKA},
+    "conversations": {"soni": 100, "papka": _TOPLAMLAR_PAPKA / "conversations"},
+    "spelling-names": {"soni": 6, "papka": _TOPLAMLAR_PAPKA / "spelling-names"},
+    "numbers": {"soni": 9, "papka": _TOPLAMLAR_PAPKA / "numbers"},
+}
+STANDART_TOPLAM = "short-stories"
 
 # Ma'lumot tayyorlash invarianti: qo'shni qismlar 0.05 s gacha ustma-ust
 # tushishi mumkin; vaqtlar 2 xonagacha yaxlitlangani uchun davomiylikka
@@ -41,12 +58,13 @@ SHORT_STORIES_PAPKA = Path(settings.BASE_DIR) / "frontend" / "src" / "shortStori
 USTMA_UST_CHEGARA = 0.05
 
 
-def audio_kaliti(n):
-    """Saqlash joyidagi kalit: `listening/short-stories/0001.mp3`."""
-    return f"listening/short-stories/{n:04d}.mp3"
+def audio_kaliti(n, toplam=STANDART_TOPLAM):
+    """Saqlash joyidagi kalit: `listening/short-stories/0001.mp3`,
+    `listening/numbers/0003.mp3`."""
+    return f"listening/{toplam}/{n:04d}.mp3"
 
 
-class ShortStoriesAudioView(APIView):
+class ListeningAudioView(APIView):
     """Dars audiosi — autentifikatsiyalangan stream (MashqAudioView bilan
     bir xil usul: `FileResponse` faylni bo'laklab o'qiydi, R2'da esa
     `max_memory_size` tufayli katta fayl RAM'ga emas, diskka tushadi).
@@ -60,10 +78,11 @@ class ShortStoriesAudioView(APIView):
 
     permission_classes = [IsAuthenticated]
 
-    def get(self, request, n):
-        if not 1 <= n <= DARSLAR_SONI:
+    def get(self, request, n, toplam=STANDART_TOPLAM):
+        sozlama = TOPLAMLAR.get(toplam)
+        if sozlama is None or not 1 <= n <= sozlama["soni"]:
             raise Http404
-        kalit = audio_kaliti(n)
+        kalit = audio_kaliti(n, toplam)
         if not default_storage.exists(kalit):
             raise Http404
         javob = FileResponse(default_storage.open(kalit, "rb"), content_type="audio/mpeg")
@@ -93,13 +112,13 @@ def _json_oqi(yol):
         raise MalumotXatosi(f"{yol}: JSON o'qilmadi ({e})")
 
 
-def _index_yozuvini_tekshir(i, yozuv):
+def _index_yozuvini_tekshir(i, yozuv, soni):
     joy = f"index.json[{i}]"
     if not isinstance(yozuv, dict):
         raise MalumotXatosi(f"{joy}: obyekt bo'lishi kerak")
     n = yozuv.get("n")
-    if not isinstance(n, int) or isinstance(n, bool) or not 1 <= n <= DARSLAR_SONI:
-        raise MalumotXatosi(f"{joy}: `n` 1..{DARSLAR_SONI} oralig'idagi butun son bo'lishi kerak ({n!r})")
+    if not isinstance(n, int) or isinstance(n, bool) or not 1 <= n <= soni:
+        raise MalumotXatosi(f"{joy}: `n` 1..{soni} oralig'idagi butun son bo'lishi kerak ({n!r})")
     joy = f"index.json (n={n})"
     nom = yozuv.get("nom")
     if not isinstance(nom, str) or not nom.strip():
@@ -110,9 +129,9 @@ def _index_yozuvini_tekshir(i, yozuv):
     bolim = yozuv.get("bolim")
     if bolim is not None and (not isinstance(bolim, int) or isinstance(bolim, bool) or bolim < 1):
         raise MalumotXatosi(f"{joy}: `bolim` musbat butun son yoki null bo'lishi kerak ({bolim!r})")
-    soni = yozuv.get("qismlar_soni")
-    if not isinstance(soni, int) or isinstance(soni, bool) or soni < 1:
-        raise MalumotXatosi(f"{joy}: `qismlar_soni` musbat butun son bo'lishi kerak ({soni!r})")
+    qsoni = yozuv.get("qismlar_soni")
+    if not isinstance(qsoni, int) or isinstance(qsoni, bool) or qsoni < 1:
+        raise MalumotXatosi(f"{joy}: `qismlar_soni` musbat butun son bo'lishi kerak ({qsoni!r})")
     return n
 
 
@@ -172,12 +191,14 @@ def _darsni_tekshir(yol, dars, yozuv, ogohlar):
     return natija
 
 
-def malumotni_tayyorla(manba, *, qisman=False):
+def malumotni_tayyorla(manba, *, qisman=False, toplam=STANDART_TOPLAM):
     """`manba` (Dailydictation\\natija) papkasini tekshiradi va frontend
     uchun ma'lumotni qaytaradi: `(index, {n: dars}, ogohlar)`.
 
-    `qisman=False` (standart) bo'lsa barcha 1..289 darslar bo'lishi shart —
-    chala ma'lumot tasodifan repozitoriyga tushmasin."""
+    `qisman=False` (standart) bo'lsa to'plamning barcha darslari (Short
+    Stories'da 1..289) bo'lishi shart — chala ma'lumot tasodifan
+    repozitoriyga tushmasin."""
+    soni = TOPLAMLAR[toplam]["soni"]
     manba = Path(manba)
     index_xom = _json_oqi(manba / "index.json")
     if not isinstance(index_xom, list) or not index_xom:
@@ -188,7 +209,7 @@ def malumotni_tayyorla(manba, *, qisman=False):
     darslar = {}
     oldingi_n = 0
     for i, yozuv in enumerate(index_xom):
-        n = _index_yozuvini_tekshir(i, yozuv)
+        n = _index_yozuvini_tekshir(i, yozuv, soni)
         if n <= oldingi_n:
             raise MalumotXatosi(f"index.json: tartib buzilgan yoki takror — n={n} n={oldingi_n}dan keyin keldi")
         oldingi_n = n
@@ -204,7 +225,7 @@ def malumotni_tayyorla(manba, *, qisman=False):
         darslar[n] = {"n": n, "nom": yozuv["nom"].strip(), "daraja": yozuv["daraja"], "qismlar": qismlar}
 
     if not qisman:
-        yetishmaydi = sorted(set(range(1, DARSLAR_SONI + 1)) - set(darslar))
+        yetishmaydi = sorted(set(range(1, soni + 1)) - set(darslar))
         if yetishmaydi:
             korinish = ", ".join(map(str, yetishmaydi[:20])) + (" ..." if len(yetishmaydi) > 20 else "")
             raise MalumotXatosi(

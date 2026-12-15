@@ -10,6 +10,11 @@ narsa yozilmaydi. Keyin frontend o'qiydigan papkaga yoziladi:
     frontend/src/shortStories/index.json         # ro'yxat
     frontend/src/shortStories/darslar/NNNN.json  # har dars matni va vaqtlari
 
+Boshqa to'plamlar (2026-12-16): `--toplam conversations|spelling-names|numbers`
+— standart papka `frontend/src/listeningToplamlar/<to'plam>/`:
+
+    python manage.py listening_short_stories_import --toplam numbers --manba "D:\\...\\Dailydictation\\numbers\\natija"
+
 Idempotent: bir xil manbadan qayta yurgizilsa fayllar bayt-ma-bayt bir xil
 qoladi (o'zgarmagan fayl qayta yozilmaydi), manbada yo'q eski dars fayllari
 o'chiriladi. Natijani git'da ko'rib, commit qilish kerak.
@@ -20,7 +25,8 @@ from pathlib import Path
 from django.core.management.base import BaseCommand, CommandError
 
 from exercises.listening_short_stories import (
-    SHORT_STORIES_PAPKA,
+    STANDART_TOPLAM,
+    TOPLAMLAR,
     MalumotXatosi,
     json_matn,
     malumotni_tayyorla,
@@ -44,21 +50,27 @@ class Command(BaseCommand):
     def add_arguments(self, parser):
         parser.add_argument("--manba", required=True, help="Dailydictation\\natija papkasi (index.json va darslar/ bor joy)")
         parser.add_argument(
-            "--chiqish", default=str(SHORT_STORIES_PAPKA),
-            help="Yoziladigan papka (standart: frontend/src/shortStories)",
+            "--toplam", default=STANDART_TOPLAM, choices=sorted(TOPLAMLAR),
+            help="To'plam (standart: short-stories)",
+        )
+        parser.add_argument(
+            "--chiqish",
+            help="Yoziladigan papka (standart: to'plamniki — frontend/src/shortStories yoki "
+                 "frontend/src/listeningToplamlar/<to'plam>)",
         )
         parser.add_argument(
             "--qisman", action="store_true",
-            help="289 tadan kam darsga ruxsat (sinov/namuna uchun; prod ma'lumoti uchun ishlatmang)",
+            help="To'plamdagidan (Short Stories'da 289) kam darsga ruxsat (sinov/namuna uchun; prod ma'lumoti uchun ishlatmang)",
         )
 
     def handle(self, *args, **opts):
         manba = Path(opts["manba"])
-        chiqish = Path(opts["chiqish"])
+        toplam = opts["toplam"]
+        chiqish = Path(opts["chiqish"] or TOPLAMLAR[toplam]["papka"])
         if not manba.is_dir():
             raise CommandError(f"Manba papka topilmadi: {manba}")
         try:
-            index, darslar, ogohlar = malumotni_tayyorla(manba, qisman=opts["qisman"])
+            index, darslar, ogohlar = malumotni_tayyorla(manba, qisman=opts["qisman"], toplam=toplam)
         except MalumotXatosi as e:
             raise CommandError(f"Ma'lumot xatosi: {e}")
 
