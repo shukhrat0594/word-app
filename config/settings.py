@@ -75,6 +75,8 @@ INSTALLED_APPS = [
     'games',
     'audit',
     'courses',
+    # O‘qituvchi nazorat paneli (TZ 1.3, PR-1). `crm`ni faqat runtime’da o‘qiydi.
+    'nazorat',
     # CRM / Moliya (2026-09-14) — LMS'dan ATAYLAB ajratilgan ilova.
     # Bog'lanish faqat bir tomonga: crm -> LMS. Olib tashlash tartibi
     # tmp/plans/moliya-tz.md, 8-bandda.

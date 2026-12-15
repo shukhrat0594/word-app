@@ -198,6 +198,7 @@ urlpatterns = [
     path('api/', include('games.urls')),
     path('api/', include('audit.urls')),
     path('api/', include('courses.urls')),
+    path('api/', include('nazorat.urls')),
     # CRM / Moliya (2026-09-14) — ATAYLAB o'z prefiksi ostida, boshqa
     # `api/` yo'llari bilan aralashmaydi. CRM olib tashlansa shu bitta
     # qatorni o'chirish yetarli.

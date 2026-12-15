@@ -478,7 +478,7 @@ class IzolyatsiyaTest(TestCase):
 
     LMS_ILOVALARI = [
         "accounts", "academics", "courses", "assessment", "exercises",
-        "stats", "gamification", "games", "audit", "config",
+        "stats", "gamification", "games", "audit", "config", "nazorat",
     ]
 
     def test_lms_crm_dan_import_qilmaydi(self):
