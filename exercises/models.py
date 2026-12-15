@@ -491,6 +491,22 @@ def _qoshimcha_qabul(savol, qabul):
     return kengaytirilgan
 
 
+def bosh_javoblarmi(javoblar):
+    """Urinish bo'sh yuborilganmi (2026-12-15, o'qituvchi paneli TZ BR-3).
+
+    Bo'sh: `None`, bo'sh yoki faqat bo'shliqdan iborat satr, hamma elementi bo'sh bo'lgan ro'yxat
+    yoki lug'at (ichma-ich ham). Son va bool (`0`, `False` ham) — javob, bo'sh EMAS."""
+    if javoblar is None:
+        return True
+    if isinstance(javoblar, str):
+        return not javoblar.strip()
+    if isinstance(javoblar, dict):
+        return all(bosh_javoblarmi(x) for x in javoblar.values())
+    if isinstance(javoblar, (list, tuple)):
+        return all(bosh_javoblarmi(x) for x in javoblar)
+    return False
+
+
 def javoblarni_tekshir(savollar, javoblar):
     """Talaba javoblarini tekshiradi (barcha turlar uchun yagona mexanizm).
 
