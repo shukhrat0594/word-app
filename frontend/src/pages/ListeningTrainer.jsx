@@ -55,7 +55,7 @@ export default function ListeningTrainer() {
   const [manba, setManba] = useState("diktant");
   const [darajaI, setDarajaI] = useState(0);
   const [dars, setDars] = useState(null);
-  const [tezlik, setTezlik] = useState(0.85);
+  const [tezlik, setTezlik] = useState(1);
   const [ovozlar, setOvozlar] = useState([]);
   // Short Stories: modul (ro'yxat + yuklovchilar) birinchi tanlovda bir marta olinadi.
   const [ss, setSs] = useState(null);
