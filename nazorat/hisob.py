@@ -20,7 +20,6 @@ bilan olinadi, qolgani xotirada hisoblanadi.
 from collections import defaultdict
 from dataclasses import dataclass, field
 from datetime import date, datetime, time, timedelta
-from fractions import Fraction
 
 from django.db.models import Case, Count, F, JSONField, Max, Q, Sum, When
 from django.utils import timezone
@@ -85,8 +84,14 @@ def bosh_urinishmi(ball, javoblar):
 BOSH_TEKSHIRUV = Case(When(ball=0, then=F("javoblar")), default=None, output_field=JSONField())
 
 
-def _nisbat(u):
-    return Fraction(u.ball, u.jami) if u.jami else Fraction(0)
+def _yaxshiroqmi(a, b):
+    """`a` urinishning ball/jami nisbati `b` nikidan kattami (jami 0 — nisbat 0). Butun sonlar bilan
+    solishtiriladi: `Fraction` 25 000 urinishda sezilarli sekin edi (NFT-2)."""
+    if not a.jami:
+        return False
+    if not b.jami:
+        return a.ball > 0
+    return a.ball * b.jami > b.ball * a.jami
 
 
 def _rang(f, toliq=True):
@@ -203,7 +208,7 @@ def element_natijasi(urinishlar, davr):
             n.birinchi = u
         elif u.jami and 100 * u.ball >= E2_QAYTA_OTISH * u.jami:
             n.qayta_otdi = True
-        if n.eng_yaxshi is None or _nisbat(u) > _nisbat(n.eng_yaxshi):
+        if n.eng_yaxshi is None or _yaxshiroqmi(u, n.eng_yaxshi):
             n.eng_yaxshi = u
         n.oxirgi = u
     return n
