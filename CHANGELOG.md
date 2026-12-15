@@ -19,6 +19,18 @@ Format (qat'iy, parser shunga tayanadi):
 
 ---
 
+## 2026-12-16 — O‘qituvchi nazorat paneli: hisob qismi tayyor
+
+- **Panelning hisob-kitob qismi qo‘shildi** (sahifaning o‘zi keyingi yangilanishda chiqadi). U guruh
+  bo‘yicha o‘zlashtirish jadvalini, faollik, o‘rtacha natija va e’tibor talab qiladigan o‘quvchilar
+  sonini, o‘quvchi kartasini hisoblaydi.
+- **Natija birinchi haqiqiy urinish bo‘yicha olinadi.** Qayta yechishdagi eng yaxshi natija yonida
+  alohida ko‘rinadi, lekin o‘rtachaga kirmaydi. Bo‘sh yuborilgan urinish o‘rtachani tushirmaydi.
+- **Kim nimani ko‘radi:** o‘qituvchi — faqat o‘z guruhlarini (CRM’dagi yordamchi o‘qituvchi o‘sha
+  guruhni faqat ko‘radi), administrator va Owner — hamma guruhni, Head Teacher — hammasini, lekin
+  o‘zgartira olmaydi. Arxivdagi guruhlar panelda yo‘q.
+- Saytdagi mavjud sahifalar va Unit qulfi qoidasi o‘zgarmadi.
+
 ## 2026-12-15 — Bo‘sh yuborilgan mashq endi XP’ni «yeb qo‘ymaydi»
 
 - **Bo‘sh urinish XP bermaydi va birinchi urinish hisoblanmaydi.** Avval o‘quvchi mashqni
