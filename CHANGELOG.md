@@ -19,6 +19,16 @@ Format (qat'iy, parser shunga tayanadi):
 
 ---
 
+## 2026-12-15 — Bo‘sh yuborilgan mashq endi XP’ni «yeb qo‘ymaydi»
+
+- **Bo‘sh urinish XP bermaydi va birinchi urinish hisoblanmaydi.** Avval o‘quvchi mashqni
+  yoki IELTS Reading/Listening testini birinchi marta bo‘sh yuborsa, keyin to‘g‘ri yechsa ham
+  XP ololmasdi. Endi bo‘sh urinish e’tiborga olinmaydi, XP birinchi haqiqiy urinish uchun beriladi.
+- **Oldin bo‘sh yuborib qo‘yganlar ham XP oladi.** Shunday o‘quvchi mashqni yoki testni qayta
+  yechganda XP shu urinish bo‘yicha hisoblanadi va shu oyning reytingiga qo‘shiladi.
+- Javob yozib, lekin hammasini xato qilgan urinish avvalgidek birinchi urinish bo‘lib qoladi:
+  qayta yechish XP bermaydi.
+
 ## 2026-11-09 — Xavfsizlik va to'lov hisob-kitobi tuzatishlari
 
 - **Guruhdan chiqarilgan talabada soxta qarz qolmaydi.** Talaba o'tgan sana bilan

@@ -42,12 +42,16 @@ class ReytingAsos(TestCase):
         c.force_authenticate(user)
         return c.get("/api/leaderboard/", q)
 
-    def kurs_yechim(self, talaba, ball, jami=10):
-        return KursMashqYechim.objects.create(talaba=talaba, mashq=self.mashq, javoblar={}, ball=ball, jami=jami, natijalar={})
+    def kurs_yechim(self, talaba, ball, jami=10, javoblar=None):
+        # Haqiqiy javobli urinish (2026-12-15, PR-0): bo'sh `javoblar` endi XP bermaydi.
+        if javoblar is None:
+            javoblar = ["a"] * ball + ["x"] * (jami - ball)
+        return KursMashqYechim.objects.create(talaba=talaba, mashq=self.mashq, javoblar=javoblar, ball=ball, jami=jami,
+                                              natijalar=[])
 
     def imtihon_yechim(self, talaba, band, test=None):
-        return TestYechim.objects.create(talaba=talaba, test=test or self.test_r, javoblar={}, ball=30, jami=40,
-                                         natijalar={}, band=band)
+        return TestYechim.objects.create(talaba=talaba, test=test or self.test_r, javoblar=["a"], ball=30, jami=40,
+                                         natijalar=[], band=band)
 
 
 class RLTestXPTest(ReytingAsos):
@@ -90,10 +94,15 @@ class KurslarXPTest(ReytingAsos):
         self.kurs_yechim(self.ali, 10, 10)  # ikkinchi urinishda 100% — baribir XP yo'q
         self.assertEqual(jami_xp(self.ali), 4)
 
-    def test_nol_ball_birinchi_urinish_keyingisini_bloklaydi(self):
-        self.kurs_yechim(self.ali, 0)
+    def test_haqiqiy_nol_ball_birinchi_urinish_keyingisini_bloklaydi(self):
+        self.kurs_yechim(self.ali, 0)  # javob yozilgan, lekin hammasi xato
         self.kurs_yechim(self.ali, 9)
-        self.assertEqual(jami_xp(self.ali), 0)  # "birinchi urinish" qoidasi izchil
+        self.assertEqual(jami_xp(self.ali), 0)  # "birinchi urinish" qoidasi izchil (QM-10.2)
+
+    def test_bosh_birinchi_urinish_keyingisini_bloklamaydi(self):
+        self.kurs_yechim(self.ali, 0, javoblar=[""] * 10)  # bo'sh yuborilgan
+        self.kurs_yechim(self.ali, 9)
+        self.assertEqual(jami_xp(self.ali), 9)  # bo'sh urinish birinchi urinish o'rnini band qilmaydi (QM-10.1)
 
 
 class DarajaReytingiTest(ReytingAsos):
