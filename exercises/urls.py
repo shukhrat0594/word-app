@@ -1,6 +1,12 @@
 from django.urls import path
 
 from . import views
+from .listening_audio_boshqaruv import (
+    ListeningAudioHolatView,
+    ListeningAudioSaqlashView,
+    ListeningAudioUmumiyYuklashView,
+    ListeningAudioYuklashView,
+)
 from .listening_short_stories import ListeningAudioView
 
 urlpatterns = [
@@ -28,6 +34,23 @@ urlpatterns = [
         "listening/<slug:toplam>/<int:n>/audio/",
         ListeningAudioView.as_view(),
         name="listening_toplam_audio",
+    ),
+    # Audiolarni saytdan saytga ko'chirish — faqat owner (2026-12-16).
+    path("listening-audio/holat/", ListeningAudioHolatView.as_view(), name="listening_audio_holat"),
+    path(
+        "listening-audio/yuklash/",
+        ListeningAudioUmumiyYuklashView.as_view(),
+        name="listening_audio_umumiy_yuklash",
+    ),
+    path(
+        "listening-audio/<slug:toplam>/saqlash/<int:qism>/",
+        ListeningAudioSaqlashView.as_view(),
+        name="listening_audio_saqlash",
+    ),
+    path(
+        "listening-audio/<slug:toplam>/yuklash/",
+        ListeningAudioYuklashView.as_view(),
+        name="listening_audio_yuklash",
     ),
     path(
         "mashqlar/<int:pk>/yechish/",

@@ -26,11 +26,15 @@ import re
 from pathlib import Path
 
 from django.conf import settings
-from django.core.files import File
 from django.core.files.storage import default_storage
 from django.core.management.base import BaseCommand, CommandError
 
-from exercises.listening_short_stories import STANDART_TOPLAM, TOPLAMLAR, audio_kaliti
+from exercises.listening_short_stories import (
+    STANDART_TOPLAM,
+    TOPLAMLAR,
+    audio_faylni_saqla,
+    audio_kaliti,
+)
 
 FAYL_NOMI = re.compile(r"^(\d{4})\.mp3$")
 
@@ -80,21 +84,14 @@ class Command(BaseCommand):
         for n, yol in fayllar:
             kalit = audio_kaliti(n, toplam)
             try:
-                if default_storage.exists(kalit):
-                    if not opts["qayta"]:
-                        otkazildi += 1
-                        continue
-                    # `file_overwrite=False` (R2) va FileSystemStorage bor
-                    # nomga yangi nom (`_abc123` qo'shimchasi) yasaydi —
-                    # shuning uchun avval o'chiriladi.
-                    default_storage.delete(kalit)
-                if yol.stat().st_size == 0:
-                    raise ValueError("fayl bo'sh")
+                # 2026-12-16: saqlash mantig'i «Yuklash» endpointi bilan
+                # umumiy. Bo'sh fayl endi bori o'chirilishidan OLDIN rad
+                # etiladi (avval `--qayta` bilan eski audio yo'qolardi).
                 with yol.open("rb") as f:
-                    saqlangan = default_storage.save(kalit, File(f, name=yol.name))
-                if saqlangan != kalit:
-                    default_storage.delete(saqlangan)
-                    raise ValueError(f"kutilmagan kalit bilan saqlandi: {saqlangan}")
+                    holat = audio_faylni_saqla(n, toplam, f, almashtir=opts["qayta"])
+                if holat == "otkazildi":
+                    otkazildi += 1
+                    continue
                 yuklandi += 1
                 self.stdout.write(f"  yuklandi: {yol.name} -> {kalit}")
             except Exception as e:  # bitta fayl xatosi qolganlarini to'xtatmasin
