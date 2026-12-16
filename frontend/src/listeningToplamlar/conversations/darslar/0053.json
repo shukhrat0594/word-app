@@ -1,0 +1,62 @@
+{
+ "n": 53,
+ "nom": "A Soccer Game",
+ "daraja": "A1",
+ "qismlar": [
+  {
+   "matn": "I'm going to play soccer.",
+   "bosh": 2.32,
+   "oxir": 3.82
+  },
+  {
+   "matn": "Who are you playing with?",
+   "bosh": 3.82,
+   "oxir": 5.11
+  },
+  {
+   "matn": "Some friends from work.",
+   "bosh": 5.11,
+   "oxir": 6.45
+  },
+  {
+   "matn": "Are you a good soccer player?",
+   "bosh": 6.45,
+   "oxir": 8.19
+  },
+  {
+   "matn": "Yes, but I'm not the best player on the team.",
+   "bosh": 8.19,
+   "oxir": 10.95
+  },
+  {
+   "matn": "What time does the game begin?",
+   "bosh": 10.95,
+   "oxir": 12.6
+  },
+  {
+   "matn": "Nine o'clock.",
+   "bosh": 12.6,
+   "oxir": 13.67
+  },
+  {
+   "matn": "Why don't you come with me?",
+   "bosh": 13.67,
+   "oxir": 15.03
+  },
+  {
+   "matn": "I can't today. I'm very busy.",
+   "bosh": 15.03,
+   "oxir": 17.47
+  },
+  {
+   "matn": "Okay. See you later.",
+   "bosh": 17.47,
+   "oxir": 19.33
+  },
+  {
+   "matn": "I hope your team wins.",
+   "bosh": 19.33,
+   "oxir": 21.01
+  }
+ ]
+}

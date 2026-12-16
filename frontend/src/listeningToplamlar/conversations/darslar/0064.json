@@ -1,0 +1,67 @@
+{
+ "n": 64,
+ "nom": "How's Your New Job Going?",
+ "daraja": "B1",
+ "qismlar": [
+  {
+   "matn": "Oh, Miss Wallace! Long time no see.",
+   "bosh": 3.32,
+   "oxir": 6.3
+  },
+  {
+   "matn": "How are you?",
+   "bosh": 6.3,
+   "oxir": 7.45
+  },
+  {
+   "matn": "Good. Thank you. How's your new job?",
+   "bosh": 7.45,
+   "oxir": 9.72
+  },
+  {
+   "matn": "I started working today.",
+   "bosh": 9.72,
+   "oxir": 11.46
+  },
+  {
+   "matn": "How does it seem so far?",
+   "bosh": 11.46,
+   "oxir": 12.93
+  },
+  {
+   "matn": "It's demanding, but I'm happy to be working.",
+   "bosh": 12.93,
+   "oxir": 15.7
+  },
+  {
+   "matn": "What's your boss like?",
+   "bosh": 15.7,
+   "oxir": 16.94
+  },
+  {
+   "matn": "He appears to be very thoughtful and kind,",
+   "bosh": 16.94,
+   "oxir": 19.72
+  },
+  {
+   "matn": "but they all do at first.",
+   "bosh": 19.72,
+   "oxir": 21.36
+  },
+  {
+   "matn": "I guess we will have to wait and see.",
+   "bosh": 21.36,
+   "oxir": 23.5
+  },
+  {
+   "matn": "Well, I wish you the best of luck.",
+   "bosh": 23.5,
+   "oxir": 25.49
+  },
+  {
+   "matn": "Thanks, take care.",
+   "bosh": 25.49,
+   "oxir": 27.13
+  }
+ ]
+}

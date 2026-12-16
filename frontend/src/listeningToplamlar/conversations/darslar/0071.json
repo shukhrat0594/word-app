@@ -1,0 +1,62 @@
+{
+ "n": 71,
+ "nom": "To Buy a Bus Ticket",
+ "daraja": "A2",
+ "qismlar": [
+  {
+   "matn": "Excuse me...",
+   "bosh": 2.39,
+   "oxir": 3.54
+  },
+  {
+   "matn": "Yes. Can I help you?",
+   "bosh": 3.54,
+   "oxir": 5.03
+  },
+  {
+   "matn": "Yes, I'd like some information about buses please.",
+   "bosh": 5.03,
+   "oxir": 7.93
+  },
+  {
+   "matn": "Where to?",
+   "bosh": 7.93,
+   "oxir": 8.71
+  },
+  {
+   "matn": "...to Toronto.",
+   "bosh": 8.71,
+   "oxir": 9.7
+  },
+  {
+   "matn": "When?",
+   "bosh": 9.7,
+   "oxir": 10.35
+  },
+  {
+   "matn": "This Saturday.",
+   "bosh": 10.35,
+   "oxir": 11.45
+  },
+  {
+   "matn": "Morning or afternoon?",
+   "bosh": 11.45,
+   "oxir": 12.95
+  },
+  {
+   "matn": "In the afternoon. About three o'clock.",
+   "bosh": 12.95,
+   "oxir": 15.05
+  },
+  {
+   "matn": "There's one at 3:20.",
+   "bosh": 15.05,
+   "oxir": 16.6
+  },
+  {
+   "matn": "Thank you! That sounds perfect; I'll take it!",
+   "bosh": 16.6,
+   "oxir": 19.59
+  }
+ ]
+}

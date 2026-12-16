@@ -1,0 +1,42 @@
+{
+ "n": 70,
+ "nom": "Eating out",
+ "daraja": "A2",
+ "qismlar": [
+  {
+   "matn": "Waiter! Could we have the bill, please?",
+   "bosh": 2.97,
+   "oxir": 5.35
+  },
+  {
+   "matn": "Can I put it all on one bill?",
+   "bosh": 5.35,
+   "oxir": 7.01
+  },
+  {
+   "matn": "No, we'd prefer separate checks.",
+   "bosh": 7.01,
+   "oxir": 9.45
+  },
+  {
+   "matn": "Your bill's $18.",
+   "bosh": 9.45,
+   "oxir": 11.31
+  },
+  {
+   "matn": "That seems expensive. Would you check it again please?",
+   "bosh": 11.31,
+   "oxir": 14.62
+  },
+  {
+   "matn": "Sorry, ma'am. This is your friend's bill.",
+   "bosh": 14.62,
+   "oxir": 17.14
+  },
+  {
+   "matn": "Here is yours; it's $24.16!",
+   "bosh": 17.14,
+   "oxir": 21.09
+  }
+ ]
+}

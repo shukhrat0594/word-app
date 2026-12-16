@@ -1,0 +1,82 @@
+{
+ "n": 42,
+ "nom": "Would You Call me?",
+ "daraja": "A2",
+ "qismlar": [
+  {
+   "matn": "Well, see you tomorrow.",
+   "bosh": 2.53,
+   "oxir": 4.12
+  },
+  {
+   "matn": "I'd better go, too.",
+   "bosh": 4.12,
+   "oxir": 5.3
+  },
+  {
+   "matn": "Oh, would you do me a favour?",
+   "bosh": 5.3,
+   "oxir": 6.49
+  },
+  {
+   "matn": "Sure.",
+   "bosh": 6.49,
+   "oxir": 6.99
+  },
+  {
+   "matn": "Would you call me tomorrow at six o'clock in the morning?",
+   "bosh": 6.99,
+   "oxir": 9.33
+  },
+  {
+   "matn": "Tomorrow's my daughter's birthday. I wanna get her a new robe,",
+   "bosh": 9.33,
+   "oxir": 12.26
+  },
+  {
+   "matn": "and I have to pick up the dry cleaning, and pick up the cake from the bakery.",
+   "bosh": 12.26,
+   "oxir": 15.28
+  },
+  {
+   "matn": "Anyway, I have lots of things to do.",
+   "bosh": 15.28,
+   "oxir": 17.1
+  },
+  {
+   "matn": "But I'm not sure I can get up early.",
+   "bosh": 17.1,
+   "oxir": 18.83
+  },
+  {
+   "matn": "Do you need a hand?",
+   "bosh": 18.83,
+   "oxir": 19.82
+  },
+  {
+   "matn": "Oh, can you? That would be great.",
+   "bosh": 19.82,
+   "oxir": 21.55
+  },
+  {
+   "matn": "Can you go to the mall and buy her a new robe,",
+   "bosh": 21.55,
+   "oxir": 23.68
+  },
+  {
+   "matn": "pick up the dry cleaning, and get the cake from the bakery?",
+   "bosh": 23.68,
+   "oxir": 26.19
+  },
+  {
+   "matn": "And what will you be doing?",
+   "bosh": 26.19,
+   "oxir": 27.58
+  },
+  {
+   "matn": "Sleeping in of course!",
+   "bosh": 27.58,
+   "oxir": 29.22
+  }
+ ]
+}

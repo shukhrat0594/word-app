@@ -1,0 +1,62 @@
+{
+ "n": 69,
+ "nom": "Traffic Rules (2)",
+ "daraja": "B1",
+ "qismlar": [
+  {
+   "matn": "Excuse me. May I see your licence?",
+   "bosh": 3.23,
+   "oxir": 5.85
+  },
+  {
+   "matn": "I'm afraid I've left it at home.",
+   "bosh": 5.85,
+   "oxir": 7.84
+  },
+  {
+   "matn": "In that case, you'll have to take it to the police station within five days.",
+   "bosh": 7.84,
+   "oxir": 12.04
+  },
+  {
+   "matn": "But why?",
+   "bosh": 12.04,
+   "oxir": 13.11
+  },
+  {
+   "matn": "You were speeding, ma'am.",
+   "bosh": 13.11,
+   "oxir": 14.47
+  },
+  {
+   "matn": "But I was only doing 75!",
+   "bosh": 14.47,
+   "oxir": 16.44
+  },
+  {
+   "matn": "There's a 70km/h speed limit on this road, ma'am.",
+   "bosh": 16.44,
+   "oxir": 19.47
+  },
+  {
+   "matn": "Is there? I didn't see a sign...",
+   "bosh": 19.47,
+   "oxir": 21.64
+  },
+  {
+   "matn": "Well, ma'am. We've been following you.",
+   "bosh": 21.64,
+   "oxir": 24.01
+  },
+  {
+   "matn": "So you were doing 75, too.",
+   "bosh": 24.01,
+   "oxir": 26.58
+  },
+  {
+   "matn": "No, ma'am. We were doing 90km/h... and we couldn't catch you!",
+   "bosh": 26.58,
+   "oxir": 31.31
+  }
+ ]
+}

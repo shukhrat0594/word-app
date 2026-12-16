@@ -1,0 +1,62 @@
+{
+ "n": 94,
+ "nom": "Meeting an old friend",
+ "daraja": "B1",
+ "qismlar": [
+  {
+   "matn": "I can't believe it's been almost five years since we last saw each other.",
+   "bosh": 0.22,
+   "oxir": 4.17
+  },
+  {
+   "matn": "Yeah, it's crazy how time flies.",
+   "bosh": 4.17,
+   "oxir": 6.53
+  },
+  {
+   "matn": "How have you been?",
+   "bosh": 6.53,
+   "oxir": 7.75
+  },
+  {
+   "matn": "I've been good! I just moved to a new city for work.",
+   "bosh": 7.75,
+   "oxir": 10.76
+  },
+  {
+   "matn": "What about you?",
+   "bosh": 10.76,
+   "oxir": 11.86
+  },
+  {
+   "matn": "I've been busy with my job too, but I'm still in the same place.",
+   "bosh": 11.86,
+   "oxir": 15.39
+  },
+  {
+   "matn": "Are you liking your new city?",
+   "bosh": 15.39,
+   "oxir": 17.32
+  },
+  {
+   "matn": "Yes, it's great!",
+   "bosh": 17.32,
+   "oxir": 18.7
+  },
+  {
+   "matn": "There's so much to explore.",
+   "bosh": 18.7,
+   "oxir": 20.41
+  },
+  {
+   "matn": "I just miss some old friends.",
+   "bosh": 20.41,
+   "oxir": 22.33
+  },
+  {
+   "matn": "We should catch up more often and not let so much time pass.",
+   "bosh": 22.33,
+   "oxir": 26.09
+  }
+ ]
+}

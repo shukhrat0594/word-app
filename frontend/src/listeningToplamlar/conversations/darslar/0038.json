@@ -1,0 +1,52 @@
+{
+ "n": 38,
+ "nom": "I'm Going Skiing",
+ "daraja": "A2",
+ "qismlar": [
+  {
+   "matn": "We got ten inches of snow.",
+   "bosh": 1.3,
+   "oxir": 4.42
+  },
+  {
+   "matn": "Wow! That's terrific!",
+   "bosh": 4.42,
+   "oxir": 5.71
+  },
+  {
+   "matn": "What's so terrific about it?",
+   "bosh": 5.71,
+   "oxir": 7.26
+  },
+  {
+   "matn": "I'm going skiing.",
+   "bosh": 7.26,
+   "oxir": 8.29
+  },
+  {
+   "matn": "Skiing? Are you serious?",
+   "bosh": 8.29,
+   "oxir": 9.84
+  },
+  {
+   "matn": "Yes. It's a lot of fun.",
+   "bosh": 9.84,
+   "oxir": 11.29
+  },
+  {
+   "matn": "Maybe, but it's also dangerous.",
+   "bosh": 11.29,
+   "oxir": 13.24
+  },
+  {
+   "matn": "You need to live on the edge!",
+   "bosh": 13.24,
+   "oxir": 14.67
+  },
+  {
+   "matn": "And you need to make sure you don't fall off of it!",
+   "bosh": 14.67,
+   "oxir": 17.48
+  }
+ ]
+}

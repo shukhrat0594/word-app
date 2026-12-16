@@ -1,0 +1,57 @@
+{
+ "n": 98,
+ "nom": "Visiting a national park",
+ "daraja": "A2",
+ "qismlar": [
+  {
+   "matn": "Did you visit Redwood National Park over the weekend?",
+   "bosh": 0.23,
+   "oxir": 3.54
+  },
+  {
+   "matn": "Yes. It was incredible!",
+   "bosh": 3.54,
+   "oxir": 5.55
+  },
+  {
+   "matn": "The trees are so tall and majestic.",
+   "bosh": 5.55,
+   "oxir": 7.78
+  },
+  {
+   "matn": "Oh, I bet!",
+   "bosh": 7.78,
+   "oxir": 9.09
+  },
+  {
+   "matn": "Did you take the guided tour or explore on your own?",
+   "bosh": 9.09,
+   "oxir": 12.23
+  },
+  {
+   "matn": "We decided to explore on our own.",
+   "bosh": 12.23,
+   "oxir": 14.55
+  },
+  {
+   "matn": "The map we got at the visitor center was really helpful.",
+   "bosh": 14.55,
+   "oxir": 17.58
+  },
+  {
+   "matn": "Were there many people there?",
+   "bosh": 17.58,
+   "oxir": 19.44
+  },
+  {
+   "matn": "Not too many.",
+   "bosh": 19.44,
+   "oxir": 20.8
+  },
+  {
+   "matn": "We went early in the morning, so it was pretty peaceful.",
+   "bosh": 20.8,
+   "oxir": 23.45
+  }
+ ]
+}

@@ -1,0 +1,62 @@
+{
+ "n": 31,
+ "nom": "When's the Baby Due?",
+ "daraja": "A2",
+ "qismlar": [
+  {
+   "matn": "I have some good news.",
+   "bosh": 2.99,
+   "oxir": 4.36
+  },
+  {
+   "matn": "What is it?",
+   "bosh": 4.36,
+   "oxir": 5.23
+  },
+  {
+   "matn": "Lisa is going to have a baby.",
+   "bosh": 5.23,
+   "oxir": 7.3
+  },
+  {
+   "matn": "That's great! I'm so happy for her.",
+   "bosh": 7.3,
+   "oxir": 9.52
+  },
+  {
+   "matn": "Me too!",
+   "bosh": 9.52,
+   "oxir": 10.24
+  },
+  {
+   "matn": "Do they want a boy or a girl?",
+   "bosh": 10.24,
+   "oxir": 11.71
+  },
+  {
+   "matn": "A girl.",
+   "bosh": 11.71,
+   "oxir": 12.39
+  },
+  {
+   "matn": "When's the baby due?",
+   "bosh": 12.39,
+   "oxir": 13.64
+  },
+  {
+   "matn": "In the beginning of September.",
+   "bosh": 13.64,
+   "oxir": 15.3
+  },
+  {
+   "matn": "I'm gonna phone Lisa tonight.",
+   "bosh": 15.3,
+   "oxir": 16.83
+  },
+  {
+   "matn": "That's nice. Say hello for me.",
+   "bosh": 16.83,
+   "oxir": 18.91
+  }
+ ]
+}

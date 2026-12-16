@@ -1,0 +1,44 @@
+[
+ {
+  "n": 1,
+  "nom": "Female Names",
+  "daraja": null,
+  "bolim": null,
+  "qismlar_soni": 60
+ },
+ {
+  "n": 2,
+  "nom": "Male Names",
+  "daraja": null,
+  "bolim": null,
+  "qismlar_soni": 60
+ },
+ {
+  "n": 3,
+  "nom": "Last Names",
+  "daraja": null,
+  "bolim": null,
+  "qismlar_soni": 60
+ },
+ {
+  "n": 4,
+  "nom": "Animal names",
+  "daraja": null,
+  "bolim": null,
+  "qismlar_soni": 60
+ },
+ {
+  "n": 5,
+  "nom": "Random Letters (British Accent)",
+  "daraja": null,
+  "bolim": null,
+  "qismlar_soni": 52
+ },
+ {
+  "n": 6,
+  "nom": "Random Letters (American Accent)",
+  "daraja": null,
+  "bolim": null,
+  "qismlar_soni": 52
+ }
+]

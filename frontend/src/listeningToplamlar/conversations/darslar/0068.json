@@ -1,0 +1,67 @@
+{
+ "n": 68,
+ "nom": "Doctor's Appointment",
+ "daraja": "B1",
+ "qismlar": [
+  {
+   "matn": "When can I see Dr. Know?",
+   "bosh": 2.44,
+   "oxir": 4.15
+  },
+  {
+   "matn": "He won't be free until tomorrow.",
+   "bosh": 4.15,
+   "oxir": 5.91
+  },
+  {
+   "matn": "Can I make an appointment?",
+   "bosh": 5.91,
+   "oxir": 7.2
+  },
+  {
+   "matn": "Sure. How about tomorrow at ten o'clock?",
+   "bosh": 7.2,
+   "oxir": 9.37
+  },
+  {
+   "matn": "Can you make it at nine?",
+   "bosh": 9.37,
+   "oxir": 11.09
+  },
+  {
+   "matn": "I'll check to see if he's available.",
+   "bosh": 11.09,
+   "oxir": 13.2
+  },
+  {
+   "matn": "I'm sorry but he's tied up until ten o'clock.",
+   "bosh": 13.2,
+   "oxir": 15.95
+  },
+  {
+   "matn": "Well, can't you squeeze me in, somehow?",
+   "bosh": 15.95,
+   "oxir": 18.46
+  },
+  {
+   "matn": "I'm afraid not.",
+   "bosh": 18.46,
+   "oxir": 19.86
+  },
+  {
+   "matn": "How about after lunch?",
+   "bosh": 19.86,
+   "oxir": 21.41
+  },
+  {
+   "matn": "Will one o'clock be all right?",
+   "bosh": 21.41,
+   "oxir": 22.98
+  },
+  {
+   "matn": "That's perfect. Thank you.",
+   "bosh": 22.98,
+   "oxir": 25.19
+  }
+ ]
+}

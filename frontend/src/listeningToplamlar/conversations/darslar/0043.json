@@ -1,0 +1,97 @@
+{
+ "n": 43,
+ "nom": "Can I Let You Know?",
+ "daraja": "B1",
+ "qismlar": [
+  {
+   "matn": "Are you going out with Leonard tonight?",
+   "bosh": 2.09,
+   "oxir": 3.7
+  },
+  {
+   "matn": "Uh huh. He's supposed to pick me up at 6:30 What time is it now?",
+   "bosh": 3.7,
+   "oxir": 6.84
+  },
+  {
+   "matn": "5:45. You'd better get going.",
+   "bosh": 6.84,
+   "oxir": 8.88
+  },
+  {
+   "matn": "You're kidding. I haven't even taken a shower.",
+   "bosh": 8.88,
+   "oxir": 10.9
+  },
+  {
+   "matn": "Where are you going?",
+   "bosh": 10.9,
+   "oxir": 11.84
+  },
+  {
+   "matn": "We haven't made up our minds yet. Maybe to a movie, maybe to a party.",
+   "bosh": 11.84,
+   "oxir": 15.14
+  },
+  {
+   "matn": "Go and see Forrest Gump. It's supposed to be interesting.",
+   "bosh": 15.14,
+   "oxir": 18.66
+  },
+  {
+   "matn": "Oh, maybe we will. I've heard The Sixth Sense is good, too.",
+   "bosh": 18.66,
+   "oxir": 21.81
+  },
+  {
+   "matn": "Well, personally I prefer Forrest Gump.",
+   "bosh": 21.81,
+   "oxir": 24.05
+  },
+  {
+   "matn": "I really should be going. Do you wanna go shopping tomorrow?",
+   "bosh": 24.05,
+   "oxir": 26.68
+  },
+  {
+   "matn": "I'd like to go, but it depends.",
+   "bosh": 26.68,
+   "oxir": 28.14
+  },
+  {
+   "matn": "I might have to go to the store tomorrow and do some work.",
+   "bosh": 28.14,
+   "oxir": 30.48
+  },
+  {
+   "matn": "Can I let you know first thing in the morning?",
+   "bosh": 30.48,
+   "oxir": 32.22
+  },
+  {
+   "matn": "OK, that would be all right.",
+   "bosh": 32.22,
+   "oxir": 35.89
+  },
+  {
+   "matn": "Oh, there's the phone. It must be Leonard.",
+   "bosh": 35.89,
+   "oxir": 37.73
+  },
+  {
+   "matn": "Well, I'll be going. Call me tomorrow.",
+   "bosh": 37.73,
+   "oxir": 39.69
+  },
+  {
+   "matn": "I will. Have a good evening.",
+   "bosh": 39.69,
+   "oxir": 40.87
+  },
+  {
+   "matn": "You too.",
+   "bosh": 40.87,
+   "oxir": 41.73
+  }
+ ]
+}

@@ -1,0 +1,97 @@
+{
+ "n": 40,
+ "nom": "Housework",
+ "daraja": "B1",
+ "qismlar": [
+  {
+   "matn": "Whew! I'm really tired and now I have to go home and cook.",
+   "bosh": 1.55,
+   "oxir": 5.3
+  },
+  {
+   "matn": "Do you make dinner every night?",
+   "bosh": 5.3,
+   "oxir": 6.7
+  },
+  {
+   "matn": "Yes, I usually make dinner, and my husband washes the dishes.",
+   "bosh": 6.7,
+   "oxir": 10.42
+  },
+  {
+   "matn": "I live alone, so I do everything. Sometimes I eat out, though.",
+   "bosh": 10.42,
+   "oxir": 13.55
+  },
+  {
+   "matn": "There are some good restaurants in my neighbourhood.",
+   "bosh": 13.55,
+   "oxir": 15.41
+  },
+  {
+   "matn": "Where do you live?",
+   "bosh": 15.41,
+   "oxir": 16.25
+  },
+  {
+   "matn": "Near the Pen Centre.",
+   "bosh": 16.25,
+   "oxir": 17.42
+  },
+  {
+   "matn": "Oh, that's good.",
+   "bosh": 17.42,
+   "oxir": 18.24
+  },
+  {
+   "matn": "There aren't any good restaurants near my house.",
+   "bosh": 18.24,
+   "oxir": 20.46
+  },
+  {
+   "matn": "Does your husband help you do housework much?",
+   "bosh": 20.46,
+   "oxir": 22.51
+  },
+  {
+   "matn": "Umm... yes. He sets the table almost every night, and he makes our bed every morning.",
+   "bosh": 22.51,
+   "oxir": 27.58
+  },
+  {
+   "matn": "But I usually make all the meals.",
+   "bosh": 27.58,
+   "oxir": 29.29
+  },
+  {
+   "matn": "How about cleaning?",
+   "bosh": 29.29,
+   "oxir": 30.26
+  },
+  {
+   "matn": "We clean the house together every weekend.",
+   "bosh": 30.26,
+   "oxir": 32.38
+  },
+  {
+   "matn": "I vacuum the rooms, and he usually sweeps the floor of the kitchen,",
+   "bosh": 32.38,
+   "oxir": 35.65
+  },
+  {
+   "matn": "and he does yard work.",
+   "bosh": 35.65,
+   "oxir": 36.99
+  },
+  {
+   "matn": "Your husband helps you so much. Does he help do the laundry too?",
+   "bosh": 36.99,
+   "oxir": 40.22
+  },
+  {
+   "matn": "Well, he's never helped me do the laundry.",
+   "bosh": 40.22,
+   "oxir": 43.06
+  }
+ ]
+}

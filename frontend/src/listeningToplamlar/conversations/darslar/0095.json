@@ -1,0 +1,62 @@
+{
+ "n": 95,
+ "nom": "Using public transportation",
+ "daraja": "A2",
+ "qismlar": [
+  {
+   "matn": "Did you take the bus to work today?",
+   "bosh": 0.17,
+   "oxir": 2.21
+  },
+  {
+   "matn": "Yes, I did.",
+   "bosh": 2.21,
+   "oxir": 3.31
+  },
+  {
+   "matn": "It was on time today.",
+   "bosh": 3.31,
+   "oxir": 4.88
+  },
+  {
+   "matn": "How about you?",
+   "bosh": 4.88,
+   "oxir": 6.2
+  },
+  {
+   "matn": "I took the subway.",
+   "bosh": 6.2,
+   "oxir": 7.52
+  },
+  {
+   "matn": "It was a bit crowded but faster than the bus.",
+   "bosh": 7.52,
+   "oxir": 10.2
+  },
+  {
+   "matn": "Do you think you'll keep using the subway or try the bus sometime?",
+   "bosh": 10.2,
+   "oxir": 13.78
+  },
+  {
+   "matn": "I'm not sure.",
+   "bosh": 13.78,
+   "oxir": 14.82
+  },
+  {
+   "matn": "The subway is faster, but the bus has nice views.",
+   "bosh": 14.82,
+   "oxir": 17.57
+  },
+  {
+   "matn": "I understand.",
+   "bosh": 17.57,
+   "oxir": 18.75
+  },
+  {
+   "matn": "Both have good and bad points.",
+   "bosh": 18.75,
+   "oxir": 20.79
+  }
+ ]
+}

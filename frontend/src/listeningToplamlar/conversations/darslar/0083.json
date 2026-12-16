@@ -1,0 +1,87 @@
+{
+ "n": 83,
+ "nom": "A New Job",
+ "daraja": "B1",
+ "qismlar": [
+  {
+   "matn": "Mr. Adams, have you seen this ad in the Recruit News?",
+   "bosh": 2.42,
+   "oxir": 5.59
+  },
+  {
+   "matn": "Yes, I saw it, but I'm not interested in finding a new job.",
+   "bosh": 5.59,
+   "oxir": 9.26
+  },
+  {
+   "matn": "I've been here since I graduated from my university.",
+   "bosh": 9.26,
+   "oxir": 12.19
+  },
+  {
+   "matn": "I like working here.",
+   "bosh": 12.19,
+   "oxir": 13.55
+  },
+  {
+   "matn": "Really? I've only been here one year, and I'm already tired of doing the same thing every day.",
+   "bosh": 13.55,
+   "oxir": 18.84
+  },
+  {
+   "matn": "I'm afraid of getting really bored.",
+   "bosh": 18.84,
+   "oxir": 20.94
+  },
+  {
+   "matn": "Oh, come on! It's not that bad.",
+   "bosh": 20.94,
+   "oxir": 23.28
+  },
+  {
+   "matn": "Wherever you work, you have to do the same thing every day to a certain degree.",
+   "bosh": 23.28,
+   "oxir": 27.73
+  },
+  {
+   "matn": "Well, what's more, I've been working about ten hours a day since last month.",
+   "bosh": 27.73,
+   "oxir": 32.02
+  },
+  {
+   "matn": "But you've been getting paid more money for it, haven't you?",
+   "bosh": 32.02,
+   "oxir": 34.61
+  },
+  {
+   "matn": "Yes, but I'm not interested in making more money.",
+   "bosh": 34.61,
+   "oxir": 37.39
+  },
+  {
+   "matn": "I'm going to apply for another job.",
+   "bosh": 37.39,
+   "oxir": 39.51
+  },
+  {
+   "matn": "What kind of job?",
+   "bosh": 39.51,
+   "oxir": 40.63
+  },
+  {
+   "matn": "A secretarial job.",
+   "bosh": 40.63,
+   "oxir": 42.03
+  },
+  {
+   "matn": "Well, good luck.",
+   "bosh": 42.03,
+   "oxir": 43.31
+  },
+  {
+   "matn": "Thank you very much!",
+   "bosh": 43.31,
+   "oxir": 44.68
+  }
+ ]
+}

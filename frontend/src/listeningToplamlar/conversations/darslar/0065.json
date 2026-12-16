@@ -1,0 +1,77 @@
+{
+ "n": 65,
+ "nom": "We Eat a Lot",
+ "daraja": "A2",
+ "qismlar": [
+  {
+   "matn": "Did you see my car keys?",
+   "bosh": 2.55,
+   "oxir": 4.16
+  },
+  {
+   "matn": "They're on top of the TV.",
+   "bosh": 4.16,
+   "oxir": 5.64
+  },
+  {
+   "matn": "You're right. Thanks!",
+   "bosh": 5.64,
+   "oxir": 7.3
+  },
+  {
+   "matn": "Where are you going?",
+   "bosh": 7.3,
+   "oxir": 8.17
+  },
+  {
+   "matn": "To the supermarket.",
+   "bosh": 8.17,
+   "oxir": 9.2
+  },
+  {
+   "matn": "Again?",
+   "bosh": 9.2,
+   "oxir": 10.17
+  },
+  {
+   "matn": "Yes, we eat a lot.",
+   "bosh": 10.17,
+   "oxir": 12.02
+  },
+  {
+   "matn": "Do you want me to go with you?",
+   "bosh": 12.02,
+   "oxir": 13.45
+  },
+  {
+   "matn": "Sure, if you can.",
+   "bosh": 13.45,
+   "oxir": 14.62
+  },
+  {
+   "matn": "Good. The packages will be heavy.",
+   "bosh": 14.62,
+   "oxir": 16.56
+  },
+  {
+   "matn": "There's a new health store right up the road;",
+   "bosh": 16.56,
+   "oxir": 18.63
+  },
+  {
+   "matn": "maybe since you guys eat a lot you should try and eat more healthily.",
+   "bosh": 18.63,
+   "oxir": 21.9
+  },
+  {
+   "matn": "Maybe you're right;",
+   "bosh": 21.9,
+   "oxir": 23.19
+  },
+  {
+   "matn": "we have all put on a little weight.",
+   "bosh": 23.19,
+   "oxir": 25.15
+  }
+ ]
+}

@@ -1,0 +1,57 @@
+{
+ "n": 61,
+ "nom": "Afraid of Flying",
+ "daraja": "A2",
+ "qismlar": [
+  {
+   "matn": "Where is your meeting?",
+   "bosh": 2.21,
+   "oxir": 3.35
+  },
+  {
+   "matn": "In Dallas, Texas.",
+   "bosh": 3.35,
+   "oxir": 4.87
+  },
+  {
+   "matn": "How are you going?",
+   "bosh": 4.87,
+   "oxir": 5.88
+  },
+  {
+   "matn": "By plane.",
+   "bosh": 5.88,
+   "oxir": 6.77
+  },
+  {
+   "matn": "Do you like to fly?",
+   "bosh": 6.77,
+   "oxir": 8.0
+  },
+  {
+   "matn": "Sure. It's fast and comfortable.",
+   "bosh": 8.0,
+   "oxir": 10.27
+  },
+  {
+   "matn": "I'm afraid of flying.",
+   "bosh": 10.27,
+   "oxir": 11.99
+  },
+  {
+   "matn": "That's silly. Flying is very safe.",
+   "bosh": 11.99,
+   "oxir": 14.14
+  },
+  {
+   "matn": "Maybe, but I don't feel safe in a plane.",
+   "bosh": 14.14,
+   "oxir": 16.9
+  },
+  {
+   "matn": "I understand. A lot of people feel that way.",
+   "bosh": 16.9,
+   "oxir": 19.78
+  }
+ ]
+}

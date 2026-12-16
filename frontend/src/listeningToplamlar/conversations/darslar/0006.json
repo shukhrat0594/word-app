@@ -1,0 +1,47 @@
+{
+ "n": 6,
+ "nom": "Color (1)",
+ "daraja": "A1",
+ "qismlar": [
+  {
+   "matn": "May I help you?",
+   "bosh": 3.29,
+   "oxir": 4.61
+  },
+  {
+   "matn": "Yes, please. I am looking for an umbrella.",
+   "bosh": 4.61,
+   "oxir": 8.37
+  },
+  {
+   "matn": "What's your favorite color?",
+   "bosh": 8.37,
+   "oxir": 10.0
+  },
+  {
+   "matn": "It's black.",
+   "bosh": 10.0,
+   "oxir": 11.14
+  },
+  {
+   "matn": "Sorry, we have no black umbrellas right now.",
+   "bosh": 11.14,
+   "oxir": 14.45
+  },
+  {
+   "matn": "Here is a nice umbrella.",
+   "bosh": 14.45,
+   "oxir": 16.14
+  },
+  {
+   "matn": "But this umbrella is yellow.",
+   "bosh": 16.14,
+   "oxir": 18.56
+  },
+  {
+   "matn": "That's OK. Yellow umbrellas are very popular this year.",
+   "bosh": 18.56,
+   "oxir": 22.26
+  }
+ ]
+}

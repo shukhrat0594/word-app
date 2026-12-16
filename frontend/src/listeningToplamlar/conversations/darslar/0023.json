@@ -1,0 +1,92 @@
+{
+ "n": 23,
+ "nom": "A Date (1)",
+ "daraja": "B1",
+ "qismlar": [
+  {
+   "matn": "What are you so happy about? You're grinning from ear to ear.",
+   "bosh": 1.19,
+   "oxir": 4.45
+  },
+  {
+   "matn": "Sandy and I are going to go out this weekend.",
+   "bosh": 4.45,
+   "oxir": 6.56
+  },
+  {
+   "matn": "Oh, yeah? That's fast work. That's great!",
+   "bosh": 6.56,
+   "oxir": 9.35
+  },
+  {
+   "matn": "Which night are you going to see her, Friday or Saturday?",
+   "bosh": 9.35,
+   "oxir": 11.81
+  },
+  {
+   "matn": "On Friday. She isn't going to be in town on Saturday and Sunday.",
+   "bosh": 11.81,
+   "oxir": 15.02
+  },
+  {
+   "matn": "She's going to visit a friend in Quebec.",
+   "bosh": 15.02,
+   "oxir": 16.77
+  },
+  {
+   "matn": "What are you going to do on Friday?",
+   "bosh": 16.77,
+   "oxir": 18.42
+  },
+  {
+   "matn": "I don't know yet. Do you have any ideas?",
+   "bosh": 18.42,
+   "oxir": 20.56
+  },
+  {
+   "matn": "How about taking her to a Chinese restaurant?",
+   "bosh": 20.56,
+   "oxir": 22.83
+  },
+  {
+   "matn": "I've heard that she likes Chinese food.",
+   "bosh": 22.83,
+   "oxir": 24.59
+  },
+  {
+   "matn": "That's a great idea.",
+   "bosh": 24.59,
+   "oxir": 25.97
+  },
+  {
+   "matn": "What are you going to wear on your date?",
+   "bosh": 25.97,
+   "oxir": 27.56
+  },
+  {
+   "matn": "I'm going to wear my new suit.",
+   "bosh": 27.56,
+   "oxir": 29.39
+  },
+  {
+   "matn": "That's too formal. Wear your jeans and a T-shirt.",
+   "bosh": 29.39,
+   "oxir": 32.53
+  },
+  {
+   "matn": "How about your sports jacket?",
+   "bosh": 32.53,
+   "oxir": 34.12
+  },
+  {
+   "matn": "Are you going to wear it on Friday night?",
+   "bosh": 34.12,
+   "oxir": 35.75
+  },
+  {
+   "matn": "No, I am not. Go ahead and wear it.",
+   "bosh": 35.75,
+   "oxir": 38.17
+  }
+ ]
+}

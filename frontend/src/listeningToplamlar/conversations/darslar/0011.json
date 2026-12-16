@@ -1,0 +1,62 @@
+{
+ "n": 11,
+ "nom": "What's A Grant?",
+ "daraja": "A2",
+ "qismlar": [
+  {
+   "matn": "My daughter is going to college.",
+   "bosh": 1.79,
+   "oxir": 3.59
+  },
+  {
+   "matn": "That's great, but it must be expensive.",
+   "bosh": 3.59,
+   "oxir": 5.39
+  },
+  {
+   "matn": "Yes, but she has a grant.",
+   "bosh": 5.39,
+   "oxir": 7.09
+  },
+  {
+   "matn": "A grant? What's a grant?",
+   "bosh": 7.09,
+   "oxir": 8.94
+  },
+  {
+   "matn": "The government is giving her money.",
+   "bosh": 8.94,
+   "oxir": 10.42
+  },
+  {
+   "matn": "To pay for her education?",
+   "bosh": 10.42,
+   "oxir": 11.88
+  },
+  {
+   "matn": "That's right.",
+   "bosh": 11.88,
+   "oxir": 12.56
+  },
+  {
+   "matn": "Does it pay for everything?",
+   "bosh": 12.56,
+   "oxir": 13.69
+  },
+  {
+   "matn": "No, she has a loan, too.",
+   "bosh": 13.69,
+   "oxir": 15.61
+  },
+  {
+   "matn": "What's the difference between a loan and a grant?",
+   "bosh": 15.61,
+   "oxir": 18.2
+  },
+  {
+   "matn": "You have to pay back a loan; a grant is a gift.",
+   "bosh": 18.2,
+   "oxir": 21.47
+  }
+ ]
+}

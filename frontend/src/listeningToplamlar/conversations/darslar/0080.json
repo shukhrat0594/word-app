@@ -1,0 +1,102 @@
+{
+ "n": 80,
+ "nom": "Making a Reservation",
+ "daraja": "A2",
+ "qismlar": [
+  {
+   "matn": "Can I get some tickets for plays?",
+   "bosh": 2.87,
+   "oxir": 4.66
+  },
+  {
+   "matn": "Yes. Is there a specific play that you want to see?",
+   "bosh": 4.66,
+   "oxir": 7.91
+  },
+  {
+   "matn": "What plays are on tonight?",
+   "bosh": 7.91,
+   "oxir": 9.53
+  },
+  {
+   "matn": "Cats. But it's sold out.",
+   "bosh": 9.53,
+   "oxir": 11.48
+  },
+  {
+   "matn": "Are there any seats left for tomorrow night?",
+   "bosh": 11.48,
+   "oxir": 13.51
+  },
+  {
+   "matn": "Yes. How many tickets do you want?",
+   "bosh": 13.51,
+   "oxir": 15.69
+  },
+  {
+   "matn": "Two, please.",
+   "bosh": 15.69,
+   "oxir": 16.8
+  },
+  {
+   "matn": "Where would you like to sit?",
+   "bosh": 16.8,
+   "oxir": 18.26
+  },
+  {
+   "matn": "I'm not sure.",
+   "bosh": 18.26,
+   "oxir": 19.47
+  },
+  {
+   "matn": "Well, here's a seating plan of the concert hall.",
+   "bosh": 19.47,
+   "oxir": 22.56
+  },
+  {
+   "matn": "How much is it in the middle section?",
+   "bosh": 22.56,
+   "oxir": 24.82
+  },
+  {
+   "matn": "$50.",
+   "bosh": 24.82,
+   "oxir": 26.04
+  },
+  {
+   "matn": "$50! That's a little too expensive for us.",
+   "bosh": 26.04,
+   "oxir": 29.53
+  },
+  {
+   "matn": "How much is it in the back?",
+   "bosh": 29.53,
+   "oxir": 31.21
+  },
+  {
+   "matn": "$35.",
+   "bosh": 31.21,
+   "oxir": 32.63
+  },
+  {
+   "matn": "That's fine. What time does the play start?",
+   "bosh": 32.63,
+   "oxir": 35.07
+  },
+  {
+   "matn": "At 7 o'clock.",
+   "bosh": 35.07,
+   "oxir": 36.47
+  },
+  {
+   "matn": "What time will the play be over?",
+   "bosh": 36.47,
+   "oxir": 38.23
+  },
+  {
+   "matn": "At 9:30.",
+   "bosh": 38.23,
+   "oxir": 39.58
+  }
+ ]
+}

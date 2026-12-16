@@ -1,0 +1,57 @@
+{
+ "n": 17,
+ "nom": "I Hate to Get Up",
+ "daraja": "A2",
+ "qismlar": [
+  {
+   "matn": "I hate to get up in the morning.",
+   "bosh": 2.26,
+   "oxir": 4.34
+  },
+  {
+   "matn": "Me too! What time do you get up?",
+   "bosh": 4.34,
+   "oxir": 6.07
+  },
+  {
+   "matn": "At six o'clock.",
+   "bosh": 6.07,
+   "oxir": 7.17
+  },
+  {
+   "matn": "Why do you get up so early?",
+   "bosh": 7.17,
+   "oxir": 8.37
+  },
+  {
+   "matn": "I have to be at work by seven.",
+   "bosh": 8.37,
+   "oxir": 10.05
+  },
+  {
+   "matn": "I don't get up until eight.",
+   "bosh": 10.05,
+   "oxir": 11.35
+  },
+  {
+   "matn": "You're lucky. What do you do?",
+   "bosh": 11.35,
+   "oxir": 13.08
+  },
+  {
+   "matn": "I own a bookstore.",
+   "bosh": 13.08,
+   "oxir": 14.37
+  },
+  {
+   "matn": "What time does your store open?",
+   "bosh": 14.37,
+   "oxir": 15.83
+  },
+  {
+   "matn": "At 8:30.",
+   "bosh": 15.83,
+   "oxir": 16.94
+  }
+ ]
+}

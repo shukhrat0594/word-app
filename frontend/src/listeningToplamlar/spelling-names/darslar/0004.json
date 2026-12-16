@@ -1,0 +1,307 @@
+{
+ "n": 4,
+ "nom": "Animal names",
+ "daraja": null,
+ "qismlar": [
+  {
+   "matn": "Giraffe",
+   "bosh": 4.65,
+   "oxir": 6.56
+  },
+  {
+   "matn": "Giraffe",
+   "bosh": 6.56,
+   "oxir": 8.17
+  },
+  {
+   "matn": "Ox",
+   "bosh": 8.17,
+   "oxir": 9.9
+  },
+  {
+   "matn": "Ox",
+   "bosh": 9.9,
+   "oxir": 12.62
+  },
+  {
+   "matn": "Koala",
+   "bosh": 12.62,
+   "oxir": 13.72
+  },
+  {
+   "matn": "Koala",
+   "bosh": 13.72,
+   "oxir": 18.89
+  },
+  {
+   "matn": "Beaver",
+   "bosh": 18.89,
+   "oxir": 23.8
+  },
+  {
+   "matn": "Beaver",
+   "bosh": 23.8,
+   "oxir": 25.21
+  },
+  {
+   "matn": "Butterfly",
+   "bosh": 25.21,
+   "oxir": 26.63
+  },
+  {
+   "matn": "Butterfly",
+   "bosh": 26.63,
+   "oxir": 32.48
+  },
+  {
+   "matn": "Owl",
+   "bosh": 32.48,
+   "oxir": 35.53
+  },
+  {
+   "matn": "Owl",
+   "bosh": 35.53,
+   "oxir": 36.86
+  },
+  {
+   "matn": "Quail",
+   "bosh": 36.86,
+   "oxir": 37.82
+  },
+  {
+   "matn": "Quail",
+   "bosh": 37.82,
+   "oxir": 41.72
+  },
+  {
+   "matn": "Zebra",
+   "bosh": 41.72,
+   "oxir": 45.44
+  },
+  {
+   "matn": "Zebra",
+   "bosh": 45.44,
+   "oxir": 46.69
+  },
+  {
+   "matn": "Weasel",
+   "bosh": 46.69,
+   "oxir": 47.95
+  },
+  {
+   "matn": "Weasel",
+   "bosh": 47.95,
+   "oxir": 51.97
+  },
+  {
+   "matn": "Lynx",
+   "bosh": 51.97,
+   "oxir": 55.46
+  },
+  {
+   "matn": "Lynx",
+   "bosh": 55.46,
+   "oxir": 56.69
+  },
+  {
+   "matn": "Wasp",
+   "bosh": 56.69,
+   "oxir": 57.74
+  },
+  {
+   "matn": "Wasp",
+   "bosh": 57.74,
+   "oxir": 61.28
+  },
+  {
+   "matn": "Fox",
+   "bosh": 61.28,
+   "oxir": 62.29
+  },
+  {
+   "matn": "Fox",
+   "bosh": 62.29,
+   "oxir": 65.31
+  },
+  {
+   "matn": "Raven",
+   "bosh": 65.31,
+   "oxir": 68.82
+  },
+  {
+   "matn": "Raven",
+   "bosh": 68.82,
+   "oxir": 70.25
+  },
+  {
+   "matn": "Chimpanzee",
+   "bosh": 70.25,
+   "oxir": 71.89
+  },
+  {
+   "matn": "Chimpanzee",
+   "bosh": 71.89,
+   "oxir": 79.49
+  },
+  {
+   "matn": "Guppy",
+   "bosh": 79.49,
+   "oxir": 83.12
+  },
+  {
+   "matn": "Guppy",
+   "bosh": 83.12,
+   "oxir": 84.23
+  },
+  {
+   "matn": "Squid",
+   "bosh": 84.23,
+   "oxir": 85.36
+  },
+  {
+   "matn": "Squid",
+   "bosh": 85.36,
+   "oxir": 88.01
+  },
+  {
+   "matn": "Snake",
+   "bosh": 88.01,
+   "oxir": 93.14
+  },
+  {
+   "matn": "Snake",
+   "bosh": 93.14,
+   "oxir": 94.44
+  },
+  {
+   "matn": "Frog",
+   "bosh": 94.44,
+   "oxir": 95.62
+  },
+  {
+   "matn": "Frog",
+   "bosh": 95.62,
+   "oxir": 98.91
+  },
+  {
+   "matn": "Leopard",
+   "bosh": 98.91,
+   "oxir": 103.81
+  },
+  {
+   "matn": "Leopard",
+   "bosh": 103.81,
+   "oxir": 105.09
+  },
+  {
+   "matn": "Wolf",
+   "bosh": 105.09,
+   "oxir": 106.25
+  },
+  {
+   "matn": "Wolf",
+   "bosh": 106.25,
+   "oxir": 109.69
+  },
+  {
+   "matn": "Shark",
+   "bosh": 109.69,
+   "oxir": 111.6
+  },
+  {
+   "matn": "Shark",
+   "bosh": 111.6,
+   "oxir": 115.24
+  },
+  {
+   "matn": "Mosquitoes",
+   "bosh": 115.24,
+   "oxir": 122.15
+  },
+  {
+   "matn": "Mosquitoes",
+   "bosh": 122.15,
+   "oxir": 123.75
+  },
+  {
+   "matn": "Clownfish",
+   "bosh": 123.75,
+   "oxir": 125.06
+  },
+  {
+   "matn": "Clownfish",
+   "bosh": 125.06,
+   "oxir": 130.7
+  },
+  {
+   "matn": "Lizard",
+   "bosh": 130.7,
+   "oxir": 131.85
+  },
+  {
+   "matn": "Lizard",
+   "bosh": 131.85,
+   "oxir": 139.64
+  },
+  {
+   "matn": "Buffalo",
+   "bosh": 139.64,
+   "oxir": 145.24
+  },
+  {
+   "matn": "Buffalo",
+   "bosh": 145.24,
+   "oxir": 149.81
+  },
+  {
+   "matn": "Squirrel",
+   "bosh": 149.81,
+   "oxir": 154.78
+  },
+  {
+   "matn": "Squirrel",
+   "bosh": 154.78,
+   "oxir": 155.95
+  },
+  {
+   "matn": "Kangaroo",
+   "bosh": 155.95,
+   "oxir": 157.3
+  },
+  {
+   "matn": "Kangaroo",
+   "bosh": 157.3,
+   "oxir": 162.21
+  },
+  {
+   "matn": "Whale",
+   "bosh": 162.21,
+   "oxir": 163.35
+  },
+  {
+   "matn": "Whale",
+   "bosh": 163.35,
+   "oxir": 167.16
+  },
+  {
+   "matn": "Ibex",
+   "bosh": 167.16,
+   "oxir": 170.51
+  },
+  {
+   "matn": "Ibex",
+   "bosh": 170.51,
+   "oxir": 171.67
+  },
+  {
+   "matn": "Grizzly Bear",
+   "bosh": 171.67,
+   "oxir": 173.07
+  },
+  {
+   "matn": "Grizzly Bear",
+   "bosh": 173.07,
+   "oxir": 176.35
+  }
+ ]
+}

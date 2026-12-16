@@ -1,0 +1,67 @@
+{
+ "n": 51,
+ "nom": "It's Beginning to Snow.",
+ "daraja": "A2",
+ "qismlar": [
+  {
+   "matn": "Do you like snow?",
+   "bosh": 2.99,
+   "oxir": 4.24
+  },
+  {
+   "matn": "No! I hate it!",
+   "bosh": 4.24,
+   "oxir": 5.88
+  },
+  {
+   "matn": "Why? Snow is so pretty.",
+   "bosh": 5.88,
+   "oxir": 8.17
+  },
+  {
+   "matn": "Yes, but I don't like to drive in it.",
+   "bosh": 8.17,
+   "oxir": 10.64
+  },
+  {
+   "matn": "Well, it's beginning to snow.",
+   "bosh": 10.64,
+   "oxir": 12.7
+  },
+  {
+   "matn": "And I have to drive to work.",
+   "bosh": 12.7,
+   "oxir": 14.97
+  },
+  {
+   "matn": "How far is it to work?",
+   "bosh": 14.97,
+   "oxir": 16.55
+  },
+  {
+   "matn": "Six miles. Are we going to get much snow?",
+   "bosh": 16.55,
+   "oxir": 19.4
+  },
+  {
+   "matn": "About twelve inches, they say.",
+   "bosh": 19.4,
+   "oxir": 21.38
+  },
+  {
+   "matn": "Oh no! Driving will be dangerous!",
+   "bosh": 21.38,
+   "oxir": 23.91
+  },
+  {
+   "matn": "Please be careful!",
+   "bosh": 23.91,
+   "oxir": 25.0
+  },
+  {
+   "matn": "I will, by the way, can I borrow your car?",
+   "bosh": 25.0,
+   "oxir": 28.56
+  }
+ ]
+}

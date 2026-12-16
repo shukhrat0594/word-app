@@ -1,0 +1,82 @@
+{
+ "n": 88,
+ "nom": "A Coincidence",
+ "daraja": "B1",
+ "qismlar": [
+  {
+   "matn": "Teresa! What a surprise! What are you doing here?",
+   "bosh": 1.95,
+   "oxir": 5.5
+  },
+  {
+   "matn": "Timothy! I don't believe it!",
+   "bosh": 5.5,
+   "oxir": 7.78
+  },
+  {
+   "matn": "I'm going to see my daughter. She will marry this weekend. How about you?",
+   "bosh": 7.78,
+   "oxir": 11.21
+  },
+  {
+   "matn": "I'm going to visit my parents.",
+   "bosh": 11.21,
+   "oxir": 12.8
+  },
+  {
+   "matn": "When is your daughter's wedding?",
+   "bosh": 12.8,
+   "oxir": 14.33
+  },
+  {
+   "matn": "Sunday.",
+   "bosh": 14.33,
+   "oxir": 15.11
+  },
+  {
+   "matn": "Wow! This Sunday is the 45th wedding anniversary of their wedding, too.",
+   "bosh": 15.11,
+   "oxir": 19.75
+  },
+  {
+   "matn": "This is a surprise!",
+   "bosh": 19.75,
+   "oxir": 21.42
+  },
+  {
+   "matn": "Anyway, where is your train leaving from?",
+   "bosh": 21.42,
+   "oxir": 23.47
+  },
+  {
+   "matn": "My train leaves from Platform 3, over there.",
+   "bosh": 23.47,
+   "oxir": 26.09
+  },
+  {
+   "matn": "How long will you...",
+   "bosh": 26.09,
+   "oxir": 27.3
+  },
+  {
+   "matn": "Now leaving from Platform 3, train for Vancouver.",
+   "bosh": 27.3,
+   "oxir": 31.31
+  },
+  {
+   "matn": "That's my train. I have to run. Sorry we didn't get more time to talk.",
+   "bosh": 31.31,
+   "oxir": 35.06
+  },
+  {
+   "matn": "That's OK. I'll see you when you get back.",
+   "bosh": 35.06,
+   "oxir": 37.27
+  },
+  {
+   "matn": "Have a good time, and say congratulations to your parents!",
+   "bosh": 37.27,
+   "oxir": 40.11
+  }
+ ]
+}

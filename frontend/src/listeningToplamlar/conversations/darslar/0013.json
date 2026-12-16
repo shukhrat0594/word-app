@@ -1,0 +1,67 @@
+{
+ "n": 13,
+ "nom": "Bless You",
+ "daraja": "A2",
+ "qismlar": [
+  {
+   "matn": "Ah-choo!",
+   "bosh": 2.29,
+   "oxir": 3.55
+  },
+  {
+   "matn": "God bless you!",
+   "bosh": 3.55,
+   "oxir": 4.59
+  },
+  {
+   "matn": "Thank you.",
+   "bosh": 4.59,
+   "oxir": 5.34
+  },
+  {
+   "matn": "You have a cold?",
+   "bosh": 5.34,
+   "oxir": 6.22
+  },
+  {
+   "matn": "Yes, that's why I'm sneezing so much.",
+   "bosh": 6.22,
+   "oxir": 8.52
+  },
+  {
+   "matn": "I hope you feel better soon.",
+   "bosh": 8.52,
+   "oxir": 9.8
+  },
+  {
+   "matn": "I get a bad cold every winter.",
+   "bosh": 9.8,
+   "oxir": 11.85
+  },
+  {
+   "matn": "Are you taking anything for your cold?",
+   "bosh": 11.85,
+   "oxir": 13.33
+  },
+  {
+   "matn": "I'm taking Contac.",
+   "bosh": 13.33,
+   "oxir": 14.66
+  },
+  {
+   "matn": "Does it help?",
+   "bosh": 14.66,
+   "oxir": 15.55
+  },
+  {
+   "matn": "Yes, but it makes me sleepy.",
+   "bosh": 15.55,
+   "oxir": 17.68
+  },
+  {
+   "matn": "You'd better not drive then!",
+   "bosh": 17.68,
+   "oxir": 19.31
+  }
+ ]
+}

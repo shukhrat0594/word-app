@@ -1,0 +1,57 @@
+{
+ "n": 14,
+ "nom": "I Don't Feel Well",
+ "daraja": "A2",
+ "qismlar": [
+  {
+   "matn": "What are you looking for?",
+   "bosh": 2.92,
+   "oxir": 4.06
+  },
+  {
+   "matn": "My jacket. I'm going to the doctor.",
+   "bosh": 4.06,
+   "oxir": 5.81
+  },
+  {
+   "matn": "Why? What's the problem?",
+   "bosh": 5.81,
+   "oxir": 7.18
+  },
+  {
+   "matn": "I'm not sure, but I don't feel well.",
+   "bosh": 7.18,
+   "oxir": 8.98
+  },
+  {
+   "matn": "Do you have a fever?",
+   "bosh": 8.98,
+   "oxir": 10.14
+  },
+  {
+   "matn": "No, but I have a pain in my chest.",
+   "bosh": 10.14,
+   "oxir": 12.43
+  },
+  {
+   "matn": "What time is your appointment?",
+   "bosh": 12.43,
+   "oxir": 13.65
+  },
+  {
+   "matn": "11:30 I'm going now. Bye.",
+   "bosh": 13.65,
+   "oxir": 16.14
+  },
+  {
+   "matn": "Goodbye. I hope it's nothing serious.",
+   "bosh": 16.14,
+   "oxir": 18.28
+  },
+  {
+   "matn": "Thanks. See you.",
+   "bosh": 18.28,
+   "oxir": 19.56
+  }
+ ]
+}

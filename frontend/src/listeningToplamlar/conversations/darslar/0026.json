@@ -1,0 +1,87 @@
+{
+ "n": 26,
+ "nom": "At the Customs",
+ "daraja": "A2",
+ "qismlar": [
+  {
+   "matn": "Good morning. Can I see your passport?",
+   "bosh": 2.09,
+   "oxir": 4.2
+  },
+  {
+   "matn": "Certainly. Here it is.",
+   "bosh": 4.2,
+   "oxir": 5.88
+  },
+  {
+   "matn": "Yes, that's all right. Have you got anything to declare?",
+   "bosh": 5.88,
+   "oxir": 9.17
+  },
+  {
+   "matn": "Yes, I have. I've got some whisky and some cigarettes.",
+   "bosh": 9.17,
+   "oxir": 12.9
+  },
+  {
+   "matn": "How much whisky have you got?",
+   "bosh": 12.9,
+   "oxir": 14.28
+  },
+  {
+   "matn": "A litre.",
+   "bosh": 14.28,
+   "oxir": 15.2
+  },
+  {
+   "matn": "That's all right. And how many cigarettes have you got?",
+   "bosh": 15.2,
+   "oxir": 18.14
+  },
+  {
+   "matn": "200.",
+   "bosh": 18.14,
+   "oxir": 19.37
+  },
+  {
+   "matn": "Fine. What about perfume?",
+   "bosh": 19.37,
+   "oxir": 21.5
+  },
+  {
+   "matn": "Er... No, I haven't.",
+   "bosh": 21.5,
+   "oxir": 23.74
+  },
+  {
+   "matn": "Good. Open your case, please.",
+   "bosh": 23.74,
+   "oxir": 26.18
+  },
+  {
+   "matn": "Pardon?",
+   "bosh": 26.18,
+   "oxir": 26.87
+  },
+  {
+   "matn": "Open your case, please. Open it now!",
+   "bosh": 26.87,
+   "oxir": 29.78
+  },
+  {
+   "matn": "Oh, dear! Look at this!",
+   "bosh": 29.78,
+   "oxir": 31.63
+  },
+  {
+   "matn": "You've got 3 bottles of whisky, 400 cigarettes and a lot of perfume!",
+   "bosh": 31.63,
+   "oxir": 36.45
+  },
+  {
+   "matn": "Does that mean I can't go?",
+   "bosh": 36.45,
+   "oxir": 38.15
+  }
+ ]
+}

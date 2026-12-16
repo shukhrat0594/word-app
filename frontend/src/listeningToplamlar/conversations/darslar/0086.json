@@ -1,0 +1,67 @@
+{
+ "n": 86,
+ "nom": "A Death",
+ "daraja": "B1",
+ "qismlar": [
+  {
+   "matn": "Did you hear about the Smith family?",
+   "bosh": 2.3,
+   "oxir": 4.62
+  },
+  {
+   "matn": "No, what happened?",
+   "bosh": 4.62,
+   "oxir": 6.17
+  },
+  {
+   "matn": "Mrs. Smith passed away this morning.",
+   "bosh": 6.17,
+   "oxir": 8.57
+  },
+  {
+   "matn": "That's a shame. What from?",
+   "bosh": 8.57,
+   "oxir": 10.46
+  },
+  {
+   "matn": "Heart attack, I think.",
+   "bosh": 10.46,
+   "oxir": 11.93
+  },
+  {
+   "matn": "That's a terrible thing.",
+   "bosh": 11.93,
+   "oxir": 13.37
+  },
+  {
+   "matn": "Yes. Mrs Smith went into hospital last night by ambulance and died this morning.",
+   "bosh": 13.37,
+   "oxir": 18.47
+  },
+  {
+   "matn": "Had she been suffering from heart disease?",
+   "bosh": 18.47,
+   "oxir": 20.44
+  },
+  {
+   "matn": "Yeah. Mrs Smith had it for five years before she died.",
+   "bosh": 20.44,
+   "oxir": 24.37
+  },
+  {
+   "matn": "Did they try surgery?",
+   "bosh": 24.37,
+   "oxir": 25.83
+  },
+  {
+   "matn": "She had two operations, but they weren't effective.",
+   "bosh": 25.83,
+   "oxir": 28.47
+  },
+  {
+   "matn": "I feel sorry for Mr. Smith.",
+   "bosh": 28.47,
+   "oxir": 30.66
+  }
+ ]
+}

@@ -1,0 +1,57 @@
+{
+ "n": 8,
+ "nom": "No questions",
+ "daraja": "A1",
+ "qismlar": [
+  {
+   "matn": "Are you married?",
+   "bosh": 2.61,
+   "oxir": 3.72
+  },
+  {
+   "matn": "No, I'm not. I'm single.",
+   "bosh": 3.72,
+   "oxir": 6.25
+  },
+  {
+   "matn": "Tell me about your new car. Is it large?",
+   "bosh": 6.25,
+   "oxir": 9.18
+  },
+  {
+   "matn": "No, it's not. It is small.",
+   "bosh": 9.18,
+   "oxir": 11.91
+  },
+  {
+   "matn": "Tell me about the questions in your English book.",
+   "bosh": 11.91,
+   "oxir": 14.52
+  },
+  {
+   "matn": "Are they difficult?",
+   "bosh": 14.52,
+   "oxir": 15.91
+  },
+  {
+   "matn": "No, they're not. They are easy.",
+   "bosh": 15.91,
+   "oxir": 18.96
+  },
+  {
+   "matn": "Tell me about your new neighbors?",
+   "bosh": 18.96,
+   "oxir": 21.13
+  },
+  {
+   "matn": "Are they quiet?",
+   "bosh": 21.13,
+   "oxir": 22.4
+  },
+  {
+   "matn": "No, they aren't. They are noisy.",
+   "bosh": 22.4,
+   "oxir": 25.38
+  }
+ ]
+}

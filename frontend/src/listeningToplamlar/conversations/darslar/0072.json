@@ -1,0 +1,77 @@
+{
+ "n": 72,
+ "nom": "On the Phone",
+ "daraja": "A2",
+ "qismlar": [
+  {
+   "matn": "Good morning, Scott and Smith Law Office. May I help you?",
+   "bosh": 2.24,
+   "oxir": 5.29
+  },
+  {
+   "matn": "Yes. May I speak to David Waller, please?",
+   "bosh": 5.29,
+   "oxir": 7.77
+  },
+  {
+   "matn": "I'm sorry, he isn't here yet. May I take a message?",
+   "bosh": 7.77,
+   "oxir": 10.8
+  },
+  {
+   "matn": "Yes. Could you ask him to call Marjorie Vale?",
+   "bosh": 10.8,
+   "oxir": 13.94
+  },
+  {
+   "matn": "How do you spell your last name?",
+   "bosh": 13.94,
+   "oxir": 15.63
+  },
+  {
+   "matn": "V-A-L-E.",
+   "bosh": 15.63,
+   "oxir": 17.78
+  },
+  {
+   "matn": "What's your phone number? Does Mr. Waller have it?",
+   "bosh": 17.78,
+   "oxir": 20.59
+  },
+  {
+   "matn": "Uh, no, he doesn't.",
+   "bosh": 20.59,
+   "oxir": 22.38
+  },
+  {
+   "matn": "It's 680-5290.",
+   "bosh": 22.38,
+   "oxir": 25.04
+  },
+  {
+   "matn": "I'm sorry, could you repeat that?",
+   "bosh": 25.04,
+   "oxir": 27.73
+  },
+  {
+   "matn": "680-5290.",
+   "bosh": 27.73,
+   "oxir": 31.08
+  },
+  {
+   "matn": "I'll give him the message.",
+   "bosh": 31.08,
+   "oxir": 32.23
+  },
+  {
+   "matn": "Thank you.",
+   "bosh": 32.23,
+   "oxir": 32.91
+  },
+  {
+   "matn": "You're welcome.",
+   "bosh": 32.91,
+   "oxir": 33.79
+  }
+ ]
+}

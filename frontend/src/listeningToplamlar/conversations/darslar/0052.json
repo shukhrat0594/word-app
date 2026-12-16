@@ -1,0 +1,57 @@
+{
+ "n": 52,
+ "nom": "A House at the Shore",
+ "daraja": "A1",
+ "qismlar": [
+  {
+   "matn": "When is your vacation?",
+   "bosh": 2.93,
+   "oxir": 4.32
+  },
+  {
+   "matn": "It starts next week.",
+   "bosh": 4.32,
+   "oxir": 5.7
+  },
+  {
+   "matn": "Where are you going?",
+   "bosh": 5.7,
+   "oxir": 6.78
+  },
+  {
+   "matn": "We're renting a house on the shore.",
+   "bosh": 6.78,
+   "oxir": 8.74
+  },
+  {
+   "matn": "That's wonderful!",
+   "bosh": 8.74,
+   "oxir": 9.91
+  },
+  {
+   "matn": "Yes, we love the ocean.",
+   "bosh": 9.91,
+   "oxir": 11.84
+  },
+  {
+   "matn": "Do you swim a lot?",
+   "bosh": 11.84,
+   "oxir": 12.98
+  },
+  {
+   "matn": "Not very much.",
+   "bosh": 12.98,
+   "oxir": 14.21
+  },
+  {
+   "matn": "Then, why are you going to the shore?",
+   "bosh": 14.21,
+   "oxir": 16.36
+  },
+  {
+   "matn": "Because we all bought new swimsuits!",
+   "bosh": 16.36,
+   "oxir": 18.35
+  }
+ ]
+}

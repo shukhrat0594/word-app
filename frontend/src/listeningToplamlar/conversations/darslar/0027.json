@@ -1,0 +1,57 @@
+{
+ "n": 27,
+ "nom": "A New Baby",
+ "daraja": "A2",
+ "qismlar": [
+  {
+   "matn": "Well, hello, Mr Wallace.",
+   "bosh": 1.65,
+   "oxir": 3.9
+  },
+  {
+   "matn": "You seem unusually happy today.",
+   "bosh": 3.9,
+   "oxir": 5.8
+  },
+  {
+   "matn": "I just became a father!",
+   "bosh": 5.8,
+   "oxir": 7.18
+  },
+  {
+   "matn": "Congratulations. A boy or a girl?",
+   "bosh": 7.18,
+   "oxir": 9.54
+  },
+  {
+   "matn": "You never saw such a cute girl.",
+   "bosh": 9.54,
+   "oxir": 11.7
+  },
+  {
+   "matn": "Nine pounds, three ounces... and as cute as a button.",
+   "bosh": 11.7,
+   "oxir": 14.69
+  },
+  {
+   "matn": "Doesn't this call for cigars?",
+   "bosh": 14.69,
+   "oxir": 16.21
+  },
+  {
+   "matn": "Oh, yes. I forgot about the cigars. Here, have one.",
+   "bosh": 16.21,
+   "oxir": 19.41
+  },
+  {
+   "matn": "Thank you. How's your wife?",
+   "bosh": 19.41,
+   "oxir": 21.02
+  },
+  {
+   "matn": "She's just fine.",
+   "bosh": 21.02,
+   "oxir": 22.36
+  }
+ ]
+}

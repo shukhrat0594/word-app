@@ -1,0 +1,57 @@
+{
+ "n": 9,
+ "nom": "Short Answer",
+ "daraja": "A1",
+ "qismlar": [
+  {
+   "matn": "Is Alice young or old?",
+   "bosh": 3.06,
+   "oxir": 5.01
+  },
+  {
+   "matn": "She is young.",
+   "bosh": 5.01,
+   "oxir": 6.51
+  },
+  {
+   "matn": "Is Bill tall or short?",
+   "bosh": 6.51,
+   "oxir": 8.7
+  },
+  {
+   "matn": "He is short.",
+   "bosh": 8.7,
+   "oxir": 10.14
+  },
+  {
+   "matn": "Is Albert's apartment big or little?",
+   "bosh": 10.14,
+   "oxir": 13.31
+  },
+  {
+   "matn": "It's small.",
+   "bosh": 13.31,
+   "oxir": 14.97
+  },
+  {
+   "matn": "Were the last examinations easy or difficult?",
+   "bosh": 14.97,
+   "oxir": 18.98
+  },
+  {
+   "matn": "They were difficult.",
+   "bosh": 18.98,
+   "oxir": 20.79
+  },
+  {
+   "matn": "Is Julie married or single?",
+   "bosh": 20.79,
+   "oxir": 23.13
+  },
+  {
+   "matn": "She is single.",
+   "bosh": 23.13,
+   "oxir": 24.75
+  }
+ ]
+}

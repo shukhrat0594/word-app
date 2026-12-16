@@ -1,0 +1,37 @@
+{
+ "n": 5,
+ "nom": "Location (2)",
+ "daraja": "A1",
+ "qismlar": [
+  {
+   "matn": "Excuse me? Can you tell me the way to the nearest bank?",
+   "bosh": 2.94,
+   "oxir": 6.41
+  },
+  {
+   "matn": "Yes, it's on Geneva Street.",
+   "bosh": 6.41,
+   "oxir": 8.76
+  },
+  {
+   "matn": "As a matter of fact, I'm going that way myself.",
+   "bosh": 8.76,
+   "oxir": 11.81
+  },
+  {
+   "matn": "So if you come with me, I will show you.",
+   "bosh": 11.81,
+   "oxir": 14.56
+  },
+  {
+   "matn": "Thanks very much.",
+   "bosh": 14.56,
+   "oxir": 16.04
+  },
+  {
+   "matn": "You're welcome.",
+   "bosh": 16.04,
+   "oxir": 17.1
+  }
+ ]
+}

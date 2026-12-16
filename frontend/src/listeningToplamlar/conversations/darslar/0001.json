@@ -1,0 +1,57 @@
+{
+ "n": 1,
+ "nom": "At home (1)",
+ "daraja": "A1",
+ "qismlar": [
+  {
+   "matn": "Where is Jane?",
+   "bosh": 3.4,
+   "oxir": 4.85
+  },
+  {
+   "matn": "She is in the living room.",
+   "bosh": 4.85,
+   "oxir": 6.57
+  },
+  {
+   "matn": "What is she doing?",
+   "bosh": 6.57,
+   "oxir": 7.95
+  },
+  {
+   "matn": "She is playing the piano.",
+   "bosh": 7.95,
+   "oxir": 9.99
+  },
+  {
+   "matn": "Where is the car?",
+   "bosh": 9.99,
+   "oxir": 11.58
+  },
+  {
+   "matn": "It is in the garage.",
+   "bosh": 11.58,
+   "oxir": 13.56
+  },
+  {
+   "matn": "Where is the dog?",
+   "bosh": 13.56,
+   "oxir": 14.96
+  },
+  {
+   "matn": "The dog is in front of the door.",
+   "bosh": 14.96,
+   "oxir": 17.6
+  },
+  {
+   "matn": "What is the dog doing?",
+   "bosh": 17.6,
+   "oxir": 19.3
+  },
+  {
+   "matn": "The dog is eating.",
+   "bosh": 19.3,
+   "oxir": 21.13
+  }
+ ]
+}

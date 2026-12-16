@@ -1,0 +1,307 @@
+{
+ "n": 1,
+ "nom": "Female Names",
+ "daraja": null,
+ "qismlar": [
+  {
+   "matn": "Mary",
+   "bosh": 1.11,
+   "oxir": 3.18
+  },
+  {
+   "matn": "Mary",
+   "bosh": 3.18,
+   "oxir": 4.56
+  },
+  {
+   "matn": "Anna",
+   "bosh": 4.56,
+   "oxir": 6.77
+  },
+  {
+   "matn": "Anna",
+   "bosh": 6.77,
+   "oxir": 7.93
+  },
+  {
+   "matn": "Patricia",
+   "bosh": 7.93,
+   "oxir": 11.41
+  },
+  {
+   "matn": "Patricia",
+   "bosh": 11.41,
+   "oxir": 12.82
+  },
+  {
+   "matn": "Sophia",
+   "bosh": 12.82,
+   "oxir": 15.88
+  },
+  {
+   "matn": "Sophia",
+   "bosh": 15.88,
+   "oxir": 17.22
+  },
+  {
+   "matn": "Linda",
+   "bosh": 17.22,
+   "oxir": 19.9
+  },
+  {
+   "matn": "Linda",
+   "bosh": 19.9,
+   "oxir": 21.2
+  },
+  {
+   "matn": "Amelia",
+   "bosh": 21.2,
+   "oxir": 23.72
+  },
+  {
+   "matn": "Amelia",
+   "bosh": 23.72,
+   "oxir": 25.09
+  },
+  {
+   "matn": "Barbara",
+   "bosh": 25.09,
+   "oxir": 28.01
+  },
+  {
+   "matn": "Barbara",
+   "bosh": 28.01,
+   "oxir": 29.2
+  },
+  {
+   "matn": "Lily",
+   "bosh": 29.2,
+   "oxir": 31.27
+  },
+  {
+   "matn": "Lily",
+   "bosh": 31.27,
+   "oxir": 32.45
+  },
+  {
+   "matn": "Elizabeth",
+   "bosh": 32.45,
+   "oxir": 36.17
+  },
+  {
+   "matn": "Elizabeth",
+   "bosh": 36.17,
+   "oxir": 37.5
+  },
+  {
+   "matn": "Emily",
+   "bosh": 37.5,
+   "oxir": 39.82
+  },
+  {
+   "matn": "Emily",
+   "bosh": 39.82,
+   "oxir": 40.92
+  },
+  {
+   "matn": "Jennifer",
+   "bosh": 40.92,
+   "oxir": 44.2
+  },
+  {
+   "matn": "Jennifer",
+   "bosh": 44.2,
+   "oxir": 45.4
+  },
+  {
+   "matn": "Lucy",
+   "bosh": 45.4,
+   "oxir": 47.32
+  },
+  {
+   "matn": "Lucy",
+   "bosh": 47.32,
+   "oxir": 48.64
+  },
+  {
+   "matn": "Maria",
+   "bosh": 48.64,
+   "oxir": 50.96
+  },
+  {
+   "matn": "Maria",
+   "bosh": 50.96,
+   "oxir": 52.34
+  },
+  {
+   "matn": "Sarah",
+   "bosh": 52.34,
+   "oxir": 54.61
+  },
+  {
+   "matn": "Sarah",
+   "bosh": 54.61,
+   "oxir": 55.9
+  },
+  {
+   "matn": "Susan",
+   "bosh": 55.9,
+   "oxir": 58.38
+  },
+  {
+   "matn": "Susan",
+   "bosh": 58.38,
+   "oxir": 59.59
+  },
+  {
+   "matn": "Isabella",
+   "bosh": 59.59,
+   "oxir": 63.05
+  },
+  {
+   "matn": "Isabella",
+   "bosh": 63.05,
+   "oxir": 64.36
+  },
+  {
+   "matn": "Margaret",
+   "bosh": 64.36,
+   "oxir": 67.9
+  },
+  {
+   "matn": "Margaret",
+   "bosh": 67.9,
+   "oxir": 69.15
+  },
+  {
+   "matn": "Rosie",
+   "bosh": 69.15,
+   "oxir": 71.3
+  },
+  {
+   "matn": "Rosie",
+   "bosh": 71.3,
+   "oxir": 72.5
+  },
+  {
+   "matn": "Samantha",
+   "bosh": 72.5,
+   "oxir": 75.87
+  },
+  {
+   "matn": "Samantha",
+   "bosh": 75.87,
+   "oxir": 77.04
+  },
+  {
+   "matn": "Isabelle",
+   "bosh": 77.04,
+   "oxir": 80.42
+  },
+  {
+   "matn": "Isabelle",
+   "bosh": 80.42,
+   "oxir": 81.97
+  },
+  {
+   "matn": "Lisa",
+   "bosh": 81.97,
+   "oxir": 84.21
+  },
+  {
+   "matn": "Lisa",
+   "bosh": 84.21,
+   "oxir": 85.62
+  },
+  {
+   "matn": "Grace",
+   "bosh": 85.62,
+   "oxir": 87.8
+  },
+  {
+   "matn": "Grace",
+   "bosh": 87.8,
+   "oxir": 88.81
+  },
+  {
+   "matn": "Nancy",
+   "bosh": 88.81,
+   "oxir": 91.44
+  },
+  {
+   "matn": "Nancy",
+   "bosh": 91.44,
+   "oxir": 92.67
+  },
+  {
+   "matn": "Sophie",
+   "bosh": 92.67,
+   "oxir": 95.32
+  },
+  {
+   "matn": "Sophie",
+   "bosh": 95.32,
+   "oxir": 96.61
+  },
+  {
+   "matn": "Karen",
+   "bosh": 96.61,
+   "oxir": 98.81
+  },
+  {
+   "matn": "Karen",
+   "bosh": 98.81,
+   "oxir": 99.92
+  },
+  {
+   "matn": "Charlotte",
+   "bosh": 99.92,
+   "oxir": 103.52
+  },
+  {
+   "matn": "Charlotte",
+   "bosh": 103.52,
+   "oxir": 104.61
+  },
+  {
+   "matn": "Betty",
+   "bosh": 104.61,
+   "oxir": 106.74
+  },
+  {
+   "matn": "Betty",
+   "bosh": 106.74,
+   "oxir": 107.84
+  },
+  {
+   "matn": "Chloe",
+   "bosh": 107.84,
+   "oxir": 110.19
+  },
+  {
+   "matn": "Chloe",
+   "bosh": 110.19,
+   "oxir": 111.11
+  },
+  {
+   "matn": "Helen",
+   "bosh": 111.11,
+   "oxir": 113.26
+  },
+  {
+   "matn": "Helen",
+   "bosh": 113.26,
+   "oxir": 114.19
+  },
+  {
+   "matn": "Daisy",
+   "bosh": 114.19,
+   "oxir": 116.61
+  },
+  {
+   "matn": "Daisy",
+   "bosh": 116.61,
+   "oxir": 117.73
+  }
+ ]
+}

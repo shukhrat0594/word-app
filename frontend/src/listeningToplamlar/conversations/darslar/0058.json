@@ -1,0 +1,57 @@
+{
+ "n": 58,
+ "nom": "A Light Eater",
+ "daraja": "A2",
+ "qismlar": [
+  {
+   "matn": "Would you like anything else? You haven't eaten very much.",
+   "bosh": 2.84,
+   "oxir": 5.89
+  },
+  {
+   "matn": "No, thanks. I'm already full.",
+   "bosh": 5.89,
+   "oxir": 7.77
+  },
+  {
+   "matn": "Oh, come on. Have some more.",
+   "bosh": 7.77,
+   "oxir": 10.09
+  },
+  {
+   "matn": "No, I really can't. I've never been much of an eater.",
+   "bosh": 10.09,
+   "oxir": 13.98
+  },
+  {
+   "matn": "Have some coffee then.",
+   "bosh": 13.98,
+   "oxir": 15.33
+  },
+  {
+   "matn": "That would be nice.",
+   "bosh": 15.33,
+   "oxir": 16.58
+  },
+  {
+   "matn": "How do you take it?",
+   "bosh": 16.58,
+   "oxir": 17.7
+  },
+  {
+   "matn": "With sugar please, no cream.",
+   "bosh": 17.7,
+   "oxir": 19.86
+  },
+  {
+   "matn": "Here you are.",
+   "bosh": 19.86,
+   "oxir": 20.89
+  },
+  {
+   "matn": "Thank you.",
+   "bosh": 20.89,
+   "oxir": 21.77
+  }
+ ]
+}

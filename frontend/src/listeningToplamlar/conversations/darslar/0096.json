@@ -1,0 +1,72 @@
+{
+ "n": 96,
+ "nom": "Cafeteria menu",
+ "daraja": "A2",
+ "qismlar": [
+  {
+   "matn": "Do you know what's on the menu at the cafeteria today?",
+   "bosh": 0.19,
+   "oxir": 3.61
+  },
+  {
+   "matn": "They have grilled chicken,",
+   "bosh": 3.61,
+   "oxir": 5.16
+  },
+  {
+   "matn": "a vegetarian pasta,",
+   "bosh": 5.16,
+   "oxir": 6.79
+  },
+  {
+   "matn": "and a soup of the day.",
+   "bosh": 6.79,
+   "oxir": 8.34
+  },
+  {
+   "matn": "Do you know if they have any gluten-free options?",
+   "bosh": 8.34,
+   "oxir": 10.9
+  },
+  {
+   "matn": "I'm trying to avoid gluten.",
+   "bosh": 10.9,
+   "oxir": 12.68
+  },
+  {
+   "matn": "Let me check...",
+   "bosh": 12.68,
+   "oxir": 13.95
+  },
+  {
+   "matn": "Okay, the grilled chicken is gluten-free.",
+   "bosh": 13.95,
+   "oxir": 16.74
+  },
+  {
+   "matn": "They also have a quinoa salad that should be safe.",
+   "bosh": 16.74,
+   "oxir": 19.91
+  },
+  {
+   "matn": "Great, thanks!",
+   "bosh": 19.91,
+   "oxir": 21.15
+  },
+  {
+   "matn": "Do you have any idea what the soup of the day is?",
+   "bosh": 21.15,
+   "oxir": 23.78
+  },
+  {
+   "matn": "I think it's mushroom soup,",
+   "bosh": 23.78,
+   "oxir": 25.36
+  },
+  {
+   "matn": "but you might want to ask them to be sure.",
+   "bosh": 25.36,
+   "oxir": 27.6
+  }
+ ]
+}

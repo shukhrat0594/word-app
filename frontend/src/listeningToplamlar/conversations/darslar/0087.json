@@ -1,0 +1,52 @@
+{
+ "n": 87,
+ "nom": "A Birth",
+ "daraja": "B1",
+ "qismlar": [
+  {
+   "matn": "Have you heard about the good news in the Wallace family?",
+   "bosh": 2.3,
+   "oxir": 4.88
+  },
+  {
+   "matn": "No, I've been out of town.",
+   "bosh": 4.88,
+   "oxir": 6.36
+  },
+  {
+   "matn": "Mrs Wallace went into the hospital last night and gave birth to a baby girl seven hours later.",
+   "bosh": 6.36,
+   "oxir": 11.4
+  },
+  {
+   "matn": "That's very good. But they already have a little girl, don't they?",
+   "bosh": 11.4,
+   "oxir": 14.37
+  },
+  {
+   "matn": "No, they have a 5-year-old boy.",
+   "bosh": 14.37,
+   "oxir": 16.39
+  },
+  {
+   "matn": "So they wanted a girl this time, right?",
+   "bosh": 16.39,
+   "oxir": 18.43
+  },
+  {
+   "matn": "Yes, they wanted a girl for a long time.",
+   "bosh": 18.43,
+   "oxir": 21.31
+  },
+  {
+   "matn": "Was it natural childbirth?",
+   "bosh": 21.31,
+   "oxir": 23.11
+  },
+  {
+   "matn": "No, she had to have a caesarean.",
+   "bosh": 23.11,
+   "oxir": 25.48
+  }
+ ]
+}

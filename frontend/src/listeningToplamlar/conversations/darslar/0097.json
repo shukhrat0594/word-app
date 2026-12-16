@@ -1,0 +1,62 @@
+{
+ "n": 97,
+ "nom": "Weekend plans",
+ "daraja": "B1",
+ "qismlar": [
+  {
+   "matn": "It's been raining all week.",
+   "bosh": 0.49,
+   "oxir": 1.95
+  },
+  {
+   "matn": "Any plans for the weekend?",
+   "bosh": 1.95,
+   "oxir": 3.55
+  },
+  {
+   "matn": "I was hoping to go hiking,",
+   "bosh": 3.55,
+   "oxir": 5.18
+  },
+  {
+   "matn": "but it doesn't look promising with this weather.",
+   "bosh": 5.18,
+   "oxir": 7.34
+  },
+  {
+   "matn": "How about you?",
+   "bosh": 7.34,
+   "oxir": 8.52
+  },
+  {
+   "matn": "I had plans to visit the beach, but I might have to cancel, too.",
+   "bosh": 8.52,
+   "oxir": 12.04
+  },
+  {
+   "matn": "Have you checked the forecast?",
+   "bosh": 12.04,
+   "oxir": 13.95
+  },
+  {
+   "matn": "Any chance it'll clear up?",
+   "bosh": 13.95,
+   "oxir": 15.84
+  },
+  {
+   "matn": "Not really.",
+   "bosh": 15.84,
+   "oxir": 16.9
+  },
+  {
+   "matn": "Looks like we might need to find some indoor activities instead.",
+   "bosh": 16.9,
+   "oxir": 19.99
+  },
+  {
+   "matn": "Maybe we could just watch some movies or read a book.",
+   "bosh": 19.99,
+   "oxir": 22.7
+  }
+ ]
+}

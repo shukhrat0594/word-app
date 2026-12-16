@@ -1,0 +1,82 @@
+{
+ "n": 84,
+ "nom": "A Date (2)",
+ "daraja": "B1",
+ "qismlar": [
+  {
+   "matn": "Hello?",
+   "bosh": 4.09,
+   "oxir": 5.01
+  },
+  {
+   "matn": "Sandy? Is that you?",
+   "bosh": 5.01,
+   "oxir": 6.82
+  },
+  {
+   "matn": "Yes, uh-huh. Who's this?",
+   "bosh": 6.82,
+   "oxir": 8.64
+  },
+  {
+   "matn": "It's Gill.",
+   "bosh": 8.64,
+   "oxir": 9.54
+  },
+  {
+   "matn": "Gill? Gill who?",
+   "bosh": 9.54,
+   "oxir": 11.1
+  },
+  {
+   "matn": "What do you mean, \"Gill who?\" Gill Dixon, of course.",
+   "bosh": 11.1,
+   "oxir": 14.35
+  },
+  {
+   "matn": "Oh, Gill, I'm sorry.",
+   "bosh": 14.35,
+   "oxir": 16.72
+  },
+  {
+   "matn": "Yes. We had a date last night.",
+   "bosh": 16.72,
+   "oxir": 18.85
+  },
+  {
+   "matn": "Where were you? I waited for one hour.",
+   "bosh": 18.85,
+   "oxir": 21.6
+  },
+  {
+   "matn": "Oh, I'm sorry, Gill. I couldn't come.",
+   "bosh": 21.6,
+   "oxir": 24.03
+  },
+  {
+   "matn": "Couldn't come! Why not?",
+   "bosh": 24.03,
+   "oxir": 25.97
+  },
+  {
+   "matn": "Well, I had to pack my stuff for my trip.",
+   "bosh": 25.97,
+   "oxir": 28.35
+  },
+  {
+   "matn": "Why didn't you call me?",
+   "bosh": 28.35,
+   "oxir": 30.04
+  },
+  {
+   "matn": "I wanted to call you, but... uh... I couldn't remember your phone number.",
+   "bosh": 30.04,
+   "oxir": 34.42
+  },
+  {
+   "matn": "And now I'm going to forget yours!",
+   "bosh": 34.42,
+   "oxir": 36.7
+  }
+ ]
+}

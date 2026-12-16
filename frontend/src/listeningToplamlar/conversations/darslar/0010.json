@@ -1,0 +1,52 @@
+{
+ "n": 10,
+ "nom": "Telephone call (2)",
+ "daraja": "A1",
+ "qismlar": [
+  {
+   "matn": "Hello, Jack. This is Dave.",
+   "bosh": 2.4,
+   "oxir": 4.58
+  },
+  {
+   "matn": "I want to return the book I borrowed from you last night.",
+   "bosh": 4.58,
+   "oxir": 7.41
+  },
+  {
+   "matn": "Will you be home at about six o'clock?",
+   "bosh": 7.41,
+   "oxir": 9.38
+  },
+  {
+   "matn": "Yes, I will. I'll be cooking dinner.",
+   "bosh": 9.38,
+   "oxir": 11.62
+  },
+  {
+   "matn": "Oh! Well. Then I won't come over at six.",
+   "bosh": 11.62,
+   "oxir": 14.9
+  },
+  {
+   "matn": "Why not?",
+   "bosh": 14.9,
+   "oxir": 15.84
+  },
+  {
+   "matn": "I don't want to disturb you.",
+   "bosh": 15.84,
+   "oxir": 17.5
+  },
+  {
+   "matn": "Don't worry! You won't disturb me.",
+   "bosh": 17.5,
+   "oxir": 19.79
+  },
+  {
+   "matn": "OK. I'll see you at six.",
+   "bosh": 19.79,
+   "oxir": 21.97
+  }
+ ]
+}

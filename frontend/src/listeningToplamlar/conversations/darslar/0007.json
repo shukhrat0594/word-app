@@ -1,0 +1,32 @@
+{
+ "n": 7,
+ "nom": "Color (2)",
+ "daraja": "A1",
+ "qismlar": [
+  {
+   "matn": "Excuse me? Is this your umbrella?",
+   "bosh": 3.07,
+   "oxir": 5.64
+  },
+  {
+   "matn": "No, it isn't.",
+   "bosh": 5.64,
+   "oxir": 7.01
+  },
+  {
+   "matn": "Are you sure?",
+   "bosh": 7.01,
+   "oxir": 8.18
+  },
+  {
+   "matn": "Yes, I am sure.",
+   "bosh": 8.18,
+   "oxir": 9.78
+  },
+  {
+   "matn": "That umbrella is brown, and my umbrella is yellow.",
+   "bosh": 9.78,
+   "oxir": 13.6
+  }
+ ]
+}

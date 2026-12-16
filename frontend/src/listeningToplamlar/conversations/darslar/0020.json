@@ -1,0 +1,57 @@
+{
+ "n": 20,
+ "nom": "Phone Out of Order (2)",
+ "daraja": "B1",
+ "qismlar": [
+  {
+   "matn": "Hey! What's the matter with the phone?",
+   "bosh": 2.85,
+   "oxir": 5.34
+  },
+  {
+   "matn": "Here, listen to this peculiar noise.",
+   "bosh": 5.34,
+   "oxir": 7.82
+  },
+  {
+   "matn": "It doesn't sound like a dial tone.",
+   "bosh": 7.82,
+   "oxir": 9.64
+  },
+  {
+   "matn": "It must be out of order.",
+   "bosh": 9.64,
+   "oxir": 11.07
+  },
+  {
+   "matn": "We'd better notify the phone company.",
+   "bosh": 11.07,
+   "oxir": 12.94
+  },
+  {
+   "matn": "How do we do that? We can't use the phone.",
+   "bosh": 12.94,
+   "oxir": 15.22
+  },
+  {
+   "matn": "Let's go next door and use our neighbour's phone.",
+   "bosh": 15.22,
+   "oxir": 17.29
+  },
+  {
+   "matn": "He's always complaining about people. I don't wanna ask any favours of him.",
+   "bosh": 17.29,
+   "oxir": 21.0
+  },
+  {
+   "matn": "How about across the street?",
+   "bosh": 21.0,
+   "oxir": 22.38
+  },
+  {
+   "matn": "I forgot about Mrs. Riley! I'm sure she'd let us use her phone.",
+   "bosh": 22.38,
+   "oxir": 26.1
+  }
+ ]
+}

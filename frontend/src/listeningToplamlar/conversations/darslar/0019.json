@@ -1,0 +1,57 @@
+{
+ "n": 19,
+ "nom": "Phone Out of Order (1)",
+ "daraja": "A2",
+ "qismlar": [
+  {
+   "matn": "Hey! Hey!",
+   "bosh": 3.28,
+   "oxir": 4.53
+  },
+  {
+   "matn": "What's wrong?",
+   "bosh": 4.53,
+   "oxir": 5.46
+  },
+  {
+   "matn": "There's something wrong with the phone. I'm getting a strange noise.",
+   "bosh": 5.46,
+   "oxir": 8.66
+  },
+  {
+   "matn": "Are you? I can hear you clearly.",
+   "bosh": 8.66,
+   "oxir": 10.23
+  },
+  {
+   "matn": "Hello! Hello!",
+   "bosh": 10.23,
+   "oxir": 11.79
+  },
+  {
+   "matn": "This pay phone might be out of order.",
+   "bosh": 11.79,
+   "oxir": 13.52
+  },
+  {
+   "matn": "I'll call you again with another phone....",
+   "bosh": 13.52,
+   "oxir": 15.23
+  },
+  {
+   "matn": "Hello! How about now? Is there still a strange noise?",
+   "bosh": 15.23,
+   "oxir": 18.28
+  },
+  {
+   "matn": "Yes. Perhaps my phone is out of order.",
+   "bosh": 18.28,
+   "oxir": 20.4
+  },
+  {
+   "matn": "You should get in touch with the phone company.",
+   "bosh": 20.4,
+   "oxir": 22.57
+  }
+ ]
+}

@@ -1,0 +1,67 @@
+{
+ "n": 55,
+ "nom": "Is She Single?",
+ "daraja": "A1",
+ "qismlar": [
+  {
+   "matn": "Today is my cousin's birthday.",
+   "bosh": 2.41,
+   "oxir": 4.3
+  },
+  {
+   "matn": "What's your cousin's name?",
+   "bosh": 4.3,
+   "oxir": 5.74
+  },
+  {
+   "matn": "Kathy. I'm going to her house after dinner.",
+   "bosh": 5.74,
+   "oxir": 8.23
+  },
+  {
+   "matn": "How old is she?",
+   "bosh": 8.23,
+   "oxir": 9.35
+  },
+  {
+   "matn": "She's 24",
+   "bosh": 9.35,
+   "oxir": 10.46
+  },
+  {
+   "matn": "Hmm. She's my age.",
+   "bosh": 10.46,
+   "oxir": 12.67
+  },
+  {
+   "matn": "Is she pretty?",
+   "bosh": 12.67,
+   "oxir": 13.76
+  },
+  {
+   "matn": "Yes, and she's very nice, too.",
+   "bosh": 13.76,
+   "oxir": 16.09
+  },
+  {
+   "matn": "Is she single?",
+   "bosh": 16.09,
+   "oxir": 17.39
+  },
+  {
+   "matn": "No, she's married and has two children.",
+   "bosh": 17.39,
+   "oxir": 20.16
+  },
+  {
+   "matn": "Oh that's too bad.",
+   "bosh": 20.16,
+   "oxir": 22.28
+  },
+  {
+   "matn": "Not for her!",
+   "bosh": 22.28,
+   "oxir": 23.57
+  }
+ ]
+}

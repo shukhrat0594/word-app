@@ -1,0 +1,57 @@
+{
+ "n": 49,
+ "nom": "Not a Cloud in the Sky",
+ "daraja": "A2",
+ "qismlar": [
+  {
+   "matn": "What a beautiful day!",
+   "bosh": 2.39,
+   "oxir": 4.12
+  },
+  {
+   "matn": "Yes, there's not a cloud in the sky.",
+   "bosh": 4.12,
+   "oxir": 6.68
+  },
+  {
+   "matn": "What's the temperature?",
+   "bosh": 6.68,
+   "oxir": 7.84
+  },
+  {
+   "matn": "It's 70 degrees.",
+   "bosh": 7.84,
+   "oxir": 9.54
+  },
+  {
+   "matn": "I love October.",
+   "bosh": 9.54,
+   "oxir": 10.96
+  },
+  {
+   "matn": "Me too. It's not too hot and not too cold.",
+   "bosh": 10.96,
+   "oxir": 14.1
+  },
+  {
+   "matn": "Fall is my favourite season.",
+   "bosh": 14.1,
+   "oxir": 15.96
+  },
+  {
+   "matn": "Mine, too.",
+   "bosh": 15.96,
+   "oxir": 16.82
+  },
+  {
+   "matn": "The weather is almost perfect.",
+   "bosh": 16.82,
+   "oxir": 18.9
+  },
+  {
+   "matn": "And the leaves are very pretty when they change colours.",
+   "bosh": 18.9,
+   "oxir": 22.04
+  }
+ ]
+}

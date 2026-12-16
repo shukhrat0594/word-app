@@ -1,0 +1,72 @@
+{
+ "n": 24,
+ "nom": "What did you do yesterday?",
+ "daraja": "A2",
+ "qismlar": [
+  {
+   "matn": "Hi, how are you?",
+   "bosh": 2.46,
+   "oxir": 4.15
+  },
+  {
+   "matn": "You look tired.",
+   "bosh": 4.15,
+   "oxir": 5.2
+  },
+  {
+   "matn": "Did you sleep okay last night?",
+   "bosh": 5.2,
+   "oxir": 6.83
+  },
+  {
+   "matn": "No, I didn't.",
+   "bosh": 6.83,
+   "oxir": 8.4
+  },
+  {
+   "matn": "Why? What did you do yesterday?",
+   "bosh": 8.4,
+   "oxir": 10.42
+  },
+  {
+   "matn": "I went to a nightclub last night and danced all night.",
+   "bosh": 10.42,
+   "oxir": 13.62
+  },
+  {
+   "matn": "Oh, yeah? Did you have a good time?",
+   "bosh": 13.62,
+   "oxir": 15.6
+  },
+  {
+   "matn": "I had a wonderful time, but I'm beat today.",
+   "bosh": 15.6,
+   "oxir": 18.61
+  },
+  {
+   "matn": "What time did you leave the nightclub?",
+   "bosh": 18.61,
+   "oxir": 20.29
+  },
+  {
+   "matn": "I left at about 3:00 a.m.",
+   "bosh": 20.29,
+   "oxir": 22.33
+  },
+  {
+   "matn": "I'm not surprised that you're tired.",
+   "bosh": 22.33,
+   "oxir": 24.26
+  },
+  {
+   "matn": "Which nightclub did you go to?",
+   "bosh": 24.26,
+   "oxir": 25.79
+  },
+  {
+   "matn": "Fantastic. It's on Ontario Street. It's really nice.",
+   "bosh": 25.79,
+   "oxir": 29.06
+  }
+ ]
+}

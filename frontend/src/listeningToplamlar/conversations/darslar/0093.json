@@ -1,0 +1,57 @@
+{
+ "n": 93,
+ "nom": "Where is the post office",
+ "daraja": "A2",
+ "qismlar": [
+  {
+   "matn": "Excuse me. I'm trying to find the nearest post office.",
+   "bosh": 0.64,
+   "oxir": 3.93
+  },
+  {
+   "matn": "Can you help me?",
+   "bosh": 3.93,
+   "oxir": 5.04
+  },
+  {
+   "matn": "Sure. It's not far from here.",
+   "bosh": 5.04,
+   "oxir": 7.74
+  },
+  {
+   "matn": "Just go straight down this road for about three blocks.",
+   "bosh": 7.74,
+   "oxir": 11.38
+  },
+  {
+   "matn": "You'll see a bakery on your right.",
+   "bosh": 11.38,
+   "oxir": 13.65
+  },
+  {
+   "matn": "The post office is right next to it,",
+   "bosh": 13.65,
+   "oxir": 15.87
+  },
+  {
+   "matn": "you can't miss it.",
+   "bosh": 15.87,
+   "oxir": 17.37
+  },
+  {
+   "matn": "Thank you! Do you know what time it closes?",
+   "bosh": 17.37,
+   "oxir": 20.14
+  },
+  {
+   "matn": "I think it closes at 5 PM.",
+   "bosh": 20.14,
+   "oxir": 22.48
+  },
+  {
+   "matn": "You should have plenty of time if you go now.",
+   "bosh": 22.48,
+   "oxir": 25.47
+  }
+ ]
+}

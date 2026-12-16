@@ -1,0 +1,72 @@
+{
+ "n": 35,
+ "nom": "Can I Drive There?",
+ "daraja": "A1",
+ "qismlar": [
+  {
+   "matn": "What time is it?",
+   "bosh": 1.85,
+   "oxir": 2.85
+  },
+  {
+   "matn": "It's three o'clock.",
+   "bosh": 2.85,
+   "oxir": 3.79
+  },
+  {
+   "matn": "Oh no, I'm late.",
+   "bosh": 3.79,
+   "oxir": 5.11
+  },
+  {
+   "matn": "Where are you going?",
+   "bosh": 5.11,
+   "oxir": 5.94
+  },
+  {
+   "matn": "To the dentist.",
+   "bosh": 5.94,
+   "oxir": 6.93
+  },
+  {
+   "matn": "Can I drive you there?",
+   "bosh": 6.93,
+   "oxir": 7.9
+  },
+  {
+   "matn": "Sure! That will help.",
+   "bosh": 7.9,
+   "oxir": 9.14
+  },
+  {
+   "matn": "Do you have a toothache?",
+   "bosh": 9.14,
+   "oxir": 10.04
+  },
+  {
+   "matn": "Yes, and it's very bad.",
+   "bosh": 10.04,
+   "oxir": 11.94
+  },
+  {
+   "matn": "I'm sorry to hear that.",
+   "bosh": 11.94,
+   "oxir": 13.09
+  },
+  {
+   "matn": "I've had it for weeks, and this is the first time that I could get in.",
+   "bosh": 13.09,
+   "oxir": 16.28
+  },
+  {
+   "matn": "My dentist is always so busy!",
+   "bosh": 16.28,
+   "oxir": 18.61
+  },
+  {
+   "matn": "I guess that's a good thing! It means a lot of people like him.",
+   "bosh": 18.61,
+   "oxir": 21.55
+  }
+ ]
+}

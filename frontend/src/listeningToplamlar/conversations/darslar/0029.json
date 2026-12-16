@@ -1,0 +1,62 @@
+{
+ "n": 29,
+ "nom": "Washing His Car",
+ "daraja": "A2",
+ "qismlar": [
+  {
+   "matn": "Where's Kevin?",
+   "bosh": 2.57,
+   "oxir": 3.61
+  },
+  {
+   "matn": "He's in front of the house.",
+   "bosh": 3.61,
+   "oxir": 4.99
+  },
+  {
+   "matn": "What is he doing?",
+   "bosh": 4.99,
+   "oxir": 6.16
+  },
+  {
+   "matn": "Washing his car.",
+   "bosh": 6.16,
+   "oxir": 7.43
+  },
+  {
+   "matn": "Not again?",
+   "bosh": 7.43,
+   "oxir": 8.61
+  },
+  {
+   "matn": "Yes, he takes good care of his car.",
+   "bosh": 8.61,
+   "oxir": 10.76
+  },
+  {
+   "matn": "But he never cleans his room.",
+   "bosh": 10.76,
+   "oxir": 12.47
+  },
+  {
+   "matn": "I know. It's always dirty.",
+   "bosh": 12.47,
+   "oxir": 14.06
+  },
+  {
+   "matn": "And nothing is in order.",
+   "bosh": 14.06,
+   "oxir": 15.64
+  },
+  {
+   "matn": "You're right. His room is a mess.",
+   "bosh": 15.64,
+   "oxir": 17.5
+  },
+  {
+   "matn": "Maybe he should move into the car!",
+   "bosh": 17.5,
+   "oxir": 19.43
+  }
+ ]
+}

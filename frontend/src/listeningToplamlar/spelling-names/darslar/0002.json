@@ -1,0 +1,307 @@
+{
+ "n": 2,
+ "nom": "Male Names",
+ "daraja": null,
+ "qismlar": [
+  {
+   "matn": "James",
+   "bosh": 0.33,
+   "oxir": 2.32
+  },
+  {
+   "matn": "James",
+   "bosh": 2.32,
+   "oxir": 3.38
+  },
+  {
+   "matn": "Oliver",
+   "bosh": 3.38,
+   "oxir": 5.87
+  },
+  {
+   "matn": "Oliver",
+   "bosh": 5.87,
+   "oxir": 7.08
+  },
+  {
+   "matn": "John",
+   "bosh": 7.08,
+   "oxir": 9.1
+  },
+  {
+   "matn": "John",
+   "bosh": 9.1,
+   "oxir": 10.43
+  },
+  {
+   "matn": "Harry",
+   "bosh": 10.43,
+   "oxir": 12.7
+  },
+  {
+   "matn": "Harry",
+   "bosh": 12.7,
+   "oxir": 13.82
+  },
+  {
+   "matn": "Robert",
+   "bosh": 13.82,
+   "oxir": 16.28
+  },
+  {
+   "matn": "Robert",
+   "bosh": 16.28,
+   "oxir": 17.4
+  },
+  {
+   "matn": "Jack",
+   "bosh": 17.4,
+   "oxir": 19.15
+  },
+  {
+   "matn": "Jack",
+   "bosh": 19.15,
+   "oxir": 20.26
+  },
+  {
+   "matn": "Michael",
+   "bosh": 20.26,
+   "oxir": 22.95
+  },
+  {
+   "matn": "Michael",
+   "bosh": 22.95,
+   "oxir": 24.12
+  },
+  {
+   "matn": "George",
+   "bosh": 24.12,
+   "oxir": 26.77
+  },
+  {
+   "matn": "George",
+   "bosh": 26.77,
+   "oxir": 27.89
+  },
+  {
+   "matn": "William",
+   "bosh": 27.89,
+   "oxir": 30.97
+  },
+  {
+   "matn": "William",
+   "bosh": 30.97,
+   "oxir": 32.63
+  },
+  {
+   "matn": "Noah",
+   "bosh": 32.63,
+   "oxir": 35.01
+  },
+  {
+   "matn": "Noah",
+   "bosh": 35.01,
+   "oxir": 36.12
+  },
+  {
+   "matn": "David",
+   "bosh": 36.12,
+   "oxir": 38.27
+  },
+  {
+   "matn": "David",
+   "bosh": 38.27,
+   "oxir": 39.36
+  },
+  {
+   "matn": "Leo",
+   "bosh": 39.36,
+   "oxir": 40.85
+  },
+  {
+   "matn": "Leo",
+   "bosh": 40.85,
+   "oxir": 42.16
+  },
+  {
+   "matn": "Richard",
+   "bosh": 42.16,
+   "oxir": 45.24
+  },
+  {
+   "matn": "Richard",
+   "bosh": 45.24,
+   "oxir": 46.44
+  },
+  {
+   "matn": "Jacob",
+   "bosh": 46.44,
+   "oxir": 48.86
+  },
+  {
+   "matn": "Jacob",
+   "bosh": 48.86,
+   "oxir": 49.91
+  },
+  {
+   "matn": "Charles",
+   "bosh": 49.91,
+   "oxir": 52.83
+  },
+  {
+   "matn": "Charles",
+   "bosh": 52.83,
+   "oxir": 54.02
+  },
+  {
+   "matn": "Oscar",
+   "bosh": 54.02,
+   "oxir": 56.46
+  },
+  {
+   "matn": "Oscar",
+   "bosh": 56.46,
+   "oxir": 57.85
+  },
+  {
+   "matn": "Joseph",
+   "bosh": 57.85,
+   "oxir": 60.55
+  },
+  {
+   "matn": "Joseph",
+   "bosh": 60.55,
+   "oxir": 61.83
+  },
+  {
+   "matn": "Charlie",
+   "bosh": 61.83,
+   "oxir": 64.79
+  },
+  {
+   "matn": "Charlie",
+   "bosh": 64.79,
+   "oxir": 65.89
+  },
+  {
+   "matn": "Thomas",
+   "bosh": 65.89,
+   "oxir": 68.71
+  },
+  {
+   "matn": "Thomas",
+   "bosh": 68.71,
+   "oxir": 69.94
+  },
+  {
+   "matn": "Jackson",
+   "bosh": 69.94,
+   "oxir": 72.95
+  },
+  {
+   "matn": "Jackson",
+   "bosh": 72.95,
+   "oxir": 74.23
+  },
+  {
+   "matn": "Christopher",
+   "bosh": 74.23,
+   "oxir": 78.83
+  },
+  {
+   "matn": "Christopher",
+   "bosh": 78.83,
+   "oxir": 80.09
+  },
+  {
+   "matn": "Joshua",
+   "bosh": 80.09,
+   "oxir": 82.96
+  },
+  {
+   "matn": "Joshua",
+   "bosh": 82.96,
+   "oxir": 84.21
+  },
+  {
+   "matn": "Daniel",
+   "bosh": 84.21,
+   "oxir": 86.51
+  },
+  {
+   "matn": "Daniel",
+   "bosh": 86.51,
+   "oxir": 87.64
+  },
+  {
+   "matn": "Ethan",
+   "bosh": 87.64,
+   "oxir": 89.68
+  },
+  {
+   "matn": "Ethan",
+   "bosh": 89.68,
+   "oxir": 90.74
+  },
+  {
+   "matn": "Paul",
+   "bosh": 90.74,
+   "oxir": 92.36
+  },
+  {
+   "matn": "Paul",
+   "bosh": 92.36,
+   "oxir": 93.38
+  },
+  {
+   "matn": "Freddie",
+   "bosh": 93.38,
+   "oxir": 96.37
+  },
+  {
+   "matn": "Freddie",
+   "bosh": 96.37,
+   "oxir": 97.3
+  },
+  {
+   "matn": "Mark",
+   "bosh": 97.3,
+   "oxir": 99.04
+  },
+  {
+   "matn": "Mark",
+   "bosh": 99.04,
+   "oxir": 100.04
+  },
+  {
+   "matn": "Adam",
+   "bosh": 100.04,
+   "oxir": 101.74
+  },
+  {
+   "matn": "Adam",
+   "bosh": 101.74,
+   "oxir": 102.88
+  },
+  {
+   "matn": "Donald",
+   "bosh": 102.88,
+   "oxir": 105.3
+  },
+  {
+   "matn": "Donald",
+   "bosh": 105.3,
+   "oxir": 106.32
+  },
+  {
+   "matn": "Matthew",
+   "bosh": 106.32,
+   "oxir": 109.29
+  },
+  {
+   "matn": "Matthew",
+   "bosh": 109.29,
+   "oxir": 110.46
+  }
+ ]
+}

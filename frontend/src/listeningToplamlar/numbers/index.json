@@ -1,0 +1,65 @@
+[
+ {
+  "n": 1,
+  "nom": "Phone numbers",
+  "daraja": null,
+  "bolim": null,
+  "qismlar_soni": 30
+ },
+ {
+  "n": 2,
+  "nom": "Numbers (1)",
+  "daraja": null,
+  "bolim": null,
+  "qismlar_soni": 100
+ },
+ {
+  "n": 3,
+  "nom": "Numbers (2)",
+  "daraja": null,
+  "bolim": null,
+  "qismlar_soni": 200
+ },
+ {
+  "n": 4,
+  "nom": "Numbers (3)",
+  "daraja": null,
+  "bolim": null,
+  "qismlar_soni": 255
+ },
+ {
+  "n": 5,
+  "nom": "Numbers (4)",
+  "daraja": null,
+  "bolim": null,
+  "qismlar_soni": 210
+ },
+ {
+  "n": 6,
+  "nom": "Numbers (5)",
+  "daraja": null,
+  "bolim": null,
+  "qismlar_soni": 165
+ },
+ {
+  "n": 7,
+  "nom": "Numbers (6)",
+  "daraja": null,
+  "bolim": null,
+  "qismlar_soni": 201
+ },
+ {
+  "n": 8,
+  "nom": "Numbers (7)",
+  "daraja": null,
+  "bolim": null,
+  "qismlar_soni": 182
+ },
+ {
+  "n": 9,
+  "nom": "Numbers (8)",
+  "daraja": null,
+  "bolim": null,
+  "qismlar_soni": 163
+ }
+]

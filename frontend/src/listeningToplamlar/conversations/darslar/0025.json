@@ -1,0 +1,87 @@
+{
+ "n": 25,
+ "nom": "Travelling by Air",
+ "daraja": "A2",
+ "qismlar": [
+  {
+   "matn": "Do I check in here for Air Canada to Mexico?",
+   "bosh": 1.98,
+   "oxir": 4.7
+  },
+  {
+   "matn": "You already have your ticket?",
+   "bosh": 4.7,
+   "oxir": 6.17
+  },
+  {
+   "matn": "Yes. Here you are.",
+   "bosh": 6.17,
+   "oxir": 7.62
+  },
+  {
+   "matn": "Thank you. Can you put your luggage up here, please?",
+   "bosh": 7.62,
+   "oxir": 10.26
+  },
+  {
+   "matn": "Sure, I have three suitcases.",
+   "bosh": 10.26,
+   "oxir": 12.19
+  },
+  {
+   "matn": "We allow only two pieces. You'll have to pay an extra charge.",
+   "bosh": 12.19,
+   "oxir": 15.23
+  },
+  {
+   "matn": "Oh! Can I carry this one with me?",
+   "bosh": 15.23,
+   "oxir": 17.79
+  },
+  {
+   "matn": "No, I'm sorry. It won't fit under your seat.",
+   "bosh": 17.79,
+   "oxir": 20.32
+  },
+  {
+   "matn": "That's $45.",
+   "bosh": 20.32,
+   "oxir": 21.96
+  },
+  {
+   "matn": "Here you are.",
+   "bosh": 21.96,
+   "oxir": 22.98
+  },
+  {
+   "matn": "Thank you. You can choose your seat.",
+   "bosh": 22.98,
+   "oxir": 24.9
+  },
+  {
+   "matn": "A window seat or aisle seat?",
+   "bosh": 24.9,
+   "oxir": 26.98
+  },
+  {
+   "matn": "I'd like a window seat, please.",
+   "bosh": 26.98,
+   "oxir": 28.94
+  },
+  {
+   "matn": "Fine. Seat 15A.",
+   "bosh": 28.94,
+   "oxir": 30.95
+  },
+  {
+   "matn": "Here's your ticket and your boarding pass.",
+   "bosh": 30.95,
+   "oxir": 33.2
+  },
+  {
+   "matn": "Enjoy your flight!",
+   "bosh": 33.2,
+   "oxir": 34.25
+  }
+ ]
+}
