@@ -19,6 +19,25 @@ Format (qat'iy, parser shunga tayanadi):
 
 ---
 
+## 2026-12-16 — O‘qituvchilar uchun «Nazorat paneli» sahifasi
+
+- **Menyuda yangi bo‘lim — «Nazorat paneli».** O‘qituvchi saytga kirganda bosh sahifa o‘rniga shu panel
+  ochiladi. Owner, administrator va Head Teacher ham uni menyudan ochadi.
+- **Bitta ekranda butun guruh:** yuqorida faollik, o‘rtacha natija va e’tibor talab qiladigan o‘quvchilar
+  soni; pastda o‘quvchilar × Unit (IELTS guruhida — testlar) jadvali. Katak rangi birinchi urinish
+  bo‘yicha (70% va undan yuqori — yashil, 50–69% — sariq, 50% dan past — qizil); qayta yechib
+  yaxshilangan natija katakning o‘zida «45% → 82%» bo‘lib ko‘rinadi.
+- **Filtrlar:** guruh, davr (bugun, shu hafta, shu oy, 30 kun yoki o‘z sanalari), bo‘lim, holat va
+  qidiruv. Tanlangan filtrlar manzilda saqlanadi — sahifani yangilasangiz yoki havolani
+  ulashsangiz, o‘sha ko‘rinish ochiladi.
+- **O‘quvchi kartasi:** ism bosilsa o‘ngdan karta chiqadi — o‘rtacha natija, oxirgi natija, e’tibor
+  sabablari, Unit’lar bo‘yicha natija va Unit qulfi holati, mashqlar tarixi.
+- Telefonda jadval yonlama suriladi, o‘quvchi ismi chapda qotib turadi, karta to‘liq ekranda ochiladi.
+  Uch tilda va tungi mavzuda ishlaydi.
+- Panel hozircha faqat ko‘rsatadi: vazifa biriktirish, izoh va yuklab olish keyingi yangilanishlarda.
+- Head Teacher bosh sahifasidagi «O‘rtacha o‘quv natijasi» yoniga «(barcha urinishlar)» yozildi —
+  u hali eski qoida bilan hisoblanadi, shuning uchun paneldagi raqamdan farq qilishi mumkin.
+
 ## 2026-12-16 — Audiolarni saqlash va yuklash Listening trainer sahifasiga ko‘chdi
 
 - «Listening audiolari» bo‘limi endi Markaz sozlamalarida emas, Listening trainer sahifasida:
