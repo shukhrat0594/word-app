@@ -42,6 +42,8 @@ const PANELLAR = {
   "/head-teacher": { ikon: "▦", kalit: "nav_ht_dashboard" },
   "/head-teacher/groups-students": { ikon: "🎒", kalit: "nav_ht_guruhlar" },
   "/head-teacher/punktuallik": { ikon: "⏱", kalit: "nav_ht_punktuallik" },
+  // O‘qituvchi nazorat paneli (TZ FT-1.1, pages/Nazorat.jsx).
+  "/nazorat": { ikon: "▤", kalit: "nav_nazorat" },
 };
 
 // HAR DOIM ko'rinadigan panellar (2026-08-09 qarori): foydalanuvchi
@@ -49,7 +51,9 @@ const PANELLAR = {
 // boshqarishi kerak. Bular "ko'rinadigan panellar" tanlovida CHIQMAYDI
 // va hech qachon yashirilmaydi.
 // "/head-teacher" — Head Teacher'ning bosh sahifasi (Matn-TZ 779).
-export const MAJBURIY_PANELLAR = ["/", "/profil", "/head-teacher"];
+// "/nazorat" — o‘qituvchining bosh sahifasi ("/" unga yo‘naltiradi). Bu ro‘yxat faqat
+// rolning o‘z panellarini filtrlaydi, shuning uchun talaba va ota-onada paydo bo‘lmaydi.
+export const MAJBURIY_PANELLAR = ["/", "/profil", "/head-teacher", "/nazorat"];
 
 // ROL -> PANELLAR — QAT'IY jadval (2026-08-09, foydalanuvchi qarori:
 // "rollar bo'yicha qaysi rolga qaysi panellar ko'rinishi qat'iy
@@ -85,7 +89,8 @@ const TALABA_PANELLARI = [
 
 // 2026-08-21: owner menyusida shu sondan KEYINGI bandlar ("AI mashqlari"
 // dan boshlab) "Qolgan bo'limlar" strelkasi ostiga yig'iladi.
-export const OWNER_ASOSIY_SONI = 8;
+// 2026-12-16: "/nazorat" qo‘shilgani uchun 9 (IELTS testlari yig‘ilmasin).
+export const OWNER_ASOSIY_SONI = 9;
 
 export const ROL_PANELLARI = {
   // 2026-08-08 talabi: "ownerga hamma panellar ko'rinsin". Avval owner
@@ -96,7 +101,7 @@ export const ROL_PANELLARI = {
   // (`OWNER_ASOSIY_SONI`dan keyingilari) menyudagi "Qolgan bo'limlar"
   // strelkasi bilan yig'iladi/ochiladi — qarang `Layout()` render qismi.
   owner: [
-    "/", "/hisobotlar", "/guruhlar", "/reyting", "/talabalar", "/xodimlar",
+    "/", "/nazorat", "/hisobotlar", "/guruhlar", "/reyting", "/talabalar", "/xodimlar",
     "/kurslar", "/ielts-boshqarish",
     "/ai-mashqlari", "/speaking-trainer", "/grammar-coach", "/listening-trainer", "/oyinlar", "/foydalanuvchilar", "/qurilmalar",
     "/markaz-sozlash",
@@ -113,12 +118,12 @@ export const ROL_PANELLARI = {
   // savollar" tabini ko'rsatadi, qolgan 3 tab (Davomat/Audit/Statistika)
   // hamon faqat owner uchun (backend ham 403 qaytaradi).
   admin: [
-    "/", "/guruhlar", "/talabalar", "/qurilmalar", "/xodimlar",
+    "/", "/nazorat", "/guruhlar", "/talabalar", "/qurilmalar", "/xodimlar",
     "/ielts-boshqarish", "/ai-mashqlari", "/kurslar",
     "/hisobotlar",
   ],
   teacher: [
-    "/", "/ielts-boshqarish", "/ai-mashqlari", "/kurslar",
+    "/", "/nazorat", "/ielts-boshqarish", "/ai-mashqlari", "/kurslar",
     "/guruhlar", "/talabalar",
   ],
   student: TALABA_PANELLARI,
@@ -138,7 +143,7 @@ export const ROL_PANELLARI = {
   // Matn-TZ 779 (2026-11-27): "/" o'rniga o'z dashboardi ("/" ham u yerga
   // yo'naltiradi — BoshSahifa.jsx), guruhlar/talabalar va punktuallik.
   head_teacher: [
-    "/head-teacher", "/head-teacher/groups-students", "/head-teacher/punktuallik",
+    "/head-teacher", "/nazorat", "/head-teacher/groups-students", "/head-teacher/punktuallik",
     "/talabalar", "/kurslar", "/reyting", "/ielts-boshqarish",
     "/speaking-trainer", "/grammar-coach",
   ],
