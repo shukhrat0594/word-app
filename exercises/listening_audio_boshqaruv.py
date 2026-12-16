@@ -8,6 +8,7 @@ ZIP qilib beradi, asosiy saytda «Yuklash» shu ZIP'ni qabul qilib, fayllarni
   GET  /api/listening-audio/holat/                     to'rt to'plam: jami / bor / yetishmaydi / ZIP qismlari
   GET  /api/listening-audio/<toplam>/saqlash/<qism>/   bitta ZIP qismi
   POST /api/listening-audio/<toplam>/yuklash/          multipart `fayllar` (.zip / .mp3), `almashtirish=1`
+  POST /api/listening-audio/yuklash/                   «Hammasini yuklash»: ZIP'lar, to'plam manifestdan
 
 ZIP QISMLARGA BO'LINADI (`QISM_CHEGARASI`, 40 MB): Short Stories ~326 MB.
 Bitta katta ZIP'ni yuklash sekin internetda Railway proksisining 15 daqiqalik
@@ -288,6 +289,71 @@ def _zipni_ishla(fayl, toplam, almashtir, natija):
                     _zip_yozuvini_ishla(z, info, toplam, almashtir, natija, zip_nom)
     except (zipfile.BadZipFile, zipfile.LargeZipFile, EOFError, OSError, ValueError):
         natija.xatolik(zip_nom, "fayl to'g'ri ZIP emas yoki buzilgan")
+
+
+def _zip_toplami(fayl):
+    """ZIP qaysi to'plamniki — faqat manifestdan (fayl nomiga ishonilmaydi:
+    `numbers (1).zip` yoki butunlay boshqa nom bo'lishi mumkin).
+    Aniqlab bo'lmasa `ValueError` (sababi bilan)."""
+    try:
+        with zipfile.ZipFile(fayl) as z:
+            try:
+                info = z.getinfo(MANIFEST)
+            except KeyError:
+                raise ValueError(MANIFESTSIZ)
+            if info.file_size > MANIFEST_CHEGARASI:
+                raise ValueError("manifest o'qilmadi")
+            try:
+                manifest = json.loads(z.read(info).decode("utf-8"))
+            except Exception:  # noqa: BLE001
+                raise ValueError("manifest o'qilmadi")
+    except (zipfile.BadZipFile, zipfile.LargeZipFile, EOFError, OSError):
+        raise ValueError("fayl to'g'ri ZIP emas yoki buzilgan")
+    finally:
+        fayl.seek(0)
+    toplam = manifest.get("toplam") if isinstance(manifest, dict) else None
+    if toplam not in TOPLAMLAR:
+        raise ValueError(f"manifestdagi to'plam noma'lum ({toplam!r})")
+    return toplam
+
+
+class ListeningAudioUmumiyYuklashView(APIView):
+    """POST /api/listening-audio/yuklash/ — «Hammasini yuklash» (2026-12-16).
+
+    `fayllar` — bir yoki bir nechta ZIP; har birining to'plami ZIP ichidagi
+    manifestdan olinadi, so'ng to'plamli yuklash bilan bir xil ishlanadi.
+    Frontend bu yerga ham har so'rovda bitta ZIP yuboradi (15 daqiqalik
+    chegara). Yakka MP3 qabul qilinmaydi: qaysi to'plamniki ekani noma'lum.
+
+    Javob: `{toplamlar: {<to'plam>: {yuklandi, otkazildi, xato}}, xato: [{fayl, sabab}]}`
+    — `xato` — to'plami aniqlanmagan fayllar."""
+
+    permission_classes = [IsAuthenticated]
+    parser_classes = [MultiPartParser]
+
+    def post(self, request):
+        if rad := _ruxsat_yoq(request):
+            return rad
+        fayllar = request.FILES.getlist("fayllar")
+        if not fayllar:
+            return Response({"detail": "Fayl yuborilmadi"}, status=400)
+        almashtir = request.data.get("almashtirish") in ("1", "true", "HA")
+        toplamlar, xato = {}, []
+        for fayl in fayllar:
+            nom = fayl.name.lower()
+            if nom.endswith(".mp3"):
+                xato.append({"fayl": fayl.name, "sabab": "yakka MP3 bu yerda qabul qilinmaydi — to'plami noma'lum"})
+                continue
+            if not nom.endswith(".zip"):
+                xato.append({"fayl": fayl.name, "sabab": "faqat .zip"})
+                continue
+            try:
+                toplam = _zip_toplami(fayl)
+            except ValueError as e:
+                xato.append({"fayl": fayl.name, "sabab": str(e)})
+                continue
+            _zipni_ishla(fayl, toplam, almashtir, toplamlar.setdefault(toplam, _Natija()))
+        return Response({"toplamlar": {k: v.dict() for k, v in toplamlar.items()}, "xato": xato})
 
 
 class ListeningAudioYuklashView(APIView):

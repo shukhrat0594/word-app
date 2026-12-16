@@ -28,6 +28,9 @@ Format (qat'iy, parser shunga tayanadi):
 - **«Yuklash»** shu ZIP fayllarni (bir nechtasini birdan) yoki alohida MP3 larni qabul qiladi.
   Bor audiolar o‘tkazib yuboriladi, «Borini almashtirish» belgilansa — almashtiriladi.
   Boshqa to‘plamning ZIP fayli, buzuq ZIP va MP3 bo‘lmagan fayllar rad etiladi, sababi yoziladi.
+- **«Hammasini saqlash» va «Hammasini yuklash»:** barcha ZIP fayllar birdan tanlanadi, har biri
+  o‘z to‘plamiga o‘zi tushadi (fayl nomi o‘zgargan bo‘lsa ham); hamma audiosi bor to‘plamning
+  ZIP fayli yuborilmaydi.
 
 ## 2026-12-16 — Listening trainer’ga Conversations, Spelling names va Numbers qo‘shildi
 

@@ -81,6 +81,7 @@ class RuxsatTest(_Asos):
         ("get", "/api/listening-audio/holat/"),
         ("get", "/api/listening-audio/numbers/saqlash/1/"),
         ("post", "/api/listening-audio/numbers/yuklash/"),
+        ("post", "/api/listening-audio/yuklash/"),
     )
 
     def setUp(self):
@@ -105,7 +106,7 @@ class RuxsatTest(_Asos):
             u = User.objects.create_user(username=f"SINOV_lab_{rol}", password=PAROL, role=rol)
             c = APIClient()
             c.force_authenticate(u)
-            self.assertEqual(self._hammasi(c), [403, 403, 403], rol)
+            self.assertEqual(self._hammasi(c), [403, 403, 403, 403], rol)
         self.assertFalse(default_storage.exists(audio_kaliti(2, "numbers")))
 
     def test_korish_rejimidagi_owner_rad_oddiy_owner_ruxsat(self):
@@ -115,7 +116,7 @@ class RuxsatTest(_Asos):
 
         self.owner.korish_rejimi = User.KorishRejimi.STUDENT
         self.owner.save(update_fields=["korish_rejimi"])
-        self.assertEqual(self._hammasi(c), [403, 403, 403])
+        self.assertEqual(self._hammasi(c), [403, 403, 403, 403])
 
 
 class HolatVaSaqlashTest(_Asos):
@@ -365,3 +366,74 @@ class BuyruqTartibiTest(TestCase):
             call_command("listening_short_stories_audio", "--papka", str(self.tmp), "--toplam", "numbers",
                          "--qayta", stdout=StringIO())
         self.assertEqual(_oqi(audio_kaliti(1, "numbers")), _mp3(1))
+
+
+class UmumiyYuklashTest(_Asos):
+    """«Hammasini yuklash»: to'plam fayl nomidan emas, ZIP manifestidan olinadi."""
+
+    URL = "/api/listening-audio/yuklash/"
+
+    def _yukla_umumiy(self, *fayllar, almashtirish=False):
+        data = {"fayllar": list(fayllar)}
+        if almashtirish:
+            data["almashtirish"] = "1"
+        return self.c.post(self.URL, data, format="multipart")
+
+    def test_bir_nechta_toplam_bir_sorovda(self):
+        javob = self._yukla_umumiy(
+            _zip({"0001.mp3": _mp3(1)}, toplam="numbers"),
+            _zip({"0002.mp3": _mp3(2), "0003.mp3": _mp3(3)}, toplam="conversations"),
+        )
+        self.assertEqual(javob.status_code, 200, javob.data)
+        self.assertEqual(javob.data["xato"], [])
+        self.assertEqual(javob.data["toplamlar"]["numbers"]["yuklandi"], ["0001.mp3"])
+        self.assertEqual(javob.data["toplamlar"]["conversations"]["yuklandi"], ["0002.mp3", "0003.mp3"])
+        self.assertEqual(_oqi(audio_kaliti(3, "conversations")), _mp3(3))
+        self.assertFalse(default_storage.exists(audio_kaliti(1, "conversations")))
+
+    def test_nomi_ozgargan_zip_manifest_boyicha(self):
+        javob = self._yukla_umumiy(
+            _zip({"0004.mp3": _mp3(4)}, toplam="spelling-names", nom="numbers (1).zip"),
+            _zip({"0005.mp3": _mp3(5)}, toplam="numbers", nom="butunlay-boshqa-nom.zip"),
+        )
+        self.assertEqual(javob.data["toplamlar"]["spelling-names"]["yuklandi"], ["0004.mp3"])
+        self.assertEqual(javob.data["toplamlar"]["numbers"]["yuklandi"], ["0005.mp3"])
+        self.assertTrue(default_storage.exists(audio_kaliti(4, "spelling-names")))
+        self.assertFalse(default_storage.exists(audio_kaliti(4, "numbers")))
+
+    def test_aralash_xatolar_qolganini_toxtatmaydi(self):
+        javob = self._yukla_umumiy(
+            SimpleUploadedFile("buzuq.zip", b"PK\x03\x04" + b"\x00" * 50),
+            _zip({"0001.mp3": MP3_ID3}, manifest=None, nom="manifestsiz.zip"),
+            _zip({"0001.mp3": MP3_ID3}, manifest=json.dumps({"toplam": "../yoq"}), nom="begona.zip"),
+            _zip({"0001.mp3": MP3_ID3}, manifest="{buzuq", nom="manifest-buzuq.zip"),
+            _mp3_fayl("0001.mp3", MP3_ID3),
+            SimpleUploadedFile("izoh.txt", b"x"),
+            _zip({"0002.mp3": MP3_ID3, "../0003.mp3": MP3_ID3}, toplam="numbers"),
+        )
+        self.assertEqual(javob.status_code, 200)
+        sabablar = {x["fayl"]: x["sabab"] for x in javob.data["xato"]}
+        self.assertEqual(sabablar["buzuq.zip"], "fayl to'g'ri ZIP emas yoki buzilgan")
+        self.assertIn("«Saqlash»", sabablar["manifestsiz.zip"])
+        self.assertIn("noma'lum", sabablar["begona.zip"])
+        self.assertEqual(sabablar["manifest-buzuq.zip"], "manifest o'qilmadi")
+        self.assertIn("yakka MP3", sabablar["0001.mp3"])
+        self.assertEqual(sabablar["izoh.txt"], "faqat .zip")
+        num = javob.data["toplamlar"]["numbers"]
+        self.assertEqual(num["yuklandi"], ["0002.mp3"])
+        self.assertEqual(len(num["xato"]), 1)
+        self.assertEqual(list(javob.data["toplamlar"]), ["numbers"])
+        _, fayllar = default_storage.listdir("listening/numbers")
+        self.assertEqual(fayllar, ["0002.mp3"])
+
+    def test_bori_otkaziladi_almashtirish_bilan_almashadi(self):
+        self._yukla_umumiy(_zip({"0001.mp3": _mp3(1)}))
+        javob = self._yukla_umumiy(_zip({"0001.mp3": MP3_ID3}))
+        self.assertEqual(javob.data["toplamlar"]["numbers"]["otkazildi"], ["0001.mp3"])
+        self.assertEqual(_oqi(audio_kaliti(1, "numbers")), _mp3(1))
+        javob = self._yukla_umumiy(_zip({"0001.mp3": MP3_ID3}), almashtirish=True)
+        self.assertEqual(javob.data["toplamlar"]["numbers"]["yuklandi"], ["0001.mp3"])
+        self.assertEqual(_oqi(audio_kaliti(1, "numbers")), MP3_ID3)
+
+    def test_fayl_yoq_400(self):
+        self.assertEqual(self.c.post(self.URL, {}, format="multipart").status_code, 400)

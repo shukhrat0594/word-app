@@ -4,6 +4,7 @@ from . import views
 from .listening_audio_boshqaruv import (
     ListeningAudioHolatView,
     ListeningAudioSaqlashView,
+    ListeningAudioUmumiyYuklashView,
     ListeningAudioYuklashView,
 )
 from .listening_short_stories import ListeningAudioView
@@ -36,6 +37,11 @@ urlpatterns = [
     ),
     # Audiolarni saytdan saytga ko'chirish — faqat owner (2026-12-16).
     path("listening-audio/holat/", ListeningAudioHolatView.as_view(), name="listening_audio_holat"),
+    path(
+        "listening-audio/yuklash/",
+        ListeningAudioUmumiyYuklashView.as_view(),
+        name="listening_audio_umumiy_yuklash",
+    ),
     path(
         "listening-audio/<slug:toplam>/saqlash/<int:qism>/",
         ListeningAudioSaqlashView.as_view(),
