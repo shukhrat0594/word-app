@@ -250,7 +250,7 @@ export function HeadTeacherDashboard() {
           <>
             <div className="stat-qator ht-stat-uch">
               <div className="stat">
-                <div className="nom">{m("kpi_natija")}</div>
+                <div className="nom">{m("kpi_natija")} (barcha urinishlar)</div>
                 <div className="qiymat">{foiz(k.natija_foiz)}</div>
                 <div className="izoh">
                   {k.natija_ozgarish != null && (
