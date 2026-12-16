@@ -1453,6 +1453,8 @@ input.imtihon-bosh-joy.faol { border-color: var(--sariq-toq); box-shadow: 0 0 0 
   overflow: auto; max-height: max(360px, calc(100vh - 220px)); max-width: 100%;
   border: 1px solid var(--chiziq); border-radius: 10px;
 }
+/* Skroll — sayt ranglarida (tungi mavzuda oq chiziq bo‘lmasin); faqat panel konteynerlari. */
+.nz-matritsa-wrap, .nz-drawer { scrollbar-color: var(--matn-sokin) transparent; scrollbar-width: thin; }
 .nz-matritsa { border-collapse: separate; border-spacing: 0; font-size: 13px; }
 .nz-matritsa th, .nz-matritsa td { padding: 4px; border-bottom: 1px solid var(--chiziq); background: var(--sirt); }
 .nz-matritsa thead th {

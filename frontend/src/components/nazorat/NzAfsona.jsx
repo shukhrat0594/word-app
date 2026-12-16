@@ -5,7 +5,7 @@ const BANDLAR = [
   { klass: "nz-k nz-k-yashil", belgi: "70%", kalit: "nazorat_afsona_yashil" },
   { klass: "nz-k nz-k-sariq", belgi: "60%", kalit: "nazorat_afsona_sariq" },
   { klass: "nz-k nz-k-qizil", belgi: "40%", kalit: "nazorat_afsona_qizil" },
-  { klass: "nz-k nz-k-sariq", belgi: "45% → 82%", kalit: "nazorat_afsona_strelka" },
+  { klass: "nz-k nz-k-qizil", belgi: "45% → 82%", kalit: "nazorat_afsona_strelka" },
   { klass: "nz-k nz-k-neytral", belgi: "→ 95% 👁", kalit: "nazorat_afsona_ielts", ielts: true },
   { klass: "nz-k nz-k-bosh", belgiKalit: "nazorat_katak_bosh", kalit: "nazorat_afsona_bosh" },
   { klass: "nz-k nz-k-boshlanmagan", belgi: "—", kalit: "nazorat_afsona_boshlanmagan" },
