@@ -17,6 +17,7 @@ SQL so‘rovlar soni o‘quvchilar va ustunlar soniga bog‘liq emas (NFT-1): ur
 bilan olinadi, qolgani xotirada hisoblanadi.
 """
 
+import re
 from collections import defaultdict
 from dataclasses import dataclass, field
 from datetime import date, datetime, time, timedelta
@@ -29,7 +30,7 @@ from academics.head_teacher import _davr as _ht_davr
 from academics.models import GuruhAzoligi
 from accounts.models import User
 from assessment.models import SpeakingTekshiruv, WritingTekshiruv
-from courses.models import KursMashq, KursMashqYechim, KursSozYechim, KursTestOchilishi, KursTugun
+from courses.models import KursMashq, KursMashqYechim, KursSoz, KursSozYechim, KursTestOchilishi, KursTugun
 from courses.views import OTISH_FOIZ
 from exercises.models import TestYechim, bosh_javoblarmi
 from gamification.models import TalabaBadge, XPYozuv
@@ -47,6 +48,8 @@ IELTS_USTUN_MAKS = 12  # FT-2.2: IELTS rejimida ko‘pi bilan shuncha test ustun
 
 KITOB_KALITLARI = ("students_book", "workbook")  # BR-4: Unit katagi elementlari
 TESTS_KALITI = "tests"
+VOCAB_KALITI = "vocabulary"  # Matn-TZ 855: Unit Vocabulary testi — alohida ustun
+QAMROV_CHEGARASI = 50  # Matn-TZ 855: bajarilgan/jami shundan kam bo‘lsa — «boshlangan» (rangsiz)
 LR_BOLIMLARI = ("reading", "listening")  # BR-5
 
 BOLIMLAR = ("all", "kurs", "ielts", "ws")
@@ -219,9 +222,13 @@ def element_natijasi(urinishlar, davr):
 
 def unit_katagi(elementlar, natijalar):
     """BR-4. `elementlar` — Unit (yoki Unit Tests) shoxidagi savolli mashqlar; `natijalar` —
-    {mashq_id: ElementNatijasi}. `togri` — faqat bajarilgan elementlar bo‘yicha Σball/Σjami."""
+    {mashq_id: ElementNatijasi}. `togri` — faqat bajarilgan elementlar bo‘yicha Σball/Σjami.
+
+    Matn-TZ 855 (qamrov): bajarilgan/jami < 50% bo‘lsa katak rangsiz — `boshlangan` (1/15 ni
+    yechib 100% olgan o‘quvchi «yashil 100%» bo‘lib ko‘rinmaydi); ≥ 50% — rang 1-urinish baliga
+    qarab. `bosh_elementlar` — faqat bo‘sh yuborilgan elementlar soni."""
     jami = len(elementlar)
-    bajarilgan = bosh = urinishlar = 0
+    bajarilgan = bosh = urinishlar = bosh_elementlar = 0
     b = j = eb = ej = 0
     for m in elementlar:
         n = natijalar.get(m)
@@ -230,6 +237,8 @@ def unit_katagi(elementlar, natijalar):
         bosh += n.bosh_soni
         urinishlar = max(urinishlar, n.soni)
         if n.birinchi is None:
+            if n.bosh_soni:
+                bosh_elementlar += 1
             continue
         bajarilgan += 1
         b += n.birinchi.ball
@@ -239,8 +248,10 @@ def unit_katagi(elementlar, natijalar):
     togri = foiz(b, j) if bajarilgan else None
     if not bajarilgan:
         holat = "bosh" if bosh else "boshlanmagan"
+    elif 100 * bajarilgan < QAMROV_CHEGARASI * jami:
+        holat = "boshlangan"
     else:
-        holat = _rang(togri, toliq=bajarilgan == jami)
+        holat = _rang(togri)
     return {
         "holat": holat,
         "togri": togri,
@@ -251,6 +262,25 @@ def unit_katagi(elementlar, natijalar):
         "chala": 0 < bajarilgan < jami,
         "urinishlar": urinishlar,  # bitta elementdagi eng ko‘p bo‘sh bo‘lmagan urinish
         "bosh": bosh,  # bo‘sh urinishlar soni
+        "bosh_elementlar": bosh_elementlar,
+    }
+
+
+def vocab_katagi(n):
+    """Matn-TZ 855: Unit Vocabulary testi (`KursSozYechim`). Bitta element: 1-urinish foizi va
+    to‘g‘ri so‘zlar soni (48/63). Javoblar saqlanmaydi — bo‘sh urinishni ajratib bo‘lmaydi (TQ-9)."""
+    if n is None or n.birinchi is None:
+        return {"holat": "boshlanmagan", "foiz": None, "ball": None, "jami": None, "eng_yaxshi": None,
+                "urinishlar": 0, "bosh": 0}
+    f = n.birinchi.foiz
+    return {
+        "holat": _rang(f),
+        "foiz": f,
+        "ball": n.birinchi.ball,
+        "jami": n.birinchi.jami,
+        "eng_yaxshi": n.eng_yaxshi.foiz,
+        "urinishlar": n.soni,
+        "bosh": 0,
     }
 
 
@@ -355,6 +385,8 @@ class DarajaTuzilmasi:
     kitob_elementlari: dict = field(default_factory=dict)  # BR-4: {unit_id: [mashq_id]} SB/WB, savolli
     test_elementlari: dict = field(default_factory=dict)  # {unit_id: [mashq_id]} Tests shoxi, savolli
     tests_tugunlari: dict = field(default_factory=dict)  # {unit_id: tests tuguni id}
+    vocab_tugunlari: dict = field(default_factory=dict)  # {unit_id: vocabulary tuguni id} (Matn-TZ 855)
+    vocab_sozlar: dict = field(default_factory=dict)  # {vocabulary tuguni id: so‘zlar soni}
 
     @property
     def kurs_rejimi(self):
@@ -395,7 +427,14 @@ def daraja_tuzilmasi(daraja_id):
             tugunlar[tid] = (unit_id, kalit if bolim is None else bolim, kalit)
             if bolim is None and kalit == TESTS_KALITI:
                 tuz.tests_tugunlari.setdefault(unit_id, tid)
+            if bolim is None and kalit == VOCAB_KALITI:
+                tuz.vocab_tugunlari.setdefault(unit_id, tid)
         joriy = [tid for tid, _, _ in bolalar]
+    if tuz.vocab_tugunlari:
+        tuz.vocab_sozlar = dict(
+            KursSoz.objects.filter(tugun_id__in=list(tuz.vocab_tugunlari.values())).order_by()
+            .values("tugun_id").annotate(s=Count("id")).values_list("tugun_id", "s")
+        )
     for u in tuz.unitlar:
         tuz.unit_mashqlari[u["id"]] = []
         tuz.kitob_elementlari[u["id"]] = []
@@ -427,6 +466,21 @@ def kurs_urinishlari(talaba_idlar, mashq_idlar):
     )
     for t, m, ball, jami, vaqt, pk, javob in qs:
         natija[(t, m)].append(Urinish(vaqt, pk, ball, jami, bosh_urinishmi(ball, javob)))
+    return natija
+
+
+def vocab_urinishlari(talaba_idlar, tugun_idlar, davr):
+    """Matn-TZ 855: {(talaba_id, vocabulary tuguni id): [Urinish]} — `oxiri` gacha, bitta so‘rov.
+    Vocabulary’da javoblar saqlanmaydi, shuning uchun urinish bo‘sh deb belgilanmaydi."""
+    natija = defaultdict(list)
+    if not talaba_idlar or not tugun_idlar:
+        return natija
+    qs = (
+        KursSozYechim.objects.filter(talaba_id__in=talaba_idlar, tugun_id__in=tugun_idlar, created_at__lt=davr.oxiri)
+        .order_by("created_at", "id").values_list("talaba_id", "tugun_id", "ball", "jami", "created_at", "id")
+    )
+    for t, tugun, ball, jami, vaqt, pk in qs:
+        natija[(t, tugun)].append(Urinish(vaqt, pk, ball, jami, False))
     return natija
 
 
@@ -539,6 +593,9 @@ class TalabaHisobi:
     faollik: Faollik
     holat: str = ""
     sabablar: list = field(default_factory=list)
+    # {vocabulary tuguni id: ElementNatijasi} — faqat matritsa ustuni va «Jami» uchun (Matn-TZ 855);
+    # KPI, holat va faollikka kirmaydi (Faollik izohiga qarang).
+    vocab: dict = field(default_factory=dict)
 
     @property
     def talaba(self):
@@ -554,7 +611,7 @@ class TalabaHisobi:
         return natijalar
 
 
-def talaba_hisobi(azolik, tuz, kurs_ur, test_ur, faollik, davr):
+def talaba_hisobi(azolik, tuz, kurs_ur, test_ur, faollik, davr, vocab_ur=None):
     t = azolik.talaba_id
     return TalabaHisobi(
         azolik=azolik,
@@ -562,6 +619,7 @@ def talaba_hisobi(azolik, tuz, kurs_ur, test_ur, faollik, davr):
         unit_test={m: element_natijasi(kurs_ur.get((t, m), ()), davr) for m in tuz.unit_test_idlari},
         ielts={test_id: element_natijasi(ur, davr) for (tt, test_id), ur in test_ur.items() if tt == t},
         faollik=faollik.get(t) or Faollik(),
+        vocab={tugun: element_natijasi(ur, davr) for (tt, tugun), ur in (vocab_ur or {}).items() if tt == t},
     )
 
 
@@ -647,10 +705,18 @@ def _rasm_url(talaba):
     return f"/api/foydalanuvchilar/{talaba.id}/rasm/" if talaba.rasm else None
 
 
+def unit_kodi(nomi, tartib_raqami):
+    """«Unit 2 — Work and family life» → «U2» (Matn-TZ 855: ustunning qisqa kodi). Nomda raqam
+    bo‘lmasa — Unit’ning darajadagi o‘rni (1 dan)."""
+    m = re.search(r"\d+", nomi or "")
+    return f"U{m.group(0) if m else tartib_raqami}"
+
+
 def _ustunlar(guruh, tuz, kurs_ur, test_ur, testlar, davr, bolim):
-    """FT-2.2. Kurs rejimida: Unit (SB/WB), «Unit N · Test» (guruhga ochilgan yoki a’zolarda
-    urinish bor bo‘lsa). IELTS rejimida: davrda a’zolar yechgan L/R testlar (oxirgi faollik bo‘yicha
-    ko‘pi bilan 12 ta, sana bo‘yicha tartibda). Vazifa ustunlari — PR-3."""
+    """FT-2.2. Kurs rejimida har Unit uchun: SB/WB, Vocabulary (so‘zlari bo‘lsa, Matn-TZ 855) va
+    «Unit N · Test» (guruhga ochilgan yoki a’zolarda urinish bor bo‘lsa); `kod` — qisqa «U2».
+    IELTS rejimida: davrda a’zolar yechgan L/R testlar (oxirgi faollik bo‘yicha ko‘pi bilan 12 ta,
+    sana bo‘yicha tartibda). Vazifa ustunlari — PR-3."""
     ustunlar = []
     if tuz.kurs_rejimi:
         if bolim not in ("all", "kurs"):
@@ -660,16 +726,22 @@ def _ustunlar(guruh, tuz, kurs_ur, test_ur, testlar, davr, bolim):
         ochilgan = set(
             KursTestOchilishi.objects.filter(guruh=guruh, tugun_id__in=tugunlar).values_list("tugun_id", flat=True)
         ) if tugunlar else set()
-        for u in tuz.unitlar:
+        for i, u in enumerate(tuz.unitlar, start=1):
+            kod = unit_kodi(u["nomi"], i)
             kitob = tuz.kitob_elementlari[u["id"]]
             if kitob:
-                ustunlar.append({"id": f"unit:{u['id']}", "tur": "unit", "nomi": u["nomi"],
+                ustunlar.append({"id": f"unit:{u['id']}", "tur": "unit", "nomi": u["nomi"], "kod": kod,
                                  "elementlar": len(kitob), "_elementlar": kitob})
+            vocab = tuz.vocab_tugunlari.get(u["id"])
+            if vocab and tuz.vocab_sozlar.get(vocab):
+                ustunlar.append({"id": f"vocab:{vocab}", "tur": "vocab", "nomi": f"{u['nomi']} · Vocabulary",
+                                 "kod": kod, "unit_id": u["id"], "elementlar": tuz.vocab_sozlar[vocab],
+                                 "_tugun": vocab})
             testel = tuz.test_elementlari[u["id"]]
             tugun = tuz.tests_tugunlari.get(u["id"])
             if testel and (tugun in ochilgan or urinilgan.intersection(testel)):
                 ustunlar.append({"id": f"unittest:{tugun}", "tur": "unit_test", "nomi": f"{u['nomi']} · Test",
-                                 "unit_id": u["id"], "elementlar": len(testel), "_elementlar": testel})
+                                 "kod": kod, "unit_id": u["id"], "elementlar": len(testel), "_elementlar": testel})
         return ustunlar
     if bolim not in ("all", "ielts"):
         return ustunlar
@@ -691,7 +763,35 @@ def _katak(ustun, h):
         return unit_katagi(ustun["_elementlar"], h.kitob)
     if ustun["tur"] == "unit_test":
         return unit_katagi(ustun["_elementlar"], h.unit_test)
+    if ustun["tur"] == "vocab":
+        return vocab_katagi(h.vocab.get(ustun["_tugun"]))
     return test_katagi(h.ielts.get(ustun["_test"]))
+
+
+def _ustun_natijalari(ustun, h):
+    """Ustundagi har element natijasi (yechilmagani — None)."""
+    if ustun["tur"] == "unit":
+        return [h.kitob.get(m) for m in ustun["_elementlar"]]
+    if ustun["tur"] == "unit_test":
+        return [h.unit_test.get(m) for m in ustun["_elementlar"]]
+    if ustun["tur"] == "vocab":
+        return [h.vocab.get(ustun["_tugun"])]
+    return [h.ielts.get(ustun["_test"])]
+
+
+def jami_katagi(ustunlar, h):
+    """Matn-TZ 855, «Jami» ustuni: matritsadagi hamma ustun elementlari (mashq, Unit testi mashqi,
+    Vocabulary testi, IELTS testi — har biri bitta element). `foiz` — bo‘sh yuborilmagan (yakunlangan)
+    elementlarning 1-urinishlari Σball/Σjami; `bajarilgan`/`jami` — umumiy qamrov (49/61)."""
+    jami = bajarilgan = b = j = 0
+    for u in ustunlar:
+        for n in _ustun_natijalari(u, h):
+            jami += 1
+            if n is not None and n.birinchi is not None:
+                bajarilgan += 1
+                b += n.birinchi.ball
+                j += n.birinchi.jami
+    return {"foiz": foiz(b, j) if bajarilgan else None, "bajarilgan": bajarilgan, "jami": jami}
 
 
 def _qidiruvga_mosmi(talaba, q):
@@ -708,10 +808,11 @@ def guruh_matritsasi(guruh, davr, bolim="all", holat="all", q=""):
     tuz = daraja_tuzilmasi(guruh.daraja_id)
     kurs_ur = kurs_urinishlari(idlar, tuz.kitob_idlari + tuz.unit_test_idlari) if tuz.kurs_rejimi else {}
     test_ur, testlar = test_urinishlari(idlar, davr)
+    vocab_ur = vocab_urinishlari(idlar, list(tuz.vocab_sozlar), davr) if tuz.kurs_rejimi else {}
     faollik = faollik_yukla(idlar, davr, test_ur)
     xp = xp_yukla(idlar) if idlar else {}
 
-    hisoblar = [talaba_hisobi(a, tuz, kurs_ur, test_ur, faollik, davr) for a in azolar]
+    hisoblar = [talaba_hisobi(a, tuz, kurs_ur, test_ur, faollik, davr, vocab_ur) for a in azolar]
     for h in hisoblar:
         talaba_holati(h, davr)
     ustunlar = _ustunlar(guruh, tuz, kurs_ur, test_ur, testlar, davr, bolim)
@@ -732,6 +833,7 @@ def guruh_matritsasi(guruh, davr, bolim="all", holat="all", q=""):
             "holat": h.holat,
             "sabablar": h.sabablar,
             "kataklar": {u["id"]: _katak(u, h) for u in ustunlar},
+            "jami": jami_katagi(ustunlar, h),
         })
     return {
         "guruh": {"id": guruh.id, "nomi": guruh.name, "rejim": "kurs" if tuz.kurs_rejimi else "ielts"},
@@ -813,7 +915,8 @@ def talaba_kartasi(guruh, azolik, davr):
         if ochiq:
             boshlanmagan += katak["jami"] - katak["bajarilgan"]
         unitlar.append({"id": u["id"], "nomi": u["nomi"], **{k: katak[k] for k in (
-            "holat", "togri", "eng_yaxshi", "bajarilgan", "jami", "chala")}, "unit_qulfi_ochiq": ochiq})
+            "holat", "togri", "eng_yaxshi", "bajarilgan", "jami", "chala", "bosh_elementlar")},
+            "unit_qulfi_ochiq": ochiq})
 
     # Tarix: davrdagi yuborishlar, yangisi yuqorida (FT-2.6.4). Urinish raqami — shu elementga
     # hamma vaqtdagi yuborishlar ichida (bo‘shi ham).

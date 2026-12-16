@@ -75,10 +75,28 @@ export function katakKlassi(katak) {
   return `nz-k nz-k-${holat}${katak?.chala ? " nz-k-chala" : ""}`;
 }
 
-/** «Unit 3 · Test» → «Unit 3 · <tarjima>». Unit nomi — kontent, tarjima qilinmaydi. */
+/** Ustunning to‘liq nomi (sarlavha tooltipi, katak tooltipi). «Unit 3 · Test» → «Unit 3 · <tarjima>».
+ * Unit nomi — kontent, tarjima qilinmaydi. SB/WB ustuniga bo‘lim nomi qo‘shiladi (Matn-TZ 855). */
 export function ustunNomi(ustun, t) {
   if (ustun.tur === "unit_test") return `${ustun.nomi.replace(/ · Test$/, "")} · ${t("nazorat_test")}`;
+  if (ustun.tur === "unit") return `${ustun.nomi} · Student's Book / Workbook`;
   return ustun.nomi;
+}
+
+/** Sarlavhaning 1-qatori — qisqa kod va bo‘lim turi: «U2 · SB/WB», «U2 · Vocab», «U2 · Test» (Matn-TZ 855). */
+export function ustunKodi(ustun, t) {
+  if (ustun.tur === "unit") return `${ustun.kod} · SB/WB`;
+  if (ustun.tur === "vocab") return `${ustun.kod} · Vocab`;
+  if (ustun.tur === "unit_test") return `${ustun.kod} · ${t("nazorat_test")}`;
+  return ustun.nomi;
+}
+
+/** Sarlavhaning 2-qatori — hajmi: «15 ta mashq», «63 so‘z», «1 ta test»; IELTS testida — bo‘lim. */
+export function ustunHajmi(ustun, t) {
+  if (ustun.tur === "unit") return toldir(t("nazorat_mashq_soni"), { n: ustun.elementlar });
+  if (ustun.tur === "vocab") return toldir(t("nazorat_soz_soni"), { n: ustun.elementlar });
+  if (ustun.tur === "unit_test") return toldir(t("nazorat_test_soni"), { n: ustun.elementlar });
+  return ustun.bolim ? ustun.bolim.charAt(0).toUpperCase() + ustun.bolim.slice(1) : "";
 }
 
 /** Tarix qatori nomidagi «Mashq #4» — server qo‘shgan so‘z, joriy tilga o‘giriladi. */

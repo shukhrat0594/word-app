@@ -1,17 +1,49 @@
 // Matritsa katagi mazmuni va o‘quvchi holati belgisi (TZ FT-2.3, FT-2.4, BR-4, BR-5, BR-7).
 // Rang `holat` dan (server, 1-urinish bo‘yicha); rang yonida doim matn turadi (NFT-6).
 import { useI18n } from "../../i18n";
-import { bandMatn, foizMatn } from "./yordamchi";
+import { bandMatn, foizMatn, toldir } from "./yordamchi";
 
 /** Katak ichi: asosiy raqam — 1-urinish; qayta urinishdagi eng yaxshisi yuqori bo‘lsa «→ N%»
- * katakning o‘zida (BR-2.1). Ostida — Unit’da `bajarilgan/jami`, testda band va `×k`. */
+ * katakning o‘zida (BR-2.1). Ostida — Unit’da `bajarilgan/jami`, testda band va `×k`,
+ * Vocabulary’da to‘g‘ri so‘zlar (48/63).
+ * Matn-TZ 855: qamrov < 50% («boshlangan») — yuqorida qamrov (1/15), pastida «o‘rtacha 100%»;
+ * bo‘sh yuborilgan — «0%» va «bo‘sh · 1/13». */
 export default function NzKatak({ katak, tur }) {
   const { t } = useI18n();
+  const unitli = tur === "unit" || tur === "unit_test";
   if (!katak || katak.holat === "boshlanmagan") {
     return <span className="nz-k-asosiy">—</span>;
   }
   if (katak.holat === "bosh") {
-    return <span className="nz-k-asosiy">{t("nazorat_katak_bosh")}</span>;
+    return (
+      <>
+        <span className="nz-k-asosiy">0%</span>
+        <span className="nz-k-ost">
+          {t("nazorat_katak_bosh")}
+          {unitli ? ` · ${katak.bosh_elementlar ?? 0}/${katak.jami}` : ""}
+        </span>
+      </>
+    );
+  }
+  if (katak.holat === "boshlangan") {
+    return (
+      <>
+        <span className="nz-k-asosiy">{katak.bajarilgan}/{katak.jami}</span>
+        <span className="nz-k-ost">{toldir(t("nazorat_ortacha_qisqa"), { f: foizMatn(katak.togri) })}</span>
+      </>
+    );
+  }
+  if (tur === "vocab") {
+    const yaxshiroq = katak.eng_yaxshi != null && katak.foiz != null && katak.eng_yaxshi > katak.foiz;
+    return (
+      <>
+        <span className="nz-k-asosiy">
+          {foizMatn(katak.foiz)}
+          {yaxshiroq && <span className="nz-k-strelka">{" → "}{katak.eng_yaxshi}%</span>}
+        </span>
+        <span className="nz-k-ost">{katak.ball}/{katak.jami}</span>
+      </>
+    );
   }
   if (tur === "test") {
     const yaxshiroq = katak.eng_yaxshi != null && katak.foiz != null && katak.eng_yaxshi > katak.foiz;

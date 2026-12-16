@@ -66,11 +66,12 @@ class UnitKatagiMisolTest(_Asos):
         params = {"gacha": _sana(gacha)} if gacha else {}
         return self.qator(self.matritsa(**params), talaba)["kataklar"][f"unit:{self.unit.id}"]
 
-    def test_1_qadam_79_foiz_7_10_sariq_punktir(self):
+    def test_1_qadam_79_foiz_7_10_punktir(self):
         k = self.katak(self.a, gacha=y.kun_oldin(8))
         # 54/68 = 79,4 → 79; 7 element bajarilgan; e8 bo‘sh urinishi bajarilgan emas
         self.assertEqual((k["togri"], k["bajarilgan"], k["jami"]), (79, 7, 10))
-        self.assertEqual((k["holat"], k["chala"], k["bosh"]), ("sariq", True, 1))
+        # Matn-TZ 855: qamrov 70% ≥ 50% — rang 1-urinish baliga qarab (79% — yashil), chala punktir
+        self.assertEqual((k["holat"], k["chala"], k["bosh"], k["bosh_elementlar"]), ("yashil", True, 1, 1))
         self.assertEqual(k["eng_yaxshi"], 79)  # hali qayta urinish yo‘q
 
     def test_2_qadam_78_foiz_10_10_yashil(self):
@@ -93,6 +94,47 @@ class UnitKatagiMisolTest(_Asos):
         unitlar = {u["id"]: u for u in j.data["unitlar"]}
         self.assertTrue(unitlar[self.unit2.id]["unit_qulfi_ochiq"])
         self.assertEqual((unitlar[self.unit.id]["togri"], unitlar[self.unit.id]["holat"]), (45, "qizil"))
+
+
+class VocabVaJamiTest(_Asos):
+    """Matn-TZ 855: Unit Vocabulary ustuni, qisqa kod (U2), «Jami» ustuni (o‘rtacha va qamrov)."""
+
+    def setUp(self):
+        from courses.models import KursSoz, KursSozYechim
+
+        super().setUp()
+        self.unit, b = y.unit_yarat(self.daraja, 1, "Unit 2 — Work and family life")
+        self.m1 = y.mashq_yarat(b["students_book"], 10, tartib=1)
+        self.m2 = y.mashq_yarat(b["workbook"], 10, tartib=2)
+        self.vocab = b["vocabulary"]
+        for i in range(63):
+            KursSoz.objects.create(tugun=self.vocab, tartib=i, en=f"w{i}", uz=f"s{i}")
+        self.t = y.talaba_yarat("Aziz")
+        y.azo_qil(self.guruh, self.t)
+        y.yechim(self.t, self.m1, 6, vaqt=y.kun_oldin(5))
+        # Vocabulary: 1-urinish 48/63 (76%), keyin 60/63
+        for ball, kun in ((48, 4), (60, 2)):
+            y.vaqtni_qoy(KursSozYechim.objects.create(talaba=self.t, tugun=self.vocab, ball=ball, jami=63),
+                         y.kun_oldin(kun))
+
+    def test_vocab_ustuni_va_jami(self):
+        data = self.matritsa()
+        ustunlar = {u["id"]: u for u in data["ustunlar"]}
+        self.assertEqual(list(ustunlar), [f"unit:{self.unit.id}", f"vocab:{self.vocab.id}"])
+        v = ustunlar[f"vocab:{self.vocab.id}"]
+        self.assertEqual((v["tur"], v["kod"], v["elementlar"]), ("vocab", "U2", 63))
+        self.assertEqual(ustunlar[f"unit:{self.unit.id}"]["kod"], "U2")
+        r = self.qator(data, self.t)
+        k = r["kataklar"][f"vocab:{self.vocab.id}"]
+        self.assertEqual((k["foiz"], k["ball"], k["jami"], k["eng_yaxshi"], k["holat"]), (76, 48, 63, 95, "yashil"))
+        # Jami: elementlar m1, m2, vocab = 3; bajarilgan m1 va vocab; (6+48)/(10+63) = 54/73 = 74%
+        self.assertEqual(r["jami"], {"foiz": 74, "bajarilgan": 2, "jami": 3})
+        # SB/WB: 1/2 = 50% qamrov, 60% — sariq
+        self.assertEqual(r["kataklar"][f"unit:{self.unit.id}"]["holat"], "sariq")
+
+    def test_vocab_kpi_ga_kirmaydi(self):
+        # Vocabulary KPI o‘rtachasiga qo‘shilmaydi: faqat m1 6/10
+        self.assertEqual(self.matritsa()["kpi"]["ortacha"]["foiz"], 60)
 
 
 class IeltsKatakTest(_Asos):

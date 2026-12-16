@@ -1457,12 +1457,30 @@ input.imtihon-bosh-joy.faol { border-color: var(--sariq-toq); box-shadow: 0 0 0 
 .nz-matritsa-wrap, .nz-drawer { scrollbar-color: var(--matn-sokin) transparent; scrollbar-width: thin; }
 .nz-matritsa { border-collapse: separate; border-spacing: 0; font-size: 13px; }
 .nz-matritsa th, .nz-matritsa td { padding: 4px; border-bottom: 1px solid var(--chiziq); background: var(--sirt); }
+/* Matn-TZ 855: sarlavha z 20, «O‘quvchi» va «Jami» ustunlari z 15 (o‘ng soya bilan), burchak z 30.
+   «Jami» ning `left` i — ism ustunining qat’iy kengligi (--nz-ism-k). */
+.nz-matritsa { --nz-ism-k: 220px; --nz-jami-k: 84px; }
 .nz-matritsa thead th {
-  position: sticky; top: 0; z-index: 2; vertical-align: bottom; text-align: left;
+  position: sticky; top: 0; z-index: 20; vertical-align: bottom; text-align: left;
   font-size: 12px; color: var(--matn-sokin); font-weight: 700; padding: 8px 6px;
 }
-.nz-matritsa .nz-ism-ustun { position: sticky; left: 0; z-index: 1; min-width: 200px; max-width: 240px; border-right: 1px solid var(--chiziq); text-align: left; }
-.nz-matritsa thead .nz-ism-ustun { z-index: 3; }
+.nz-matritsa .nz-ism-ustun {
+  position: sticky; left: 0; z-index: 15; width: var(--nz-ism-k); min-width: var(--nz-ism-k); max-width: var(--nz-ism-k);
+  box-sizing: border-box; text-align: left;
+}
+.nz-matritsa .nz-jami-ustun {
+  position: sticky; left: var(--nz-ism-k); z-index: 15; width: var(--nz-jami-k); min-width: var(--nz-jami-k);
+  box-sizing: border-box; text-align: center; border-right: 1px solid var(--chiziq);
+  box-shadow: 6px 0 8px -6px rgba(0, 0, 0, .25);
+}
+.nz-matritsa thead .nz-ism-ustun, .nz-matritsa thead .nz-jami-ustun { z-index: 30; }
+.nz-saralash {
+  border: none; background: none; padding: 0; color: inherit; font: inherit; font-weight: 700; cursor: pointer;
+  text-decoration: underline dotted; text-underline-offset: 3px; white-space: nowrap;
+}
+.nz-saralash:focus-visible { outline: 2px solid var(--sariq-toq); outline-offset: 2px; }
+.nz-jami-katak { display: inline-flex; flex-direction: column; align-items: center; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.nz-uf { display: flex; flex-wrap: wrap; gap: 6px; }
 .nz-ustun { min-width: 86px; max-width: 110px; }
 .nz-ustun-nom { display: block; color: var(--matn); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .nz-ustun-ost { display: block; font-weight: 500; font-size: 11px; white-space: nowrap; }
@@ -1490,7 +1508,10 @@ button.nz-k:focus-visible { outline: 2px solid var(--sariq-toq); outline-offset:
 .nz-k-yashil { background: color-mix(in srgb, var(--yaxshi) 18%, var(--sirt)); border-color: color-mix(in srgb, var(--yaxshi) 55%, var(--sirt)); }
 .nz-k-sariq { background: color-mix(in srgb, var(--ogoh) 18%, var(--sirt)); border-color: color-mix(in srgb, var(--ogoh) 55%, var(--sirt)); }
 .nz-k-qizil { background: color-mix(in srgb, var(--xato) 16%, var(--sirt)); border-color: color-mix(in srgb, var(--xato) 55%, var(--sirt)); }
-.nz-k-bosh { background: var(--sirt); border: 2px solid var(--xato); color: var(--xato); font-weight: 700; }
+.nz-k-bosh { background: var(--sirt); border: 2px dashed var(--xato); color: var(--xato); font-weight: 700; }
+.nz-k-bosh .nz-k-ost { color: var(--xato); }
+/* Matn-TZ 855: qamrov < 50% — rangsiz, och sariq «boshlangan». */
+.nz-k-boshlangan { background: color-mix(in srgb, var(--ogoh) 7%, var(--sirt)); border-color: var(--chiziq); }
 .nz-k-boshlanmagan { background: var(--sirt-2); color: var(--matn-sokin); }
 .nz-k-neytral { background: var(--sirt); }
 .nz-k-chala { border-style: dashed; border-width: 2px; }
@@ -1565,7 +1586,7 @@ button.nz-k:focus-visible { outline: 2px solid var(--sariq-toq); outline-offset:
   .nz-filtr-qator .ht-filtr { flex: 1 1 45%; min-width: 0; }
   .nz-filtr-guruh, .nz-filtr-qator .ht-filtr-keng { flex-basis: 100% !important; }
   .nz-matritsa-karta { padding: 10px; }
-  .nz-matritsa .nz-ism-ustun { min-width: 128px; max-width: 140px; }
+  .nz-matritsa { --nz-ism-k: 136px; --nz-jami-k: 70px; }
   .nz-avatar { display: none; }
   .nz-ism-matn { overflow: hidden; }
   .nz-ism-ost { white-space: normal; }
