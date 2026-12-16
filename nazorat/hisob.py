@@ -97,11 +97,12 @@ def _yaxshiroqmi(a, b):
     return a.ball * b.jami > b.ball * a.jami
 
 
-def _rang(f, toliq=True):
-    """BR-1 / BR-4: rang foizdan; yashil faqat to‘liq bajarilgan elementga."""
+def _rang(f):
+    """BR-1 / BR-4: rang 1-urinish foizidan (Matn-TZ 855: Unit katagida qamrov ≥ 50% bo‘lsa ham
+    chala bajarilgani rangga ta’sir qilmaydi — u punktir chegara bilan belgilanadi)."""
     if f is None:
         f = 0
-    if toliq and f >= OTISH_CHEGARASI:
+    if f >= OTISH_CHEGARASI:
         return "yashil"
     if f >= SARIQ_CHEGARASI:
         return "sariq"

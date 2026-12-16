@@ -1449,9 +1449,11 @@ input.imtihon-bosh-joy.faol { border-color: var(--sariq-toq); box-shadow: 0 0 0 
 .nz-matritsa-izoh { margin: 0; }
 
 /* Matritsa: faqat o‘zi aylanadi; ism ustuni va sarlavha yopishqoq. */
+/* `isolation` — sticky kataklarning z-index 15/20/30 (Matn-TZ 855) faqat jadval ichida amal qilsin:
+   aks holda burchak kataklari (z 30) telefon/planshet menyusi pardasi (`.menyu-parda`, z 30) ustida qoladi. */
 .nz-matritsa-wrap {
   overflow: auto; max-height: max(360px, calc(100vh - 220px)); max-width: 100%;
-  border: 1px solid var(--chiziq); border-radius: 10px;
+  border: 1px solid var(--chiziq); border-radius: 10px; isolation: isolate;
 }
 /* Skroll — sayt ranglarida (tungi mavzuda oq chiziq bo‘lmasin); faqat panel konteynerlari. */
 .nz-matritsa-wrap, .nz-drawer { scrollbar-color: var(--matn-sokin) transparent; scrollbar-width: thin; }
