@@ -30,6 +30,7 @@ import math
 from pathlib import Path
 
 from django.conf import settings
+from django.core.files import File
 from django.core.files.storage import default_storage
 from django.http import FileResponse, Http404
 from rest_framework.permissions import IsAuthenticated
@@ -62,6 +63,44 @@ def audio_kaliti(n, toplam=STANDART_TOPLAM):
     """Saqlash joyidagi kalit: `listening/short-stories/0001.mp3`,
     `listening/numbers/0003.mp3`."""
     return f"listening/{toplam}/{n:04d}.mp3"
+
+
+def mp3_mi(bosh):
+    """Fayl boshidagi baytlar MP3'ga o'xshaydimi: ID3 teg yoki MPEG
+    audio freym sinxroni (11 ta 1-bit: `FF Ex`)."""
+    if bosh[:3] == b"ID3":
+        return True
+    return len(bosh) >= 2 and bosh[0] == 0xFF and (bosh[1] & 0xE0) == 0xE0
+
+
+def audio_faylni_saqla(n, toplam, fayl, *, almashtir=False):
+    """Bitta dars audiosini `audio_kaliti(n, toplam)` kaliti bilan
+    `default_storage`ga yozadi (2026-12-16: buyruq va «Yuklash» endpointi
+    uchun umumiy). `fayl` — o'qiladigan, `seek` qilinadigan binar obyekt.
+
+    Qaytaradi: "yuklandi" yoki "otkazildi" (bori bor va `almashtir`
+    o'chiq). Xatoda `ValueError` yoki saqlash joyining xatosi ko'tariladi.
+
+    Bor faylni almashtirishda eski fayl yangisi tekshiruvdan (bo'sh emas)
+    o'tgandan KEYIN o'chiriladi: `file_overwrite=False` (R2) va
+    FileSystemStorage bor nomga yangi nom (`_abc123` qo'shimchasi)
+    yasaydi, shuning uchun saqlashdan oldin o'chirish shart."""
+    kalit = audio_kaliti(n, toplam)
+    bor = default_storage.exists(kalit)
+    if bor and not almashtir:
+        return "otkazildi"
+    fayl.seek(0, 2)
+    hajm = fayl.tell()
+    fayl.seek(0)
+    if hajm == 0:
+        raise ValueError("fayl bo'sh")
+    if bor:
+        default_storage.delete(kalit)
+    saqlangan = default_storage.save(kalit, File(fayl, name=f"{n:04d}.mp3"))
+    if saqlangan != kalit:
+        default_storage.delete(saqlangan)
+        raise ValueError(f"kutilmagan kalit bilan saqlandi: {saqlangan}")
+    return "yuklandi"
 
 
 class ListeningAudioView(APIView):
