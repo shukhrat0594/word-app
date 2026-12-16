@@ -1,0 +1,62 @@
+{
+ "n": 60,
+ "nom": "A Nice Flat (2)",
+ "daraja": "A2",
+ "qismlar": [
+  {
+   "matn": "Well, here's the kitchen.",
+   "bosh": 3.18,
+   "oxir": 4.83
+  },
+  {
+   "matn": "Hmm... It's very small.",
+   "bosh": 4.83,
+   "oxir": 6.87
+  },
+  {
+   "matn": "Yes, it isn't very large, but there's a cooker and a fridge.",
+   "bosh": 6.87,
+   "oxir": 10.62
+  },
+  {
+   "matn": "There are some cupboards under the sink.",
+   "bosh": 10.62,
+   "oxir": 12.55
+  },
+  {
+   "matn": "Are there any plates?",
+   "bosh": 12.55,
+   "oxir": 13.78
+  },
+  {
+   "matn": "Yes, there are.",
+   "bosh": 13.78,
+   "oxir": 14.84
+  },
+  {
+   "matn": "Good. Are there any chairs in here?",
+   "bosh": 14.84,
+   "oxir": 16.82
+  },
+  {
+   "matn": "No, there aren't, but there are some in the living room.",
+   "bosh": 16.82,
+   "oxir": 19.91
+  },
+  {
+   "matn": "Hmm. There aren't any glasses!",
+   "bosh": 19.91,
+   "oxir": 22.04
+  },
+  {
+   "matn": "Yes, there are! They're in the cupboard.",
+   "bosh": 22.04,
+   "oxir": 24.56
+  },
+  {
+   "matn": "and... er... where's the toilet?",
+   "bosh": 24.56,
+   "oxir": 26.85
+  }
+ ]
+}

@@ -1,0 +1,57 @@
+{
+ "n": 18,
+ "nom": "A Hot Day",
+ "daraja": "A2",
+ "qismlar": [
+  {
+   "matn": "This heat is killing me!",
+   "bosh": 2.03,
+   "oxir": 4.25
+  },
+  {
+   "matn": "Me too! It must be 95 degrees.",
+   "bosh": 4.25,
+   "oxir": 6.58
+  },
+  {
+   "matn": "I would like a cold drink.",
+   "bosh": 6.58,
+   "oxir": 8.9
+  },
+  {
+   "matn": "I'll get you one.",
+   "bosh": 8.9,
+   "oxir": 10.23
+  },
+  {
+   "matn": "Thanks.",
+   "bosh": 10.23,
+   "oxir": 11.28
+  },
+  {
+   "matn": "Mmm. This tastes good!",
+   "bosh": 11.28,
+   "oxir": 13.46
+  },
+  {
+   "matn": "It does, jeez, this hot weather makes me lazy.",
+   "bosh": 13.46,
+   "oxir": 16.55
+  },
+  {
+   "matn": "Me too, get me another drink?",
+   "bosh": 16.55,
+   "oxir": 18.65
+  },
+  {
+   "matn": "I guess if you're lazy no one else is allowed to be!",
+   "bosh": 18.65,
+   "oxir": 21.58
+  },
+  {
+   "matn": "He he he, thanks for understanding!",
+   "bosh": 21.58,
+   "oxir": 23.43
+  }
+ ]
+}

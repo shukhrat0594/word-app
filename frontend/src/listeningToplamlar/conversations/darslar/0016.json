@@ -1,0 +1,62 @@
+{
+ "n": 16,
+ "nom": "Taking a Cab",
+ "daraja": "A1",
+ "qismlar": [
+  {
+   "matn": "Hello.",
+   "bosh": 2.75,
+   "oxir": 3.42
+  },
+  {
+   "matn": "Hello.",
+   "bosh": 3.42,
+   "oxir": 3.97
+  },
+  {
+   "matn": "Where do you wanna go?",
+   "bosh": 3.97,
+   "oxir": 5.2
+  },
+  {
+   "matn": "70 Maple Street, please.",
+   "bosh": 5.2,
+   "oxir": 6.86
+  },
+  {
+   "matn": "70 Mibble Street?",
+   "bosh": 6.86,
+   "oxir": 8.36
+  },
+  {
+   "matn": "No, Maple street.",
+   "bosh": 8.36,
+   "oxir": 9.79
+  },
+  {
+   "matn": "Maple Street... let's see...",
+   "bosh": 9.79,
+   "oxir": 12.45
+  },
+  {
+   "matn": "Is that near St. David Street?",
+   "bosh": 12.45,
+   "oxir": 14.17
+  },
+  {
+   "matn": "I don't know. I've only been here one week.",
+   "bosh": 14.17,
+   "oxir": 16.2
+  },
+  {
+   "matn": "Oh, where are you from?",
+   "bosh": 16.2,
+   "oxir": 17.95
+  },
+  {
+   "matn": "Toronto.",
+   "bosh": 17.95,
+   "oxir": 18.8
+  }
+ ]
+}

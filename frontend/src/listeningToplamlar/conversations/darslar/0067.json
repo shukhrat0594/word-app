@@ -1,0 +1,77 @@
+{
+ "n": 67,
+ "nom": "We Must be Out of Them",
+ "daraja": "A2",
+ "qismlar": [
+  {
+   "matn": "Hi! Sorry I'm late. I missed the bus.",
+   "bosh": 2.83,
+   "oxir": 5.41
+  },
+  {
+   "matn": "Oh, that's OK. I had time to clean up before you came.",
+   "bosh": 5.41,
+   "oxir": 8.35
+  },
+  {
+   "matn": "You don't look very good.",
+   "bosh": 8.35,
+   "oxir": 9.78
+  },
+  {
+   "matn": "I must be getting a cold. I've been sneezing all day.",
+   "bosh": 9.78,
+   "oxir": 13.24
+  },
+  {
+   "matn": "A-A-ATCHOO!",
+   "bosh": 13.24,
+   "oxir": 14.67
+  },
+  {
+   "matn": "Bless you.",
+   "bosh": 14.67,
+   "oxir": 15.92
+  },
+  {
+   "matn": "Thank you.",
+   "bosh": 15.92,
+   "oxir": 16.93
+  },
+  {
+   "matn": "You must be getting a cold.",
+   "bosh": 16.93,
+   "oxir": 18.42
+  },
+  {
+   "matn": "Why don't you go lie down? I'll bring you some aspirin.",
+   "bosh": 18.42,
+   "oxir": 21.58
+  },
+  {
+   "matn": "I don't see any aspirin in the medicine cabinet.",
+   "bosh": 21.58,
+   "oxir": 24.14
+  },
+  {
+   "matn": "We must be out of them.",
+   "bosh": 24.14,
+   "oxir": 25.71
+  },
+  {
+   "matn": "I'll go to the drugstore. Is there anything else we need?",
+   "bosh": 25.71,
+   "oxir": 28.75
+  },
+  {
+   "matn": "Could you get some... ATCHOO...",
+   "bosh": 28.75,
+   "oxir": 31.04
+  },
+  {
+   "matn": "I don't know if they sell ATCHOO here, but I'll check!",
+   "bosh": 31.04,
+   "oxir": 34.38
+  }
+ ]
+}

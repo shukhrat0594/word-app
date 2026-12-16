@@ -1,0 +1,62 @@
+{
+ "n": 66,
+ "nom": "I'll Take You",
+ "daraja": "A2",
+ "qismlar": [
+  {
+   "matn": "Diana!",
+   "bosh": 2.26,
+   "oxir": 3.25
+  },
+  {
+   "matn": "Oh, George... hi, how are you?",
+   "bosh": 3.25,
+   "oxir": 5.62
+  },
+  {
+   "matn": "Listen, I'm in a terrible hurry.",
+   "bosh": 5.62,
+   "oxir": 7.64
+  },
+  {
+   "matn": "The bank closes in twenty minutes.",
+   "bosh": 7.64,
+   "oxir": 9.64
+  },
+  {
+   "matn": "Is your bank near here?",
+   "bosh": 9.64,
+   "oxir": 10.77
+  },
+  {
+   "matn": "Yes, it's only four blocks away, on Vine Street.",
+   "bosh": 10.77,
+   "oxir": 13.61
+  },
+  {
+   "matn": "Well, get in. I'll take you.",
+   "bosh": 13.61,
+   "oxir": 15.43
+  },
+  {
+   "matn": "Are you sure? It's not out of your way?",
+   "bosh": 15.43,
+   "oxir": 17.37
+  },
+  {
+   "matn": "No, not at all.",
+   "bosh": 17.37,
+   "oxir": 18.84
+  },
+  {
+   "matn": "That is so nice of you, George. Thank you.",
+   "bosh": 18.84,
+   "oxir": 21.54
+  },
+  {
+   "matn": "You're welcome.",
+   "bosh": 21.54,
+   "oxir": 22.69
+  }
+ ]
+}

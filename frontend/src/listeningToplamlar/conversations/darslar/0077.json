@@ -1,0 +1,57 @@
+{
+ "n": 77,
+ "nom": "Will You Get Some Bread For Me?",
+ "daraja": "A2",
+ "qismlar": [
+  {
+   "matn": "Is there a bakery near here?",
+   "bosh": 2.52,
+   "oxir": 4.1
+  },
+  {
+   "matn": "Yes, you can get there in five minutes.",
+   "bosh": 4.1,
+   "oxir": 6.12
+  },
+  {
+   "matn": "That's good. I don't have much time.",
+   "bosh": 6.12,
+   "oxir": 8.24
+  },
+  {
+   "matn": "Why are you going to the bakery?",
+   "bosh": 8.24,
+   "oxir": 9.81
+  },
+  {
+   "matn": "To buy a birthday cake.",
+   "bosh": 9.81,
+   "oxir": 11.21
+  },
+  {
+   "matn": "Whose birthday is it?",
+   "bosh": 11.21,
+   "oxir": 12.76
+  },
+  {
+   "matn": "My daughter's. She's ten.",
+   "bosh": 12.76,
+   "oxir": 14.39
+  },
+  {
+   "matn": "That's nice. Will you get some bread for me?",
+   "bosh": 14.39,
+   "oxir": 17.02
+  },
+  {
+   "matn": "Sure, do you want anything else?",
+   "bosh": 17.02,
+   "oxir": 19.1
+  },
+  {
+   "matn": "No, thanks. I'll pay you when you get back.",
+   "bosh": 19.1,
+   "oxir": 21.56
+  }
+ ]
+}

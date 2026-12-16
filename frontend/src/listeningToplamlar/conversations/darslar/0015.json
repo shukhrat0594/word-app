@@ -1,0 +1,62 @@
+{
+ "n": 15,
+ "nom": "Can You Help Me?",
+ "daraja": "A2",
+ "qismlar": [
+  {
+   "matn": "Can you help me, officer?",
+   "bosh": 1.88,
+   "oxir": 3.33
+  },
+  {
+   "matn": "I'll try. What's the problem?",
+   "bosh": 3.33,
+   "oxir": 4.72
+  },
+  {
+   "matn": "I can't get into my car.",
+   "bosh": 4.72,
+   "oxir": 6.68
+  },
+  {
+   "matn": "Where are your keys?",
+   "bosh": 6.68,
+   "oxir": 7.8
+  },
+  {
+   "matn": "They're in the car.",
+   "bosh": 7.8,
+   "oxir": 9.09
+  },
+  {
+   "matn": "Don't worry. I can open it.",
+   "bosh": 9.09,
+   "oxir": 10.81
+  },
+  {
+   "matn": "How can you do that?",
+   "bosh": 10.81,
+   "oxir": 11.79
+  },
+  {
+   "matn": "With a coat hanger. It's easy.",
+   "bosh": 11.79,
+   "oxir": 13.24
+  },
+  {
+   "matn": "Where can we get a coat hanger?",
+   "bosh": 13.24,
+   "oxir": 14.58
+  },
+  {
+   "matn": "There's one in the police car. Wait here.",
+   "bosh": 14.58,
+   "oxir": 16.64
+  },
+  {
+   "matn": "Thanks a lot! You're very kind.",
+   "bosh": 16.64,
+   "oxir": 18.86
+  }
+ ]
+}

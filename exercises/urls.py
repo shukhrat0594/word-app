@@ -1,7 +1,7 @@
 from django.urls import path
 
 from . import views
-from .listening_short_stories import ShortStoriesAudioView
+from .listening_short_stories import ListeningAudioView
 
 urlpatterns = [
     path(
@@ -20,8 +20,14 @@ urlpatterns = [
     path("mashqlar/<int:pk>/rasm/", views.MashqRasmView.as_view(), name="mashq_rasm"),
     path(
         "listening/short-stories/<int:n>/audio/",
-        ShortStoriesAudioView.as_view(),
+        ListeningAudioView.as_view(),
         name="listening_short_stories_audio",
+    ),
+    # Boshqa to'plamlar (conversations, spelling-names, numbers) — 2026-12-16.
+    path(
+        "listening/<slug:toplam>/<int:n>/audio/",
+        ListeningAudioView.as_view(),
+        name="listening_toplam_audio",
     ),
     path(
         "mashqlar/<int:pk>/yechish/",

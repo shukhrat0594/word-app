@@ -1,0 +1,57 @@
+{
+ "n": 37,
+ "nom": "A picnic",
+ "daraja": "A2",
+ "qismlar": [
+  {
+   "matn": "Let's go for a picnic.",
+   "bosh": 1.98,
+   "oxir": 3.31
+  },
+  {
+   "matn": "That's a great idea! Where shall we go?",
+   "bosh": 3.31,
+   "oxir": 5.35
+  },
+  {
+   "matn": "Let's go to the park.",
+   "bosh": 5.35,
+   "oxir": 6.54
+  },
+  {
+   "matn": "How far is it?",
+   "bosh": 6.54,
+   "oxir": 7.52
+  },
+  {
+   "matn": "About a mile.",
+   "bosh": 7.52,
+   "oxir": 8.53
+  },
+  {
+   "matn": "Is it a nice place?",
+   "bosh": 8.53,
+   "oxir": 9.83
+  },
+  {
+   "matn": "Sure. It has picnic tables and a beautiful lake.",
+   "bosh": 9.83,
+   "oxir": 13.01
+  },
+  {
+   "matn": "Good. I'll make some sandwiches.",
+   "bosh": 13.01,
+   "oxir": 14.57
+  },
+  {
+   "matn": "I'll bring soda and cookies.",
+   "bosh": 14.57,
+   "oxir": 16.13
+  },
+  {
+   "matn": "The kids will love it.",
+   "bosh": 16.13,
+   "oxir": 17.38
+  }
+ ]
+}

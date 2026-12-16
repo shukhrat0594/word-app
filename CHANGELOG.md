@@ -19,6 +19,17 @@ Format (qat'iy, parser shunga tayanadi):
 
 ---
 
+## 2026-12-16 — Listening trainer’ga Conversations, Spelling names va Numbers qo‘shildi
+
+- **Uchta yangi bo‘lim, haqiqiy audio bilan:** Conversations (100 ta dialog, A1–B1, 5 bo‘lim),
+  Spelling names (ismlar, familiyalar, hayvonlar, tasodifiy harflar — 6 dars) va Numbers
+  (telefon raqamlari va 1 xonalidan 9 xonaligacha sonlar — 9 dars).
+- **Ismlar va raqamlarda javob butun holda tekshiriladi:** bo‘shliq, qavs, chiziqcha va vergul
+  hisobga olinmaydi — «797 285 6959» ham, «(797) 285-6959» ham, «A K U H P» ham to‘g‘ri.
+- Ismlar va raqamlar darsida audio hali yuklanmagan bo‘lsa, «audio hali yuklanmagan» xabari
+  chiqadi (brauzer ovozi bunday mashqni to‘g‘ri o‘qiy olmaydi).
+- Short Stories va eski diktant darslari o‘zgarmadi.
+
 ## 2026-12-16 — O‘qituvchi nazorat paneli: hisob qismi tayyor
 
 - **Panelning hisob-kitob qismi qo‘shildi** (sahifaning o‘zi keyingi yangilanishda chiqadi). U guruh

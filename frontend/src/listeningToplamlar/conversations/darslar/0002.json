@@ -1,0 +1,67 @@
+{
+ "n": 2,
+ "nom": "At home (2)",
+ "daraja": "A1",
+ "qismlar": [
+  {
+   "matn": "Where are you?",
+   "bosh": 2.9,
+   "oxir": 4.17
+  },
+  {
+   "matn": "I am in the kitchen.",
+   "bosh": 4.17,
+   "oxir": 5.97
+  },
+  {
+   "matn": "What are you doing?",
+   "bosh": 5.97,
+   "oxir": 7.33
+  },
+  {
+   "matn": "I am cooking dinner.",
+   "bosh": 7.33,
+   "oxir": 9.26
+  },
+  {
+   "matn": "Where are Bill and Mary?",
+   "bosh": 9.26,
+   "oxir": 11.19
+  },
+  {
+   "matn": "They are in the living room.",
+   "bosh": 11.19,
+   "oxir": 13.03
+  },
+  {
+   "matn": "What are they doing?",
+   "bosh": 13.03,
+   "oxir": 14.54
+  },
+  {
+   "matn": "They are watching TV.",
+   "bosh": 14.54,
+   "oxir": 16.7
+  },
+  {
+   "matn": "Where is the cat?",
+   "bosh": 16.7,
+   "oxir": 18.49
+  },
+  {
+   "matn": "She is in the dining room.",
+   "bosh": 18.49,
+   "oxir": 20.68
+  },
+  {
+   "matn": "What is she doing?",
+   "bosh": 20.68,
+   "oxir": 22.28
+  },
+  {
+   "matn": "She is sleeping.",
+   "bosh": 22.28,
+   "oxir": 23.87
+  }
+ ]
+}

@@ -1,0 +1,57 @@
+{
+ "n": 92,
+ "nom": "Talking about pets",
+ "daraja": "A1",
+ "qismlar": [
+  {
+   "matn": "Do you have any pets at home?",
+   "bosh": 0.21,
+   "oxir": 2.51
+  },
+  {
+   "matn": "Yes, I have a dog and a cat.",
+   "bosh": 2.51,
+   "oxir": 4.71
+  },
+  {
+   "matn": "They're both really friendly.",
+   "bosh": 4.71,
+   "oxir": 6.52
+  },
+  {
+   "matn": "That sounds nice! What are their names?",
+   "bosh": 6.52,
+   "oxir": 9.54
+  },
+  {
+   "matn": "The dog's name is Max, and the cat's name is Whiskers.",
+   "bosh": 9.54,
+   "oxir": 12.91
+  },
+  {
+   "matn": "Do you have any pets?",
+   "bosh": 12.91,
+   "oxir": 14.48
+  },
+  {
+   "matn": "Not right now, but I used to have a turtle named Tiny.",
+   "bosh": 14.48,
+   "oxir": 17.73
+  },
+  {
+   "matn": "He was really cute.",
+   "bosh": 17.73,
+   "oxir": 19.25
+  },
+  {
+   "matn": "Turtles are great!",
+   "bosh": 19.25,
+   "oxir": 20.76
+  },
+  {
+   "matn": "They don't need too much attention but are still fun to watch.",
+   "bosh": 20.76,
+   "oxir": 23.93
+  }
+ ]
+}

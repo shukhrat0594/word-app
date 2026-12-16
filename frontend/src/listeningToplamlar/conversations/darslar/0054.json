@@ -1,0 +1,57 @@
+{
+ "n": 54,
+ "nom": "Not So Young",
+ "daraja": "A2",
+ "qismlar": [
+  {
+   "matn": "My son is graduating from high school today!",
+   "bosh": 2.68,
+   "oxir": 5.55
+  },
+  {
+   "matn": "And my daughter is graduating next year.",
+   "bosh": 5.55,
+   "oxir": 8.05
+  },
+  {
+   "matn": "How old is she?",
+   "bosh": 8.05,
+   "oxir": 9.02
+  },
+  {
+   "matn": "She's sixteen.",
+   "bosh": 9.02,
+   "oxir": 10.26
+  },
+  {
+   "matn": "I remember when she was a baby.",
+   "bosh": 10.26,
+   "oxir": 12.43
+  },
+  {
+   "matn": "I know. We're getting old.",
+   "bosh": 12.43,
+   "oxir": 14.5
+  },
+  {
+   "matn": "Don't say that!",
+   "bosh": 14.5,
+   "oxir": 15.62
+  },
+  {
+   "matn": "Why not? It's true.",
+   "bosh": 15.62,
+   "oxir": 17.23
+  },
+  {
+   "matn": "No, it isn't. We were young when we got married.",
+   "bosh": 17.23,
+   "oxir": 20.3
+  },
+  {
+   "matn": "That's right, but we got married 25 years ago!",
+   "bosh": 20.3,
+   "oxir": 23.75
+  }
+ ]
+}

@@ -1,0 +1,72 @@
+{
+ "n": 79,
+ "nom": "Buying a Present - In a Toy Shop",
+ "daraja": "B1",
+ "qismlar": [
+  {
+   "matn": "Good morning. Perhaps you can advise me...",
+   "bosh": 3.69,
+   "oxir": 6.05
+  },
+  {
+   "matn": "Yes, ma'am.",
+   "bosh": 6.05,
+   "oxir": 6.92
+  },
+  {
+   "matn": "I'm looking for a toy for my niece.",
+   "bosh": 6.92,
+   "oxir": 9.76
+  },
+  {
+   "matn": "Oh, yes... how old is she?",
+   "bosh": 9.76,
+   "oxir": 12.12
+  },
+  {
+   "matn": "She'll be seven years old on Sunday.",
+   "bosh": 12.12,
+   "oxir": 14.46
+  },
+  {
+   "matn": "Skateboards are still very popular.",
+   "bosh": 14.46,
+   "oxir": 16.5
+  },
+  {
+   "matn": "Hmm, I don't want her to hurt herself.",
+   "bosh": 16.5,
+   "oxir": 19.47
+  },
+  {
+   "matn": "What about a Barbie Doll set?",
+   "bosh": 19.47,
+   "oxir": 21.34
+  },
+  {
+   "matn": "I don't think so. She has many Barbie Dolls.",
+   "bosh": 21.34,
+   "oxir": 24.84
+  },
+  {
+   "matn": "Have you got anything educational?",
+   "bosh": 24.84,
+   "oxir": 26.97
+  },
+  {
+   "matn": "You see, she's a very intelligent girl.",
+   "bosh": 26.97,
+   "oxir": 29.36
+  },
+  {
+   "matn": "I've got the perfect thing!",
+   "bosh": 29.36,
+   "oxir": 31.22
+  },
+  {
+   "matn": "A do-it-yourself kit where you can build your own Barbie Doll who rides a skateboard!",
+   "bosh": 31.22,
+   "oxir": 36.54
+  }
+ ]
+}

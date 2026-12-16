@@ -1,0 +1,42 @@
+{
+ "n": 39,
+ "nom": "Traffic Rules (1)",
+ "daraja": "B1",
+ "qismlar": [
+  {
+   "matn": "Sara, you can't park here! It's a bus stop.",
+   "bosh": 1.49,
+   "oxir": 5.43
+  },
+  {
+   "matn": "Oh, we'll be back in a few minutes. It's OK.",
+   "bosh": 5.43,
+   "oxir": 8.05
+  },
+  {
+   "matn": "Oh, no, it isn't. You'll get a parking ticket if you leave it here.",
+   "bosh": 8.05,
+   "oxir": 11.03
+  },
+  {
+   "matn": "No, I won't. It's 5:30. All the traffic wardens have gone home.",
+   "bosh": 11.03,
+   "oxir": 14.81
+  },
+  {
+   "matn": "Sara!",
+   "bosh": 14.81,
+   "oxir": 15.62
+  },
+  {
+   "matn": "Yes?",
+   "bosh": 15.62,
+   "oxir": 16.29
+  },
+  {
+   "matn": "Is this your car, ma'am?",
+   "bosh": 16.29,
+   "oxir": 18.03
+  }
+ ]
+}

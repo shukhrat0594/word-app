@@ -1,0 +1,67 @@
+{
+ "n": 50,
+ "nom": "Cold and Windy",
+ "daraja": "A2",
+ "qismlar": [
+  {
+   "matn": "Is it cold out?",
+   "bosh": 2.72,
+   "oxir": 4.05
+  },
+  {
+   "matn": "Yes, it's cold and windy!",
+   "bosh": 4.05,
+   "oxir": 6.87
+  },
+  {
+   "matn": "I'm going to wear my heavy coat.",
+   "bosh": 6.87,
+   "oxir": 8.73
+  },
+  {
+   "matn": "Good idea! Where are you going?",
+   "bosh": 8.73,
+   "oxir": 10.78
+  },
+  {
+   "matn": "To the post office.",
+   "bosh": 10.78,
+   "oxir": 12.03
+  },
+  {
+   "matn": "Why?",
+   "bosh": 12.03,
+   "oxir": 12.72
+  },
+  {
+   "matn": "To mail this package.",
+   "bosh": 12.72,
+   "oxir": 14.17
+  },
+  {
+   "matn": "Would you buy some stamps for me?",
+   "bosh": 14.17,
+   "oxir": 16.04
+  },
+  {
+   "matn": "Sure. How many do you want?",
+   "bosh": 16.04,
+   "oxir": 17.92
+  },
+  {
+   "matn": "Ten.",
+   "bosh": 17.92,
+   "oxir": 18.89
+  },
+  {
+   "matn": "Here's the money for the stamps.",
+   "bosh": 18.89,
+   "oxir": 20.6
+  },
+  {
+   "matn": "Okay. I'll be back in twenty minutes, unless I get blown away!",
+   "bosh": 20.6,
+   "oxir": 24.51
+  }
+ ]
+}

@@ -1,0 +1,77 @@
+{
+ "n": 45,
+ "nom": "A Cup of Coffee",
+ "daraja": "A2",
+ "qismlar": [
+  {
+   "matn": "Can I get you something to drink?",
+   "bosh": 2.75,
+   "oxir": 4.33
+  },
+  {
+   "matn": "A cup of coffee, please.",
+   "bosh": 4.33,
+   "oxir": 5.79
+  },
+  {
+   "matn": "With milk and sugar?",
+   "bosh": 5.79,
+   "oxir": 7.1
+  },
+  {
+   "matn": "A little milk, but no sugar.",
+   "bosh": 7.1,
+   "oxir": 8.72
+  },
+  {
+   "matn": "I never drink coffee at night.",
+   "bosh": 8.72,
+   "oxir": 10.49
+  },
+  {
+   "matn": "Why not?",
+   "bosh": 10.49,
+   "oxir": 11.23
+  },
+  {
+   "matn": "It keeps me awake.",
+   "bosh": 11.23,
+   "oxir": 12.73
+  },
+  {
+   "matn": "What do you drink with supper?",
+   "bosh": 12.73,
+   "oxir": 14.22
+  },
+  {
+   "matn": "Tea, it helps me relax.",
+   "bosh": 14.22,
+   "oxir": 16.67
+  },
+  {
+   "matn": "I don't like tea.",
+   "bosh": 16.67,
+   "oxir": 17.61
+  },
+  {
+   "matn": "There are so many kinds of tea;",
+   "bosh": 17.61,
+   "oxir": 19.63
+  },
+  {
+   "matn": "maybe you should shop around and try to find one you like",
+   "bosh": 19.63,
+   "oxir": 23.5
+  },
+  {
+   "matn": "because coffee is bad for you.",
+   "bosh": 23.5,
+   "oxir": 25.56
+  },
+  {
+   "matn": "That's a good idea.",
+   "bosh": 25.56,
+   "oxir": 26.97
+  }
+ ]
+}

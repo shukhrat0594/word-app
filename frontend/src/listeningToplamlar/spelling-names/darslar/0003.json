@@ -1,0 +1,307 @@
+{
+ "n": 3,
+ "nom": "Last Names",
+ "daraja": null,
+ "qismlar": [
+  {
+   "matn": "Smith",
+   "bosh": 0.88,
+   "oxir": 3.15
+  },
+  {
+   "matn": "Smith",
+   "bosh": 3.15,
+   "oxir": 4.25
+  },
+  {
+   "matn": "Jones",
+   "bosh": 4.25,
+   "oxir": 6.76
+  },
+  {
+   "matn": "Jones",
+   "bosh": 6.76,
+   "oxir": 7.9
+  },
+  {
+   "matn": "Johnson",
+   "bosh": 7.9,
+   "oxir": 11.06
+  },
+  {
+   "matn": "Johnson",
+   "bosh": 11.06,
+   "oxir": 12.34
+  },
+  {
+   "matn": "Davies",
+   "bosh": 12.34,
+   "oxir": 14.8
+  },
+  {
+   "matn": "Davies",
+   "bosh": 14.8,
+   "oxir": 15.95
+  },
+  {
+   "matn": "Williams",
+   "bosh": 15.95,
+   "oxir": 19.66
+  },
+  {
+   "matn": "Williams",
+   "bosh": 19.66,
+   "oxir": 20.87
+  },
+  {
+   "matn": "Evans",
+   "bosh": 20.87,
+   "oxir": 23.08
+  },
+  {
+   "matn": "Evans",
+   "bosh": 23.08,
+   "oxir": 24.43
+  },
+  {
+   "matn": "Jones",
+   "bosh": 24.43,
+   "oxir": 26.63
+  },
+  {
+   "matn": "Jones",
+   "bosh": 26.63,
+   "oxir": 27.73
+  },
+  {
+   "matn": "Roberts",
+   "bosh": 27.73,
+   "oxir": 30.48
+  },
+  {
+   "matn": "Roberts",
+   "bosh": 30.48,
+   "oxir": 31.51
+  },
+  {
+   "matn": "Brown",
+   "bosh": 31.51,
+   "oxir": 34.13
+  },
+  {
+   "matn": "Brown",
+   "bosh": 34.13,
+   "oxir": 35.41
+  },
+  {
+   "matn": "Wright",
+   "bosh": 35.41,
+   "oxir": 37.87
+  },
+  {
+   "matn": "Wright",
+   "bosh": 37.87,
+   "oxir": 38.91
+  },
+  {
+   "matn": "Davis",
+   "bosh": 38.91,
+   "oxir": 40.86
+  },
+  {
+   "matn": "Davis",
+   "bosh": 40.86,
+   "oxir": 41.96
+  },
+  {
+   "matn": "Walker",
+   "bosh": 41.96,
+   "oxir": 44.91
+  },
+  {
+   "matn": "Walker",
+   "bosh": 44.91,
+   "oxir": 46.18
+  },
+  {
+   "matn": "Miller",
+   "bosh": 46.18,
+   "oxir": 48.78
+  },
+  {
+   "matn": "Miller",
+   "bosh": 48.78,
+   "oxir": 49.7
+  },
+  {
+   "matn": "Edwards",
+   "bosh": 49.7,
+   "oxir": 52.53
+  },
+  {
+   "matn": "Edwards",
+   "bosh": 52.53,
+   "oxir": 53.72
+  },
+  {
+   "matn": "Wilson",
+   "bosh": 53.72,
+   "oxir": 55.94
+  },
+  {
+   "matn": "Wilson",
+   "bosh": 55.94,
+   "oxir": 57.03
+  },
+  {
+   "matn": "Hughes",
+   "bosh": 57.03,
+   "oxir": 59.4
+  },
+  {
+   "matn": "Hughes",
+   "bosh": 59.4,
+   "oxir": 60.42
+  },
+  {
+   "matn": "Moore",
+   "bosh": 60.42,
+   "oxir": 62.55
+  },
+  {
+   "matn": "Moore",
+   "bosh": 62.55,
+   "oxir": 63.58
+  },
+  {
+   "matn": "Green",
+   "bosh": 63.58,
+   "oxir": 65.73
+  },
+  {
+   "matn": "Green",
+   "bosh": 65.73,
+   "oxir": 66.84
+  },
+  {
+   "matn": "Taylor",
+   "bosh": 66.84,
+   "oxir": 69.38
+  },
+  {
+   "matn": "Taylor",
+   "bosh": 69.38,
+   "oxir": 70.47
+  },
+  {
+   "matn": "Lewis",
+   "bosh": 70.47,
+   "oxir": 72.71
+  },
+  {
+   "matn": "Lewis",
+   "bosh": 72.71,
+   "oxir": 74.02
+  },
+  {
+   "matn": "Anderson",
+   "bosh": 74.02,
+   "oxir": 77.39
+  },
+  {
+   "matn": "Anderson",
+   "bosh": 77.39,
+   "oxir": 78.62
+  },
+  {
+   "matn": "Wood",
+   "bosh": 78.62,
+   "oxir": 80.55
+  },
+  {
+   "matn": "Wood",
+   "bosh": 80.55,
+   "oxir": 81.64
+  },
+  {
+   "matn": "Thomas",
+   "bosh": 81.64,
+   "oxir": 84.35
+  },
+  {
+   "matn": "Thomas",
+   "bosh": 84.35,
+   "oxir": 85.55
+  },
+  {
+   "matn": "Cooper",
+   "bosh": 85.55,
+   "oxir": 88.3
+  },
+  {
+   "matn": "Cooper",
+   "bosh": 88.3,
+   "oxir": 89.42
+  },
+  {
+   "matn": "Jackson",
+   "bosh": 89.42,
+   "oxir": 92.29
+  },
+  {
+   "matn": "Jackson",
+   "bosh": 92.29,
+   "oxir": 93.47
+  },
+  {
+   "matn": "Clark",
+   "bosh": 93.47,
+   "oxir": 95.44
+  },
+  {
+   "matn": "Clark",
+   "bosh": 95.44,
+   "oxir": 96.42
+  },
+  {
+   "matn": "White",
+   "bosh": 96.42,
+   "oxir": 98.61
+  },
+  {
+   "matn": "White",
+   "bosh": 98.61,
+   "oxir": 99.67
+  },
+  {
+   "matn": "Simpson",
+   "bosh": 99.67,
+   "oxir": 102.62
+  },
+  {
+   "matn": "Simpson",
+   "bosh": 102.62,
+   "oxir": 104.03
+  },
+  {
+   "matn": "Harris",
+   "bosh": 104.03,
+   "oxir": 106.74
+  },
+  {
+   "matn": "Harris",
+   "bosh": 106.74,
+   "oxir": 107.77
+  },
+  {
+   "matn": "Carter",
+   "bosh": 107.77,
+   "oxir": 110.22
+  },
+  {
+   "matn": "Carter",
+   "bosh": 110.22,
+   "oxir": 111.4
+  }
+ ]
+}

@@ -1,0 +1,47 @@
+{
+ "n": 62,
+ "nom": "A Plane Reservation",
+ "daraja": "A2",
+ "qismlar": [
+  {
+   "matn": "I'd like to reconfirm my plane reservation.",
+   "bosh": 2.37,
+   "oxir": 4.88
+  },
+  {
+   "matn": "What flight are you taking?",
+   "bosh": 4.88,
+   "oxir": 6.25
+  },
+  {
+   "matn": "Flight 207.",
+   "bosh": 6.25,
+   "oxir": 7.67
+  },
+  {
+   "matn": "And your name, please?",
+   "bosh": 7.67,
+   "oxir": 9.02
+  },
+  {
+   "matn": "Henry Chandler.",
+   "bosh": 9.02,
+   "oxir": 10.27
+  },
+  {
+   "matn": "Yes, sir. You're booked on Flight 207.",
+   "bosh": 10.27,
+   "oxir": 13.38
+  },
+  {
+   "matn": "Please check in at the airport an hour before flight time.",
+   "bosh": 13.38,
+   "oxir": 16.27
+  },
+  {
+   "matn": "Thank you.",
+   "bosh": 16.27,
+   "oxir": 17.23
+  }
+ ]
+}

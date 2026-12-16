@@ -1,0 +1,52 @@
+{
+ "n": 59,
+ "nom": "A Nice Flat (1)",
+ "daraja": "A2",
+ "qismlar": [
+  {
+   "matn": "This is a nice flat.",
+   "bosh": 2.83,
+   "oxir": 4.24
+  },
+  {
+   "matn": "Mmm...",
+   "bosh": 4.24,
+   "oxir": 5.31
+  },
+  {
+   "matn": "There's a living room. There's a kitchen, a bedroom,",
+   "bosh": 5.31,
+   "oxir": 8.42
+  },
+  {
+   "matn": "and a bathroom and there's a bidet!",
+   "bosh": 8.42,
+   "oxir": 10.57
+  },
+  {
+   "matn": "What's a bidet?",
+   "bosh": 10.57,
+   "oxir": 11.94
+  },
+  {
+   "matn": "It's like a toilet, only better,",
+   "bosh": 11.94,
+   "oxir": 13.94
+  },
+  {
+   "matn": "I'll let you figure it out!",
+   "bosh": 13.94,
+   "oxir": 15.51
+  },
+  {
+   "matn": "Well, none of my friends have a bidet, and even if I don't know what it is,",
+   "bosh": 15.51,
+   "oxir": 19.62
+  },
+  {
+   "matn": "they will be very jealous when I tell them!",
+   "bosh": 19.62,
+   "oxir": 21.95
+  }
+ ]
+}

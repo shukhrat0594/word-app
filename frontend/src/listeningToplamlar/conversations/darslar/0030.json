@@ -1,0 +1,57 @@
+{
+ "n": 30,
+ "nom": "At the Restaurant",
+ "daraja": "A1",
+ "qismlar": [
+  {
+   "matn": "This is a big menu.",
+   "bosh": 3.11,
+   "oxir": 4.94
+  },
+  {
+   "matn": "Yeah, what are you getting?",
+   "bosh": 4.94,
+   "oxir": 6.43
+  },
+  {
+   "matn": "Chicken, peas, and baked potatoes.",
+   "bosh": 6.43,
+   "oxir": 8.72
+  },
+  {
+   "matn": "I don't know what to get.",
+   "bosh": 8.72,
+   "oxir": 9.8
+  },
+  {
+   "matn": "They have very good turkey.",
+   "bosh": 9.8,
+   "oxir": 11.38
+  },
+  {
+   "matn": "I had turkey yesterday.",
+   "bosh": 11.38,
+   "oxir": 12.86
+  },
+  {
+   "matn": "How about steak?",
+   "bosh": 12.86,
+   "oxir": 13.96
+  },
+  {
+   "matn": "Perfect. I'll get steak and mashed potatoes.",
+   "bosh": 13.96,
+   "oxir": 16.52
+  },
+  {
+   "matn": "What vegetable are you getting?",
+   "bosh": 16.52,
+   "oxir": 17.91
+  },
+  {
+   "matn": "I'm not getting any. I don't like vegetables.",
+   "bosh": 17.91,
+   "oxir": 20.34
+  }
+ ]
+}

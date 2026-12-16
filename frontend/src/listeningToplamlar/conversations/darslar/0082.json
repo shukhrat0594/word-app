@@ -1,0 +1,42 @@
+{
+ "n": 82,
+ "nom": "An Interesting Movie",
+ "daraja": "B1",
+ "qismlar": [
+  {
+   "matn": "I thought that movie was terrific, didn't you?",
+   "bosh": 2.93,
+   "oxir": 5.83
+  },
+  {
+   "matn": "I don't know. It didn't seem to have any meaning.",
+   "bosh": 5.83,
+   "oxir": 8.54
+  },
+  {
+   "matn": "Come on. It seems that you expect intellectual stimulation from every movie.",
+   "bosh": 8.54,
+   "oxir": 13.49
+  },
+  {
+   "matn": "I just think that a good movie should have a central theme at least.",
+   "bosh": 13.49,
+   "oxir": 16.88
+  },
+  {
+   "matn": "Yes. But it doesn't hurt you to watch a funny movie once in a while.",
+   "bosh": 16.88,
+   "oxir": 20.4
+  },
+  {
+   "matn": "Relax and enjoy it!",
+   "bosh": 20.4,
+   "oxir": 22.06
+  },
+  {
+   "matn": "You're right. I'm too serious sometimes.",
+   "bosh": 22.06,
+   "oxir": 24.85
+  }
+ ]
+}

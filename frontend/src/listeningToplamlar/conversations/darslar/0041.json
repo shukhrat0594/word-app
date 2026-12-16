@@ -1,0 +1,137 @@
+{
+ "n": 41,
+ "nom": "Oral Exams",
+ "daraja": "B1",
+ "qismlar": [
+  {
+   "matn": "Hey, Cindy! Have you finished the exam?",
+   "bosh": 2.25,
+   "oxir": 4.23
+  },
+  {
+   "matn": "Yes, I have. Whew!",
+   "bosh": 4.23,
+   "oxir": 5.87
+  },
+  {
+   "matn": "Was it hard?",
+   "bosh": 5.87,
+   "oxir": 6.94
+  },
+  {
+   "matn": "Well, yes. It was hard, pretty hard.",
+   "bosh": 6.94,
+   "oxir": 8.85
+  },
+  {
+   "matn": "Did you pass?",
+   "bosh": 8.85,
+   "oxir": 9.61
+  },
+  {
+   "matn": "I don't know. Mrs. Lester didn't tell me.",
+   "bosh": 9.61,
+   "oxir": 11.76
+  },
+  {
+   "matn": "What questions did she ask?",
+   "bosh": 11.76,
+   "oxir": 13.3
+  },
+  {
+   "matn": "First she asked me what my name was.",
+   "bosh": 13.3,
+   "oxir": 15.06
+  },
+  {
+   "matn": "That was easy, wasn't it?",
+   "bosh": 15.06,
+   "oxir": 16.27
+  },
+  {
+   "matn": "Yes, except I couldn't remember!",
+   "bosh": 16.27,
+   "oxir": 18.03
+  },
+  {
+   "matn": "Then she asked me where I came from,",
+   "bosh": 18.03,
+   "oxir": 19.7
+  },
+  {
+   "matn": "and how long it took to get here from my country.",
+   "bosh": 19.7,
+   "oxir": 22.09
+  },
+  {
+   "matn": "And what else did she ask?",
+   "bosh": 22.09,
+   "oxir": 23.57
+  },
+  {
+   "matn": "She asked how long I'd been studying English here in Canada,",
+   "bosh": 23.57,
+   "oxir": 26.18
+  },
+  {
+   "matn": "and she asked how I would use English in the future.",
+   "bosh": 26.18,
+   "oxir": 28.59
+  },
+  {
+   "matn": "Yes, yes, go on.",
+   "bosh": 28.59,
+   "oxir": 30.22
+  },
+  {
+   "matn": "Then she asked me to explain the difference between my country and Canada.",
+   "bosh": 30.22,
+   "oxir": 33.61
+  },
+  {
+   "matn": "Anything else?",
+   "bosh": 33.61,
+   "oxir": 34.65
+  },
+  {
+   "matn": "I'm trying to remember.",
+   "bosh": 34.65,
+   "oxir": 35.86
+  },
+  {
+   "matn": "Oh, yes! She asked if I spoke any other language.",
+   "bosh": 35.86,
+   "oxir": 38.75
+  },
+  {
+   "matn": "Is that all?",
+   "bosh": 38.75,
+   "oxir": 39.89
+  },
+  {
+   "matn": "Oh, there were a lot of other questions. She asked me what my hobbies were,",
+   "bosh": 39.89,
+   "oxir": 43.08
+  },
+  {
+   "matn": "where I visited in Canada. Then I was asked to read a passage.",
+   "bosh": 43.08,
+   "oxir": 46.32
+  },
+  {
+   "matn": "What did she say at the end?",
+   "bosh": 46.32,
+   "oxir": 47.86
+  },
+  {
+   "matn": "Hmm. Let's see...",
+   "bosh": 47.86,
+   "oxir": 49.21
+  },
+  {
+   "matn": "Oh, Yes! She asked me to tell you to go in, right away.",
+   "bosh": 49.21,
+   "oxir": 52.67
+  }
+ ]
+}

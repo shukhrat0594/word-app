@@ -1,0 +1,77 @@
+{
+ "n": 48,
+ "nom": "On Sale",
+ "daraja": "A2",
+ "qismlar": [
+  {
+   "matn": "Do you like my new coat?",
+   "bosh": 2.02,
+   "oxir": 3.53
+  },
+  {
+   "matn": "It looks terrific!",
+   "bosh": 3.53,
+   "oxir": 4.91
+  },
+  {
+   "matn": "I'm glad you like it.",
+   "bosh": 4.91,
+   "oxir": 6.34
+  },
+  {
+   "matn": "How much was it?",
+   "bosh": 6.34,
+   "oxir": 7.46
+  },
+  {
+   "matn": "$80.",
+   "bosh": 7.46,
+   "oxir": 8.57
+  },
+  {
+   "matn": "That's a good price.",
+   "bosh": 8.57,
+   "oxir": 9.79
+  },
+  {
+   "matn": "Yeah, it was on sale.",
+   "bosh": 9.79,
+   "oxir": 11.51
+  },
+  {
+   "matn": "Where did you get it?",
+   "bosh": 11.51,
+   "oxir": 12.64
+  },
+  {
+   "matn": "At Sears.",
+   "bosh": 12.64,
+   "oxir": 13.61
+  },
+  {
+   "matn": "I like to shop there, too;",
+   "bosh": 13.61,
+   "oxir": 15.27
+  },
+  {
+   "matn": "they always have really good sales!",
+   "bosh": 15.27,
+   "oxir": 17.44
+  },
+  {
+   "matn": "Maybe you should go there today,",
+   "bosh": 17.44,
+   "oxir": 19.2
+  },
+  {
+   "matn": "they have a sale on shirts if you're interested.",
+   "bosh": 19.2,
+   "oxir": 21.55
+  },
+  {
+   "matn": "Good idea! I need some.",
+   "bosh": 21.55,
+   "oxir": 23.87
+  }
+ ]
+}

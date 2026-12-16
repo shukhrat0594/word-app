@@ -1,0 +1,52 @@
+{
+ "n": 73,
+ "nom": "Operating Room",
+ "daraja": "B1",
+ "qismlar": [
+  {
+   "matn": "Mrs, Martin? I'm Dr. Thomas.",
+   "bosh": 2.16,
+   "oxir": 4.67
+  },
+  {
+   "matn": "Oh, doctor, how is he?",
+   "bosh": 4.67,
+   "oxir": 6.52
+  },
+  {
+   "matn": "Well, I'm afraid we'll have to operate.",
+   "bosh": 6.52,
+   "oxir": 8.68
+  },
+  {
+   "matn": "Oh, no! He's always been afraid of operations.",
+   "bosh": 8.68,
+   "oxir": 12.21
+  },
+  {
+   "matn": "Don't worry. If we operate now, he'll be all right.",
+   "bosh": 12.21,
+   "oxir": 15.22
+  },
+  {
+   "matn": "Oh, doctor, do you really have to?",
+   "bosh": 15.22,
+   "oxir": 17.93
+  },
+  {
+   "matn": "I'm afraid so. He's lost a lot of blood.",
+   "bosh": 17.93,
+   "oxir": 20.28
+  },
+  {
+   "matn": "If we don't operate, he'll die!",
+   "bosh": 20.28,
+   "oxir": 22.27
+  },
+  {
+   "matn": "Oh, please do whatever you have to.",
+   "bosh": 22.27,
+   "oxir": 25.02
+  }
+ ]
+}

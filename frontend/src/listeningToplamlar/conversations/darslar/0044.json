@@ -1,0 +1,42 @@
+{
+ "n": 44,
+ "nom": "A Less Formal Call",
+ "daraja": "A2",
+ "qismlar": [
+  {
+   "matn": "Good afternoon, Scott and Smith. May I help you?",
+   "bosh": 3.9,
+   "oxir": 6.63
+  },
+  {
+   "matn": "May I speak to Mr. Scott or Mr. Smith, please?",
+   "bosh": 6.63,
+   "oxir": 9.79
+  },
+  {
+   "matn": "I'm sorry, they aren't here right now. Who's calling, please?",
+   "bosh": 9.79,
+   "oxir": 12.91
+  },
+  {
+   "matn": "George Martin.",
+   "bosh": 12.91,
+   "oxir": 14.08
+  },
+  {
+   "matn": "Is there any message I can take, Mr. Martin?",
+   "bosh": 14.08,
+   "oxir": 16.35
+  },
+  {
+   "matn": "No, I'll call back later.",
+   "bosh": 16.35,
+   "oxir": 18.31
+  },
+  {
+   "matn": "Thank you for calling Scott and Smith.",
+   "bosh": 18.31,
+   "oxir": 20.34
+  }
+ ]
+}

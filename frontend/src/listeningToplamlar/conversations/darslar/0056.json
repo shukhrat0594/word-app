@@ -1,0 +1,57 @@
+{
+ "n": 56,
+ "nom": "To Buy a Birthday Present",
+ "daraja": "A2",
+ "qismlar": [
+  {
+   "matn": "What are you getting Jim for his birthday?",
+   "bosh": 3.29,
+   "oxir": 5.3
+  },
+  {
+   "matn": "I don't know yet.",
+   "bosh": 5.3,
+   "oxir": 6.61
+  },
+  {
+   "matn": "You can always get him a shirt.",
+   "bosh": 6.61,
+   "oxir": 8.2
+  },
+  {
+   "matn": "But I got him one last year.",
+   "bosh": 8.2,
+   "oxir": 10.19
+  },
+  {
+   "matn": "Oh, that's right. Let me think.",
+   "bosh": 10.19,
+   "oxir": 12.62
+  },
+  {
+   "matn": "I want to get him something different.",
+   "bosh": 12.62,
+   "oxir": 14.67
+  },
+  {
+   "matn": "How about a briefcase?",
+   "bosh": 14.67,
+   "oxir": 16.11
+  },
+  {
+   "matn": "Good idea! His briefcase is getting old.",
+   "bosh": 16.11,
+   "oxir": 18.62
+  },
+  {
+   "matn": "And it's something he'll use every day.",
+   "bosh": 18.62,
+   "oxir": 20.83
+  },
+  {
+   "matn": "Of course! Why didn't I think of that?",
+   "bosh": 20.83,
+   "oxir": 23.25
+  }
+ ]
+}

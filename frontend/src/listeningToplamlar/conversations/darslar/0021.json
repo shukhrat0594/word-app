@@ -1,0 +1,37 @@
+{
+ "n": 21,
+ "nom": "Getting A Visa",
+ "daraja": "A2",
+ "qismlar": [
+  {
+   "matn": "Does it take long to get a visa?",
+   "bosh": 1.74,
+   "oxir": 3.62
+  },
+  {
+   "matn": "It depends on the season. Anywhere from one month to two months.",
+   "bosh": 3.62,
+   "oxir": 6.98
+  },
+  {
+   "matn": "What do I need to do?",
+   "bosh": 6.98,
+   "oxir": 8.11
+  },
+  {
+   "matn": "Fill out an application form and wait.",
+   "bosh": 8.11,
+   "oxir": 10.65
+  },
+  {
+   "matn": "Will there be a long waiting period?",
+   "bosh": 10.65,
+   "oxir": 12.76
+  },
+  {
+   "matn": "Not if you don't run into any government delays.",
+   "bosh": 12.76,
+   "oxir": 14.84
+  }
+ ]
+}

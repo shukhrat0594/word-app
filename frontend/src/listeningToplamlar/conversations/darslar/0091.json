@@ -1,0 +1,72 @@
+{
+ "n": 91,
+ "nom": "Giving Directions",
+ "daraja": "A2",
+ "qismlar": [
+  {
+   "matn": "Now let's see... Vine Street is that way...",
+   "bosh": 2.85,
+   "oxir": 6.12
+  },
+  {
+   "matn": "Yes, just turn left at this corner.",
+   "bosh": 6.12,
+   "oxir": 8.42
+  },
+  {
+   "matn": "To Bridge Street?",
+   "bosh": 8.42,
+   "oxir": 9.48
+  },
+  {
+   "matn": "Is that street Bridge Street?",
+   "bosh": 9.48,
+   "oxir": 11.44
+  },
+  {
+   "matn": "Yes. There is a sign. Can you see that?",
+   "bosh": 11.44,
+   "oxir": 14.04
+  },
+  {
+   "matn": "Oh, you're right. Well, I have to go to Jay Street.",
+   "bosh": 14.04,
+   "oxir": 17.34
+  },
+  {
+   "matn": "I think the next one is Jay Street.",
+   "bosh": 17.34,
+   "oxir": 19.39
+  },
+  {
+   "matn": "Oh, right. Let's turn left at the next corner.",
+   "bosh": 19.39,
+   "oxir": 22.83
+  },
+  {
+   "matn": "Diana! This street is College Street, not Jay Street.",
+   "bosh": 22.83,
+   "oxir": 27.15
+  },
+  {
+   "matn": "Oh... uh, go straight ahead one more block!",
+   "bosh": 27.15,
+   "oxir": 30.04
+  },
+  {
+   "matn": "Are you sure? It's already 4:20!",
+   "bosh": 30.04,
+   "oxir": 32.71
+  },
+  {
+   "matn": "I should have taken a cab!",
+   "bosh": 32.71,
+   "oxir": 34.43
+  },
+  {
+   "matn": "That's gratitude for you!",
+   "bosh": 34.43,
+   "oxir": 36.35
+  }
+ ]
+}

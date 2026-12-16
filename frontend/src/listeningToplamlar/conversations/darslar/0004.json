@@ -1,0 +1,57 @@
+{
+ "n": 4,
+ "nom": "Location",
+ "daraja": "A1",
+ "qismlar": [
+  {
+   "matn": "Where is the school?",
+   "bosh": 3.85,
+   "oxir": 5.48
+  },
+  {
+   "matn": "It's between the library and the park.",
+   "bosh": 5.48,
+   "oxir": 8.62
+  },
+  {
+   "matn": "Where is the post office?",
+   "bosh": 8.62,
+   "oxir": 10.58
+  },
+  {
+   "matn": "It's across from the movie theater.",
+   "bosh": 10.58,
+   "oxir": 13.19
+  },
+  {
+   "matn": "Where is the royal bank?",
+   "bosh": 13.19,
+   "oxir": 15.09
+  },
+  {
+   "matn": "It's next to the supermarket.",
+   "bosh": 15.09,
+   "oxir": 17.73
+  },
+  {
+   "matn": "Where is the gas station?",
+   "bosh": 17.73,
+   "oxir": 19.72
+  },
+  {
+   "matn": "It's around the corner from the church.",
+   "bosh": 19.72,
+   "oxir": 22.66
+  },
+  {
+   "matn": "Where is the barbershop?",
+   "bosh": 22.66,
+   "oxir": 24.45
+  },
+  {
+   "matn": "It's near the bus station.",
+   "bosh": 24.45,
+   "oxir": 26.64
+  }
+ ]
+}

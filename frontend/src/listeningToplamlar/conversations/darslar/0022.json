@@ -1,0 +1,47 @@
+{
+ "n": 22,
+ "nom": "Employing a new member",
+ "daraja": "B1",
+ "qismlar": [
+  {
+   "matn": "Well, this woman may be suitable for the job.",
+   "bosh": 2.2,
+   "oxir": 5.44
+  },
+  {
+   "matn": "But is she energetic enough?",
+   "bosh": 5.44,
+   "oxir": 6.98
+  },
+  {
+   "matn": "Yes, she certainly seems to have lots of energy.",
+   "bosh": 6.98,
+   "oxir": 9.79
+  },
+  {
+   "matn": "Mmm. She's got to be ambitious too. Is she?",
+   "bosh": 9.79,
+   "oxir": 13.78
+  },
+  {
+   "matn": "Yes, she has plenty of ambition.",
+   "bosh": 13.78,
+   "oxir": 15.84
+  },
+  {
+   "matn": "And we really need a flexible sort of person. Do you think she is?",
+   "bosh": 15.84,
+   "oxir": 19.58
+  },
+  {
+   "matn": "Mmm. She seems to be determined enough, but she's a little tough.",
+   "bosh": 19.58,
+   "oxir": 23.5
+  },
+  {
+   "matn": "Well I guess we'll give her a try, and see how she works out!",
+   "bosh": 23.5,
+   "oxir": 27.19
+  }
+ ]
+}

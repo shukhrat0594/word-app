@@ -1,0 +1,57 @@
+{
+ "n": 36,
+ "nom": "A New Dress",
+ "daraja": "A2",
+ "qismlar": [
+  {
+   "matn": "Who is it?",
+   "bosh": 2.34,
+   "oxir": 3.13
+  },
+  {
+   "matn": "It's me, dear.",
+   "bosh": 3.13,
+   "oxir": 4.21
+  },
+  {
+   "matn": "Don't you have your key?",
+   "bosh": 4.21,
+   "oxir": 5.5
+  },
+  {
+   "matn": "No, let me in!",
+   "bosh": 5.5,
+   "oxir": 8.36
+  },
+  {
+   "matn": "What's in that box? What did you get?",
+   "bosh": 8.36,
+   "oxir": 10.42
+  },
+  {
+   "matn": "A new dress, honey.",
+   "bosh": 10.42,
+   "oxir": 11.69
+  },
+  {
+   "matn": "But you have a closet full of dresses.",
+   "bosh": 11.69,
+   "oxir": 13.74
+  },
+  {
+   "matn": "I know, but I need a new one.",
+   "bosh": 13.74,
+   "oxir": 15.31
+  },
+  {
+   "matn": "What's wrong with all the other dresses?",
+   "bosh": 15.31,
+   "oxir": 17.12
+  },
+  {
+   "matn": "They're not this one!",
+   "bosh": 17.12,
+   "oxir": 18.75
+  }
+ ]
+}

@@ -1,0 +1,57 @@
+{
+ "n": 78,
+ "nom": "Buying a Present - In a Jeweller's shop",
+ "daraja": "B1",
+ "qismlar": [
+  {
+   "matn": "I'm trying to find a wedding anniversary present for my wife.",
+   "bosh": 4.57,
+   "oxir": 7.54
+  },
+  {
+   "matn": "Yes, sir. What exactly are you looking for?",
+   "bosh": 7.54,
+   "oxir": 10.14
+  },
+  {
+   "matn": "I'm not sure, really. Perhaps you can help me.",
+   "bosh": 10.14,
+   "oxir": 12.82
+  },
+  {
+   "matn": "Right... I'll show you some pendants.",
+   "bosh": 12.82,
+   "oxir": 15.18
+  },
+  {
+   "matn": "No, I bought a pendant for her birthday.",
+   "bosh": 15.18,
+   "oxir": 17.51
+  },
+  {
+   "matn": "Maybe a necklace, then.",
+   "bosh": 17.51,
+   "oxir": 19.17
+  },
+  {
+   "matn": "These necklaces are made of gold.",
+   "bosh": 19.17,
+   "oxir": 21.24
+  },
+  {
+   "matn": "Yes... I like this one. What's the stone?",
+   "bosh": 21.24,
+   "oxir": 24.17
+  },
+  {
+   "matn": "It's a ruby, sir... and it's only $1200!",
+   "bosh": 24.17,
+   "oxir": 28.2
+  },
+  {
+   "matn": "Ah... well, perhaps you could show me some bracelets, then.",
+   "bosh": 28.2,
+   "oxir": 31.91
+  }
+ ]
+}

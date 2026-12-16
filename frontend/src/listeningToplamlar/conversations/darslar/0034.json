@@ -1,0 +1,77 @@
+{
+ "n": 34,
+ "nom": "A Lazy Boy",
+ "daraja": "B1",
+ "qismlar": [
+  {
+   "matn": "I'm very angry with my son, Harry.",
+   "bosh": 2.15,
+   "oxir": 4.4
+  },
+  {
+   "matn": "Why? What's the problem?",
+   "bosh": 4.4,
+   "oxir": 5.77
+  },
+  {
+   "matn": "He's not doing well in school.",
+   "bosh": 5.77,
+   "oxir": 7.54
+  },
+  {
+   "matn": "That's a surprise. Harry's a smart boy.",
+   "bosh": 7.54,
+   "oxir": 9.53
+  },
+  {
+   "matn": "Yes, but he never studies.",
+   "bosh": 9.53,
+   "oxir": 11.85
+  },
+  {
+   "matn": "Did you talk to his teachers?",
+   "bosh": 11.85,
+   "oxir": 13.07
+  },
+  {
+   "matn": "Yes, I did.",
+   "bosh": 13.07,
+   "oxir": 14.11
+  },
+  {
+   "matn": "What did they say?",
+   "bosh": 14.11,
+   "oxir": 15.18
+  },
+  {
+   "matn": "He's a nice boy, but he's very lazy.",
+   "bosh": 15.18,
+   "oxir": 17.86
+  },
+  {
+   "matn": "Maybe they're right.",
+   "bosh": 17.86,
+   "oxir": 19.02
+  },
+  {
+   "matn": "I'm afraid so.",
+   "bosh": 19.02,
+   "oxir": 20.38
+  },
+  {
+   "matn": "Have you thought about getting him a tutor?",
+   "bosh": 20.38,
+   "oxir": 22.3
+  },
+  {
+   "matn": "Maybe that's a good idea; I really want him to excel.",
+   "bosh": 22.3,
+   "oxir": 25.95
+  },
+  {
+   "matn": "Let's go look in the phone book now then.",
+   "bosh": 25.95,
+   "oxir": 28.07
+  }
+ ]
+}

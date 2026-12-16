@@ -6,6 +6,15 @@ import { DARAJALAR } from "../listeningMatnlar";
 
 const TEZLIKLAR = [0.7, 0.85, 1];
 
+// Manba tanlovi: [kalit, nom] (nom null — tarjima: «Diktant»).
+const MANBALAR = [
+  ["diktant", null],
+  ["ss", "Short Stories"],
+  ["conversations", "Conversations"],
+  ["spelling-names", "Spelling names"],
+  ["numbers", "Numbers"],
+];
+
 /** Taqqoslash uchun so'z: kichik harf, tinish belgilarisiz, egri apostrof
  * to'g'risiga almashtirilgan ("Don’t," == "don't"), urg'u belgisi olingan
  * ("café" == "cafe" — aks holda é kesilib "caf" qolardi va "cafe" xato
@@ -39,6 +48,30 @@ export function gapniTekshir(asl, yozilgan) {
   return natija;
 }
 
+/** «Ixcham» taqqoslash uchun satr (Spelling names, Numbers — 2026-12-16):
+ * bo'shliq, qavs, chiziqcha, vergul (ming ajratgichi) va nuqta olib
+ * tashlanadi — "(797) 285-6959" = "797 285 6959" = "7972856959",
+ * "A K U H P" = "AKUHP", "9,803" = "9803". Ma'noni o'zgartiradigan belgilar
+ * saqlanadi: raqamlar orasidagi nuqta (o'nlik kasr: "3.5" ≠ "35"), foiz,
+ * son oldidagi minus ("-5" ≠ "5"). Hozirgi ma'lumotda ular yo'q, lekin
+ * kelajakda qo'shilsa noto'g'ri javob "to'g'ri" chiqmasin. */
+function ixchamTozala(s) {
+  return s
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/[−–]/g, "-")
+    .replace(/(^|[\s(])-(?=\d)/g, "$1~")
+    .replace(/(\d)\.(?=\d)/g, "$1·")
+    .replace(/[^a-z0-9·%~]/g, "");
+}
+
+/** Javob bitta butun satr sifatida tekshiriladi (`ixchamTozala`). Natija
+ * `gapniTekshir` bilan bir xil ko'rinishda — bitta "so'z" (butun javob). */
+function ixchamTekshir(asl, yozilgan) {
+  return [{ soz: asl, mos: ixchamTozala(asl) === ixchamTozala(yozilgan) }];
+}
+
 /** Listening trainer (2026-11-12, TZ 712) — diktant: gap ovoz bilan
  * o'qiladi, talaba eshitganini yozadi va tekshiradi. Natija saqlanmaydi.
  *
@@ -48,7 +81,11 @@ export function gapniTekshir(asl, yozilgan) {
  *   * «Short Stories» — `listeningShortStories.js` (dinamik yuklanadi),
  *     haqiqiy audio: dars audiosi bir marta olinadi va har qism o'z
  *     `bosh`…`oxir` oralig'ida chalinadi. Audio yuklanmasa — brauzer ovozi.
- * Dars oynasi (`DarsOynasi`) va tekshirish (`gapniTekshir`) ikkalasiga umumiy. */
+ *   * 2026-12-16: «Conversations», «Spelling names», «Numbers» —
+ *     `listeningToplamlar.js`, Short Stories bilan bir xil sxema. Ismlar va
+ *     raqamlarda javob butun satr bo'lib tekshiriladi (`ixchamTekshir`),
+ *     audio bo'lmasa brauzer ovozi o'qimaydi.
+ * Dars oynasi (`DarsOynasi`) hamma manbaga umumiy. */
 export default function ListeningTrainer() {
   const { t } = useI18n();
   const ovozBor = typeof window !== "undefined" && "speechSynthesis" in window;
@@ -57,12 +94,13 @@ export default function ListeningTrainer() {
   const [dars, setDars] = useState(null);
   const [tezlik, setTezlik] = useState(1);
   const [ovozlar, setOvozlar] = useState([]);
-  // Short Stories: modul (ro'yxat + yuklovchilar) birinchi tanlovda bir marta olinadi.
-  const [ss, setSs] = useState(null);
-  const [ssXato, setSsXato] = useState(false);
-  const [ssDaraja, setSsDaraja] = useState(null);
-  const [ssOchiqBolim, setSsOchiqBolim] = useState(null);
-  const [ssOchilmoqda, setSsOchilmoqda] = useState(null);
+  // Audioli to'plamlar (Short Stories va boshqalar): har birining moduli
+  // (ro'yxat + yuklovchilar) birinchi tanlovda bir marta olinadi.
+  const [toplamlar, setToplamlar] = useState({});
+  const [tXato, setTXato] = useState(false);
+  const [tDaraja, setTDaraja] = useState(null);
+  const [tOchiqBolim, setTOchiqBolim] = useState(null);
+  const [tOchilmoqda, setTOchilmoqda] = useState(null);
   const ochishRef = useRef(0);
 
   const daraja = DARAJALAR[darajaI];
@@ -79,41 +117,64 @@ export default function ListeningTrainer() {
     };
   }, [ovozBor]);
 
+  const toplam = manba === "diktant" ? null : toplamlar[manba];
+
   useEffect(() => {
-    if (manba !== "ss" || ss) return undefined;
+    if (manba === "diktant" || toplam) return undefined;
     let bekor = false;
-    setSsXato(false);
-    import("../listeningShortStories")
-      .then((m) => !bekor && setSs(m))
-      .catch(() => !bekor && setSsXato(true));
+    setTXato(false);
+    const yukla =
+      manba === "ss"
+        ? import("../listeningShortStories").then((m) => ({
+            ROYXAT: m.ROYXAT,
+            darajalar: m.SS_DARAJALAR,
+            darsniYukla: m.darsniYukla,
+            audioYoli: m.audioYoli,
+            tekshiruv: "soz",
+            brauzerOvozi: true,
+          }))
+        : import("../listeningToplamlar").then((m) => m.toplamniYukla(manba));
+    yukla
+      .then((t) => !bekor && setToplamlar((eski) => ({ ...eski, [manba]: t })))
+      .catch(() => !bekor && setTXato(true));
     return () => {
       bekor = true;
     };
-  }, [manba, ss]);
+  }, [manba, toplam]);
+
+  function manbaniTanla(kalit) {
+    setManba(kalit);
+    setTDaraja(null);
+    setTOchiqBolim(null);
+    setTXato(false);
+  }
 
   function diktantniOch(i) {
     const d = daraja.darslar[i];
     setDars({ kalit: `d-${daraja.kalit}-${i}`, sarlavha: `${daraja.kalit} · ${d.nom}`, gaplar: d.gaplar });
   }
 
-  async function ssDarsniOch(yozuv) {
+  async function toplamDarsiniOch(yozuv) {
     const raqam = ++ochishRef.current;
-    setSsOchilmoqda(yozuv.n);
-    setSsXato(false);
+    const t = toplam;
+    setTOchilmoqda(yozuv.n);
+    setTXato(false);
     try {
-      const d = await ss.darsniYukla(yozuv.n);
+      const d = await t.darsniYukla(yozuv.n);
       if (raqam !== ochishRef.current) return;
       setDars({
-        kalit: `ss-${d.n}`,
+        kalit: `${manba}-${d.n}`,
         sarlavha: `${d.daraja ? `${d.daraja} · ` : ""}${d.n}. ${d.nom}`,
         gaplar: d.qismlar.map((q) => q.matn),
         vaqtlar: d.qismlar.map((q) => ({ bosh: q.bosh, oxir: q.oxir })),
-        audioYol: ss.audioYoli(d.n),
+        audioYol: t.audioYoli(d.n),
+        tekshiruv: t.tekshiruv,
+        brauzerOvozi: t.brauzerOvozi,
       });
     } catch {
-      if (raqam === ochishRef.current) setSsXato(true);
+      if (raqam === ochishRef.current) setTXato(true);
     } finally {
-      if (raqam === ochishRef.current) setSsOchilmoqda(null);
+      if (raqam === ochishRef.current) setTOchilmoqda(null);
     }
   }
 
@@ -136,13 +197,13 @@ export default function ListeningTrainer() {
       <h3>🎧 {t("nav_listening_trainer")}</h3>
       <p className="izoh" style={{ marginTop: 0 }}>{t("listening_izoh")}</p>
       <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginBottom: 14 }}>
-        {[["diktant", t("listening_manba_diktant")], ["ss", "Short Stories"]].map(([kalit, nom]) => (
+        {MANBALAR.map(([kalit, nom]) => (
           <button
             key={kalit}
             className={"tugma" + (manba === kalit ? "" : " ikkinchi")}
-            onClick={() => setManba(kalit)}
+            onClick={() => manbaniTanla(kalit)}
           >
-            {nom}
+            {nom ?? t("listening_manba_diktant")}
           </button>
         ))}
       </div>
@@ -174,39 +235,67 @@ export default function ListeningTrainer() {
           </div>
         </>
       ) : (
-        <ShortStoriesRoyxati
-          ss={ss}
-          xato={ssXato}
-          daraja={ssDaraja}
+        <ToplamRoyxati
+          toplam={toplam}
+          boshXabar={manba === "ss" ? t("listening_ss_bosh") : t("listening_toplam_bosh")}
+          xato={tXato}
+          daraja={tDaraja}
           setDaraja={(d) => {
-            setSsDaraja(d);
-            setSsOchiqBolim(null);
+            setTDaraja(d);
+            setTOchiqBolim(null);
           }}
-          ochiqBolim={ssOchiqBolim}
-          setOchiqBolim={setSsOchiqBolim}
-          ochilmoqda={ssOchilmoqda}
-          onOch={ssDarsniOch}
+          ochiqBolim={tOchiqBolim}
+          setOchiqBolim={setTOchiqBolim}
+          ochilmoqda={tOchilmoqda}
+          onOch={toplamDarsiniOch}
         />
       )}
     </div>
   );
 }
 
-/** Short Stories ro'yxati: daraja filtri va yig'iladigan bo'limlar
+/** Audioli to'plam ro'yxati: daraja filtri va yig'iladigan bo'limlar
  * (saytdagidek 20 tadan; 289 ta dars bitta uzun ro'yxat bo'lib ekranni
- * to'ldirmasligi uchun bir vaqtda faqat bitta bo'lim ochiq). */
-function ShortStoriesRoyxati({ ss, xato, daraja, setDaraja, ochiqBolim, setOchiqBolim, ochilmoqda, onOch }) {
+ * to'ldirmasligi uchun bir vaqtda faqat bitta bo'lim ochiq). Darajasi va
+ * bo'limi yo'q to'plam (Spelling names, Numbers) — filtrsiz oddiy ro'yxat. */
+function ToplamRoyxati({ toplam, boshXabar, xato, daraja, setDaraja, ochiqBolim, setOchiqBolim, ochilmoqda, onOch }) {
   const { t } = useI18n();
-  if (!ss) {
+  if (!toplam) {
     return xato ? (
       <div className="xato-xabar">{t("listening_ss_xato")}</div>
     ) : (
       <p className="izoh">{t("yuklanmoqda")}</p>
     );
   }
-  if (!ss.ROYXAT.length) return <p className="izoh">{t("listening_ss_bosh")}</p>;
+  if (!toplam.ROYXAT.length) return <p className="izoh">{boshXabar}</p>;
 
-  const korinadi = daraja ? ss.ROYXAT.filter((d) => d.daraja === daraja) : ss.ROYXAT;
+  const darsTugmasi = (d) => (
+    <button
+      key={d.n}
+      className="tugma ikkinchi"
+      style={{ textAlign: "left" }}
+      disabled={ochilmoqda !== null}
+      onClick={() => onOch(d)}
+    >
+      {d.n}. {d.nom}{" "}
+      <span className="izoh">
+        ({d.qismlar_soni} {t("listening_gap")}
+        {!daraja && d.daraja ? ` · ${d.daraja}` : ""})
+        {ochilmoqda === d.n ? ` — ${t("yuklanmoqda")}` : ""}
+      </span>
+    </button>
+  );
+
+  if (toplam.ROYXAT.every((d) => d.bolim == null && d.daraja == null)) {
+    return (
+      <>
+        {xato && <div className="xato-xabar" style={{ marginBottom: 10 }}>{t("listening_ss_xato")}</div>}
+        <div style={{ display: "grid", gap: 8 }}>{toplam.ROYXAT.map(darsTugmasi)}</div>
+      </>
+    );
+  }
+
+  const korinadi = daraja ? toplam.ROYXAT.filter((d) => d.daraja === daraja) : toplam.ROYXAT;
   const bolimlar = [];
   for (const d of korinadi) {
     const kalit = d.bolim ?? "boshqa";
@@ -221,7 +310,7 @@ function ShortStoriesRoyxati({ ss, xato, daraja, setDaraja, ochiqBolim, setOchiq
     <>
       {xato && <div className="xato-xabar" style={{ marginBottom: 10 }}>{t("listening_ss_xato")}</div>}
       <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginBottom: 14 }}>
-        {[null, ...ss.SS_DARAJALAR].map((d) => (
+        {[null, ...toplam.darajalar].map((d) => (
           <button
             key={d ?? "hammasi"}
             className={"tugma kichik" + (d === daraja ? "" : " ikkinchi")}
@@ -249,22 +338,7 @@ function ShortStoriesRoyxati({ ss, xato, daraja, setDaraja, ochiqBolim, setOchiq
               </button>
               {ochiq && (
                 <div style={{ display: "grid", gap: 8, marginTop: 8, paddingLeft: 12 }}>
-                  {b.darslar.map((d) => (
-                    <button
-                      key={d.n}
-                      className="tugma ikkinchi"
-                      style={{ textAlign: "left" }}
-                      disabled={ochilmoqda !== null}
-                      onClick={() => onOch(d)}
-                    >
-                      {d.n}. {d.nom}{" "}
-                      <span className="izoh">
-                        ({d.qismlar_soni} {t("listening_gap")}
-                        {!daraja && d.daraja ? ` · ${d.daraja}` : ""})
-                        {ochilmoqda === d.n ? ` — ${t("yuklanmoqda")}` : ""}
-                      </span>
-                    </button>
-                  ))}
+                  {b.darslar.map(darsTugmasi)}
                 </div>
               )}
             </div>
@@ -294,7 +368,9 @@ function DarsOynasi({ dars, ovozBor, ovozlar, tezlik, setTezlik, onYop }) {
 
   const gap = dars.gaplar[gapI];
   const audioTayyor = audioHolat === "tayyor";
-  const brauzerOvozi = !audioTayyor && audioHolat !== "yuklanmoqda";
+  // Ismlar va raqamlarda (dars.brauzerOvozi === false) audio bo'lmasa
+  // brauzer ovozi ishlatilmaydi — «audio hali yuklanmagan» xabari chiqadi.
+  const brauzerOvozi = !audioTayyor && audioHolat !== "yuklanmoqda" && dars.brauzerOvozi !== false;
 
   // Dars audiosi bir marta (auth sarlavhasi bilan) blob qilib olinadi.
   // Dars yopilganda / almashtirilganda: to'xtatiladi, object URL bo'shatiladi.
@@ -382,7 +458,7 @@ function DarsOynasi({ dars, ovozBor, ovozlar, tezlik, setTezlik, onYop }) {
         // Fayl dekodlanmasa — shu qismni brauzer ovozi o'qiydi.
         if (e?.name === "NotSupportedError" && audioRef.current === a) {
           setAudioHolat("xato");
-          brauzerdaOqi(dars.gaplar[i]);
+          if (dars.brauzerOvozi !== false) brauzerdaOqi(dars.gaplar[i]);
         }
       });
   }
@@ -404,7 +480,7 @@ function DarsOynasi({ dars, ovozBor, ovozlar, tezlik, setTezlik, onYop }) {
 
   function tekshir() {
     if (!matn.trim()) return;
-    setNatija(gapniTekshir(gap, matn));
+    setNatija(dars.tekshiruv === "ixcham" ? ixchamTekshir(gap, matn) : gapniTekshir(gap, matn));
   }
 
   const hammasiTogri = natija && natija.every((x) => x.mos);
@@ -421,9 +497,12 @@ function DarsOynasi({ dars, ovozBor, ovozlar, tezlik, setTezlik, onYop }) {
       <p className="izoh">
         {t("listening_gap_raqami")} {gapI + 1} / {dars.gaplar.length}
       </p>
-      {audioHolat === "xato" && (
-        <p className="izoh" style={{ marginTop: 0 }}>{t("listening_audio_xato")}</p>
-      )}
+      {audioHolat === "xato" &&
+        (dars.brauzerOvozi === false ? (
+          <div className="xato-xabar" style={{ marginBottom: 10 }}>{t("listening_audio_yoq")}</div>
+        ) : (
+          <p className="izoh" style={{ marginTop: 0 }}>{t("listening_audio_xato")}</p>
+        ))}
       {brauzerOvozi && !ovozBor && (
         <div className="xato-xabar" style={{ marginBottom: 10 }}>{t("listening_ovoz_yoq")}</div>
       )}
@@ -463,7 +542,10 @@ function DarsOynasi({ dars, ovozBor, ovozlar, tezlik, setTezlik, onYop }) {
         }}
         placeholder={t("listening_yozing")}
       />
-      <p className="izoh" style={{ marginTop: 4 }}>{t("listening_klavish")}</p>
+      <p className="izoh" style={{ marginTop: 4 }}>
+        {t("listening_klavish")}
+        {dars.tekshiruv === "ixcham" && <> {t("listening_ixcham_izoh")}</>}
+      </p>
       {natija && (
         <div style={{ margin: "10px 0", fontSize: 18, lineHeight: 1.6 }}>
           {natija.map((x, i) => (

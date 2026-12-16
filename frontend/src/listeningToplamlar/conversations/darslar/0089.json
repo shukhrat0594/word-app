@@ -1,0 +1,112 @@
+{
+ "n": 89,
+ "nom": "How have you been?",
+ "daraja": "B1",
+ "qismlar": [
+  {
+   "matn": "Raymond!",
+   "bosh": 2.28,
+   "oxir": 3.43
+  },
+  {
+   "matn": "Oh, hi, Grace! How have you been?",
+   "bosh": 3.43,
+   "oxir": 5.93
+  },
+  {
+   "matn": "Good! I hear you've been to Toronto for a few days.",
+   "bosh": 5.93,
+   "oxir": 8.71
+  },
+  {
+   "matn": "Yes. I just got back yesterday.",
+   "bosh": 8.71,
+   "oxir": 10.96
+  },
+  {
+   "matn": "Did you have a nice visit?",
+   "bosh": 10.96,
+   "oxir": 12.13
+  },
+  {
+   "matn": "Really nice. It was very good going around downtown and shopping.",
+   "bosh": 12.13,
+   "oxir": 15.9
+  },
+  {
+   "matn": "And I saw the Toronto Blue Jays game at Skydome.",
+   "bosh": 15.9,
+   "oxir": 18.33
+  },
+  {
+   "matn": "It seems that Toronto is a very exciting city.",
+   "bosh": 18.33,
+   "oxir": 21.02
+  },
+  {
+   "matn": "My brother Stanley was there, too.",
+   "bosh": 21.02,
+   "oxir": 22.8
+  },
+  {
+   "matn": "You've met Stanley, haven't you?",
+   "bosh": 22.8,
+   "oxir": 24.23
+  },
+  {
+   "matn": "Sure. I met him when he was here in Hamilton last year.",
+   "bosh": 24.23,
+   "oxir": 27.29
+  },
+  {
+   "matn": "What's he doing these days? Still teaching baseball?",
+   "bosh": 27.29,
+   "oxir": 29.84
+  },
+  {
+   "matn": "Yes, as a matter of fact, he just began to teach elementary school.",
+   "bosh": 29.84,
+   "oxir": 33.43
+  },
+  {
+   "matn": "Great. How's everything with his kids?",
+   "bosh": 33.43,
+   "oxir": 35.53
+  },
+  {
+   "matn": "Have you met my nieces?",
+   "bosh": 35.53,
+   "oxir": 36.73
+  },
+  {
+   "matn": "Yes, they visited you once in the summer, didn't they?",
+   "bosh": 36.73,
+   "oxir": 39.37
+  },
+  {
+   "matn": "Right. They're both fine.",
+   "bosh": 39.37,
+   "oxir": 41.44
+  },
+  {
+   "matn": "I haven't seen them in a long time. They must be really big.",
+   "bosh": 41.44,
+   "oxir": 45.0
+  },
+  {
+   "matn": "Well, they will come over this Christmas.",
+   "bosh": 45.0,
+   "oxir": 47.11
+  },
+  {
+   "matn": "Let's have a great Christmas party together.",
+   "bosh": 47.11,
+   "oxir": 48.97
+  },
+  {
+   "matn": "That's a good idea.",
+   "bosh": 48.97,
+   "oxir": 50.45
+  }
+ ]
+}

@@ -1,0 +1,52 @@
+{
+ "n": 46,
+ "nom": "How About a Drink?",
+ "daraja": "A1",
+ "qismlar": [
+  {
+   "matn": "How about a drink, tonight?",
+   "bosh": 2.98,
+   "oxir": 4.48
+  },
+  {
+   "matn": "I'd love to.",
+   "bosh": 4.48,
+   "oxir": 5.8
+  },
+  {
+   "matn": "Where can we meet?",
+   "bosh": 5.8,
+   "oxir": 6.94
+  },
+  {
+   "matn": "How about the Relax Bar?",
+   "bosh": 6.94,
+   "oxir": 8.81
+  },
+  {
+   "matn": "All right. What time?",
+   "bosh": 8.81,
+   "oxir": 10.78
+  },
+  {
+   "matn": "Is eight o'clock OK?",
+   "bosh": 10.78,
+   "oxir": 11.98
+  },
+  {
+   "matn": "Yes that's fine.",
+   "bosh": 11.98,
+   "oxir": 13.54
+  },
+  {
+   "matn": "I will meet you there; I'm really looking forward to it!",
+   "bosh": 13.54,
+   "oxir": 16.39
+  },
+  {
+   "matn": "Me too!",
+   "bosh": 16.39,
+   "oxir": 17.58
+  }
+ ]
+}

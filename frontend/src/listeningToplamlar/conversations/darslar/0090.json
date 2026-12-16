@@ -1,0 +1,132 @@
+{
+ "n": 90,
+ "nom": "Applying for a job",
+ "daraja": "B1",
+ "qismlar": [
+  {
+   "matn": "Come in... come in. It's Miss Wallace, isn't it?",
+   "bosh": 2.38,
+   "oxir": 5.02
+  },
+  {
+   "matn": "Yes, that's right. How do you do?",
+   "bosh": 5.02,
+   "oxir": 7.01
+  },
+  {
+   "matn": "How do you do? Please take a seat.",
+   "bosh": 7.01,
+   "oxir": 9.01
+  },
+  {
+   "matn": "Thank you very much.",
+   "bosh": 9.01,
+   "oxir": 10.22
+  },
+  {
+   "matn": "Well, I've got your application form here.",
+   "bosh": 10.22,
+   "oxir": 12.6
+  },
+  {
+   "matn": "I just want to check the information... is that all right?",
+   "bosh": 12.6,
+   "oxir": 15.43
+  },
+  {
+   "matn": "Yes, of course.",
+   "bosh": 15.43,
+   "oxir": 16.63
+  },
+  {
+   "matn": "Now, you're 28, aren't you?",
+   "bosh": 16.63,
+   "oxir": 18.68
+  },
+  {
+   "matn": "Yes, I am.",
+   "bosh": 18.68,
+   "oxir": 19.64
+  },
+  {
+   "matn": "And you aren't married, are you?",
+   "bosh": 19.64,
+   "oxir": 21.32
+  },
+  {
+   "matn": "No, I'm not... yet; I'm engaged.",
+   "bosh": 21.32,
+   "oxir": 23.95
+  },
+  {
+   "matn": "Uh, huh. You didn't go to university?",
+   "bosh": 23.95,
+   "oxir": 26.32
+  },
+  {
+   "matn": "No, I didn't, but I went to technical college.",
+   "bosh": 26.32,
+   "oxir": 29.48
+  },
+  {
+   "matn": "And I started work when I was 20.",
+   "bosh": 29.48,
+   "oxir": 31.42
+  },
+  {
+   "matn": "I see. You can speak Spanish, can't you?",
+   "bosh": 31.42,
+   "oxir": 34.07
+  },
+  {
+   "matn": "Yes, I can... but I can write it better than I can speak it.",
+   "bosh": 34.07,
+   "oxir": 37.84
+  },
+  {
+   "matn": "Is there any other language you can speak?",
+   "bosh": 37.84,
+   "oxir": 39.77
+  },
+  {
+   "matn": "Yes, I can speak a little French.",
+   "bosh": 39.77,
+   "oxir": 42.0
+  },
+  {
+   "matn": "You've been to Argentina, haven't you?",
+   "bosh": 42.0,
+   "oxir": 43.86
+  },
+  {
+   "matn": "Yes, I have... and to France.",
+   "bosh": 43.86,
+   "oxir": 45.95
+  },
+  {
+   "matn": "So I see... but you haven't been to the Middle East, have you?",
+   "bosh": 45.95,
+   "oxir": 49.15
+  },
+  {
+   "matn": "No, I'm afraid I haven't, but I'd like to.",
+   "bosh": 49.15,
+   "oxir": 52.27
+  },
+  {
+   "matn": "Good, because there is a demand for multi-lingual people in this job.",
+   "bosh": 52.27,
+   "oxir": 56.25
+  },
+  {
+   "matn": "I think you will do just fine!",
+   "bosh": 56.25,
+   "oxir": 58.64
+  },
+  {
+   "matn": "Thank you so much! I won't disappoint you!",
+   "bosh": 58.64,
+   "oxir": 61.26
+  }
+ ]
+}

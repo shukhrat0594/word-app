@@ -1,0 +1,267 @@
+{
+ "n": 5,
+ "nom": "Random Letters (British Accent)",
+ "daraja": null,
+ "qismlar": [
+  {
+   "matn": "AKUHP",
+   "bosh": 1.14,
+   "oxir": 2.26
+  },
+  {
+   "matn": "BVNVY",
+   "bosh": 2.26,
+   "oxir": 4.65
+  },
+  {
+   "matn": "NWIDC",
+   "bosh": 4.65,
+   "oxir": 7.26
+  },
+  {
+   "matn": "TMCZV",
+   "bosh": 7.26,
+   "oxir": 10.02
+  },
+  {
+   "matn": "QSOCT",
+   "bosh": 10.02,
+   "oxir": 12.59
+  },
+  {
+   "matn": "GBMBY",
+   "bosh": 12.59,
+   "oxir": 15.15
+  },
+  {
+   "matn": "EAVDM",
+   "bosh": 15.15,
+   "oxir": 17.69
+  },
+  {
+   "matn": "JIFHS",
+   "bosh": 17.69,
+   "oxir": 20.58
+  },
+  {
+   "matn": "XRGQK",
+   "bosh": 20.58,
+   "oxir": 23.34
+  },
+  {
+   "matn": "WGNLP",
+   "bosh": 23.34,
+   "oxir": 25.97
+  },
+  {
+   "matn": "HPEMC",
+   "bosh": 25.97,
+   "oxir": 28.47
+  },
+  {
+   "matn": "JRKIG",
+   "bosh": 28.47,
+   "oxir": 31.2
+  },
+  {
+   "matn": "KSXIF",
+   "bosh": 31.2,
+   "oxir": 33.88
+  },
+  {
+   "matn": "IQOLE",
+   "bosh": 33.88,
+   "oxir": 36.72
+  },
+  {
+   "matn": "BFUTR",
+   "bosh": 36.72,
+   "oxir": 39.27
+  },
+  {
+   "matn": "WBMED",
+   "bosh": 39.27,
+   "oxir": 41.92
+  },
+  {
+   "matn": "LYSZX",
+   "bosh": 41.92,
+   "oxir": 44.37
+  },
+  {
+   "matn": "UZUWF",
+   "bosh": 44.37,
+   "oxir": 46.8
+  },
+  {
+   "matn": "JCRYT",
+   "bosh": 46.8,
+   "oxir": 49.63
+  },
+  {
+   "matn": "TALJU",
+   "bosh": 49.63,
+   "oxir": 52.17
+  },
+  {
+   "matn": "WORQO",
+   "bosh": 52.17,
+   "oxir": 55.15
+  },
+  {
+   "matn": "GVPDK",
+   "bosh": 55.15,
+   "oxir": 57.92
+  },
+  {
+   "matn": "DAJEZ",
+   "bosh": 57.92,
+   "oxir": 60.86
+  },
+  {
+   "matn": "NHHYZ",
+   "bosh": 60.86,
+   "oxir": 63.58
+  },
+  {
+   "matn": "AKPNX",
+   "bosh": 63.58,
+   "oxir": 66.13
+  },
+  {
+   "matn": "FXOLS",
+   "bosh": 66.13,
+   "oxir": 68.51
+  },
+  {
+   "matn": "DOCLWQP",
+   "bosh": 68.51,
+   "oxir": 72.02
+  },
+  {
+   "matn": "IXEBOHU",
+   "bosh": 72.02,
+   "oxir": 75.45
+  },
+  {
+   "matn": "QBIVSKE",
+   "bosh": 75.45,
+   "oxir": 81.06
+  },
+  {
+   "matn": "OBLBMFF",
+   "bosh": 81.06,
+   "oxir": 83.71
+  },
+  {
+   "matn": "AGFBRGU",
+   "bosh": 83.71,
+   "oxir": 85.68
+  },
+  {
+   "matn": "TDBTOTL",
+   "bosh": 85.68,
+   "oxir": 88.91
+  },
+  {
+   "matn": "UMBADZH",
+   "bosh": 88.91,
+   "oxir": 92.03
+  },
+  {
+   "matn": "HYWDYGO",
+   "bosh": 92.03,
+   "oxir": 95.44
+  },
+  {
+   "matn": "SNZHDXD",
+   "bosh": 95.44,
+   "oxir": 98.75
+  },
+  {
+   "matn": "VXIYXCR",
+   "bosh": 98.75,
+   "oxir": 102.22
+  },
+  {
+   "matn": "GFJVKRN",
+   "bosh": 102.22,
+   "oxir": 105.84
+  },
+  {
+   "matn": "DAJXUTY",
+   "bosh": 105.84,
+   "oxir": 109.23
+  },
+  {
+   "matn": "IZPFSQU",
+   "bosh": 109.23,
+   "oxir": 112.51
+  },
+  {
+   "matn": "AKUJPLG",
+   "bosh": 112.51,
+   "oxir": 115.95
+  },
+  {
+   "matn": "IQPALGW",
+   "bosh": 115.95,
+   "oxir": 119.34
+  },
+  {
+   "matn": "WJELCAZ",
+   "bosh": 119.34,
+   "oxir": 122.98
+  },
+  {
+   "matn": "ZSWSECR",
+   "bosh": 122.98,
+   "oxir": 126.8
+  },
+  {
+   "matn": "RPVOPWT",
+   "bosh": 126.8,
+   "oxir": 130.33
+  },
+  {
+   "matn": "JVSCIXV",
+   "bosh": 130.33,
+   "oxir": 133.95
+  },
+  {
+   "matn": "CZSNQIN",
+   "bosh": 133.95,
+   "oxir": 137.87
+  },
+  {
+   "matn": "RYXMFQZ",
+   "bosh": 137.87,
+   "oxir": 141.49
+  },
+  {
+   "matn": "MMYJYKV",
+   "bosh": 141.49,
+   "oxir": 145.1
+  },
+  {
+   "matn": "GMFJTEW",
+   "bosh": 145.1,
+   "oxir": 148.64
+  },
+  {
+   "matn": "ROKKUMN",
+   "bosh": 148.64,
+   "oxir": 152.46
+  },
+  {
+   "matn": "NVHQEKH",
+   "bosh": 152.46,
+   "oxir": 156.7
+  },
+  {
+   "matn": "CLPETAN",
+   "bosh": 156.7,
+   "oxir": 158.77
+  }
+ ]
+}

@@ -1,0 +1,47 @@
+{
+ "n": 12,
+ "nom": "I'm Busy On Friday",
+ "daraja": "A2",
+ "qismlar": [
+  {
+   "matn": "Would you like to go to a pop concert?",
+   "bosh": 2.23,
+   "oxir": 4.12
+  },
+  {
+   "matn": "Well, I'd like to... but when is it?",
+   "bosh": 4.12,
+   "oxir": 6.02
+  },
+  {
+   "matn": "On Friday evening.",
+   "bosh": 6.02,
+   "oxir": 7.03
+  },
+  {
+   "matn": "What a pity! I'm busy on Friday.",
+   "bosh": 7.03,
+   "oxir": 9.24
+  },
+  {
+   "matn": "Maybe you could change your plans?",
+   "bosh": 9.24,
+   "oxir": 11.09
+  },
+  {
+   "matn": "It's gonna be a really great concert.",
+   "bosh": 11.09,
+   "oxir": 12.76
+  },
+  {
+   "matn": "Maybe I will, I wouldn't wanna miss it.",
+   "bosh": 12.76,
+   "oxir": 14.55
+  },
+  {
+   "matn": "Great, I'll see you Friday!",
+   "bosh": 14.55,
+   "oxir": 16.33
+  }
+ ]
+}

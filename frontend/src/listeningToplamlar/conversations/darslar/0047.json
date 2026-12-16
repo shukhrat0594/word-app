@@ -1,0 +1,62 @@
+{
+ "n": 47,
+ "nom": "I Have a Sore Throat",
+ "daraja": "A2",
+ "qismlar": [
+  {
+   "matn": "You sound terrible.",
+   "bosh": 3.21,
+   "oxir": 4.94
+  },
+  {
+   "matn": "I have a sore throat.",
+   "bosh": 4.94,
+   "oxir": 6.92
+  },
+  {
+   "matn": "You should rest your voice.",
+   "bosh": 6.92,
+   "oxir": 8.65
+  },
+  {
+   "matn": "I know. It hurts when I talk.",
+   "bosh": 8.65,
+   "oxir": 11.2
+  },
+  {
+   "matn": "What are you taking for your throat?",
+   "bosh": 11.2,
+   "oxir": 13.27
+  },
+  {
+   "matn": "Hot tea and honey.",
+   "bosh": 13.27,
+   "oxir": 14.8
+  },
+  {
+   "matn": "That should help. Are you going to work today?",
+   "bosh": 14.8,
+   "oxir": 17.36
+  },
+  {
+   "matn": "No, I'm staying home.",
+   "bosh": 17.36,
+   "oxir": 19.22
+  },
+  {
+   "matn": "Good idea.",
+   "bosh": 19.22,
+   "oxir": 20.38
+  },
+  {
+   "matn": "I'll feel better tomorrow.",
+   "bosh": 20.38,
+   "oxir": 21.94
+  },
+  {
+   "matn": "I hope so.",
+   "bosh": 21.94,
+   "oxir": 23.18
+  }
+ ]
+}

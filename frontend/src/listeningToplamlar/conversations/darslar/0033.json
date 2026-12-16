@@ -1,0 +1,47 @@
+{
+ "n": 33,
+ "nom": "Gardening",
+ "daraja": "A2",
+ "qismlar": [
+  {
+   "matn": "Your garden is really lovely.",
+   "bosh": 2.14,
+   "oxir": 4.26
+  },
+  {
+   "matn": "Thank you. I enjoy working in the garden.",
+   "bosh": 4.26,
+   "oxir": 6.37
+  },
+  {
+   "matn": "Do you do everything yourself?",
+   "bosh": 6.37,
+   "oxir": 7.99
+  },
+  {
+   "matn": "I trim the bushes and weed the flowerbeds myself.",
+   "bosh": 7.99,
+   "oxir": 10.71
+  },
+  {
+   "matn": "Who cuts the grass?",
+   "bosh": 10.71,
+   "oxir": 12.13
+  },
+  {
+   "matn": "Oh, it's so big that I hire one of the boys in the neighbourhood to do it for me.",
+   "bosh": 12.13,
+   "oxir": 15.66
+  },
+  {
+   "matn": "Well, I must say he does a good job.",
+   "bosh": 15.66,
+   "oxir": 18.02
+  },
+  {
+   "matn": "Yes. His work is more than satisfactory.",
+   "bosh": 18.02,
+   "oxir": 20.09
+  }
+ ]
+}

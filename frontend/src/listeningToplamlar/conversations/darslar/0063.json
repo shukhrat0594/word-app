@@ -1,0 +1,57 @@
+{
+ "n": 63,
+ "nom": "Getting Together",
+ "daraja": "B1",
+ "qismlar": [
+  {
+   "matn": "Are you free Friday night?",
+   "bosh": 2.52,
+   "oxir": 4.0
+  },
+  {
+   "matn": "I might not be in town. I'm not sure yet.",
+   "bosh": 4.0,
+   "oxir": 6.49
+  },
+  {
+   "matn": "A friend suggested I go to Vancouver.",
+   "bosh": 6.49,
+   "oxir": 8.68
+  },
+  {
+   "matn": "Well, a few of us are getting together, and I thought you might wanna come, too.",
+   "bosh": 8.68,
+   "oxir": 12.72
+  },
+  {
+   "matn": "What are you thinking of doing?",
+   "bosh": 12.72,
+   "oxir": 14.32
+  },
+  {
+   "matn": "We're not sure yet.",
+   "bosh": 14.32,
+   "oxir": 15.54
+  },
+  {
+   "matn": "We might go to a bar, but we'll probably go to see A.I.",
+   "bosh": 15.54,
+   "oxir": 19.05
+  },
+  {
+   "matn": "Oh, I haven't seen it yet.",
+   "bosh": 19.05,
+   "oxir": 20.54
+  },
+  {
+   "matn": "Well, come then.",
+   "bosh": 20.54,
+   "oxir": 21.78
+  },
+  {
+   "matn": "Sure, if I'm in town. I'll call you and let you know.",
+   "bosh": 21.78,
+   "oxir": 25.04
+  }
+ ]
+}

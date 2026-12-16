@@ -1,0 +1,62 @@
+{
+ "n": 74,
+ "nom": "A Car Loan",
+ "daraja": "A2",
+ "qismlar": [
+  {
+   "matn": "I want to go to the bank this afternoon.",
+   "bosh": 2.85,
+   "oxir": 4.94
+  },
+  {
+   "matn": "I'll drive you there.",
+   "bosh": 4.94,
+   "oxir": 6.03
+  },
+  {
+   "matn": "Thanks. I'm going to apply for a loan.",
+   "bosh": 6.03,
+   "oxir": 8.15
+  },
+  {
+   "matn": "Why do you need a loan?",
+   "bosh": 8.15,
+   "oxir": 9.49
+  },
+  {
+   "matn": "I have to buy a new car.",
+   "bosh": 9.49,
+   "oxir": 11.08
+  },
+  {
+   "matn": "What's wrong with your car?",
+   "bosh": 11.08,
+   "oxir": 12.48
+  },
+  {
+   "matn": "It won't start, and it's ten years old.",
+   "bosh": 12.48,
+   "oxir": 14.96
+  },
+  {
+   "matn": "How much will a new car cost?",
+   "bosh": 14.96,
+   "oxir": 17.01
+  },
+  {
+   "matn": "About $15,000.",
+   "bosh": 17.01,
+   "oxir": 19.28
+  },
+  {
+   "matn": "Wow! That's a lot of money.",
+   "bosh": 19.28,
+   "oxir": 21.13
+  },
+  {
+   "matn": "I know. That's why I need a loan.",
+   "bosh": 21.13,
+   "oxir": 23.28
+  }
+ ]
+}

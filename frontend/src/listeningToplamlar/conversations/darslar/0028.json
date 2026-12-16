@@ -1,0 +1,62 @@
+{
+ "n": 28,
+ "nom": "Is English Difficult?",
+ "daraja": "A2",
+ "qismlar": [
+  {
+   "matn": "Where are you going?",
+   "bosh": 2.8,
+   "oxir": 3.98
+  },
+  {
+   "matn": "To Canada.",
+   "bosh": 3.98,
+   "oxir": 5.06
+  },
+  {
+   "matn": "Why are you going there?",
+   "bosh": 5.06,
+   "oxir": 6.66
+  },
+  {
+   "matn": "I'm going to learn English;",
+   "bosh": 6.66,
+   "oxir": 8.23
+  },
+  {
+   "matn": "there's a school there that has an excellent program.",
+   "bosh": 8.23,
+   "oxir": 10.87
+  },
+  {
+   "matn": "Is learning English going to be difficult?",
+   "bosh": 10.87,
+   "oxir": 13.11
+  },
+  {
+   "matn": "Yes. I have to study and practice a lot.",
+   "bosh": 13.11,
+   "oxir": 15.48
+  },
+  {
+   "matn": "Where's your school?",
+   "bosh": 15.48,
+   "oxir": 16.82
+  },
+  {
+   "matn": "It's in a town called St. Catharines in Ontario.",
+   "bosh": 16.82,
+   "oxir": 19.59
+  },
+  {
+   "matn": "I'm jealous, I'll bet you're excited.",
+   "bosh": 19.59,
+   "oxir": 22.17
+  },
+  {
+   "matn": "Yes, but I'm also really nervous.",
+   "bosh": 22.17,
+   "oxir": 24.59
+  }
+ ]
+}

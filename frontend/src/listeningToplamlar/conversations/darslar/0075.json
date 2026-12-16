@@ -1,0 +1,57 @@
+{
+ "n": 75,
+ "nom": "A Cashier",
+ "daraja": "A2",
+ "qismlar": [
+  {
+   "matn": "What kind of work do you do?",
+   "bosh": 3.49,
+   "oxir": 4.91
+  },
+  {
+   "matn": "I'm a cashier at a supermarket.",
+   "bosh": 4.91,
+   "oxir": 6.8
+  },
+  {
+   "matn": "Do you like your job?",
+   "bosh": 6.8,
+   "oxir": 8.06
+  },
+  {
+   "matn": "No, It's not very interesting.",
+   "bosh": 8.06,
+   "oxir": 10.34
+  },
+  {
+   "matn": "And you don't make much money.",
+   "bosh": 10.34,
+   "oxir": 12.18
+  },
+  {
+   "matn": "That's right. I make very little.",
+   "bosh": 12.18,
+   "oxir": 14.23
+  },
+  {
+   "matn": "I think you should look for another job.",
+   "bosh": 14.23,
+   "oxir": 16.48
+  },
+  {
+   "matn": "I am, but it's not easy to find one.",
+   "bosh": 16.48,
+   "oxir": 18.87
+  },
+  {
+   "matn": "Keep looking! You'll get one.",
+   "bosh": 18.87,
+   "oxir": 20.76
+  },
+  {
+   "matn": "Thanks. I hope you're right.",
+   "bosh": 20.76,
+   "oxir": 22.76
+  }
+ ]
+}

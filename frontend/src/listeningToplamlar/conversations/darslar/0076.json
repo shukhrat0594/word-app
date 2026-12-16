@@ -1,0 +1,47 @@
+{
+ "n": 76,
+ "nom": "Settling Down",
+ "daraja": "B1",
+ "qismlar": [
+  {
+   "matn": "How are you settling in?",
+   "bosh": 3.31,
+   "oxir": 4.87
+  },
+  {
+   "matn": "Oh, we're still in a bit of a mess, but Lisa seems to like it here.",
+   "bosh": 4.87,
+   "oxir": 8.27
+  },
+  {
+   "matn": "That's good. Is there a garden for her to play in?",
+   "bosh": 8.27,
+   "oxir": 11.22
+  },
+  {
+   "matn": "Yes, it's not very big, but we've got a small swimming pool.",
+   "bosh": 11.22,
+   "oxir": 14.74
+  },
+  {
+   "matn": "Have you found a school for Jerry?",
+   "bosh": 14.74,
+   "oxir": 16.66
+  },
+  {
+   "matn": "Yes, there's one near here. It only takes 5 minutes by car.",
+   "bosh": 16.66,
+   "oxir": 20.36
+  },
+  {
+   "matn": "That's good. So you like it there, do you, Neal?",
+   "bosh": 20.36,
+   "oxir": 23.1
+  },
+  {
+   "matn": "Yes, this is a very good place for my children.",
+   "bosh": 23.1,
+   "oxir": 26.15
+  }
+ ]
+}

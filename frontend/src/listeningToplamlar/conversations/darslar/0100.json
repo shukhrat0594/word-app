@@ -1,0 +1,72 @@
+{
+ "n": 100,
+ "nom": "Photography class",
+ "daraja": "B1",
+ "qismlar": [
+  {
+   "matn": "Are you planning to take the photography class next semester?",
+   "bosh": 0.2,
+   "oxir": 4.25
+  },
+  {
+   "matn": "Yes, I heard Professor Adams is really good at teaching the basics.",
+   "bosh": 4.25,
+   "oxir": 8.43
+  },
+  {
+   "matn": "Have you taken his class before?",
+   "bosh": 8.43,
+   "oxir": 10.68
+  },
+  {
+   "matn": "Actually, I did last spring.",
+   "bosh": 10.68,
+   "oxir": 12.86
+  },
+  {
+   "matn": "He really focuses on practical skills.",
+   "bosh": 12.86,
+   "oxir": 15.36
+  },
+  {
+   "matn": "That sounds excellent.",
+   "bosh": 15.36,
+   "oxir": 16.87
+  },
+  {
+   "matn": "Do we need any specific equipment for his class?",
+   "bosh": 16.87,
+   "oxir": 20.01
+  },
+  {
+   "matn": "A DSLR camera is highly recommended,",
+   "bosh": 20.01,
+   "oxir": 23.05
+  },
+  {
+   "matn": "but you can also use a mirrorless camera.",
+   "bosh": 23.05,
+   "oxir": 25.44
+  },
+  {
+   "matn": "Thank you, Lisa.",
+   "bosh": 25.44,
+   "oxir": 26.63
+  },
+  {
+   "matn": "I'll make sure to get my gear ready.",
+   "bosh": 26.63,
+   "oxir": 28.56
+  },
+  {
+   "matn": "No problem, James.",
+   "bosh": 28.56,
+   "oxir": 30.03
+  },
+  {
+   "matn": "It's going to be a fun class!",
+   "bosh": 30.03,
+   "oxir": 31.74
+  }
+ ]
+}

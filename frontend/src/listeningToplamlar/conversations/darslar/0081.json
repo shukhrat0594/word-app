@@ -1,0 +1,62 @@
+{
+ "n": 81,
+ "nom": "Ready to Go",
+ "daraja": "A2",
+ "qismlar": [
+  {
+   "matn": "Are you ready?",
+   "bosh": 2.07,
+   "oxir": 3.07
+  },
+  {
+   "matn": "Grace is still in her room.",
+   "bosh": 3.07,
+   "oxir": 4.86
+  },
+  {
+   "matn": "She needs to rush. We don't have enough time.",
+   "bosh": 4.86,
+   "oxir": 7.27
+  },
+  {
+   "matn": "What time does the movie begin?",
+   "bosh": 7.27,
+   "oxir": 9.06
+  },
+  {
+   "matn": "It starts at 7:30.",
+   "bosh": 9.06,
+   "oxir": 10.46
+  },
+  {
+   "matn": "What's the time now?",
+   "bosh": 10.46,
+   "oxir": 11.71
+  },
+  {
+   "matn": "About 7:10.",
+   "bosh": 11.71,
+   "oxir": 13.08
+  },
+  {
+   "matn": "There's no hurry. It only takes ten minutes by car to get there.",
+   "bosh": 13.08,
+   "oxir": 16.73
+  },
+  {
+   "matn": "I know, but there aren't enough parking spaces around the theatre.",
+   "bosh": 16.73,
+   "oxir": 19.88
+  },
+  {
+   "matn": "Well, I'd better tell Grace to hurry up.",
+   "bosh": 19.88,
+   "oxir": 22.47
+  },
+  {
+   "matn": "She can take hours to get ready.",
+   "bosh": 22.47,
+   "oxir": 24.69
+  }
+ ]
+}

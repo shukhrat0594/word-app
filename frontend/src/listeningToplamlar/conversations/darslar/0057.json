@@ -1,0 +1,42 @@
+{
+ "n": 57,
+ "nom": "Telephone",
+ "daraja": "A1",
+ "qismlar": [
+  {
+   "matn": "Hello?",
+   "bosh": 2.6,
+   "oxir": 3.51
+  },
+  {
+   "matn": "Hello, is Mary there?",
+   "bosh": 3.51,
+   "oxir": 5.18
+  },
+  {
+   "matn": "I'm sorry, you have the wrong number.",
+   "bosh": 5.18,
+   "oxir": 7.4
+  },
+  {
+   "matn": "Oh... is this 685-5290?",
+   "bosh": 7.4,
+   "oxir": 11.78
+  },
+  {
+   "matn": "No, it's not.",
+   "bosh": 11.78,
+   "oxir": 13.2
+  },
+  {
+   "matn": "I'm sorry.",
+   "bosh": 13.2,
+   "oxir": 14.17
+  },
+  {
+   "matn": "That's OK.",
+   "bosh": 14.17,
+   "oxir": 15.36
+  }
+ ]
+}

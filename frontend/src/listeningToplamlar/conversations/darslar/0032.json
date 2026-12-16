@@ -1,0 +1,107 @@
+{
+ "n": 32,
+ "nom": "Bus Stop",
+ "daraja": "A2",
+ "qismlar": [
+  {
+   "matn": "Jean!",
+   "bosh": 2.15,
+   "oxir": 2.92
+  },
+  {
+   "matn": "Barbara! Do you work around here?",
+   "bosh": 2.92,
+   "oxir": 4.7
+  },
+  {
+   "matn": "Yes, I work in that building across the street.",
+   "bosh": 4.7,
+   "oxir": 7.12
+  },
+  {
+   "matn": "Really? What do you do?",
+   "bosh": 7.12,
+   "oxir": 8.46
+  },
+  {
+   "matn": "I work in a law office, I'm a secretary.",
+   "bosh": 8.46,
+   "oxir": 11.0
+  },
+  {
+   "matn": "Oh, that's interesting.",
+   "bosh": 11.0,
+   "oxir": 12.24
+  },
+  {
+   "matn": "What about you? What do you do?",
+   "bosh": 12.24,
+   "oxir": 13.9
+  },
+  {
+   "matn": "I work at Duru Restaurant.",
+   "bosh": 13.9,
+   "oxir": 15.79
+  },
+  {
+   "matn": "Oh... are you a cook?",
+   "bosh": 15.79,
+   "oxir": 17.4
+  },
+  {
+   "matn": "No, I'm a waitress.",
+   "bosh": 17.4,
+   "oxir": 18.68
+  },
+  {
+   "matn": "That's a really hard job; I don't envy you.",
+   "bosh": 18.68,
+   "oxir": 21.25
+  },
+  {
+   "matn": "Me neither!",
+   "bosh": 21.25,
+   "oxir": 24.48
+  },
+  {
+   "matn": "Do you live alone, Jean?",
+   "bosh": 24.48,
+   "oxir": 26.29
+  },
+  {
+   "matn": "No, I don't. I live with my family. How about you?",
+   "bosh": 26.29,
+   "oxir": 28.8
+  },
+  {
+   "matn": "I'm married now. I got married last year.",
+   "bosh": 28.8,
+   "oxir": 31.3
+  },
+  {
+   "matn": "Really? Congratulations! Who did you marry?",
+   "bosh": 31.3,
+   "oxir": 33.9
+  },
+  {
+   "matn": "His name's Jeff Hunt. He lives in my building.",
+   "bosh": 33.9,
+   "oxir": 36.75
+  },
+  {
+   "matn": "Oh, what does he do?",
+   "bosh": 36.75,
+   "oxir": 38.14
+  },
+  {
+   "matn": "He's a doctor.",
+   "bosh": 38.14,
+   "oxir": 39.22
+  },
+  {
+   "matn": "How wonderful, I'm very happy for you!",
+   "bosh": 39.22,
+   "oxir": 41.6
+  }
+ ]
+}

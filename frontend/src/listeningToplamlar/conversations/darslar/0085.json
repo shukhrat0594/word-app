@@ -1,0 +1,72 @@
+{
+ "n": 85,
+ "nom": "Smoking",
+ "daraja": "B1",
+ "qismlar": [
+  {
+   "matn": "Do you smoke? I've never known that.",
+   "bosh": 2.01,
+   "oxir": 4.69
+  },
+  {
+   "matn": "When did you start smoking?",
+   "bosh": 4.69,
+   "oxir": 6.22
+  },
+  {
+   "matn": "I started smoking when I was eighteen.",
+   "bosh": 6.22,
+   "oxir": 8.24
+  },
+  {
+   "matn": "So, how long have you been a smoker?",
+   "bosh": 8.24,
+   "oxir": 10.23
+  },
+  {
+   "matn": "I've smoked for twenty years.",
+   "bosh": 10.23,
+   "oxir": 12.27
+  },
+  {
+   "matn": "How many cigarettes do you smoke a day?",
+   "bosh": 12.27,
+   "oxir": 14.66
+  },
+  {
+   "matn": "I smoke two packs of cigarettes a day.",
+   "bosh": 14.66,
+   "oxir": 16.82
+  },
+  {
+   "matn": "Have you ever tried to quit?",
+   "bosh": 16.82,
+   "oxir": 18.38
+  },
+  {
+   "matn": "Yes, I have quit twice: once when I was expecting my baby, Paul,",
+   "bosh": 18.38,
+   "oxir": 22.67
+  },
+  {
+   "matn": "and the other time when I had a bad sore throat.",
+   "bosh": 22.67,
+   "oxir": 25.02
+  },
+  {
+   "matn": "But I had a hard time.",
+   "bosh": 25.02,
+   "oxir": 26.42
+  },
+  {
+   "matn": "If you knew what it was doing to your lungs,",
+   "bosh": 26.42,
+   "oxir": 28.94
+  },
+  {
+   "matn": "you would think twice about it!",
+   "bosh": 28.94,
+   "oxir": 30.83
+  }
+ ]
+}

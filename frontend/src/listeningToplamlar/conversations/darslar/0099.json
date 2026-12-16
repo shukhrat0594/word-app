@@ -1,0 +1,52 @@
+{
+ "n": 99,
+ "nom": "Bad room service",
+ "daraja": "B1",
+ "qismlar": [
+  {
+   "matn": "Did you notice that our room wasn't cleaned today?",
+   "bosh": 0.2,
+   "oxir": 3.04
+  },
+  {
+   "matn": "Yes, I did.",
+   "bosh": 3.04,
+   "oxir": 4.44
+  },
+  {
+   "matn": "I was quite surprised when I got back and saw the mess still there.",
+   "bosh": 4.44,
+   "oxir": 8.04
+  },
+  {
+   "matn": "Do you think we should call the front desk or go down there ourselves?",
+   "bosh": 8.04,
+   "oxir": 11.3
+  },
+  {
+   "matn": "Let's call them first and see what they say.",
+   "bosh": 11.3,
+   "oxir": 13.91
+  },
+  {
+   "matn": "Maybe they just missed our room by mistake.",
+   "bosh": 13.91,
+   "oxir": 16.38
+  },
+  {
+   "matn": "Okay. I hope they can send someone up soon;",
+   "bosh": 16.38,
+   "oxir": 19.45
+  },
+  {
+   "matn": "it's really not comfortable like this.",
+   "bosh": 19.45,
+   "oxir": 21.57
+  },
+  {
+   "matn": "Yeah, and let's also remind them about the extra pillows we asked for this morning.",
+   "bosh": 21.57,
+   "oxir": 25.77
+  }
+ ]
+}
