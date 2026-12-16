@@ -25,6 +25,7 @@ import {
   HeadTeacherPunktuallik,
   HeadTeacherTalabaProfil,
 } from "./pages/HeadTeacher";
+import Nazorat from "./pages/Nazorat";
 import Profil from "./pages/Profil";
 import SpeakingTrainer from "./pages/SpeakingTrainer";
 import Talabalar from "./pages/Talabalar";
@@ -95,6 +96,11 @@ export default function App() {
             <Route path="head-teacher/groups-students" element={<HeadTeacherGuruhlarTalabalar />} />
             <Route path="head-teacher/talaba/:id" element={<HeadTeacherTalabaProfil />} />
             <Route path="head-teacher/punktuallik" element={<HeadTeacherPunktuallik />} />
+            {/* O‘qituvchi nazorat paneli (TZ FT-1.2). "Vazifalar" va "AI tahlil" tablari keyingi
+                bosqichlarda — hozircha ularning manzili matritsaga yo‘naltiradi. */}
+            <Route path="nazorat" element={<Nazorat />} />
+            <Route path="nazorat/vazifalar" element={<Navigate to="/nazorat" replace />} />
+            <Route path="nazorat/ai" element={<Navigate to="/nazorat" replace />} />
           </Route>
           {/* 2026-10-29: noma'lum manzil bosh sahifaga — avval butunlay oq sahifa chiqardi
               (talaba telefonida eski havola shunday ochilgan). */}
