@@ -1,11 +1,28 @@
-// O‘zlashtirish matritsasi (TZ FT-2.2 … FT-2.4): o‘quvchilar × Unit / Unit testi / IELTS testi.
-// Ism ustuni va sarlavha qatori yopishqoq; jadval faqat o‘z ichida aylanadi (FT-9.3).
+// O‘zlashtirish matritsasi (TZ FT-2.2 … FT-2.4, Matn-TZ 855): o‘quvchilar × Unit bo‘limlari
+// (SB/WB, Vocabulary, Unit testi) / IELTS testi.
+// Sarlavha qatori, «O‘quvchi» va «Jami» ustunlari yopishqoq; jadval faqat o‘z ichida aylanadi (FT-9.3).
 // Katak ustida (sichqoncha) yoki bosilganda (telefon) tooltip chiqadi; ism bosilsa — o‘quvchi kartasi.
+// «Jami» sarlavhasi bosilsa — o‘quvchilar saralanadi (kamayish → o‘sish → asl tartib).
+// Tepadagi bo‘lim filtri faqat ustunlarni yashiradi (so‘rov yubormaydi; «Jami» o‘zgarmaydi).
 import { useEffect, useRef, useState } from "react";
 import Avatar from "../Avatar";
 import { useI18n } from "../../i18n";
 import NzKatak, { NzHolat } from "./NzKatak";
-import { bandMatn, foizMatn, katakKlassi, kunFarqi, toldir, toshkentBugun, ustunNomi } from "./yordamchi";
+import {
+  bandMatn, foizMatn, katakKlassi, kunFarqi, toldir, toshkentBugun, ustunHajmi, ustunKodi, ustunNomi,
+} from "./yordamchi";
+
+// Bo‘lim filtri (Matn-TZ 855 §4). `turlar` — shu bo‘limga kiradigan ustun turlari; bo‘sh ro‘yxat —
+// natijalari saytda saqlanmaydigan bo‘lim (tanlansa izoh chiqadi).
+const USTUN_FILTRLARI = [
+  { kalit: "all", matn: "nazorat_uf_all" },
+  { kalit: "unit", matn: "nazorat_uf_unit", turlar: ["unit"] },
+  { kalit: "vocab", matn: "nazorat_uf_vocab", turlar: ["vocab"] },
+  { kalit: "unit_test", matn: "nazorat_uf_unit_test", turlar: ["unit_test"] },
+  { kalit: "lt", matn: "nazorat_uf_lt", turlar: [] },
+  { kalit: "gram", matn: "nazorat_uf_gram", turlar: [] },
+];
+const KURS_TURLARI = ["unit", "vocab", "unit_test"];
 
 function oxirgiMatn(sana, bugun, t) {
   if (!sana) return t("nazorat_natija_yoq");
@@ -25,6 +42,12 @@ function tavsif(katak, ustun, t) {
     const band = (b) => (b != null ? ` · ${t("nazorat_band")} ${bandMatn(b)}` : "");
     q.push([t("nazorat_tt_birinchi"), `${foizMatn(katak.foiz)}${band(katak.band)}`]);
     q.push([t("nazorat_tt_eng_yaxshi"), `${foizMatn(katak.eng_yaxshi)}${band(katak.eng_yaxshi_band)}`]);
+  } else if (ustun.tur === "vocab") {
+    q.push([t("nazorat_tt_birinchi"), foizMatn(katak.foiz)]);
+    q.push([t("nazorat_tt_eng_yaxshi"), foizMatn(katak.eng_yaxshi)]);
+    q.push([t("nazorat_tt_sozlar"), `${katak.ball}/${katak.jami}`]);
+    q.push([t("nazorat_tt_urinishlar"), katak.urinishlar ?? 0]);
+    return q;
   } else {
     q.push([t("nazorat_tt_birinchi"), foizMatn(katak.togri)]);
     q.push([t("nazorat_tt_eng_yaxshi"), foizMatn(katak.eng_yaxshi)]);
@@ -54,9 +77,28 @@ function Tooltip({ tt, t }) {
   );
 }
 
+/** «Jami» bo‘yicha saralash: natijasi yo‘qlar doim oxirida, tenglikda asl tartib saqlanadi. */
+function saralangan(talabalar, yonalish) {
+  if (!yonalish) return talabalar;
+  const k = yonalish === "osish" ? 1 : -1;
+  return talabalar
+    .map((tl, i) => [tl, i])
+    .sort(([a, i], [b, j]) => {
+      const fa = a.jami?.foiz;
+      const fb = b.jami?.foiz;
+      if (fa == null && fb == null) return i - j;
+      if (fa == null) return 1;
+      if (fb == null) return -1;
+      return (fa - fb) * k || i - j;
+    })
+    .map(([tl]) => tl);
+}
+
 export default function NzMatritsa({ ustunlar, talabalar, onTalaba }) {
   const { t } = useI18n();
   const [tt, setTt] = useState(null);
+  const [filtr, setFiltr] = useState("all");
+  const [yonalish, setYonalish] = useState(null); // null | "kamayish" | "osish"
   const ishora = useRef("mouse");
   const bugun = toshkentBugun();
 
@@ -86,74 +128,119 @@ export default function NzMatritsa({ ustunlar, talabalar, onTalaba }) {
     setTt({ kalit, katak, ustun, ism, x: r.left + r.width / 2, past: r.bottom, tepa: r.top });
   }
 
+  // Bo‘lim filtri faqat Kurs rejimida (Unit ustunlari bor bo‘lsa) ko‘rinadi.
+  const kursli = ustunlar.some((u) => KURS_TURLARI.includes(u.tur));
+  const tanlangan = USTUN_FILTRLARI.find((f) => f.kalit === filtr) || USTUN_FILTRLARI[0];
+  const korinadigan = !kursli || !tanlangan.turlar
+    ? ustunlar
+    : ustunlar.filter((u) => tanlangan.turlar.includes(u.tur));
+  const qatorlar = saralangan(talabalar, yonalish);
+  const saralashBelgisi = yonalish === "kamayish" ? " ▼" : yonalish === "osish" ? " ▲" : "";
+
   return (
-    <div className="nz-matritsa-wrap">
-      <table className="nz-matritsa">
-        <thead>
-          <tr>
-            <th className="nz-ism-ustun" scope="col">{t("nazorat_ustun_oquvchi")}</th>
-            {ustunlar.map((u) => (
-              <th key={u.id} scope="col" className="nz-ustun" title={ustunNomi(u, t)}>
-                <span className="nz-ustun-nom">{ustunNomi(u, t)}</span>
-                <span className="nz-ustun-ost">
-                  {u.tur === "test"
-                    ? (u.bolim ? u.bolim.charAt(0).toUpperCase() + u.bolim.slice(1) : "")
-                    : toldir(t("nazorat_mashq_soni"), { n: u.elementlar })}
-                </span>
-              </th>
-            ))}
-            <th scope="col" className="nz-holat-ustun">{t("nazorat_ustun_holat")}</th>
-          </tr>
-        </thead>
-        <tbody>
-          {talabalar.map((tl) => (
-            <tr key={tl.id}>
-              <th scope="row" className="nz-ism-ustun">
-                <button type="button" className="nz-ism" onClick={() => onTalaba(tl.id)}>
-                  <span className="nz-avatar"><Avatar rasmUrl={tl.rasm_url} olcham={28} /></span>
-                  <span className="nz-ism-matn">
-                    <b>{tl.ism}</b>
-                    <span className="nz-ism-ost">{oxirgiMatn(tl.oxirgi_natija, bugun, t)} · {tl.xp} XP</span>
-                  </span>
+    <>
+      {kursli && (
+        <div className="nz-uf" role="group" aria-label={t("nazorat_ustun_filtri")}>
+          {USTUN_FILTRLARI.map((f) => (
+            <button
+              key={f.kalit}
+              type="button"
+              className={"nz-tezkor-tugma" + (filtr === f.kalit ? " aktiv" : "")}
+              aria-pressed={filtr === f.kalit}
+              onClick={() => setFiltr(f.kalit)}
+            >
+              {t(f.matn)}
+            </button>
+          ))}
+        </div>
+      )}
+      {kursli && tanlangan.turlar && tanlangan.turlar.length === 0 && (
+        <div className="nz-bosh-holat">{t("nazorat_uf_saqlanmaydi")}</div>
+      )}
+      <div className="nz-matritsa-wrap">
+        <table className="nz-matritsa">
+          <thead>
+            <tr>
+              <th className="nz-ism-ustun" scope="col">{t("nazorat_ustun_oquvchi")}</th>
+              <th
+                className="nz-jami-ustun"
+                scope="col"
+                aria-sort={yonalish === "osish" ? "ascending" : yonalish === "kamayish" ? "descending" : "none"}
+              >
+                <button
+                  type="button"
+                  className="nz-saralash"
+                  title={t("nazorat_jami_izoh")}
+                  onClick={() => setYonalish((y) => (y === null ? "kamayish" : y === "kamayish" ? "osish" : null))}
+                >
+                  {t("nazorat_ustun_jami")}{saralashBelgisi}
                 </button>
               </th>
-              {ustunlar.map((u) => {
-                const katak = tl.kataklar[u.id];
-                const kalit = `${tl.id}:${u.id}`;
-                return (
-                  <td key={u.id} className="nz-katak-td">
-                    <button
-                      type="button"
-                      className={katakKlassi(katak)}
-                      aria-label={`${tl.ism}, ${ustunNomi(u, t)}`}
-                      aria-expanded={tt?.kalit === kalit}
-                      onPointerDown={(e) => {
-                        ishora.current = e.pointerType;
-                      }}
-                      onPointerEnter={(e) => {
-                        if (e.pointerType === "mouse") korsat(e.currentTarget, kalit, katak, u, tl.ism);
-                      }}
-                      onPointerLeave={(e) => {
-                        if (e.pointerType === "mouse") setTt(null);
-                      }}
-                      onClick={(e) => {
-                        if (ishora.current !== "mouse" && tt?.kalit === kalit) setTt(null);
-                        else korsat(e.currentTarget, kalit, katak, u, tl.ism);
-                      }}
-                    >
-                      <NzKatak katak={katak} tur={u.tur} />
-                    </button>
-                  </td>
-                );
-              })}
-              <td className="nz-holat-ustun">
-                <NzHolat holat={tl.holat} sabablar={tl.sabablar} sabablarBilan />
-              </td>
+              {korinadigan.map((u) => (
+                <th key={u.id} scope="col" className="nz-ustun" title={ustunNomi(u, t)}>
+                  <span className="nz-ustun-nom">{ustunKodi(u, t)}</span>
+                  <span className="nz-ustun-ost">{ustunHajmi(u, t)}</span>
+                </th>
+              ))}
+              <th scope="col" className="nz-holat-ustun">{t("nazorat_ustun_holat")}</th>
             </tr>
-          ))}
-        </tbody>
-      </table>
-      {tt && <Tooltip tt={tt} t={t} />}
-    </div>
+          </thead>
+          <tbody>
+            {qatorlar.map((tl) => (
+              <tr key={tl.id}>
+                <th scope="row" className="nz-ism-ustun">
+                  <button type="button" className="nz-ism" onClick={() => onTalaba(tl.id)}>
+                    <span className="nz-avatar"><Avatar rasmUrl={tl.rasm_url} olcham={28} /></span>
+                    <span className="nz-ism-matn">
+                      <b>{tl.ism}</b>
+                      <span className="nz-ism-ost">{oxirgiMatn(tl.oxirgi_natija, bugun, t)} · {tl.xp} XP</span>
+                    </span>
+                  </button>
+                </th>
+                <td className="nz-jami-ustun">
+                  <span className="nz-jami-katak">
+                    <span className="nz-k-asosiy">{foizMatn(tl.jami?.foiz)}</span>
+                    <span className="nz-k-ost">{tl.jami ? `${tl.jami.bajarilgan}/${tl.jami.jami}` : ""}</span>
+                  </span>
+                </td>
+                {korinadigan.map((u) => {
+                  const katak = tl.kataklar[u.id];
+                  const kalit = `${tl.id}:${u.id}`;
+                  return (
+                    <td key={u.id} className="nz-katak-td">
+                      <button
+                        type="button"
+                        className={katakKlassi(katak)}
+                        aria-label={`${tl.ism}, ${ustunNomi(u, t)}`}
+                        aria-expanded={tt?.kalit === kalit}
+                        onPointerDown={(e) => {
+                          ishora.current = e.pointerType;
+                        }}
+                        onPointerEnter={(e) => {
+                          if (e.pointerType === "mouse") korsat(e.currentTarget, kalit, katak, u, tl.ism);
+                        }}
+                        onPointerLeave={(e) => {
+                          if (e.pointerType === "mouse") setTt(null);
+                        }}
+                        onClick={(e) => {
+                          if (ishora.current !== "mouse" && tt?.kalit === kalit) setTt(null);
+                          else korsat(e.currentTarget, kalit, katak, u, tl.ism);
+                        }}
+                      >
+                        <NzKatak katak={katak} tur={u.tur} />
+                      </button>
+                    </td>
+                  );
+                })}
+                <td className="nz-holat-ustun">
+                  <NzHolat holat={tl.holat} sabablar={tl.sabablar} sabablarBilan />
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        {tt && <Tooltip tt={tt} t={t} />}
+      </div>
+    </>
   );
 }

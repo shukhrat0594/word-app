@@ -91,15 +91,34 @@ class UnitKatagiFormulaTest(SimpleTestCase):
         el = [1, 2]
         self.assertEqual(unit_katagi(el, {})["holat"], "boshlanmagan")
         self.assertEqual(unit_katagi(el, {1: hisob.ElementNatijasi(bosh_soni=1)})["holat"], "bosh")
-        # 1/2 bajarilgan, 8/10 = 80% — yashil emas (chala), sariq
+        # Matn-TZ 855: 1/2 bajarilgan (qamrov 50%), 8/10 = 80% — rang 1-urinish baliga qarab, yashil
+        # (chala — punktir bilan alohida belgilanadi)
         k = unit_katagi(el, {1: self._n(8, 10)})
-        self.assertEqual((k["holat"], k["togri"], k["chala"], k["bajarilgan_foiz"]), ("sariq", 80, True, 50))
+        self.assertEqual((k["holat"], k["togri"], k["chala"], k["bajarilgan_foiz"]), ("yashil", 80, True, 50))
         # to‘liq, (7+7)/20 = 70% — yashil
         self.assertEqual(unit_katagi(el, {1: self._n(7, 10), 2: self._n(7, 10)})["holat"], "yashil")
         # to‘liq, (7+6)/20 = 65% — sariq
         self.assertEqual(unit_katagi(el, {1: self._n(7, 10), 2: self._n(6, 10)})["holat"], "sariq")
         # (5+4)/20 = 45% — qizil
         self.assertEqual(unit_katagi(el, {1: self._n(5, 10), 2: self._n(4, 10)})["holat"], "qizil")
+
+    def test_kam_qamrov_boshlangan(self):
+        """Matn-TZ 855: 1/15 bajarib 100% olgan — rangsiz «boshlangan», katta yashil 100% emas."""
+        el = list(range(1, 16))
+        k = unit_katagi(el, {1: self._n(10, 10)})
+        self.assertEqual((k["holat"], k["togri"], k["bajarilgan"], k["jami"]), ("boshlangan", 100, 1, 15))
+        # 7/15 = 46,7% < 50% — hali «boshlangan»; 8/15 = 53% — rang balga qarab
+        self.assertEqual(unit_katagi(el, {i: self._n(10, 10) for i in range(1, 8)})["holat"], "boshlangan")
+        self.assertEqual(unit_katagi(el, {i: self._n(10, 10) for i in range(1, 9)})["holat"], "yashil")
+        # Faqat bo‘sh yuborilgan elementlar soni alohida
+        k = unit_katagi(el, {1: hisob.ElementNatijasi(bosh_soni=2), 2: hisob.ElementNatijasi(bosh_soni=1)})
+        self.assertEqual((k["holat"], k["bosh"], k["bosh_elementlar"]), ("bosh", 3, 2))
+
+
+class UnitKodiTest(SimpleTestCase):
+    def test_kod(self):
+        self.assertEqual(hisob.unit_kodi("Unit 2 — Work and family life", 5), "U2")
+        self.assertEqual(hisob.unit_kodi("Kirish", 3), "U3")
 
 
 class BoshTekshiruvSorovTest(TestCase):

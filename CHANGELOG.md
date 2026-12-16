@@ -19,6 +19,19 @@ Format (qat'iy, parser shunga tayanadi):
 
 ---
 
+## 2026-12-16 — «O‘zlashtirish matritsasi» aniqroq bo‘ldi
+
+- **Har Unit bo‘limi o‘z ustunida.** Sarlavhada qisqa kod va hajm: «U2 · SB/WB — 15 ta mashq»,
+  «U2 · Vocab — 63 so‘z», «U2 · Test — 1 ta test». Sarlavha ustiga sichqoncha olib borilsa to‘liq nomi chiqadi.
+- **Vocabulary natijasi endi matritsada:** 1-urinish foizi va to‘g‘ri so‘zlar soni (masalan 76% · 48/63).
+- **Kam bajarilgan natija chalg‘itmaydi.** Mashqlarning yarmidan kami bajarilgan bo‘lsa katak rangsiz bo‘ladi:
+  yuqorida «1/15», pastida «o‘rtacha 100%». Bo‘sh yuborilgan — «0%» va «bo‘sh · 1/13», qizil punktir chegara.
+- **«Jami» ustuni** o‘quvchi ismidan keyin: yakunlangan mashqlar bo‘yicha o‘rtacha foiz va umumiy qamrov
+  (masalan 84% · 49/61). Sarlavhasini bossangiz o‘quvchilar kamayish yoki o‘sish tartibida saralanadi.
+- **O‘ngga va pastga aylantirganda** o‘quvchi ismi, «Jami» va ustun sarlavhalari joyida qoladi.
+- **Bo‘lim filtri:** Hammasi | SB / WB | Vocabulary | Unit testlari | Listening trainer | Grammatika.
+  Listening trainer va Grammatika natijalari hozircha saytda saqlanmaydi — tanlansa shu haqda izoh chiqadi.
+
 ## 2026-12-16 — O‘qituvchilar uchun «Nazorat paneli» sahifasi
 
 - **Menyuda yangi bo‘lim — «Nazorat paneli».** O‘qituvchi saytga kirganda bosh sahifa o‘rniga shu panel

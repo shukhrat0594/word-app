@@ -7,9 +7,10 @@ const BANDLAR = [
   { klass: "nz-k nz-k-qizil", belgi: "40%", kalit: "nazorat_afsona_qizil" },
   { klass: "nz-k nz-k-qizil", belgi: "45% → 82%", kalit: "nazorat_afsona_strelka" },
   { klass: "nz-k nz-k-neytral", belgi: "→ 95% 👁", kalit: "nazorat_afsona_ielts", ielts: true },
-  { klass: "nz-k nz-k-bosh", belgiKalit: "nazorat_katak_bosh", kalit: "nazorat_afsona_bosh" },
+  { klass: "nz-k nz-k-bosh", belgi: "0%", kalit: "nazorat_afsona_bosh" },
   { klass: "nz-k nz-k-boshlanmagan", belgi: "—", kalit: "nazorat_afsona_boshlanmagan" },
   { klass: "nz-k nz-k-sariq nz-k-chala", belgi: "7/10", kalit: "nazorat_afsona_chala" },
+  { klass: "nz-k nz-k-boshlangan", belgi: "1/15", kalit: "nazorat_afsona_boshlangan" },
 ];
 
 export default function NzAfsona() {
