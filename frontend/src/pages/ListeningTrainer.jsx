@@ -1,8 +1,10 @@
 import { useEffect, useRef, useState } from "react";
 import { apiBlobUrl } from "../api";
+import ListeningAudiolari from "../components/ListeningAudiolari";
 import { useI18n } from "../i18n";
 import { IMLO_OFF } from "../imlo";
 import { DARAJALAR } from "../listeningMatnlar";
+import { useProfil } from "../profilContext";
 
 const TEZLIKLAR = [0.7, 0.85, 1];
 
@@ -88,6 +90,11 @@ function ixchamTekshir(asl, yozilgan) {
  * Dars oynasi (`DarsOynasi`) hamma manbaga umumiy. */
 export default function ListeningTrainer() {
   const { t } = useI18n();
+  // Audiolarni saqlash/yuklash bo'limi — faqat owner (Ko'rish rejimida `is_owner` yolg'on,
+  // so'rov ham ketmaydi). Dars ochilganda o'chirilmaydi, faqat yashiriladi: ikkala
+  // ko'rinishda ham Fragment'ning birinchi bolasi, shuning uchun holati va jarayoni saqlanadi.
+  const { profil } = useProfil();
+  const audioBoshqaruvi = (yashirin) => profil?.is_owner && <ListeningAudiolari yashirin={yashirin} />;
   const ovozBor = typeof window !== "undefined" && "speechSynthesis" in window;
   const [manba, setManba] = useState("diktant");
   const [darajaI, setDarajaI] = useState(0);
@@ -179,7 +186,8 @@ export default function ListeningTrainer() {
   }
 
   if (dars) {
-    return (
+    return (<>
+      {audioBoshqaruvi(true)}
       <DarsOynasi
         key={dars.kalit}
         dars={dars}
@@ -189,10 +197,11 @@ export default function ListeningTrainer() {
         setTezlik={setTezlik}
         onYop={() => setDars(null)}
       />
-    );
+    </>);
   }
 
-  return (
+  return (<>
+    {audioBoshqaruvi(false)}
     <div className="karta">
       <h3>🎧 {t("nav_listening_trainer")}</h3>
       <p className="izoh" style={{ marginTop: 0 }}>{t("listening_izoh")}</p>
@@ -251,7 +260,7 @@ export default function ListeningTrainer() {
         />
       )}
     </div>
-  );
+  </>);
 }
 
 /** Audioli to'plam ro'yxati: daraja filtri va yig'iladigan bo'limlar

@@ -19,6 +19,11 @@ Format (qat'iy, parser shunga tayanadi):
 
 ---
 
+## 2026-12-16 — Audiolarni saqlash va yuklash Listening trainer sahifasiga ko‘chdi
+
+- «Listening audiolari» bo‘limi endi Markaz sozlamalarida emas, Listening trainer sahifasida:
+  to‘plamlar ro‘yxati tepasidagi «⚙ Audiolarni boshqarish» tugmasi bilan ochiladi (faqat owner).
+
 ## 2026-12-16 — Listening audiolarini saytdan saytga ko‘chirish
 
 - **Markaz sozlamalarida yangi «Listening audiolari» bo‘limi** (faqat owner): to‘rt to‘plam

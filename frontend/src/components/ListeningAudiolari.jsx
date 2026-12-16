@@ -17,6 +17,11 @@ import { useI18n } from "../i18n";
  * ichidagi manifestdan oladi (fayl nomi o'zgargan bo'lishi mumkin). Fayl
  * nomidan to'plam aniqlansa va u to'plamda hamma audio bo'lsa, ZIP umuman
  * yuborilmaydi («Borini almashtirish» o'chiq bo'lsa).
+ *
+ * Joyi — Listening trainer sahifasi, faqat owner uchun render qilinadi.
+ * Sukut bo'yicha yig'ilgan; holat birinchi ochilganda so'raladi. `yashirin`
+ * (dars ochiq) — ko'rinmaydi, lekin komponent o'chirilmaydi; jarayon
+ * ketayotgan bo'lsa u ko'rinib turadi va yig'ib bo'lmaydi.
  */
 
 const NOMLAR = {
@@ -55,8 +60,9 @@ function yangiNatija() {
   return natija;
 }
 
-export default function ListeningAudiolari() {
+export default function ListeningAudiolari({ yashirin = false }) {
   const { t } = useI18n();
+  const [ochiq, setOchiq] = useState(false);
   const [holat, setHolat] = useState(null);
   const [xato, setXato] = useState("");
   const [xabar, setXabar] = useState("");
@@ -72,10 +78,14 @@ export default function ListeningAudiolari() {
       .catch((e) => setXato(e.data?.detail || e.message || t("xato_yuz_berdi")));
   }
 
+  // Holat birinchi ochilganda bir marta so'raladi (keyin yuklash/saqlashdan so'ng yangilanadi).
+  const soralgan = useRef(false);
   useEffect(() => {
+    if (!ochiq || soralgan.current) return;
+    soralgan.current = true;
     holatniYukla();
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [ochiq]);
 
   // Jarayon ketayotganda sahifani yopish / yangilashdan ogohlantirish.
   useEffect(() => {
@@ -219,9 +229,26 @@ export default function ListeningAudiolari() {
 
   const hammaQismlar = (holat || []).flatMap(toplamQismlari);
 
+  // Jarayon ketayotganda bo'lim yashirilmaydi va yig'ilmaydi.
+  const korinadi = ochiq || !!band;
+  const uslub = { display: yashirin && !band ? "none" : undefined };
+  const ochishTugmasi = (
+    <button
+      type="button"
+      className="tugma ikkinchi kichik"
+      onClick={() => setOchiq((o) => !o)}
+      disabled={!!band}
+      aria-expanded={korinadi}
+    >
+      ⚙ {t("la_boshqarish")} {korinadi ? "▴" : "▾"}
+    </button>
+  );
+  if (!korinadi) return <div className="karta" style={uslub}>{ochishTugmasi}</div>;
+
   return (
-    <div className="karta">
-      <h3>{t("la_sarlavha")}</h3>
+    <div className="karta" style={uslub}>
+      {ochishTugmasi}
+      <h3 style={{ marginTop: 14 }}>{t("la_sarlavha")}</h3>
       <p className="izoh">{t("la_izoh")}</p>
 
       <div style={{ display: "flex", gap: 8, flexWrap: "wrap", alignItems: "center", margin: "4px 0" }}>
