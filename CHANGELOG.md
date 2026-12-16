@@ -19,6 +19,16 @@ Format (qat'iy, parser shunga tayanadi):
 
 ---
 
+## 2026-12-16 — Listening audiolarini saytdan saytga ko‘chirish
+
+- **Markaz sozlamalarida yangi «Listening audiolari» bo‘limi** (faqat owner): to‘rt to‘plam
+  bo‘yicha nechta dars audiosi bor va qaysilari yo‘qligi ko‘rinadi.
+- **«Saqlash»** to‘plam audiolarini ZIP qilib kompyuterga oladi; katta to‘plam (Short Stories)
+  40 MB lik qismlarga bo‘linadi.
+- **«Yuklash»** shu ZIP fayllarni (bir nechtasini birdan) yoki alohida MP3 larni qabul qiladi.
+  Bor audiolar o‘tkazib yuboriladi, «Borini almashtirish» belgilansa — almashtiriladi.
+  Boshqa to‘plamning ZIP fayli, buzuq ZIP va MP3 bo‘lmagan fayllar rad etiladi, sababi yoziladi.
+
 ## 2026-12-16 — Listening trainer’ga Conversations, Spelling names va Numbers qo‘shildi
 
 - **Uchta yangi bo‘lim, haqiqiy audio bilan:** Conversations (100 ta dialog, A1–B1, 5 bo‘lim),
