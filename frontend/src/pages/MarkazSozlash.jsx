@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { api, apiBlobUrl, apiFayluniYuklab, apiForm, apiManzil, mediaManzil, tokenOl } from "../api";
 import IjtimoiyIkon from "../components/IjtimoiyIkonlar";
-import ListeningAudiolari from "../components/ListeningAudiolari";
 import { useI18n } from "../i18n";
 import { useProfil } from "../profilContext";
 
@@ -870,9 +869,6 @@ export default function MarkazSozlash() {
           {zaxiraXabar && <div className="izoh">{zaxiraXabar}</div>}
         </div>
       </div>
-
-      {/* Listening diktant audiolarini saytdan saytga ko'chirish (2026-12-16). */}
-      <ListeningAudiolari />
 
       <div className="karta">
         <h3>{t("backup_sarlavha")}</h3>
