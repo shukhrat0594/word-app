@@ -99,6 +99,13 @@ function qamrovHisobla(kataklar, ustunlar) {
   return { bajarilgan, jami, foiz: Math.floor((100 * bajarilgan) / jami) };
 }
 
+/** Matn-TZ 892: chiziq rangi foizga qarab silliq o‘zgaradi — 0% to‘q qizil (hue 0, och. 34%),
+ * o‘rtada sariq-zaytun, 100% yam-yashil (hue 120, och. 40%). */
+function qamrovRang(foiz) {
+  const f = Math.min(100, Math.max(0, foiz));
+  return `hsl(${Math.round(f * 1.2)} 72% ${34 + Math.round(f * 0.06)}%)`;
+}
+
 /** Katak ichida chapdan to‘lib boruvchi chiziq, o‘rtada foiz. */
 function NzQamrov({ q, t }) {
   if (!q) return <span className="nz-qamrov nz-qamrov-yoq">—</span>;
@@ -112,7 +119,7 @@ function NzQamrov({ q, t }) {
       aria-label={t("nazorat_ustun_qamrov")}
       title={`${q.bajarilgan}/${q.jami}`}
     >
-      <span className="nz-qamrov-tola" style={{ width: `${q.foiz}%` }} />
+      <span className="nz-qamrov-tola" style={{ width: `${q.foiz}%`, background: qamrovRang(q.foiz) }} />
       <span className="nz-qamrov-son">{q.foiz}%</span>
     </span>
   );
