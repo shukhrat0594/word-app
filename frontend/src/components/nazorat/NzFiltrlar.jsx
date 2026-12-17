@@ -1,7 +1,7 @@
 // Global filtrlar (TZ FT-1.4): guruh, davr (tezkor tugmalar bilan), bo‘lim, holat, qidiruv.
 // Qiymatlar URL’da saqlanadi — sahifa (pages/Nazorat.jsx) ularni o‘qiydi va yozadi.
 import { useI18n } from "../../i18n";
-import { sanaTogrimi, tezkorDavrlar } from "./yordamchi";
+import { HAMMASI, sanaTogrimi, tezkorDavrlar } from "./yordamchi";
 
 const TEZKOR = [
   ["bugun", "nazorat_davr_bugun"],
@@ -22,6 +22,8 @@ export default function NzFiltrlar({ filtrlar, qiymat, qMatn, setQMatn, ozgartir
         <label className="ht-filtr nz-filtr-guruh">
           <span>{t("nazorat_guruh")}</span>
           <select value={qiymat.guruhId} onChange={(e) => ozgartir({ guruh: e.target.value })}>
+            {/* Matn-TZ 865: barcha guruhlar bo‘yicha umumiy ko‘rinish */}
+            <option value={HAMMASI}>{t("nazorat_guruh_hammasi")}</option>
             {filtrlar.guruhlar.map((g) => (
               <option key={g.id} value={String(g.id)}>
                 {g.nomi}
@@ -48,7 +50,11 @@ export default function NzFiltrlar({ filtrlar, qiymat, qMatn, setQMatn, ozgartir
         </label>
         <label className="ht-filtr">
           <span>{t("nazorat_holat")}</span>
-          <select value={qiymat.holat} onChange={(e) => ozgartir({ holat: e.target.value })}>
+          <select
+            value={qiymat.holat}
+            disabled={qiymat.guruhId === HAMMASI}
+            onChange={(e) => ozgartir({ holat: e.target.value })}
+          >
             {filtrlar.holatlar.map((h) => (
               <option key={h} value={h}>{t(`nazorat_holat_${h}`)}</option>
             ))}

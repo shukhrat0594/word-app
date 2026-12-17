@@ -5,6 +5,9 @@ import { api } from "../../api";
 
 const SANA_RE = /^\d{4}-\d{2}-\d{2}$/;
 
+/** Matn-TZ 865: guruh filtridagi «Hammasi» (barcha guruhlar) qiymati — URL’da `guruh=hammasi`. */
+export const HAMMASI = "hammasi";
+
 /** `YYYY-MM-DD` ko‘rinishidagi haqiqiy sanami (masalan 2026-02-30 emas). */
 export function sanaTogrimi(s) {
   if (!SANA_RE.test(s || "")) return false;

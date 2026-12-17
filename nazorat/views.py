@@ -7,7 +7,9 @@ from rest_framework.response import Response
 from rest_framework.views import APIView
 
 from . import hisob
-from .ruxsat import PanelRuxsati, azolik_ol_yoki_404, filtr_guruhlari, guruh_ol_yoki_404, yoza_oladimi
+from .ruxsat import (
+    PanelRuxsati, azolik_ol_yoki_404, doiradagi_guruhlar, filtr_guruhlari, guruh_ol_yoki_404, yoza_oladimi,
+)
 
 
 class FiltrlarView(APIView):
@@ -59,6 +61,22 @@ class MatritsaView(APIView):
             return Response(xato, status=400)
         return Response(hisob.guruh_matritsasi(
             guruh, hisob.davr_ol(request), bolim=bolim, holat=holat, q=request.query_params.get("q", ""),
+        ))
+
+
+class HammasiView(APIView):
+    """Matn-TZ 865 `GET /api/nazorat/hammasi/?dan=&gacha=&bolim=&q=` — doiradagi barcha faol
+    guruhlar bo‘yicha KPI va «E’tibor talab» o‘quvchilar ro‘yxati."""
+
+    permission_classes = [PanelRuxsati]
+
+    def get(self, request):
+        bolim, xato = _parametr(request, "bolim", hisob.BOLIMLAR)
+        if xato:
+            return Response(xato, status=400)
+        guruhlar = doiradagi_guruhlar(request.user).select_related("daraja").order_by("name", "id")
+        return Response(hisob.hammasi_paneli(
+            guruhlar, hisob.davr_ol(request), bolim=bolim, q=request.query_params.get("q", ""),
         ))
 
 

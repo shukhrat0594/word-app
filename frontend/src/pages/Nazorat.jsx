@@ -9,12 +9,13 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { Navigate, useSearchParams } from "react-router-dom";
 import XatolikHolati from "../components/XatolikHolati";
 import NzAfsona from "../components/nazorat/NzAfsona";
+import NzEtiborRoyxati from "../components/nazorat/NzEtiborRoyxati";
 import NzFiltrlar from "../components/nazorat/NzFiltrlar";
 import NzKpi from "../components/nazorat/NzKpi";
 import NzMatritsa from "../components/nazorat/NzMatritsa";
 import NzTalabaKartasi from "../components/nazorat/NzTalabaKartasi";
 import {
-  sanaKorinishi, sanaTogrimi, soatKorinishi, toldir, toshkentBugun, useKechiktirilgan, useNzMalumot,
+  HAMMASI, sanaKorinishi, sanaTogrimi, soatKorinishi, toldir, toshkentBugun, useKechiktirilgan, useNzMalumot,
 } from "../components/nazorat/yordamchi";
 import { useI18n } from "../i18n";
 import { useProfil } from "../profilContext";
@@ -40,7 +41,7 @@ function NazoratPaneli({ oqituvchi }) {
 
   const p = (k) => params.get(k) || "";
   const guruhlar = filtrlar?.guruhlar || [];
-  const guruhTogri = guruhlar.some((g) => String(g.id) === p("guruh"));
+  const guruhTogri = p("guruh") === HAMMASI || guruhlar.some((g) => String(g.id) === p("guruh"));
   const qiymat = filtrlar && {
     guruhId: guruhTogri ? p("guruh") : guruhlar[0] ? String(guruhlar[0].id) : "",
     dan: sanaTogrimi(p("dan")) ? p("dan") : filtrlar.standart_davr.dan,
@@ -59,7 +60,7 @@ function NazoratPaneli({ oqituvchi }) {
         if (v === "" || v == null || ((k === "bolim" || k === "holat") && v === "all")) n.delete(k);
         else n.set(k, v);
       });
-      if ("guruh" in yangilar) n.delete("talaba");
+      if ("guruh" in yangilar && !("talaba" in yangilar)) n.delete("talaba");
       return n;
     }, { replace: true });
   }, [setParams]);
@@ -69,7 +70,9 @@ function NazoratPaneli({ oqituvchi }) {
     if (!filtrlar) return;
     const ol = (k) => params.get(k);
     const notogri = [];
-    if (ol("guruh") && !filtrlar.guruhlar.some((g) => String(g.id) === ol("guruh"))) notogri.push("guruh", "talaba");
+    if (ol("guruh") && ol("guruh") !== HAMMASI && !filtrlar.guruhlar.some((g) => String(g.id) === ol("guruh"))) {
+      notogri.push("guruh", "talaba");
+    }
     if (ol("bolim") && !filtrlar.bolimlar.includes(ol("bolim"))) notogri.push("bolim");
     if (ol("holat") && !filtrlar.holatlar.includes(ol("holat"))) notogri.push("holat");
     if (ol("dan") && !sanaTogrimi(ol("dan"))) notogri.push("dan");
@@ -94,10 +97,17 @@ function NazoratPaneli({ oqituvchi }) {
     ozgartir({ q: kechQ.trim() });
   }, [kechQ, ozgartir]);
 
+  // Matn-TZ 865: «Hammasi» — barcha guruhlar bo‘yicha KPI va «E’tibor talab» ro‘yxati (matritsasiz).
+  const hammasi = qiymat?.guruhId === HAMMASI;
+  const [etiborOchiq, setEtiborOchiq] = useState(false);
   const matritsaYoli = qiymat?.guruhId
-    ? `/api/nazorat/guruhlar/${qiymat.guruhId}/matritsa/?${new URLSearchParams({
-      dan: qiymat.dan, gacha: qiymat.gacha, bolim: qiymat.bolim, holat: qiymat.holat, q,
-    })}`
+    ? hammasi
+      ? `/api/nazorat/hammasi/?${new URLSearchParams({
+        dan: qiymat.dan, gacha: qiymat.gacha, bolim: qiymat.bolim, q,
+      })}`
+      : `/api/nazorat/guruhlar/${qiymat.guruhId}/matritsa/?${new URLSearchParams({
+        dan: qiymat.dan, gacha: qiymat.gacha, bolim: qiymat.bolim, holat: qiymat.holat, q,
+      })}`
     : null;
   const m = useNzMalumot(matritsaYoli);
   const d = m.malumot;
@@ -162,7 +172,28 @@ function NazoratPaneli({ oqituvchi }) {
       )}
       {!d && !m.xato && <div className="yuklanmoqda">{t("nazorat_yuklanmoqda")}</div>}
 
-      {d && !m.xato && (
+      {d && !m.xato && hammasi && (
+        <div className="nz-malumot" style={{ opacity: m.yuklanmoqda ? 0.6 : 1 }} aria-busy={m.yuklanmoqda}>
+          <NzKpi kpi={d.kpi} onEtibor={() => setEtiborOchiq((o) => !o)} etiborOchiq={etiborOchiq} />
+          <div className="karta nz-matritsa-karta">
+            <h3 className="nz-etibor-sarlavha">{t(etiborOchiq ? "nazorat_etibor_royxat" : "nazorat_guruh_hammasi")}</h3>
+            <p className="izoh nz-matritsa-izoh">
+              {toldir(t("nazorat_hammasi_izoh"), { sana: sanaKorinishi(d.davr.gacha), n: d.guruhlar_soni })}
+              {etiborOchiq && ` · ${t("nazorat_etibor_royxat_izoh")}`}
+            </p>
+            {etiborOchiq ? (
+              <NzEtiborRoyxati
+                talabalar={d.talabalar}
+                onTalaba={(guruhId, id) => ozgartir({ guruh: String(guruhId), talaba: String(id) })}
+              />
+            ) : (
+              <div className="nz-bosh-holat">{t("nazorat_hammasi_kartani_bos")}</div>
+            )}
+          </div>
+        </div>
+      )}
+
+      {d && !m.xato && !hammasi && (
         <div className="nz-malumot" style={{ opacity: m.yuklanmoqda ? 0.6 : 1 }} aria-busy={m.yuklanmoqda}>
           <NzKpi kpi={d.kpi} />
 
@@ -193,7 +224,7 @@ function NazoratPaneli({ oqituvchi }) {
         </div>
       )}
 
-      {talabaId && qiymat.guruhId && (
+      {talabaId && qiymat.guruhId && !hammasi && (
         <NzTalabaKartasi
           key={`${qiymat.guruhId}:${talabaId}`}
           guruhId={qiymat.guruhId}
