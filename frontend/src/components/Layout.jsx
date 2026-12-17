@@ -122,8 +122,11 @@ export const ROL_PANELLARI = {
     "/ielts-boshqarish", "/ai-mashqlari", "/kurslar",
     "/hisobotlar",
   ],
+  // Matn-TZ 861 (2026-12-17): o‘qituvchiga AI Speaking Trainer, AI Grammar Coach va
+  // Listening trainer ham ochildi (backend ularni rolga qaramay har kirganga beradi).
   teacher: [
-    "/", "/nazorat", "/ielts-boshqarish", "/ai-mashqlari", "/kurslar",
+    "/", "/nazorat", "/ielts-boshqarish", "/ai-mashqlari",
+    "/speaking-trainer", "/grammar-coach", "/listening-trainer", "/kurslar",
     "/guruhlar", "/talabalar",
   ],
   student: TALABA_PANELLARI,

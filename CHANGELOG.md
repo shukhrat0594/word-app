@@ -19,6 +19,10 @@ Format (qat'iy, parser shunga tayanadi):
 
 ---
 
+## 2026-12-17 — O‘qituvchilarga AI trenajyorlar ochildi
+
+- O‘qituvchi menyusida endi «AI Speaking Trainer», «AI Grammar Coach» va «Listening trainer» bo‘limlari ham bor.
+
 ## 2026-12-16 — «O‘zlashtirish matritsasi» aniqroq bo‘ldi
 
 - **Har Unit bo‘limi o‘z ustunida.** Sarlavhada qisqa kod va hajm: «U2 · SB/WB — 15 ta mashq»,

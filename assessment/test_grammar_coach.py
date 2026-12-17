@@ -39,6 +39,18 @@ class GrammarCoachTest(TestCase):
         self.assertEqual(javob.data["javob"], "### 📌 MAVZU")
         self.assertEqual(m.call_args.args, ("Present Perfect", "Uzbek"))
 
+    def test_oqituvchiga_ham_ochiq(self):
+        """Matn-TZ 861: panel o‘qituvchi menyusiga qo‘shildi — backend ham uni rad etmasin."""
+        oqituvchi = User.objects.create_user(
+            username="sinov_oqituvchi", password="Sinov!Parol2026",
+            role=User.Role.TEACHER, markaz=self.talaba.markaz,
+        )
+        c = APIClient()
+        c.force_authenticate(oqituvchi)
+        with mock.patch.object(GeminiProvider, "grammar_coach_javob", return_value="Tushuntirish"):
+            javob = c.post(URL, {"matn": "Present Perfect", "til": "Uzbek"}, format="json")
+        self.assertEqual(javob.status_code, 200, javob.data)
+
     def test_tarixga_yoziladi(self):
         # Matn-TZ 779: Head Teacher talaba profilida Grammar Coach tarixini ko'radi.
         from .models import AiTrenajyorYozuvi
