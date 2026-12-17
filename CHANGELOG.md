@@ -19,6 +19,11 @@ Format (qat'iy, parser shunga tayanadi):
 
 ---
 
+## 2026-12-17 — Listening trainer: «Diktant» bo‘limi olib tashlandi
+
+- Listening trainer’da endi «Diktant» tugmasi yo‘q: sahifa «Short Stories» bilan ochiladi.
+  «Conversations», «Spelling names» va «Numbers» o‘zgarishsiz qoldi.
+
 ## 2026-12-17 — Nazorat paneli: barcha guruhlar bo‘yicha «E’tibor talab»
 
 - «Guruh» ro‘yxatida yangi variant — **«Hammasi (barcha guruhlar)»**. Tanlansa, kartalar ustozning hamma

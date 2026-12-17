@@ -3,14 +3,13 @@ import { apiBlobUrl } from "../api";
 import ListeningAudiolari from "../components/ListeningAudiolari";
 import { useI18n } from "../i18n";
 import { IMLO_OFF } from "../imlo";
-import { DARAJALAR } from "../listeningMatnlar";
 import { useProfil } from "../profilContext";
 
 const TEZLIKLAR = [0.7, 0.85, 1];
 
-// Manba tanlovi: [kalit, nom] (nom null — tarjima: «Diktant»).
+// Manba tanlovi: [kalit, nom]. «Diktant» (brauzer ovozli darslar) 2026-12-17
+// TZ 871 bo'yicha olib tashlandi.
 const MANBALAR = [
-  ["diktant", null],
   ["ss", "Short Stories"],
   ["conversations", "Conversations"],
   ["spelling-names", "Spelling names"],
@@ -77,9 +76,7 @@ function ixchamTekshir(asl, yozilgan) {
 /** Listening trainer (2026-11-12, TZ 712) — diktant: gap ovoz bilan
  * o'qiladi, talaba eshitganini yozadi va tekshiradi. Natija saqlanmaydi.
  *
- * Ikki manba (2026-12-14):
- *   * «Diktant» — `listeningMatnlar.js`dagi darslar, ovozni brauzer o'qiydi
- *     (speechSynthesis), backend so'rovi yo'q;
+ * Manbalar («Diktant» 2026-12-17 da, TZ 871, olib tashlangan):
  *   * «Short Stories» — `listeningShortStories.js` (dinamik yuklanadi),
  *     haqiqiy audio: dars audiosi bir marta olinadi va har qism o'z
  *     `bosh`…`oxir` oralig'ida chalinadi. Audio yuklanmasa — brauzer ovozi.
@@ -96,8 +93,7 @@ export default function ListeningTrainer() {
   const { profil } = useProfil();
   const audioBoshqaruvi = (yashirin) => profil?.is_owner && <ListeningAudiolari yashirin={yashirin} />;
   const ovozBor = typeof window !== "undefined" && "speechSynthesis" in window;
-  const [manba, setManba] = useState("diktant");
-  const [darajaI, setDarajaI] = useState(0);
+  const [manba, setManba] = useState("ss");
   const [dars, setDars] = useState(null);
   const [tezlik, setTezlik] = useState(1);
   const [ovozlar, setOvozlar] = useState([]);
@@ -109,8 +105,6 @@ export default function ListeningTrainer() {
   const [tOchiqBolim, setTOchiqBolim] = useState(null);
   const [tOchilmoqda, setTOchilmoqda] = useState(null);
   const ochishRef = useRef(0);
-
-  const daraja = DARAJALAR[darajaI];
 
   // Brauzer ovozlar ro'yxatini kech yuklaydi (Chrome) — tayyor bo'lganda olamiz.
   useEffect(() => {
@@ -124,10 +118,10 @@ export default function ListeningTrainer() {
     };
   }, [ovozBor]);
 
-  const toplam = manba === "diktant" ? null : toplamlar[manba];
+  const toplam = toplamlar[manba];
 
   useEffect(() => {
-    if (manba === "diktant" || toplam) return undefined;
+    if (toplam) return undefined;
     let bekor = false;
     setTXato(false);
     const yukla =
@@ -154,11 +148,6 @@ export default function ListeningTrainer() {
     setTDaraja(null);
     setTOchiqBolim(null);
     setTXato(false);
-  }
-
-  function diktantniOch(i) {
-    const d = daraja.darslar[i];
-    setDars({ kalit: `d-${daraja.kalit}-${i}`, sarlavha: `${daraja.kalit} · ${d.nom}`, gaplar: d.gaplar });
   }
 
   async function toplamDarsiniOch(yozuv) {
@@ -212,53 +201,24 @@ export default function ListeningTrainer() {
             className={"tugma" + (manba === kalit ? "" : " ikkinchi")}
             onClick={() => manbaniTanla(kalit)}
           >
-            {nom ?? t("listening_manba_diktant")}
+            {nom}
           </button>
         ))}
       </div>
-      {manba === "diktant" ? (
-        <>
-          {!ovozBor && <div className="xato-xabar" style={{ marginBottom: 10 }}>{t("listening_ovoz_yoq")}</div>}
-          <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginBottom: 14 }}>
-            {DARAJALAR.map((d, i) => (
-              <button
-                key={d.kalit}
-                className={"tugma kichik" + (i === darajaI ? "" : " ikkinchi")}
-                onClick={() => setDarajaI(i)}
-              >
-                {d.nom}
-              </button>
-            ))}
-          </div>
-          <div style={{ display: "grid", gap: 8 }}>
-            {daraja.darslar.map((d, i) => (
-              <button
-                key={d.nom}
-                className="tugma ikkinchi"
-                style={{ textAlign: "left" }}
-                onClick={() => diktantniOch(i)}
-              >
-                {i + 1}. {d.nom} <span className="izoh">({d.gaplar.length} {t("listening_gap")})</span>
-              </button>
-            ))}
-          </div>
-        </>
-      ) : (
-        <ToplamRoyxati
-          toplam={toplam}
-          boshXabar={manba === "ss" ? t("listening_ss_bosh") : t("listening_toplam_bosh")}
-          xato={tXato}
-          daraja={tDaraja}
-          setDaraja={(d) => {
-            setTDaraja(d);
-            setTOchiqBolim(null);
-          }}
-          ochiqBolim={tOchiqBolim}
-          setOchiqBolim={setTOchiqBolim}
-          ochilmoqda={tOchilmoqda}
-          onOch={toplamDarsiniOch}
-        />
-      )}
+      <ToplamRoyxati
+        toplam={toplam}
+        boshXabar={manba === "ss" ? t("listening_ss_bosh") : t("listening_toplam_bosh")}
+        xato={tXato}
+        daraja={tDaraja}
+        setDaraja={(d) => {
+          setTDaraja(d);
+          setTOchiqBolim(null);
+        }}
+        ochiqBolim={tOchiqBolim}
+        setOchiqBolim={setTOchiqBolim}
+        ochilmoqda={tOchilmoqda}
+        onOch={toplamDarsiniOch}
+      />
     </div>
   </>);
 }
