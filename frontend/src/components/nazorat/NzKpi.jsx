@@ -3,12 +3,22 @@
 import { useI18n } from "../../i18n";
 import { foizMatn, toldir } from "./yordamchi";
 
-export default function NzKpi({ kpi }) {
+// Matn-TZ 865: `onEtibor` berilsa «E’tibor talab» kartasi tugma bo‘ladi (bosilganda ro‘yxat ochiladi).
+export default function NzKpi({ kpi, onEtibor, etiborOchiq = false }) {
   const { t } = useI18n();
   const { faollik, ortacha, bajarilish, etibor } = kpi;
   const sabablar = Object.entries(etibor.sabablar || {})
     .filter(([, n]) => n > 0)
     .map(([s, n]) => `${t(`nazorat_sabab_${s}`)}: ${n}`);
+  const etiborIchi = (
+    <>
+      <div className="nom">{t("nazorat_kpi_etibor")}</div>
+      <div className="qiymat">
+        {etibor.soni} <small>{t("nazorat_oquvchi")}</small>
+      </div>
+      <div className="izoh">{sabablar.length ? sabablar.join(" · ") : t("nazorat_sabab_yoq")}</div>
+    </>
+  );
   return (
     <div className="stat-qator nz-kpi">
       <div className="stat">
@@ -30,13 +40,19 @@ export default function NzKpi({ kpi }) {
           {bajarilish ? t("nazorat_kpi_bajarilish_izoh") : t("nazorat_vazifa_yoq")}
         </div>
       </div>
-      <div className="stat">
-        <div className="nom">{t("nazorat_kpi_etibor")}</div>
-        <div className="qiymat">
-          {etibor.soni} <small>{t("nazorat_oquvchi")}</small>
-        </div>
-        <div className="izoh">{sabablar.length ? sabablar.join(" · ") : t("nazorat_sabab_yoq")}</div>
-      </div>
+      {onEtibor ? (
+        <button
+          type="button"
+          className={"stat nz-kpi-tugma" + (etiborOchiq ? " aktiv" : "")}
+          aria-expanded={etiborOchiq}
+          title={t("nazorat_etibor_royxat_ochish")}
+          onClick={onEtibor}
+        >
+          {etiborIchi}
+        </button>
+      ) : (
+        <div className="stat">{etiborIchi}</div>
+      )}
     </div>
   );
 }

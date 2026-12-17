@@ -801,9 +801,8 @@ def _qidiruvga_mosmi(talaba, q):
                for qiymat in (talaba.first_name, talaba.last_name, talaba.username, talaba.get_full_name()))
 
 
-def guruh_matritsasi(guruh, davr, bolim="all", holat="all", q=""):
-    """A-2 javobi (TZ 5.4). So‘rovlar: a’zolar, daraja tuzilmasi, urinishlar, testlar, faollik, XP,
-    test ochilishi — o‘quvchilar va ustunlar soniga bog‘liq emas (NFT-1)."""
+def _guruh_hisoblari(guruh, davr):
+    """Guruh a’zolarining hisoblari (holati bilan) va matritsa ustunlari uchun xom ma’lumot."""
     azolar = guruh_azolari(guruh)
     idlar = [a.talaba_id for a in azolar]
     tuz = daraja_tuzilmasi(guruh.daraja_id)
@@ -811,11 +810,18 @@ def guruh_matritsasi(guruh, davr, bolim="all", holat="all", q=""):
     test_ur, testlar = test_urinishlari(idlar, davr)
     vocab_ur = vocab_urinishlari(idlar, list(tuz.vocab_sozlar), davr) if tuz.kurs_rejimi else {}
     faollik = faollik_yukla(idlar, davr, test_ur)
-    xp = xp_yukla(idlar) if idlar else {}
-
     hisoblar = [talaba_hisobi(a, tuz, kurs_ur, test_ur, faollik, davr, vocab_ur) for a in azolar]
     for h in hisoblar:
         talaba_holati(h, davr)
+    return hisoblar, tuz, kurs_ur, test_ur, testlar
+
+
+def guruh_matritsasi(guruh, davr, bolim="all", holat="all", q=""):
+    """A-2 javobi (TZ 5.4). So‘rovlar: a’zolar, daraja tuzilmasi, urinishlar, testlar, faollik, XP,
+    test ochilishi — o‘quvchilar va ustunlar soniga bog‘liq emas (NFT-1)."""
+    hisoblar, tuz, kurs_ur, test_ur, testlar = _guruh_hisoblari(guruh, davr)
+    idlar = [h.azolik.talaba_id for h in hisoblar]
+    xp = xp_yukla(idlar) if idlar else {}
     ustunlar = _ustunlar(guruh, tuz, kurs_ur, test_ur, testlar, davr, bolim)
 
     q = (q or "").strip()
@@ -842,6 +848,38 @@ def guruh_matritsasi(guruh, davr, bolim="all", holat="all", q=""):
         "yangilangan": _mahalliy(davr.hozir),
         "kpi": kpi(hisoblar, bolim, davr),
         "ustunlar": [{k: v for k, v in u.items() if not k.startswith("_")} for u in ustunlar],
+        "talabalar": talabalar,
+    }
+
+
+def hammasi_paneli(guruhlar, davr, bolim="all", q=""):
+    """Matn-TZ 865: «Hammasi» — doiradagi barcha guruhlar bo‘yicha KPI va «E’tibor talab»
+    o‘quvchilar ro‘yxati. Har a’zolik alohida sanaladi (ikki guruhdagi o‘quvchi — ikki qator,
+    har biri o‘z guruhi bilan); holat qoidalari guruh matritsasidagi bilan bir xil."""
+    hammasi = []
+    talabalar = []
+    q = (q or "").strip()
+    guruhlar = list(guruhlar)
+    for guruh in guruhlar:
+        hisoblar = _guruh_hisoblari(guruh, davr)[0]
+        hammasi += hisoblar
+        for h in hisoblar:
+            if h.holat != HOLAT_ETIBOR or (q and not _qidiruvga_mosmi(h.talaba, q)):
+                continue
+            talabalar.append({
+                "id": h.talaba.id,
+                "ism": _ism(h.talaba),
+                "rasm_url": _rasm_url(h.talaba),
+                "guruh": {"id": guruh.id, "nomi": guruh.name},
+                "oxirgi_natija": _mahalliy_sana(h.faollik.oxirgi),
+                "sabablar": h.sabablar,
+            })
+    talabalar.sort(key=lambda r: (r["ism"].casefold(), r["guruh"]["nomi"].casefold(), r["guruh"]["id"]))
+    return {
+        "davr": davr.dict(),
+        "yangilangan": _mahalliy(davr.hozir),
+        "guruhlar_soni": len(guruhlar),
+        "kpi": kpi(hammasi, bolim, davr),
         "talabalar": talabalar,
     }
 

@@ -1443,6 +1443,17 @@ input.imtihon-bosh-joy.faol { border-color: var(--sariq-toq); box-shadow: 0 0 0 
   border-radius: 8px; font-size: 16px; cursor: pointer;
 }
 .nz-bosh-holat { padding: 24px; text-align: center; color: var(--matn-sokin); }
+
+/* Matn-TZ 865: «Hammasi» rejimida bosiladigan «E’tibor talab» kartasi va ro‘yxati. */
+.nz-kpi-tugma { font: inherit; color: inherit; text-align: left; cursor: pointer; width: 100%; }
+.nz-kpi-tugma:hover { border-color: var(--sariq-toq); }
+.nz-kpi-tugma.aktiv { border-color: var(--sariq-toq); box-shadow: 0 0 0 1px var(--sariq-toq); }
+.nz-kpi-tugma:focus-visible { outline: 2px solid var(--sariq-toq); outline-offset: 2px; }
+.nz-etibor-sarlavha { margin: 0; font-size: 16px; }
+.nz-etibor-oram { overflow-x: auto; }
+.nz-etibor-jadval { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+.nz-etibor-jadval th { text-align: left; font-size: 12px; color: var(--matn-sokin); font-weight: 600; padding: 6px 8px; border-bottom: 1px solid var(--chiziq); }
+.nz-etibor-jadval td { padding: 4px 8px; border-bottom: 1px solid var(--chiziq); vertical-align: middle; }
 .nz-matritsa-karta { display: grid; gap: 10px; min-width: 0; padding: 16px; }
 .nz-tablar { margin: 0; overflow-x: auto; }
 .nz-tablar button.aktiv { background: var(--komir); color: var(--sariq); border-color: var(--komir); }

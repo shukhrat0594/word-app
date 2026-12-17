@@ -19,6 +19,13 @@ Format (qat'iy, parser shunga tayanadi):
 
 ---
 
+## 2026-12-17 — Nazorat paneli: barcha guruhlar bo‘yicha «E’tibor talab»
+
+- «Guruh» ro‘yxatida yangi variant — **«Hammasi (barcha guruhlar)»**. Tanlansa, kartalar ustozning hamma
+  guruhlari bo‘yicha jami ko‘rsatadi, jumladan «E’tibor talab» o‘quvchilarning umumiy soni.
+- «E’tibor talab» kartasini bossangiz, shu o‘quvchilar ro‘yxati ochiladi: ismi, guruhi, sababi va oxirgi
+  natija sanasi. Ismni bossangiz — o‘sha guruh tanlanib, o‘quvchi kartasi ochiladi.
+
 ## 2026-12-17 — O‘qituvchilarga AI trenajyorlar ochildi
 
 - O‘qituvchi menyusida endi «AI Speaking Trainer», «AI Grammar Coach» va «Listening trainer» bo‘limlari ham bor.
