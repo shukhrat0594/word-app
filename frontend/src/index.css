@@ -1472,7 +1472,7 @@ input.imtihon-bosh-joy.faol { border-color: var(--sariq-toq); box-shadow: 0 0 0 
 .nz-matritsa th, .nz-matritsa td { padding: 4px; border-bottom: 1px solid var(--chiziq); background: var(--sirt); }
 /* Matn-TZ 855: sarlavha z 20, «O‘quvchi» va «Jami» ustunlari z 15 (o‘ng soya bilan), burchak z 30.
    «Jami» ning `left` i — ism ustunining qat’iy kengligi (--nz-ism-k). */
-.nz-matritsa { --nz-ism-k: 220px; --nz-jami-k: 84px; }
+.nz-matritsa { --nz-ism-k: 220px; --nz-qamrov-k: 96px; --nz-jami-k: 84px; }
 .nz-matritsa thead th {
   position: sticky; top: 0; z-index: 20; vertical-align: bottom; text-align: left;
   font-size: 12px; color: var(--matn-sokin); font-weight: 700; padding: 8px 6px;
@@ -1481,12 +1481,24 @@ input.imtihon-bosh-joy.faol { border-color: var(--sariq-toq); box-shadow: 0 0 0 
   position: sticky; left: 0; z-index: 15; width: var(--nz-ism-k); min-width: var(--nz-ism-k); max-width: var(--nz-ism-k);
   box-sizing: border-box; text-align: left;
 }
+.nz-matritsa .nz-qamrov-ustun {
+  position: sticky; left: var(--nz-ism-k); z-index: 15; width: var(--nz-qamrov-k); min-width: var(--nz-qamrov-k);
+  max-width: var(--nz-qamrov-k); box-sizing: border-box; text-align: center; padding-left: 4px; padding-right: 4px;
+}
+.nz-qamrov {
+  position: relative; display: flex; align-items: center; justify-content: center; width: 100%; height: 28px;
+  border-radius: 8px; background: var(--sirt-2); border: 1px solid var(--chiziq); overflow: hidden;
+  font-size: 13px; font-weight: 700; color: var(--matn); font-variant-numeric: tabular-nums;
+}
+.nz-qamrov-tola { position: absolute; left: 0; top: 0; bottom: 0; background: #9fd6b0; transition: width .3s; }
+.nz-qamrov-son { position: relative; }
+.nz-qamrov-yoq { color: var(--matn-sokin); font-weight: 500; }
 .nz-matritsa .nz-jami-ustun {
-  position: sticky; left: var(--nz-ism-k); z-index: 15; width: var(--nz-jami-k); min-width: var(--nz-jami-k);
+  position: sticky; left: calc(var(--nz-ism-k) + var(--nz-qamrov-k)); z-index: 15; width: var(--nz-jami-k); min-width: var(--nz-jami-k);
   box-sizing: border-box; text-align: center; border-right: 1px solid var(--chiziq);
   box-shadow: 6px 0 8px -6px rgba(0, 0, 0, .25);
 }
-.nz-matritsa thead .nz-ism-ustun, .nz-matritsa thead .nz-jami-ustun { z-index: 30; }
+.nz-matritsa thead .nz-ism-ustun, .nz-matritsa thead .nz-qamrov-ustun, .nz-matritsa thead .nz-jami-ustun { z-index: 30; }
 .nz-saralash {
   border: none; background: none; padding: 0; color: inherit; font: inherit; font-weight: 700; cursor: pointer;
   text-decoration: underline dotted; text-underline-offset: 3px; white-space: nowrap;
@@ -1599,7 +1611,7 @@ button.nz-k:focus-visible { outline: 2px solid var(--sariq-toq); outline-offset:
   .nz-filtr-qator .ht-filtr { flex: 1 1 45%; min-width: 0; }
   .nz-filtr-guruh, .nz-filtr-qator .ht-filtr-keng { flex-basis: 100% !important; }
   .nz-matritsa-karta { padding: 10px; }
-  .nz-matritsa { --nz-ism-k: 136px; --nz-jami-k: 70px; }
+  .nz-matritsa { --nz-ism-k: 136px; --nz-qamrov-k: 72px; --nz-jami-k: 70px; }
   .nz-avatar { display: none; }
   .nz-ism-matn { overflow: hidden; }
   .nz-ism-ost { white-space: normal; }

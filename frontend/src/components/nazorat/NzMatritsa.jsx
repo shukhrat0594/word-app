@@ -1,6 +1,7 @@
 // O‘zlashtirish matritsasi (TZ FT-2.2 … FT-2.4, Matn-TZ 855): o‘quvchilar × Unit bo‘limlari
 // (SB/WB, Vocabulary, Unit testi) / IELTS testi.
-// Sarlavha qatori, «O‘quvchi» va «Jami» ustunlari yopishqoq; jadval faqat o‘z ichida aylanadi (FT-9.3).
+// Sarlavha qatori, «O‘quvchi», «Bajarildi» va «Jami» ustunlari yopishqoq; jadval faqat o‘z ichida aylanadi (FT-9.3).
+// «Bajarildi» (Matn-TZ 883) — tanlangan bo‘lim filtriga qarab qamrov foizi (to‘lib boruvchi chiziq).
 // Katak ustida (sichqoncha) yoki bosilganda (telefon) tooltip chiqadi; ism bosilsa — o‘quvchi kartasi.
 // «Jami» sarlavhasi bosilsa — o‘quvchilar saralanadi (kamayish → o‘sish → asl tartib).
 // Tepadagi bo‘lim filtri faqat ustunlarni yashiradi (so‘rov yubormaydi; «Jami» o‘zgarmaydi).
@@ -74,6 +75,45 @@ function Tooltip({ tt, t }) {
       ))}
       {ielts && <div className="nz-tooltip-izoh">👁 {t("nazorat_javob_korsatilgan")}</div>}
     </div>
+  );
+}
+
+/** Matn-TZ 883, «Bajarildi» ustuni: ko‘rinib turgan ustunlardagi vazifalarning kamida 1 marta
+ * bajarilgani (`jami_katagi` sanog‘i bilan bir xil): Unit / Unit testi — har mashq, Vocabulary va
+ * IELTS testi — har ustun bitta vazifa. Ustun yo‘q bo‘lsa — null. */
+function qamrovHisobla(kataklar, ustunlar) {
+  let bajarilgan = 0;
+  let jami = 0;
+  for (const u of ustunlar) {
+    const k = kataklar?.[u.id];
+    if (u.tur === "unit" || u.tur === "unit_test") {
+      jami += k?.jami ?? u.elementlar ?? 0;
+      bajarilgan += k?.bajarilgan ?? 0;
+    } else {
+      jami += 1;
+      if (k && k.holat !== "boshlanmagan" && k.holat !== "bosh") bajarilgan += 1;
+    }
+  }
+  if (!jami) return null;
+  return { bajarilgan, jami, foiz: Math.round((bajarilgan / jami) * 100) };
+}
+
+/** Katak ichida chapdan to‘lib boruvchi chiziq, o‘rtada foiz. */
+function NzQamrov({ q, t }) {
+  if (!q) return <span className="nz-qamrov nz-qamrov-yoq">—</span>;
+  return (
+    <span
+      className="nz-qamrov"
+      role="progressbar"
+      aria-valuemin={0}
+      aria-valuemax={100}
+      aria-valuenow={q.foiz}
+      aria-label={t("nazorat_ustun_qamrov")}
+      title={`${q.bajarilgan}/${q.jami}`}
+    >
+      <span className="nz-qamrov-tola" style={{ width: `${q.foiz}%` }} />
+      <span className="nz-qamrov-son">{q.foiz}%</span>
+    </span>
   );
 }
 
@@ -162,6 +202,9 @@ export default function NzMatritsa({ ustunlar, talabalar, onTalaba }) {
           <thead>
             <tr>
               <th className="nz-ism-ustun" scope="col">{t("nazorat_ustun_oquvchi")}</th>
+              <th className="nz-qamrov-ustun" scope="col" title={t("nazorat_qamrov_izoh")}>
+                {t("nazorat_ustun_qamrov")}
+              </th>
               <th
                 className="nz-jami-ustun"
                 scope="col"
@@ -197,6 +240,9 @@ export default function NzMatritsa({ ustunlar, talabalar, onTalaba }) {
                     </span>
                   </button>
                 </th>
+                <td className="nz-qamrov-ustun">
+                  <NzQamrov q={qamrovHisobla(tl.kataklar, korinadigan)} t={t} />
+                </td>
                 <td className="nz-jami-ustun">
                   <span className="nz-jami-katak">
                     <span className="nz-k-asosiy">{foizMatn(tl.jami?.foiz)}</span>

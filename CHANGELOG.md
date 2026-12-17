@@ -19,6 +19,13 @@ Format (qat'iy, parser shunga tayanadi):
 
 ---
 
+## 2026-12-17 — O‘zlashtirish matritsasi: «Bajarildi» ustuni
+
+- Matritsada o‘quvchi ismidan keyin yangi **«Bajarildi»** ustuni: o‘quvchi o‘z darajasidagi vazifalarning
+  necha foizini kamida 1 marta bajargani katak ichida to‘lib boruvchi chiziq va o‘rtadagi foiz bilan ko‘rinadi.
+- Foiz tepadagi bo‘lim filtriga qarab o‘zgaradi: SB / WB va Unit testlari — mashqlar soni, Vocabulary — har Unit testi,
+  «Hammasi» — barcha bo‘limlar birga. Kursor bilan ustiga borsangiz — «bajarilgan/jami» soni chiqadi.
+
 ## 2026-12-17 — Listening trainer: «Diktant» bo‘limi olib tashlandi
 
 - Listening trainer’da endi «Diktant» tugmasi yo‘q: sahifa «Short Stories» bilan ochiladi.
