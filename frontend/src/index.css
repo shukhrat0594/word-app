@@ -1490,7 +1490,10 @@ input.imtihon-bosh-joy.faol { border-color: var(--sariq-toq); box-shadow: 0 0 0 
   border-radius: 8px; background: var(--sirt-2); border: 1px solid var(--chiziq); overflow: hidden;
   font-size: 13px; font-weight: 700; color: var(--matn); font-variant-numeric: tabular-nums;
 }
-.nz-qamrov-tola { position: absolute; left: 0; top: 0; bottom: 0; background: #9fd6b0; transition: width .3s; }
+.nz-qamrov-tola {
+  position: absolute; left: 0; top: 0; bottom: 0; background: color-mix(in srgb, var(--yaxshi) 40%, var(--sirt));
+  transition: width .3s;
+}
 .nz-qamrov-son { position: relative; }
 .nz-qamrov-yoq { color: var(--matn-sokin); font-weight: 500; }
 .nz-matritsa .nz-jami-ustun {

@@ -80,7 +80,8 @@ function Tooltip({ tt, t }) {
 
 /** Matn-TZ 883, «Bajarildi» ustuni: ko‘rinib turgan ustunlardagi vazifalarning kamida 1 marta
  * bajarilgani (`jami_katagi` sanog‘i bilan bir xil): Unit / Unit testi — har mashq, Vocabulary va
- * IELTS testi — har ustun bitta vazifa. Ustun yo‘q bo‘lsa — null. */
+ * IELTS testi — har ustun bitta vazifa. Ustun yo‘q bo‘lsa — null. Foiz pastga yaxlitlanadi:
+ * 100% — faqat hammasi bajarilganda (200 tadan 199 tasi «100%» bo‘lib ko‘rinmasin). */
 function qamrovHisobla(kataklar, ustunlar) {
   let bajarilgan = 0;
   let jami = 0;
@@ -95,7 +96,7 @@ function qamrovHisobla(kataklar, ustunlar) {
     }
   }
   if (!jami) return null;
-  return { bajarilgan, jami, foiz: Math.round((bajarilgan / jami) * 100) };
+  return { bajarilgan, jami, foiz: Math.floor((100 * bajarilgan) / jami) };
 }
 
 /** Katak ichida chapdan to‘lib boruvchi chiziq, o‘rtada foiz. */
