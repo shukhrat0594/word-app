@@ -19,6 +19,11 @@ Format (qat'iy, parser shunga tayanadi):
 
 ---
 
+## 2026-12-18 — Talaba matritsasida bo‘lim filtri
+
+- Talaba bosh sahifasidagi «O‘zlashtirish matritsasi» tepasida bo‘lim tugmalari paydo bo‘ldi: Hammasi, SB / WB, Vocabulary, Unit testlari, Listening trainer.
+- Tugma bosilsa, matritsada faqat shu bo‘lim ustunlari qoladi; «Jami» o‘zgarmaydi.
+
 ## 2026-12-18 — Telefonda talaba bosh sahifasi ekranga sig‘adi
 
 - Talaba bosh sahifasidagi «O‘zlashtirish matritsasi» telefonda butun sahifani ekrandan kengaytirib yuborardi: kartalar o‘ng chetdan chiqib, «Ko‘nikmalar» grafigining yozuvlari kesilardi.
