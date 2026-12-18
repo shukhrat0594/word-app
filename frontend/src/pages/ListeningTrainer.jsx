@@ -407,6 +407,9 @@ function DarsOynasi({ dars, ovozBor, ovozlar, tezlik, setTezlik, onYop, onNatija
   // Matn-TZ 901: har gapning BIRINCHI tekshiruvi to'g'rimi (javob ko'rsatilgandan keyingisi — yo'q).
   // Dars oxirida «Darsni tugatish» bosilganda natija (to'g'ri gaplar / jami gaplar) saqlanadi.
   const birinchiRef = useRef({});
+  // Birorta gap ham tekshirilmasa (faqat «Keyingi» bilan o'tib ketilsa) natija saqlanmaydi —
+  // bo'sh o'tish 1-urinish 0% bo'lib qolmasin va katak bo'sh (vazifaga havolali) qolsin.
+  const tekshirildiRef = useRef(false);
   const [matn, setMatn] = useState("");
   const [natija, setNatija] = useState(null);
   const [ochildi, setOchildi] = useState(false);
@@ -532,6 +535,7 @@ function DarsOynasi({ dars, ovozBor, ovozlar, tezlik, setTezlik, onYop, onNatija
   function tekshir() {
     if (!matn.trim()) return;
     const n = dars.tekshiruv === "ixcham" ? ixchamTekshir(gap, matn) : gapniTekshir(gap, matn);
+    tekshirildiRef.current = true;
     if (!(gapI in birinchiRef.current)) birinchiRef.current[gapI] = !ochildi && n.every((x) => x.mos);
     setNatija(n);
   }
@@ -542,7 +546,7 @@ function DarsOynasi({ dars, ovozBor, ovozlar, tezlik, setTezlik, onYop, onNatija
   }
 
   function tugat() {
-    if (onNatija) onNatija(Object.values(birinchiRef.current).filter(Boolean).length, dars.gaplar.length);
+    if (onNatija && tekshirildiRef.current) onNatija(Object.values(birinchiRef.current).filter(Boolean).length, dars.gaplar.length);
     onYop();
   }
 

@@ -26,6 +26,7 @@ Format (qat'iy, parser shunga tayanadi):
   ustun bo‘lib chiqadi. O‘qituvchi dars qaysi darajalarga biriktirilganini ko‘radi.
 - **Natija saqlanadi:** o‘quvchi darsni oxirigacha o‘tib «Darsni tugatish»ni bossa, birinchi urinishda to‘g‘ri
   yozilgan gaplar soni saqlanadi (masalan 7/10) va matritsadagi katakda ko‘rinadi. Qayta o‘tsa — «→ N%».
+  Birorta gap ham tekshirilmay o‘tib ketilsa, natija saqlanmaydi (katak bo‘sh qoladi).
 - **Matritsada «Listening trainer» filtri** endi shu ustunlarni ko‘rsatadi. Bo‘sh katakni bossangiz, o‘sha dars
   Listening trainer’da darhol ochiladi.
 - **O‘quvchining bosh sahifasidagi o‘z matritsasida** ham Listening ustunlari bor: bajarilmagan dars katagini
