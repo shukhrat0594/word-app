@@ -91,7 +91,16 @@ export function ustunKodi(ustun, t) {
   if (ustun.tur === "unit") return `${ustun.kod} · SB/WB`;
   if (ustun.tur === "vocab") return `${ustun.kod} · Vocab`;
   if (ustun.tur === "unit_test") return `${ustun.kod} · ${t("nazorat_test")}`;
+  if (ustun.tur === "lt") return "Listening";
   return ustun.nomi;
+}
+
+// Matn-TZ 901: Listening trainer to‘plamining qisqa nomi (ustun sarlavhasining 2-qatori).
+const LT_QISQA = { "short-stories": "SS", conversations: "Conv", "spelling-names": "Names", numbers: "Numbers" };
+
+/** Matn-TZ 901: Listening trainer darsini ochuvchi manzil (`ListeningTrainer` o‘qiydi). */
+export function ltManzil({ toplam, n }) {
+  return `/listening-trainer?toplam=${encodeURIComponent(toplam)}&n=${n}`;
 }
 
 /** Sarlavhaning 2-qatori — hajmi: «15 ta mashq», «63 so‘z», «1 ta test»; IELTS testida — bo‘lim. */
@@ -99,6 +108,7 @@ export function ustunHajmi(ustun, t) {
   if (ustun.tur === "unit") return toldir(t("nazorat_mashq_soni"), { n: ustun.elementlar });
   if (ustun.tur === "vocab") return toldir(t("nazorat_soz_soni"), { n: ustun.elementlar });
   if (ustun.tur === "unit_test") return toldir(t("nazorat_test_soni"), { n: ustun.elementlar });
+  if (ustun.tur === "lt") return `${LT_QISQA[ustun.toplam] ?? ustun.toplam} #${ustun.n}`;
   return ustun.bolim ? ustun.bolim.charAt(0).toUpperCase() + ustun.bolim.slice(1) : "";
 }
 

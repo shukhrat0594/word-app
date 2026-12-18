@@ -1177,3 +1177,57 @@ def korinadigan_moklar(user, manba=None):
         else ImtihonMock.objects.all()
     )
     return qs.filter(manba=manba) if manba else qs
+
+
+# ── Listening trainer: darajaga biriktirilgan vazifalar va natijalar (Matn-TZ 901) ──
+
+LISTENING_TOPLAMLARI = (
+    ("short-stories", "Short Stories"),
+    ("conversations", "Conversations"),
+    ("spelling-names", "Spelling names"),
+    ("numbers", "Numbers"),
+)
+
+
+class ListeningVazifa(models.Model):
+    """Kurs darajasiga (masalan Beginner) biriktirilgan Listening trainer darsi. «O‘zlashtirish
+    matritsasi»da shu darajadagi guruhlar uchun alohida ustun bo‘lib ko‘rinadi."""
+
+    daraja = models.ForeignKey("courses.KursTugun", on_delete=models.CASCADE, related_name="listening_vazifalari")
+    toplam = models.CharField(max_length=20, choices=LISTENING_TOPLAMLARI)
+    dars_n = models.PositiveIntegerField()
+    nomi = models.CharField(max_length=200, help_text="Dars nomi (matritsa sarlavhasi uchun)")
+    yaratgan = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.SET_NULL, null=True, blank=True,
+                                 related_name="+")
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        verbose_name_plural = "Listening vazifalari"
+        ordering = ["daraja_id", "created_at", "id"]
+        constraints = [
+            models.UniqueConstraint(fields=["daraja", "toplam", "dars_n"], name="listening_vazifa_takrorlanmas"),
+        ]
+
+    def __str__(self):
+        return f"{self.daraja_id} — {self.toplam} #{self.dars_n}"
+
+
+class ListeningNatija(models.Model):
+    """Listening trainer darsining bitta to‘liq o‘tilishi: `ball` — birinchi tekshiruvda
+    (javob ko‘rsatilmasdan) to‘g‘ri yozilgan gaplar, `jami` — darsdagi gaplar soni."""
+
+    talaba = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE,
+                               related_name="listening_natijalari")
+    toplam = models.CharField(max_length=20, choices=LISTENING_TOPLAMLARI)
+    dars_n = models.PositiveIntegerField()
+    ball = models.PositiveIntegerField()
+    jami = models.PositiveIntegerField()
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        verbose_name_plural = "Listening natijalari"
+        ordering = ["created_at", "id"]
+        indexes = [models.Index(fields=["talaba", "toplam", "dars_n"], name="listening_natija_talaba")]
+
+    def __str__(self):
+        return f"{self.talaba_id} — {self.toplam} #{self.dars_n}: {self.ball}/{self.jami}"

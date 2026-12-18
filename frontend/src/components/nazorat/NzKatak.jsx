@@ -33,7 +33,7 @@ export default function NzKatak({ katak, tur }) {
       </>
     );
   }
-  if (tur === "vocab") {
+  if (tur === "vocab" || tur === "lt") {
     const yaxshiroq = katak.eng_yaxshi != null && katak.foiz != null && katak.eng_yaxshi > katak.foiz;
     return (
       <>

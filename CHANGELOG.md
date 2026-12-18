@@ -19,6 +19,18 @@ Format (qat'iy, parser shunga tayanadi):
 
 ---
 
+## 2026-12-18 — Listening trainer vazifalari matritsada
+
+- **Darsni darajaga biriktirish:** Listening trainer’da darsni ochganda pastda «Darajaga biriktirish» bo‘limi bor
+  (owner va administrator). Darajani tanlab biriktirsangiz, shu darajadagi guruhlar matritsasida dars alohida
+  ustun bo‘lib chiqadi. O‘qituvchi dars qaysi darajalarga biriktirilganini ko‘radi.
+- **Natija saqlanadi:** o‘quvchi darsni oxirigacha o‘tib «Darsni tugatish»ni bossa, birinchi urinishda to‘g‘ri
+  yozilgan gaplar soni saqlanadi (masalan 7/10) va matritsadagi katakda ko‘rinadi. Qayta o‘tsa — «→ N%».
+- **Matritsada «Listening trainer» filtri** endi shu ustunlarni ko‘rsatadi. Bo‘sh katakni bossangiz, o‘sha dars
+  Listening trainer’da darhol ochiladi.
+- **O‘quvchining bosh sahifasidagi o‘z matritsasida** ham Listening ustunlari bor: bajarilmagan dars katagini
+  bossa, dars Listening trainer’da ochiladi; tugatgach natijasi shu katakda ko‘rinadi.
+
 ## 2026-12-17 — O‘zlashtirish matritsasi: «Bajarildi» ustuni
 
 - Matritsada o‘quvchi ismidan keyin yangi **«Bajarildi»** ustuni: o‘quvchi o‘z darajasidagi vazifalarning

@@ -6,9 +6,10 @@
 import { useNavigate } from "react-router-dom";
 import { useI18n } from "../../i18n";
 import NzKatak from "./NzKatak";
-import { foizMatn, katakKlassi, ustunHajmi, ustunKodi, ustunNomi, useNzMalumot } from "./yordamchi";
+import { foizMatn, katakKlassi, ltManzil, ustunHajmi, ustunKodi, ustunNomi, useNzMalumot } from "./yordamchi";
 
 function havolaYoli(h) {
+  if (h.toplam) return ltManzil(h); // Matn-TZ 901: Listening trainer vazifasi
   return `/kurslar?tugun=${h.tugun}${h.mashq ? `&mashq=${h.mashq}` : ""}`;
 }
 
