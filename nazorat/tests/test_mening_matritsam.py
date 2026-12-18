@@ -3,7 +3,7 @@
 from django.test import TestCase
 
 from accounts.models import User
-from courses.models import KursSoz
+from courses.models import KursSoz, KursTestOchilishi
 
 from . import yordamchi as y
 
@@ -62,6 +62,27 @@ class MeningMatritsamTest(TestCase):
         self.assertIsNone(g["kataklar"][f"unit:{self.unit1.id}"]["havola"])
         k2 = g["kataklar"][f"unit:{self.unit2.id}"]
         self.assertEqual((k2["qulflangan"], k2["havola"]), (False, {"tugun": self.m3.tugun_id, "mashq": self.m3.id}))
+
+    def test_havola_kurslar_tartibida_avval_sb_keyin_wb(self):
+        # SB 1-mashq (tartib 1) yechilgan; SB 2-mashq (tartib 3) WB mashqidan (tartib 2) keyin
+        # tartiblanadi, lekin Kurslar daraxtida SB → WB: havola SB ning keyingi mashqiga.
+        sb2 = y.mashq_yarat(self.m1.tugun, 10, tartib=3)
+        k1 = self.ol(self.t).data["guruhlar"][0]["kataklar"][f"unit:{self.unit1.id}"]
+        self.assertEqual(k1["havola"], {"tugun": self.m1.tugun_id, "mashq": sb2.id})
+
+    def test_yopiq_unit_testida_havola_yoq(self):
+        tests = self.unit1.children.get(kalit="tests")
+        t1 = y.mashq_yarat(tests, 5, tartib=1)
+        t2 = y.mashq_yarat(tests, 5, tartib=2)
+        y.yechim(self.t, t1, 4, vaqt=y.kun_oldin(2))
+        ustun = f"unittest:{tests.id}"
+        # Guruhga ochilmagan (o‘zi yechgani uchun ustun bor) — Kurslar’da ko‘rinmaydi, havola yo‘q.
+        k = self.ol(self.t).data["guruhlar"][0]["kataklar"][ustun]
+        self.assertEqual((k["bajarilgan"], k["jami"], k["havola"]), (1, 2, None))
+        # Guruhga ochildi — havola yechilmagan test mashqiga.
+        KursTestOchilishi.objects.create(tugun=tests, guruh=self.guruh, ochilgan=y.hozir())
+        k = self.ol(self.t).data["guruhlar"][0]["kataklar"][ustun]
+        self.assertEqual(k["havola"], {"tugun": tests.id, "mashq": t2.id})
 
     def test_arxiv_guruh_kirmaydi(self):
         arxiv = y.guruh_yarat(self.markaz, self.ustoz, self.daraja, nomi="SINOV arxiv", faol=False)
