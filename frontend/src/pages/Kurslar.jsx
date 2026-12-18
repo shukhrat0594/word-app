@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState } from "react";
+import { createContext, useContext, useEffect, useRef, useState } from "react";
+import { useSearchParams } from "react-router-dom";
 import { api, apiBlobUrl, apiFayluniYuklab, apiForm } from "../api";
 import { AUDIO_HIMOYA, faqatBittaAudioIjro } from "../audio";
 import BlokMashqi from "../components/BlokMashqi";
@@ -1415,6 +1416,29 @@ function AdminMashqBoshqaruv({ tugunId, jsonKiritishKorinadi = true }) {
  * yerda faqat `talabaMi` tekshirilardi — o'qituvchi ADMIN paneliga
  * yuborilar, u esa backendda 403 qaytarar va xato `catch(() => {})` bilan
  * yutilib, o'qituvchiga BO'SH panel ko'rinardi. */
+/** Matn-TZ 900: bosh sahifadagi matritsa katagidan kelgan havola (`/kurslar?tugun=&mashq=`).
+ * `yol` — ildizdan maqsad tugungacha bo'lgan id'lar: shu tugunlar birinchi ochilishda ochiq
+ * boshlanadi, maqsad tugunning mashqlari ochiladi va kerakli mashqqa aylantiriladi. */
+const KursMaqsad = createContext(null);
+
+function maqsadYoli(daraxt, id) {
+  if (!id) return [];
+  const izla = (tugunlar) => {
+    for (const b of tugunlar || []) {
+      if (b.id === id) return [b.id];
+      const ichki = izla(b.children);
+      if (ichki) return [b.id, ...ichki];
+    }
+    return null;
+  };
+  return izla(daraxt.children) || [];
+}
+
+function maqsadgaAylantir(selektor) {
+  // Chizilish tugashini kutamiz (rasm/akkordeon ochilgandan keyin joy o'zgaradi).
+  setTimeout(() => document.querySelector(selektor)?.scrollIntoView({ behavior: "smooth", block: "start" }), 150);
+}
+
 function MashqPaneli({ tugunId, talabaMi, oqituvchiMi, jsonKiritishKorinadi = true, testMi = false }) {
   // Matn-TZ 759: Head Teacher — kuzatuvchi. Mashqlarni o'qituvchi kabi
   // (javoblari bilan) ko'radi; admin tahrirlash paneli unga chiqmaydi.
@@ -1423,6 +1447,7 @@ function MashqPaneli({ tugunId, talabaMi, oqituvchiMi, jsonKiritishKorinadi = tr
   const korinishMi = talabaMi || oqituvchiMi || kuzatuvchiMi;
   const javoblarOchiq = oqituvchiMi || kuzatuvchiMi;
   const { t } = useI18n();
+  const maqsad = useContext(KursMaqsad);
   const [mashqlar, setMashqlar] = useState(null);
   const [xato, setXato] = useState("");
 
@@ -1433,6 +1458,14 @@ function MashqPaneli({ tugunId, talabaMi, oqituvchiMi, jsonKiritishKorinadi = tr
       .catch((e) => setXato(e.data?.detail || t("xato_yuz_berdi")));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [tugunId, korinishMi]);
+
+  // Matn-TZ 900: havola bilan kelganda — kerakli mashqqa aylantirish (faqat birinchi yuklashda).
+  const aylantirildi = useRef(false);
+  useEffect(() => {
+    if (!mashqlar || aylantirildi.current || maqsad?.tugun !== tugunId || !maqsad.mashq) return;
+    aylantirildi.current = true;
+    maqsadgaAylantir(`[data-mashq-id~="${maqsad.mashq}"]`);
+  }, [mashqlar, maqsad, tugunId]);
 
   if (!korinishMi) {
     return <AdminMashqBoshqaruv tugunId={tugunId} jsonKiritishKorinadi={jsonKiritishKorinadi} />;
@@ -1477,23 +1510,25 @@ function MashqPaneli({ tugunId, talabaMi, oqituvchiMi, jsonKiritishKorinadi = tr
     const guruh = m.rasm_guruhi_id ? guruhlar.get(m.rasm_guruhi_id) : null;
     if (guruh && guruh.length > 1) {
       guruh.forEach((x) => chizilgan.add(x.id));
+      // `data-mashq-id` — Matn-TZ 900 havolasi shu belgi bo'yicha aylantiradi.
       bloklar.push(
-        <RasmGuruhBlok
-          key={`guruh-${m.rasm_guruhi_id}`}
-          guruh={guruh}
-          boshRaqam={raqam}
-          javoblarOchiq={javoblarOchiq}
-        />,
+        <div key={`guruh-${m.rasm_guruhi_id}`} data-mashq-id={guruh.map((x) => x.id).join(" ")}>
+          <RasmGuruhBlok guruh={guruh} boshRaqam={raqam} javoblarOchiq={javoblarOchiq} />
+        </div>,
       );
       raqam += guruh.length;
       continue;
     }
     chizilgan.add(m.id);
-    if (m.bloklar?.length) {
-      bloklar.push(<BlokMashqi key={m.id} mashq={m} raqam={raqam} javoblarOchiq={javoblarOchiq} />);
-    } else {
-      bloklar.push(<TalabaMashqi key={m.id} mashq={m} raqam={raqam} javoblarOchiq={javoblarOchiq} testMi={testMi} />);
-    }
+    bloklar.push(
+      <div key={m.id} data-mashq-id={m.id}>
+        {m.bloklar?.length ? (
+          <BlokMashqi mashq={m} raqam={raqam} javoblarOchiq={javoblarOchiq} />
+        ) : (
+          <TalabaMashqi mashq={m} raqam={raqam} javoblarOchiq={javoblarOchiq} testMi={testMi} />
+        )}
+      </div>,
+    );
     raqam += 1;
   }
 
@@ -2177,8 +2212,19 @@ function Tugun({ tugun, chuqurlik, adminMi, talabaMi, oqituvchiMi, royxatniYangi
   // faqat BITTASI ochiq turadi: ID saqlanadi (`ochiqBolaId`), farzandning
   // o'zi ochiqligi esa OTA orqali (`ochiqmi`/`onOchish`) boshqariladi —
   // shu tugunning o'zi qanday ochilgani esa YUQORIDAGI ota tomonidan.
-  const [ochiqBolaId, setOchiqBolaId] = useState(null);
-  const [mashqOchiq, setMashqOchiq] = useState(false);
+  // Matn-TZ 900: havola bilan kelganda maqsad yo'lidagi farzand va maqsad tugunning mashqlari
+  // birinchi ochilishda ochiq boshlanadi.
+  const maqsad = useContext(KursMaqsad);
+  const maqsadmi = !!maqsad && maqsad.tugun === tugun.id;
+  const [ochiqBolaId, setOchiqBolaId] = useState(
+    () => (maqsad && tugun.children?.find((b) => maqsad.yol.includes(b.id))?.id) ?? null,
+  );
+  const [mashqOchiq, setMashqOchiq] = useState(maqsadmi && tugun.oxirgi_qatlammi && !tugun.qulflangan);
+  useEffect(() => {
+    // Mashq ko'rsatilgan bo'lsa — `MashqPaneli` o'zi o'sha mashqqa aylantiradi.
+    if (maqsadmi && !maqsad.mashq) maqsadgaAylantir(`#kurs-tugun-${tugun.id}`);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
   const [faylXato, setFaylXato] = useState("");
   const [yuklanmoqda, setYuklanmoqda] = useState(false);
   const [tugallandimi, setTugallandimi] = useState(tugun.tugallandimi);
@@ -2282,7 +2328,7 @@ function Tugun({ tugun, chuqurlik, adminMi, talabaMi, oqituvchiMi, royxatniYangi
     // ==== Beginner Unit'iga xos 2 bo'lim — maxsus ko'rinish ====
     if (unitBolimi === "vocabulary") {
       return (
-        <div className="kurs-qator kurs-qator-oxirgi" style={{ display: "block" }}>
+        <div id={`kurs-tugun-${tugun.id}`} className="kurs-qator kurs-qator-oxirgi" style={{ display: "block" }}>
           <div
             style={{ paddingLeft: otstup, display: "flex", alignItems: "center", gap: 10, marginBottom: mashqOchiq ? 8 : 0, cursor: "pointer" }}
             onClick={() => setMashqOchiq((v) => !v)}
@@ -2315,7 +2361,7 @@ function Tugun({ tugun, chuqurlik, adminMi, talabaMi, oqituvchiMi, royxatniYangi
       // yerda "modal ochiqmi" degani.
       return (
         <>
-          <div className="kurs-qator kurs-qator-oxirgi" style={{ display: "block" }}>
+          <div id={`kurs-tugun-${tugun.id}`} className="kurs-qator kurs-qator-oxirgi" style={{ display: "block" }}>
             <div
               style={{ paddingLeft: otstup, display: "flex", alignItems: "center", gap: 10, cursor: "pointer" }}
               onClick={() => setMashqOchiq(true)}
@@ -2350,7 +2396,7 @@ function Tugun({ tugun, chuqurlik, adminMi, talabaMi, oqituvchiMi, royxatniYangi
       // 2026-10-11 (Matn-TZ 246): Unit bo'yicha testlar — oddiy mashqlar
       // (variantli savollar), admin JSON orqali kiritadi.
       return (
-        <div className="kurs-qator kurs-qator-oxirgi" style={{ display: "block" }}>
+        <div id={`kurs-tugun-${tugun.id}`} className="kurs-qator kurs-qator-oxirgi" style={{ display: "block" }}>
           <div
             style={{ paddingLeft: otstup, display: "flex", alignItems: "center", gap: 10, marginBottom: mashqOchiq ? 8 : 0, cursor: "pointer" }}
             onClick={() => setMashqOchiq((v) => !v)}
@@ -2414,7 +2460,7 @@ function Tugun({ tugun, chuqurlik, adminMi, talabaMi, oqituvchiMi, royxatniYangi
       // 2026-08-19(2), foydalanuvchi talabi: alohida "Ochish" tugmasi
       // emas, qator ustiga bosilganda ochilsin/yopilsin.
       return (
-        <div className="kurs-qator kurs-qator-oxirgi" style={{ display: "block" }}>
+        <div id={`kurs-tugun-${tugun.id}`} className="kurs-qator kurs-qator-oxirgi" style={{ display: "block" }}>
           <div
             style={{ paddingLeft: otstup, display: "flex", alignItems: "center", gap: 10, marginBottom: mashqOchiq ? 8 : 0, cursor: "pointer" }}
             onClick={() => setMashqOchiq((v) => !v)}
@@ -3013,11 +3059,25 @@ export default function Kurslar() {
   // so'z qoldi) bilan chiziladi, hammasi tarjima qilingan bo'lsa
   // butunlay yo'qoladi.
   const [tarjimaKey, setTarjimaKey] = useState(0);
+  // Matn-TZ 900: `?tugun=&mashq=` — bosh sahifadagi matritsa katagidan kelgan havola. Yo'l
+  // daraxt birinchi yuklanganda bir marta hisoblanadi (keyingi yangilashlar ochiq tugunlarni
+  // o'zgartirmaydi). Tugun daraxtda yo'q bo'lsa (qulflangan / yopiq test) — oddiy ko'rinish.
+  const [searchParams] = useSearchParams();
+  const [maqsad, setMaqsad] = useState(null);
+  const maqsadHisoblandi = useRef(false);
 
   function yukla() {
     api("/api/kurslar/daraxt/").then((d) => {
+      let yol = [];
+      if (!maqsadHisoblandi.current) {
+        maqsadHisoblandi.current = true;
+        const tugunId = Number(searchParams.get("tugun")) || null;
+        yol = maqsadYoli(d, tugunId);
+        // `daraxt` bilan bir renderda o'rnatiladi — tugunlar birinchi chizilishidayoq maqsadni ko'radi.
+        if (yol.length) setMaqsad({ yol, tugun: tugunId, mashq: Number(searchParams.get("mashq")) || null });
+      }
       setDaraxt(d);
-      setOchiqIldizId((joriy) => joriy ?? d.children.find((c) => !c.tez_kunda)?.id ?? null);
+      setOchiqIldizId((joriy) => joriy ?? yol[0] ?? d.children.find((c) => !c.tez_kunda)?.id ?? null);
     }).catch(() => {});
   }
 
@@ -3028,6 +3088,7 @@ export default function Kurslar() {
   if (!daraxt) return <div className="yuklanmoqda">{t("yuklanmoqda")}</div>;
 
   return (
+    <KursMaqsad.Provider value={maqsad}>
     <div className="karta">
       <h3>{t("nav_kurslar")}</h3>
       {adminMi && <KurslarSaqlashYuklash daraxt={daraxt} royxatniYangila={yukla} />}
@@ -3047,5 +3108,6 @@ export default function Kurslar() {
         />
       ))}
     </div>
+    </KursMaqsad.Provider>
   );
 }

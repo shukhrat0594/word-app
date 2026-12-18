@@ -388,6 +388,7 @@ class DarajaTuzilmasi:
     tests_tugunlari: dict = field(default_factory=dict)  # {unit_id: tests tuguni id}
     vocab_tugunlari: dict = field(default_factory=dict)  # {unit_id: vocabulary tuguni id} (Matn-TZ 855)
     vocab_sozlar: dict = field(default_factory=dict)  # {vocabulary tuguni id: so‘zlar soni}
+    mashq_tugunlari: dict = field(default_factory=dict)  # {mashq_id: tugun_id} (Matn-TZ 900: havola)
 
     @property
     def kurs_rejimi(self):
@@ -443,6 +444,7 @@ def daraja_tuzilmasi(daraja_id):
     mashqlar = KursMashq.objects.filter(tugun_id__in=list(tugunlar)).order_by("tartib", "id")
     for mid, tid, savollar in mashqlar.values_list("id", "tugun_id", "savollar"):
         unit_id, bolim, kalit = tugunlar[tid]
+        tuz.mashq_tugunlari[mid] = tid
         tuz.unit_mashqlari[unit_id].append((mid, kalit == TESTS_KALITI))
         if not (isinstance(savollar, list) and savollar):
             continue  # BR-4: savolsiz mashq element emas (qulfda esa hisobga olinadi)
@@ -732,7 +734,7 @@ def _ustunlar(guruh, tuz, kurs_ur, test_ur, testlar, davr, bolim):
             kitob = tuz.kitob_elementlari[u["id"]]
             if kitob:
                 ustunlar.append({"id": f"unit:{u['id']}", "tur": "unit", "nomi": u["nomi"], "kod": kod,
-                                 "elementlar": len(kitob), "_elementlar": kitob})
+                                 "unit_id": u["id"], "elementlar": len(kitob), "_elementlar": kitob})
             vocab = tuz.vocab_tugunlari.get(u["id"])
             if vocab and tuz.vocab_sozlar.get(vocab):
                 ustunlar.append({"id": f"vocab:{vocab}", "tur": "vocab", "nomi": f"{u['nomi']} · Vocabulary",
@@ -881,6 +883,61 @@ def hammasi_paneli(guruhlar, davr, bolim="all", q=""):
         "guruhlar_soni": len(guruhlar),
         "kpi": kpi(hammasi, bolim, davr),
         "talabalar": talabalar,
+    }
+
+
+# ── Matn-TZ 900: talabaning o‘z matritsasi (bosh sahifa) ─────────────
+
+
+def _havola(ustun, h, tuz):
+    """Katakdagi birinchi bajarilmagan vazifa: `{"tugun": id, "mashq": id}` (Unit / Unit testi —
+    ro‘yxatdagi birinchi 1-urinishsiz mashq) yoki `{"tugun": id}` (Vocabulary). Hammasi bajarilgan
+    yoki IELTS testi (Kurslar daraxtida emas) — None."""
+    if ustun["tur"] in ("unit", "unit_test"):
+        natijalar = h.kitob if ustun["tur"] == "unit" else h.unit_test
+        for m in ustun["_elementlar"]:
+            n = natijalar.get(m)
+            if n is None or n.birinchi is None:
+                return {"tugun": tuz.mashq_tugunlari[m], "mashq": m}
+        return None
+    if ustun["tur"] == "vocab":
+        n = h.vocab.get(ustun["_tugun"])
+        return {"tugun": ustun["_tugun"]} if n is None or n.birinchi is None else None
+    return None
+
+
+def talaba_oz_matritsasi(guruh, azolik, davr):
+    """Matn-TZ 900: guruh matritsasining shu o‘quvchiga tegishli qatori — o‘qituvchi panelidagi
+    kataklar bilan bir xil qoidalar. Ustunlar faqat o‘quvchining o‘zidan (Unit testi — guruhga
+    ochilgan yoki o‘zi yechgan; IELTS — o‘zi yechgan testlar). Har katakda `havola` (birinchi
+    bajarilmagan vazifa) va `qulflangan` (Unit hali ochilmagan — saytdagi qulf qoidasi)."""
+    talaba = azolik.talaba
+    t = talaba.id
+    tuz = daraja_tuzilmasi(guruh.daraja_id)
+    # Qulf uchun savolsiz mashqlar ham kerak — shuning uchun Unit’ning hamma mashqlari.
+    kurs_ur = kurs_urinishlari([t], tuz.mashq_idlari) if tuz.kurs_rejimi else {}
+    test_ur, testlar = test_urinishlari([t], davr)
+    vocab_ur = vocab_urinishlari([t], list(tuz.vocab_sozlar), davr) if tuz.kurs_rejimi else {}
+    h = talaba_hisobi(azolik, tuz, kurs_ur, test_ur, {}, davr, vocab_ur)
+    ustunlar = _ustunlar(guruh, tuz, kurs_ur, test_ur, testlar, davr, "all")
+    qulflar = {}
+    if tuz.kurs_rejimi:
+        qulflar = unit_qulflari(
+            [(t, talaba.role, talaba.is_superuser)],
+            [(u["id"], u["tartib"]) for u in tuz.unitlar],
+            tuz.unit_mashqlari,
+            _oxirgi_urinishlar(kurs_ur),
+            boshlanish_tartiblari([t], guruh.daraja_id),
+        )
+    kataklar = {}
+    for u in ustunlar:
+        qulf = bool(u.get("unit_id")) and qulflar.get((t, u["unit_id"]), False)
+        kataklar[u["id"]] = {**_katak(u, h), "qulflangan": qulf, "havola": None if qulf else _havola(u, h, tuz)}
+    return {
+        "guruh": {"id": guruh.id, "nomi": guruh.name, "rejim": "kurs" if tuz.kurs_rejimi else "ielts"},
+        "ustunlar": [{k: v for k, v in u.items() if not k.startswith("_")} for u in ustunlar],
+        "kataklar": kataklar,
+        "jami": jami_katagi(ustunlar, h),
     }
 
 
