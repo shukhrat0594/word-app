@@ -19,6 +19,16 @@ Format (qat'iy, parser shunga tayanadi):
 
 ---
 
+## 2026-12-18 — Listening trainer darslari darajalarga vazifa qilib taqsimlandi
+
+- Listening trainer darslari endi barcha guruhlarga darajasiga qarab vazifa bo‘lib biriktirildi.
+- **Beginner:** Short Stories A1 va Conversations A1 1-bo‘lim.
+- **Elementary:** Short Stories A2 va Conversations A1 ning qolgan bo‘limlari.
+- **Pre-Intermediate:** Short Stories B1 (1–7-bo‘limlar) va Conversations A2.
+- **Intermediate:** Short Stories B1 (8–15-bo‘limlar), Short Stories B2 va Conversations B1.
+- Bajarilishi va natijalari «O‘zlashtirish matritsasi»ning «Listening trainer» bo‘limida ko‘rinadi.
+- Listening trainer’da darslarning joyi va o‘zi o‘zgarmadi. Avval qo‘lda biriktirilgan darslar ham saqlanib qoldi.
+
 ## 2026-12-18 — Listening trainer vazifalari matritsada
 
 - **Darsni darajaga biriktirish:** Listening trainer’da darsni ochganda pastda «Darajaga biriktirish» bo‘limi bor
