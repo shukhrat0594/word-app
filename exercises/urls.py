@@ -8,8 +8,13 @@ from .listening_audio_boshqaruv import (
     ListeningAudioYuklashView,
 )
 from .listening_short_stories import ListeningAudioView
+from .listening_vazifalar import ListeningNatijaView, ListeningVazifaDetailView, ListeningVazifalarView
 
 urlpatterns = [
+    # Matn-TZ 901: darajaga biriktirilgan Listening trainer vazifalari va natijalari.
+    path("listening-vazifalar/", ListeningVazifalarView.as_view(), name="listening_vazifalar"),
+    path("listening-vazifalar/<int:pk>/", ListeningVazifaDetailView.as_view(), name="listening_vazifa_detail"),
+    path("listening-natija/", ListeningNatijaView.as_view(), name="listening_natija"),
     path(
         "mashqlar-boshqaruv/",
         views.MashqBoshqaruvView.as_view(),

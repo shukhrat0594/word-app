@@ -32,7 +32,7 @@ from accounts.models import User
 from assessment.models import SpeakingTekshiruv, WritingTekshiruv
 from courses.models import KursMashq, KursMashqYechim, KursSoz, KursSozYechim, KursTestOchilishi, KursTugun
 from courses.views import OTISH_FOIZ, _talabaga_test_yopiqmi
-from exercises.models import TestYechim, bosh_javoblarmi
+from exercises.models import ListeningNatija, ListeningVazifa, TestYechim, bosh_javoblarmi
 from gamification.models import TalabaBadge, XPYozuv
 
 # ── Konstantalar (BR-1, BR-7) ────────────────────────────────────────
@@ -493,6 +493,35 @@ def vocab_urinishlari(talaba_idlar, tugun_idlar, davr):
     return natija
 
 
+def lt_vazifalari(daraja_id):
+    """Matn-TZ 901: darajaga biriktirilgan Listening trainer vazifalari (biriktirilish tartibida)."""
+    if not daraja_id:
+        return []
+    return list(ListeningVazifa.objects.filter(daraja_id=daraja_id).order_by("created_at", "id"))
+
+
+def lt_urinishlari(talaba_idlar, vazifalar, davr):
+    """Matn-TZ 901: {(talaba_id, vazifa_id): [Urinish]} — `oxiri` gacha, bitta so‘rov. Dars
+    oxirigacha o‘tilganda saqlanadi, shuning uchun urinish bo‘sh deb belgilanmaydi."""
+    natija = defaultdict(list)
+    if not talaba_idlar or not vazifalar:
+        return natija
+    darslar = defaultdict(list)
+    for v in vazifalar:
+        darslar[(v.toplam, v.dars_n)].append(v.id)
+    qs = (
+        ListeningNatija.objects.filter(
+            talaba_id__in=talaba_idlar, toplam__in={v.toplam for v in vazifalar},
+            dars_n__in={v.dars_n for v in vazifalar}, created_at__lt=davr.oxiri,
+        )
+        .order_by("created_at", "id").values_list("talaba_id", "toplam", "dars_n", "ball", "jami", "created_at", "id")
+    )
+    for t, toplam, n, ball, jami, vaqt, pk in qs:
+        for vid in darslar.get((toplam, n), ()):
+            natija[(t, vid)].append(Urinish(vaqt, pk, ball, jami, False))
+    return natija
+
+
 def test_urinishlari(talaba_idlar, davr):
     """IELTS Reading/Listening (BR-5). Qaytaradi ({(talaba_id, test_id): [Urinish]},
     {test_id: (nomi, bolim)}) — `oxiri` gacha, bitta so‘rov."""
@@ -605,6 +634,9 @@ class TalabaHisobi:
     # {vocabulary tuguni id: ElementNatijasi} — faqat matritsa ustuni va «Jami» uchun (Matn-TZ 855);
     # KPI, holat va faollikka kirmaydi (Faollik izohiga qarang).
     vocab: dict = field(default_factory=dict)
+    # {ListeningVazifa id: ElementNatijasi} — Listening trainer vazifalari (Matn-TZ 901); faqat
+    # matritsa ustuni va «Jami» uchun, vocab kabi KPI, holat va faollikka kirmaydi.
+    lt: dict = field(default_factory=dict)
 
     @property
     def talaba(self):
@@ -774,6 +806,8 @@ def _katak(ustun, h):
         return unit_katagi(ustun["_elementlar"], h.unit_test)
     if ustun["tur"] == "vocab":
         return vocab_katagi(h.vocab.get(ustun["_tugun"]))
+    if ustun["tur"] == "lt":
+        return vocab_katagi(h.lt.get(ustun["_vazifa"]))  # bitta element: 1-urinish foizi va gaplar soni
     return test_katagi(h.ielts.get(ustun["_test"]))
 
 
@@ -785,7 +819,31 @@ def _ustun_natijalari(ustun, h):
         return [h.unit_test.get(m) for m in ustun["_elementlar"]]
     if ustun["tur"] == "vocab":
         return [h.vocab.get(ustun["_tugun"])]
+    if ustun["tur"] == "lt":
+        return [h.lt.get(ustun["_vazifa"])]
     return [h.ielts.get(ustun["_test"])]
+
+
+def lt_ustunlari(vazifalar):
+    """Matn-TZ 901: har biriktirilgan Listening trainer vazifasi — alohida ustun. `toplam` va `n`
+    — bo‘sh katak bosilganda vazifani ochish uchun."""
+    nomlar = dict(ListeningVazifa._meta.get_field("toplam").choices)
+    return [
+        {"id": f"lt:{v.id}", "tur": "lt", "nomi": f"{nomlar.get(v.toplam, v.toplam)} · {v.nomi}", "kod": "LT",
+         "toplam": v.toplam, "n": v.dars_n, "_vazifa": v.id}
+        for v in vazifalar
+    ]
+
+
+def lt_qosh(guruh, hisoblar, davr):
+    """Matn-TZ 901: guruh darajasiga biriktirilgan Listening trainer vazifalari natijasini
+    hisoblarga (`h.lt`) yuklaydi va ustunlarini qaytaradi. Holat va KPI’ga kirmaydi, shuning uchun
+    «Hammasi» paneliga (`_guruh_hisoblari`) emas, faqat matritsalarga qo‘shiladi."""
+    vazifalar = lt_vazifalari(guruh.daraja_id)
+    urinishlar = lt_urinishlari([h.azolik.talaba_id for h in hisoblar], vazifalar, davr)
+    for h in hisoblar:
+        h.lt = {v.id: element_natijasi(urinishlar.get((h.azolik.talaba_id, v.id), ()), davr) for v in vazifalar}
+    return lt_ustunlari(vazifalar)
 
 
 def jami_katagi(ustunlar, h):
@@ -831,6 +889,8 @@ def guruh_matritsasi(guruh, davr, bolim="all", holat="all", q=""):
     idlar = [h.azolik.talaba_id for h in hisoblar]
     xp = xp_yukla(idlar) if idlar else {}
     ustunlar = _ustunlar(guruh, tuz, kurs_ur, test_ur, testlar, davr, bolim)
+    if bolim in ("all", "kurs"):  # Matn-TZ 901: Listening trainer vazifalari «Kurs» bo‘limiga tegishli
+        ustunlar += lt_qosh(guruh, hisoblar, davr)
 
     q = (q or "").strip()
     talabalar = []
@@ -897,7 +957,8 @@ def hammasi_paneli(guruhlar, davr, bolim="all", q=""):
 
 def _havola(ustun, h, tuz):
     """Katakdagi birinchi bajarilmagan vazifa: `{"tugun": id, "mashq": id}` (Unit / Unit testi —
-    ro‘yxatdagi birinchi 1-urinishsiz mashq) yoki `{"tugun": id}` (Vocabulary). Hammasi bajarilgan
+    ro‘yxatdagi birinchi 1-urinishsiz mashq), `{"tugun": id}` (Vocabulary) yoki `{"toplam", "n"}`
+    (Listening trainer vazifasi, Matn-TZ 901). Hammasi bajarilgan
     yoki IELTS testi (Kurslar daraxtida emas) — None."""
     if ustun["tur"] in ("unit", "unit_test"):
         natijalar = h.kitob if ustun["tur"] == "unit" else h.unit_test
@@ -909,6 +970,9 @@ def _havola(ustun, h, tuz):
     if ustun["tur"] == "vocab":
         n = h.vocab.get(ustun["_tugun"])
         return {"tugun": ustun["_tugun"]} if n is None or n.birinchi is None else None
+    if ustun["tur"] == "lt":  # Matn-TZ 901: Listening trainer darsi (`/listening-trainer?toplam=&n=`)
+        n = h.lt.get(ustun["_vazifa"])
+        return {"toplam": ustun["toplam"], "n": ustun["n"]} if n is None or n.birinchi is None else None
     return None
 
 
@@ -925,7 +989,7 @@ def talaba_oz_matritsasi(guruh, azolik, davr):
     test_ur, testlar = test_urinishlari([t], davr)
     vocab_ur = vocab_urinishlari([t], list(tuz.vocab_sozlar), davr) if tuz.kurs_rejimi else {}
     h = talaba_hisobi(azolik, tuz, kurs_ur, test_ur, {}, davr, vocab_ur)
-    ustunlar = _ustunlar(guruh, tuz, kurs_ur, test_ur, testlar, davr, "all")
+    ustunlar = _ustunlar(guruh, tuz, kurs_ur, test_ur, testlar, davr, "all") + lt_qosh(guruh, [h], davr)
     qulflar = {}
     if tuz.kurs_rejimi:
         qulflar = unit_qulflari(

@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
-import { apiBlobUrl } from "../api";
+import { useSearchParams } from "react-router-dom";
+import { api, apiBlobUrl } from "../api";
 import ListeningAudiolari from "../components/ListeningAudiolari";
 import { useI18n } from "../i18n";
 import { IMLO_OFF } from "../imlo";
@@ -15,6 +16,12 @@ const MANBALAR = [
   ["spelling-names", "Spelling names"],
   ["numbers", "Numbers"],
 ];
+
+// Matn-TZ 901: sahifadagi manba kaliti -> serverdagi to'plam kaliti (vazifa va natija uchun).
+const SERVER_TOPLAM = { ss: "short-stories" };
+const serverToplam = (manba) => SERVER_TOPLAM[manba] ?? manba;
+const manbaKaliti = (toplam) =>
+  Object.keys(SERVER_TOPLAM).find((k) => SERVER_TOPLAM[k] === toplam) ?? toplam;
 
 /** Taqqoslash uchun so'z: kichik harf, tinish belgilarisiz, egri apostrof
  * to'g'risiga almashtirilgan ("Don’t," == "don't"), urg'u belgisi olingan
@@ -74,7 +81,11 @@ function ixchamTekshir(asl, yozilgan) {
 }
 
 /** Listening trainer (2026-11-12, TZ 712) — diktant: gap ovoz bilan
- * o'qiladi, talaba eshitganini yozadi va tekshiradi. Natija saqlanmaydi.
+ * o'qiladi, talaba eshitganini yozadi va tekshiradi.
+ *
+ * Matn-TZ 901: talaba darsni «Darsni tugatish» bilan yakunlasa natijasi (birinchi tekshiruvda
+ * to'g'ri yozilgan gaplar / jami) saqlanadi va «O'zlashtirish matritsasi»da, dars darajaga
+ * biriktirilgan bo'lsa, o'z ustunida ko'rinadi. `?toplam=...&n=...` havolasi darsni darhol ochadi.
  *
  * Manbalar («Diktant» 2026-12-17 da, TZ 871, olib tashlangan):
  *   * «Short Stories» — `listeningShortStories.js` (dinamik yuklanadi),
@@ -93,7 +104,30 @@ export default function ListeningTrainer() {
   const { profil } = useProfil();
   const audioBoshqaruvi = (yashirin) => profil?.is_owner && <ListeningAudiolari yashirin={yashirin} />;
   const ovozBor = typeof window !== "undefined" && "speechSynthesis" in window;
-  const [manba, setManba] = useState("ss");
+  // Matn-TZ 901: matritsadan kelgan havola (`?toplam=...&n=...`) — shu dars to'g'ridan-to'g'ri ochiladi.
+  const [searchParams, setSearchParams] = useSearchParams();
+  const [havola, setHavola] = useState(() => {
+    const m = manbaKaliti(searchParams.get("toplam"));
+    const n = Number(searchParams.get("n"));
+    return MANBALAR.some(([k]) => k === m) && Number.isInteger(n) && n > 0 ? { manba: m, n } : null;
+  });
+  const [manba, setManba] = useState(havola?.manba ?? "ss");
+  // Talaba darsni tugatganda natija saqlanadi (Matn-TZ 901); boshqa rollar uchun — yo'q.
+  const talabami = profil?.role === "student" && !profil?.is_owner;
+  const [saqlanganNatija, setSaqlanganNatija] = useState(null);
+  // Darajaga biriktirish (owner/admin) va biriktirilganlar ro'yxati (xodimlarga ko'rinadi).
+  const [vazifalar, setVazifalar] = useState(null);
+  const xodimmi = profil?.is_owner || ["admin", "teacher", "head_teacher"].includes(profil?.role);
+  useEffect(() => {
+    if (!xodimmi) return undefined;
+    let bekor = false;
+    api("/api/listening-vazifalar/")
+      .then((d) => !bekor && setVazifalar(d))
+      .catch(() => {});
+    return () => {
+      bekor = true;
+    };
+  }, [xodimmi]);
   const [dars, setDars] = useState(null);
   const [tezlik, setTezlik] = useState(1);
   const [ovozlar, setOvozlar] = useState([]);
@@ -158,8 +192,12 @@ export default function ListeningTrainer() {
     try {
       const d = await t.darsniYukla(yozuv.n);
       if (raqam !== ochishRef.current) return;
+      setSaqlanganNatija(null);
       setDars({
         kalit: `${manba}-${d.n}`,
+        toplam: serverToplam(manba),
+        n: d.n,
+        nom: d.nom,
         sarlavha: `${d.daraja ? `${d.daraja} · ` : ""}${d.n}. ${d.nom}`,
         gaplar: d.qismlar.map((q) => q.matn),
         vaqtlar: d.qismlar.map((q) => ({ bosh: q.bosh, oxir: q.oxir })),
@@ -174,6 +212,15 @@ export default function ListeningTrainer() {
     }
   }
 
+  // Havoladagi dars to'plam ro'yxati yuklangach bir marta ochiladi, manzil esa tozalanadi.
+  useEffect(() => {
+    if (!havola || !toplam || havola.manba !== manba) return;
+    setHavola(null);
+    setSearchParams({}, { replace: true });
+    toplamDarsiniOch({ n: havola.n });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [havola, toplam, manba]);
+
   if (dars) {
     return (<>
       {audioBoshqaruvi(true)}
@@ -185,6 +232,22 @@ export default function ListeningTrainer() {
         tezlik={tezlik}
         setTezlik={setTezlik}
         onYop={() => setDars(null)}
+        onNatija={
+          talabami
+            ? (ball, jami) => {
+                setSaqlanganNatija({ ball, jami, holat: "saqlanmoqda" });
+                api("/api/listening-natija/", {
+                  method: "POST",
+                  body: { toplam: dars.toplam, n: dars.n, ball, jami },
+                })
+                  .then(() => setSaqlanganNatija({ ball, jami, holat: "saqlandi" }))
+                  .catch(() => setSaqlanganNatija({ ball, jami, holat: "xato" }));
+              }
+            : null
+        }
+        biriktirish={
+          vazifalar && <DarajagaBiriktirish dars={dars} malumot={vazifalar} setMalumot={setVazifalar} />
+        }
       />
     </>);
   }
@@ -194,6 +257,22 @@ export default function ListeningTrainer() {
     <div className="karta">
       <h3>🎧 {t("nav_listening_trainer")}</h3>
       <p className="izoh" style={{ marginTop: 0 }}>{t("listening_izoh")}</p>
+      {saqlanganNatija && (
+        <div
+          className={saqlanganNatija.holat === "xato" ? "xato-xabar" : "izoh"}
+          style={{ marginBottom: 10, fontWeight: 600 }}
+        >
+          {t(
+            saqlanganNatija.holat === "xato"
+              ? "listening_natija_xato"
+              : saqlanganNatija.holat === "saqlandi"
+                ? "listening_natija_saqlandi"
+                : "listening_natija_saqlanmoqda",
+          )
+            .replace("{ball}", saqlanganNatija.ball)
+            .replace("{jami}", saqlanganNatija.jami)}
+        </div>
+      )}
       <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginBottom: 14 }}>
         {MANBALAR.map(([kalit, nom]) => (
           <button
@@ -322,9 +401,15 @@ function ToplamRoyxati({ toplam, boshXabar, xato, daraja, setDaraja, ochiqBolim,
  * oldingi/keyingi, Enter / Ctrl. Ovoz manbai: `dars.audioYol` bo'lsa —
  * dars audiosining qism oralig'i, aks holda (yoki audio yuklanmasa) —
  * brauzer ovozi. */
-function DarsOynasi({ dars, ovozBor, ovozlar, tezlik, setTezlik, onYop }) {
+function DarsOynasi({ dars, ovozBor, ovozlar, tezlik, setTezlik, onYop, onNatija, biriktirish }) {
   const { t } = useI18n();
   const [gapI, setGapI] = useState(0);
+  // Matn-TZ 901: har gapning BIRINCHI tekshiruvi to'g'rimi (javob ko'rsatilgandan keyingisi — yo'q).
+  // Dars oxirida «Darsni tugatish» bosilganda natija (to'g'ri gaplar / jami gaplar) saqlanadi.
+  const birinchiRef = useRef({});
+  // Birorta gap ham tekshirilmasa (faqat «Keyingi» bilan o'tib ketilsa) natija saqlanmaydi —
+  // bo'sh o'tish 1-urinish 0% bo'lib qolmasin va katak bo'sh (vazifaga havolali) qolsin.
+  const tekshirildiRef = useRef(false);
   const [matn, setMatn] = useState("");
   const [natija, setNatija] = useState(null);
   const [ochildi, setOchildi] = useState(false);
@@ -449,7 +534,20 @@ function DarsOynasi({ dars, ovozBor, ovozlar, tezlik, setTezlik, onYop }) {
 
   function tekshir() {
     if (!matn.trim()) return;
-    setNatija(dars.tekshiruv === "ixcham" ? ixchamTekshir(gap, matn) : gapniTekshir(gap, matn));
+    const n = dars.tekshiruv === "ixcham" ? ixchamTekshir(gap, matn) : gapniTekshir(gap, matn);
+    tekshirildiRef.current = true;
+    if (!(gapI in birinchiRef.current)) birinchiRef.current[gapI] = !ochildi && n.every((x) => x.mos);
+    setNatija(n);
+  }
+
+  function javobniKorsat() {
+    if (!(gapI in birinchiRef.current)) birinchiRef.current[gapI] = false;
+    setOchildi(true);
+  }
+
+  function tugat() {
+    if (onNatija && tekshirildiRef.current) onNatija(Object.values(birinchiRef.current).filter(Boolean).length, dars.gaplar.length);
+    onYop();
   }
 
   const hammasiTogri = natija && natija.every((x) => x.mos);
@@ -535,14 +633,14 @@ function DarsOynasi({ dars, ovozBor, ovozlar, tezlik, setTezlik, onYop }) {
         <button className="tugma" disabled={!matn.trim()} onClick={tekshir}>
           {t("listening_tekshirish")}
         </button>
-        <button className="tugma ikkinchi" onClick={() => setOchildi(true)}>
+        <button className="tugma ikkinchi" onClick={javobniKorsat}>
           {t("listening_korsatish")}
         </button>
         <button className="tugma ikkinchi" disabled={gapI === 0} onClick={() => gapgaOt(gapI - 1)}>
           ← {t("listening_oldingi")}
         </button>
         {oxirgiGap ? (
-          <button className="tugma ikkinchi" onClick={onYop}>
+          <button className="tugma ikkinchi" onClick={tugat}>
             ✓ {t("listening_tugatish")}
           </button>
         ) : (
@@ -551,6 +649,91 @@ function DarsOynasi({ dars, ovozBor, ovozlar, tezlik, setTezlik, onYop }) {
           </button>
         )}
       </div>
+      {biriktirish}
+    </div>
+  );
+}
+
+/** Matn-TZ 901: ochiq darsni kurs darajasiga biriktirish (owner/admin) — biriktirilgan dars
+ * shu darajadagi guruhlarning «O'zlashtirish matritsasi»da alohida ustun bo'ladi. O'qituvchi
+ * faqat qaysi darajalarga biriktirilganini ko'radi. */
+function DarajagaBiriktirish({ dars, malumot, setMalumot }) {
+  const { t } = useI18n();
+  const [tanlov, setTanlov] = useState("");
+  const [band, setBand] = useState(false);
+  const [xato, setXato] = useState(false);
+  const shuDars = malumot.vazifalar.filter((v) => v.toplam === dars.toplam && v.n === dars.n);
+  const nomi = (id) => malumot.darajalar.find((d) => d.id === id)?.nomi ?? `#${id}`;
+  const bosh = malumot.darajalar.filter((d) => !shuDars.some((v) => v.daraja_id === d.id));
+
+  async function bajar(amal) {
+    setBand(true);
+    setXato(false);
+    try {
+      await amal();
+      setMalumot(await api("/api/listening-vazifalar/"));
+    } catch {
+      setXato(true);
+    } finally {
+      setBand(false);
+    }
+  }
+
+  if (!malumot.biriktira_oladi && !shuDars.length) return null;
+  return (
+    <div style={{ marginTop: 16, paddingTop: 12, borderTop: "1px solid var(--chegara, #ddd)" }}>
+      <p className="izoh" style={{ marginTop: 0 }}>
+        <b>{t("listening_biriktirilgan")}:</b>{" "}
+        {shuDars.length ? "" : t("listening_biriktirilmagan")}
+      </p>
+      {shuDars.length > 0 && (
+        <div style={{ display: "flex", gap: 6, flexWrap: "wrap", marginBottom: 8 }}>
+          {shuDars.map((v) => (
+            <span key={v.id} className="tugma ikkinchi kichik" style={{ cursor: "default" }}>
+              {nomi(v.daraja_id)}
+              {malumot.biriktira_oladi && (
+                <button
+                  type="button"
+                  className="tugma kichik ikkinchi"
+                  style={{ marginLeft: 6, padding: "0 6px" }}
+                  disabled={band}
+                  aria-label={t("listening_biriktirish_olib")}
+                  title={t("listening_biriktirish_olib")}
+                  onClick={() => bajar(() => api(`/api/listening-vazifalar/${v.id}/`, { method: "DELETE" }))}
+                >
+                  ✕
+                </button>
+              )}
+            </span>
+          ))}
+        </div>
+      )}
+      {malumot.biriktira_oladi && bosh.length > 0 && (
+        <div style={{ display: "flex", gap: 8, flexWrap: "wrap", alignItems: "center" }}>
+          <select value={tanlov} onChange={(e) => setTanlov(e.target.value)} disabled={band}>
+            <option value="">{t("listening_daraja_tanlang")}</option>
+            {bosh.map((d) => (
+              <option key={d.id} value={d.id}>{d.nomi}</option>
+            ))}
+          </select>
+          <button
+            className="tugma kichik"
+            disabled={!tanlov || band}
+            onClick={() =>
+              bajar(async () => {
+                await api("/api/listening-vazifalar/", {
+                  method: "POST",
+                  body: { daraja_id: Number(tanlov), toplam: dars.toplam, n: dars.n, nomi: dars.nom },
+                });
+                setTanlov("");
+              })
+            }
+          >
+            {t("listening_biriktirish")}
+          </button>
+        </div>
+      )}
+      {xato && <div className="xato-xabar" style={{ marginTop: 8 }}>{t("listening_biriktirish_xato")}</div>}
     </div>
   );
 }

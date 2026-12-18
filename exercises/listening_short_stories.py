@@ -15,8 +15,8 @@ Ma'lumot qayerda:
     Talabaga faqat `ListeningAudioView` (autentifikatsiyalangan
     endpoint) orqali beriladi — `.url` ishlatilmaydi (settings.py, B3.2).
 
-Bo'lim hozirgi Listening trainer kabi ishlaydi: natija saqlanmaydi, model
-yo'q, baho yo'q.
+Bo'lim hozirgi Listening trainer kabi ishlaydi. Matn-TZ 901 dan beri dars
+tugatilganda natija saqlanadi (`listening_vazifalar.py`).
 
 2026-12-16: shu sxema bo'yicha yana uch to'plam (`TOPLAMLAR`) — dailydictation
 «Conversations» (100), «Spelling names» (6), «Numbers» (9). Har biri o'z
