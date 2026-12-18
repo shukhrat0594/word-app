@@ -18,6 +18,7 @@ const OZ_FILTRLAR = [
   { kalit: "unit_test", matn: "nazorat_uf_unit_test", turlar: ["unit_test"] },
   { kalit: "lt", matn: "nazorat_uf_lt", turlar: ["lt"] },
 ];
+const KURS_TURLARI = ["unit", "vocab", "unit_test"];
 
 function havolaYoli(h) {
   if (h.toplam) return ltManzil(h); // Matn-TZ 901: Listening trainer vazifasi
@@ -102,24 +103,29 @@ export default function NzOzMatritsam() {
   const guruhlar = (malumot?.guruhlar || []).filter((g) => g.ustunlar.length > 0);
   // Guruhi yo‘q yoki ustunsiz talabaga blok ko‘rsatilmaydi (xato ham — bosh sahifaning qolgani ishlasin).
   if (!guruhlar.length) return null;
-  const tanlangan = OZ_FILTRLAR.find((f) => f.kalit === filtr) || OZ_FILTRLAR[0];
+  // O‘qituvchi matritsasidagi kabi filtr faqat Kurs rejimida (Unit ustunlari bor bo‘lsa) chiqadi:
+  // faqat IELTS guruhidagi talabaga SB/WB, Vocabulary, Unit testlari tugmalari ma’nosiz.
+  const kursli = guruhlar.some((g) => g.ustunlar.some((u) => KURS_TURLARI.includes(u.tur)));
+  const tanlangan = (kursli && OZ_FILTRLAR.find((f) => f.kalit === filtr)) || OZ_FILTRLAR[0];
   return (
     <div className="karta nz-oz">
       <h3>{t("nazorat_tab_matritsa")}</h3>
       {/* Matn-TZ 931: bo‘lim filtri — faqat ustunlarni yashiradi («Jami» o‘zgarmaydi). */}
-      <div className="nz-uf" role="group" aria-label={t("nazorat_ustun_filtri")} style={{ margin: "4px 0 8px" }}>
-        {OZ_FILTRLAR.map((f) => (
-          <button
-            key={f.kalit}
-            type="button"
-            className={"nz-tezkor-tugma" + (filtr === f.kalit ? " aktiv" : "")}
-            aria-pressed={filtr === f.kalit}
-            onClick={() => setFiltr(f.kalit)}
-          >
-            {t(f.matn)}
-          </button>
-        ))}
-      </div>
+      {kursli && (
+        <div className="nz-uf" role="group" aria-label={t("nazorat_ustun_filtri")} style={{ margin: "4px 0 8px" }}>
+          {OZ_FILTRLAR.map((f) => (
+            <button
+              key={f.kalit}
+              type="button"
+              className={"nz-tezkor-tugma" + (tanlangan.kalit === f.kalit ? " aktiv" : "")}
+              aria-pressed={tanlangan.kalit === f.kalit}
+              onClick={() => setFiltr(f.kalit)}
+            >
+              {t(f.matn)}
+            </button>
+          ))}
+        </div>
+      )}
       <div className="izoh" style={{ marginBottom: 8 }}>{t("oz_matritsa_izoh")}</div>
       {guruhlar.map((g) => (
         <GuruhMatritsasi key={g.guruh.id} g={g} bittami={guruhlar.length === 1} turlar={tanlangan.turlar} />

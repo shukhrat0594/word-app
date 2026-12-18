@@ -23,6 +23,7 @@ Format (qat'iy, parser shunga tayanadi):
 
 - Talaba bosh sahifasidagi «O‘zlashtirish matritsasi» tepasida bo‘lim tugmalari paydo bo‘ldi: Hammasi, SB / WB, Vocabulary, Unit testlari, Listening trainer.
 - Tugma bosilsa, matritsada faqat shu bo‘lim ustunlari qoladi; «Jami» o‘zgarmaydi.
+- Faqat IELTS guruhida o‘qiydigan talabaga bu tugmalar chiqmaydi (o‘qituvchi matritsasidagi kabi).
 
 ## 2026-12-18 — Telefonda talaba bosh sahifasi ekranga sig‘adi
 
