@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { api } from "../api";
 import { Dinamika, Radar } from "../components/Grafiklar";
+import NzOzMatritsam from "../components/nazorat/NzOzMatritsam";
 import XatolikHolati from "../components/XatolikHolati";
 import { useI18n } from "../i18n";
 
@@ -68,6 +69,9 @@ export default function Dashboard() {
           <div className="qiymat">{orin ? `#${orin}` : "—"}</div>
         </div>
       </div>
+
+      {/* Matn-TZ 900: o‘z o‘zlashtirish matritsasi — bo‘sh katak vazifaga olib boradi. */}
+      <NzOzMatritsam />
 
       <div className="karta">
         <h3>{t("konikmalar")}</h3>

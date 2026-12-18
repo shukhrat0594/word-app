@@ -3,12 +3,16 @@
 Hamma raqamlar `nazorat.hisob` dan, doira `nazorat.ruxsat` dan olinadi. Yozish amallari
 (vazifa, izoh) keyingi PR’larda."""
 
+from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
+from academics.models import GuruhAzoligi
+from accounts.models import User
+
 from . import hisob
 from .ruxsat import (
-    PanelRuxsati, azolik_ol_yoki_404, doiradagi_guruhlar, filtr_guruhlari, guruh_ol_yoki_404, yoza_oladimi,
+    RUXSAT_YOQ, PanelRuxsati, azolik_ol_yoki_404, doiradagi_guruhlar, filtr_guruhlari, guruh_ol_yoki_404, yoza_oladimi,
 )
 
 
@@ -78,6 +82,27 @@ class HammasiView(APIView):
         return Response(hisob.hammasi_paneli(
             guruhlar, hisob.davr_ol(request), bolim=bolim, q=request.query_params.get("q", ""),
         ))
+
+
+class MeningMatritsamView(APIView):
+    """Matn-TZ 900 `GET /api/nazorat/mening-matritsam/` — talaba bosh sahifasi uchun: har faol
+    guruhi bo‘yicha o‘zlashtirish matritsasining faqat o‘ziga tegishli qatori. Faqat talaba."""
+
+    permission_classes = [IsAuthenticated]
+
+    def get(self, request):
+        user = request.user
+        if user.role != User.Role.STUDENT:
+            return Response({"detail": RUXSAT_YOQ}, status=403)
+        davr = hisob.davr_ol(request)
+        azoliklar = (
+            GuruhAzoligi.objects.filter(talaba=user, guruh__faol=True)
+            .select_related("guruh__daraja", "talaba").order_by("guruh__name", "guruh_id")
+        )
+        return Response({
+            "davr": davr.dict(),
+            "guruhlar": [hisob.talaba_oz_matritsasi(a.guruh, a, davr) for a in azoliklar],
+        })
 
 
 class TalabaKartasiView(APIView):
