@@ -19,6 +19,11 @@ Format (qat'iy, parser shunga tayanadi):
 
 ---
 
+## 2026-12-18 — Telefonda talaba bosh sahifasi ekranga sig‘adi
+
+- Talaba bosh sahifasidagi «O‘zlashtirish matritsasi» telefonda butun sahifani ekrandan kengaytirib yuborardi: kartalar o‘ng chetdan chiqib, «Ko‘nikmalar» grafigining yozuvlari kesilardi.
+- Endi sahifa ekranga sig‘adi, matritsa esa o‘z kartasi ichida yonga suriladi.
+
 ## 2026-12-18 — Listening trainer darslari darajalarga vazifa qilib taqsimlandi
 
 - Listening trainer darslari endi barcha guruhlarga darajasiga qarab vazifa bo‘lib biriktirildi.

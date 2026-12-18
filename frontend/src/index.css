@@ -1552,6 +1552,9 @@ button.nz-k:focus-visible { outline: 2px solid var(--sariq-toq); outline-offset:
 .nz-k-kichik { min-width: 96px; min-height: 36px; cursor: default; }
 /* Matn-TZ 900: talabaning o‘z matritsasi — ism ustunlari yo‘q, «Jami» chapga yopishadi;
    bosilmaydigan katak oddiy kursor bilan, vazifaga olib boradigan katak — ajralib turadi. */
+/* Matn-TZ 909: karta bosh sahifa ustunidan kengaymasin — keng jadval o‘z ichida yonga suriladi,
+   telefonda butun sahifa ekrandan chiqib ketmaydi (o‘qituvchi panelidagi .nz-matritsa-karta kabi). */
+.nz-oz { min-width: 0; }
 .nz-oz .nz-matritsa .nz-jami-ustun { left: 0; }
 .nz-oz span.nz-k { cursor: default; }
 .nz-oz .nz-k-havola:hover { border-color: var(--sariq-toq); box-shadow: 0 0 0 2px color-mix(in srgb, var(--sariq-toq) 30%, transparent); }
