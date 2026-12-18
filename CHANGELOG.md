@@ -19,6 +19,10 @@ Format (qat'iy, parser shunga tayanadi):
 
 ---
 
+## 2026-12-18 — O‘zlashtirish matritsasidan «Grammatika» bo‘limi olib tashlandi
+
+- «O‘zlashtirish matritsasi» tepasidagi bo‘lim tugmalari orasida endi «Grammatika» yo‘q: uning natijalari saytda saqlanmagani uchun tugma bo‘sh jadval ko‘rsatardi.
+
 ## 2026-12-18 — Talaba matritsasida bo‘lim filtri
 
 - Talaba bosh sahifasidagi «O‘zlashtirish matritsasi» tepasida bo‘lim tugmalari paydo bo‘ldi: Hammasi, SB / WB, Vocabulary, Unit testlari, Listening trainer.

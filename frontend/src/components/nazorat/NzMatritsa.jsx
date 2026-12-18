@@ -14,15 +14,14 @@ import {
   bandMatn, foizMatn, katakKlassi, kunFarqi, ltManzil, toldir, toshkentBugun, ustunHajmi, ustunKodi, ustunNomi,
 } from "./yordamchi";
 
-// Bo‘lim filtri (Matn-TZ 855 §4). `turlar` — shu bo‘limga kiradigan ustun turlari; bo‘sh ro‘yxat —
-// natijalari saytda saqlanmaydigan bo‘lim (tanlansa izoh chiqadi).
+// Bo‘lim filtri (Matn-TZ 855 §4). `turlar` — shu bo‘limga kiradigan ustun turlari.
+// «Grammatika» bo‘limi olib tashlandi (Matn-TZ 937): natijalari saytda saqlanmaydi.
 const USTUN_FILTRLARI = [
   { kalit: "all", matn: "nazorat_uf_all" },
   { kalit: "unit", matn: "nazorat_uf_unit", turlar: ["unit"] },
   { kalit: "vocab", matn: "nazorat_uf_vocab", turlar: ["vocab"] },
   { kalit: "unit_test", matn: "nazorat_uf_unit_test", turlar: ["unit_test"] },
   { kalit: "lt", matn: "nazorat_uf_lt", turlar: ["lt"] },
-  { kalit: "gram", matn: "nazorat_uf_gram", turlar: [] },
 ];
 const KURS_TURLARI = ["unit", "vocab", "unit_test"];
 
@@ -216,9 +215,6 @@ export default function NzMatritsa({ ustunlar, talabalar, onTalaba }) {
             </button>
           ))}
         </div>
-      )}
-      {kursli && tanlangan.turlar && tanlangan.turlar.length === 0 && (
-        <div className="nz-bosh-holat">{t("nazorat_uf_saqlanmaydi")}</div>
       )}
       {kursli && filtr === "lt" && korinadigan.length === 0 && (
         <div className="nz-bosh-holat">{t("nazorat_lt_biriktirilmagan")}</div>
