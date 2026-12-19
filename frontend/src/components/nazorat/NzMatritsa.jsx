@@ -171,7 +171,7 @@ function saralangan(talabalar, yonalish) {
     .map(([tl]) => tl);
 }
 
-export default function NzMatritsa({ ustunlar, talabalar, onTalaba }) {
+export default function NzMatritsa({ ustunlar, talabalar, onTalaba, rejim }) {
   const { t } = useI18n();
   const [tt, setTt] = useState(null);
   const [filtr, setFiltr] = useState("all");
@@ -206,8 +206,9 @@ export default function NzMatritsa({ ustunlar, talabalar, onTalaba }) {
     setTt({ kalit, katak, ustun, ism, x: r.left + r.width / 2, past: r.bottom, tepa: r.top });
   }
 
-  // Bo‘lim filtri Kurs rejimida (Unit ustunlari) va IELTS rejimida (test ustunlari) ko‘rinadi.
-  const filtrlar = ustunFiltrlari(ustunlar);
+  // Bo‘lim filtri Kurs rejimida (Unit ustunlari), IELTS rejimida (test ustunlari) va CEFR guruhida
+  // (Matn-TZ 945) ko‘rinadi.
+  const filtrlar = ustunFiltrlari(ustunlar, rejim ? [rejim] : []);
   const tanlangan = (filtrlar && filtrlar.find((f) => f.kalit === filtr)) || null;
   const korinadigan = tanlangan?.mos ? ustunlar.filter(tanlangan.mos) : ustunlar;
   const qatorlar = saralangan(talabalar, yonalish);
@@ -232,6 +233,9 @@ export default function NzMatritsa({ ustunlar, talabalar, onTalaba }) {
       )}
       {filtrlar && tanlangan?.kalit === "lt" && korinadigan.length === 0 && (
         <div className="nz-bosh-holat">{t("nazorat_lt_biriktirilmagan")}</div>
+      )}
+      {rejim === "cefr" && tanlangan?.mos && tanlangan.kalit !== "lt" && korinadigan.length === 0 && (
+        <div className="nz-bosh-holat">{t("nazorat_bolim_vazifasiz")}</div>
       )}
       <div className="nz-matritsa-wrap">
         <table className="nz-matritsa">

@@ -19,6 +19,12 @@ Format (qat'iy, parser shunga tayanadi):
 
 ---
 
+## 2026-12-19 — CEFR guruhlarining «O‘zlashtirish matritsasi» qayta tuzildi
+
+- CEFR guruhi matritsasi tepasida ham bo‘lim tugmalari: **Hammasi, Listening, Reading, Writing, Speaking, Listening Trainer** (o‘qituvchi panelida ham, o‘quvchining bosh sahifasida ham).
+- **Listening Trainer** bo‘limida CEFR guruhlariga vazifa sifatida biriktirildi: Short Stories’ning **B2 va C1** darslari, **Spelling names** va **Numbers** bo‘limlarining barcha mashqlari.
+- Listening, Reading, Writing, Speaking bo‘limlari hozircha bo‘sh — vazifalar keyinroq biriktiriladi. IELTS testlari CEFR guruhi matritsasiga endi chiqmaydi.
+
 ## 2026-12-19 — IELTS guruhlarining «O‘zlashtirish matritsasi» qayta tuzildi
 
 - IELTS guruhi matritsasida endi «IELTS testlari»dagi **«Cambridge» va «IELTS CDI full mock»** papkalarining barcha testlari vazifa bo‘lib turadi — o‘quvchi yechmagan bo‘lsa ham ustun bor. Sarlavha ustiga borsangiz papkasi bilan to‘liq nomi chiqadi.

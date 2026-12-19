@@ -55,6 +55,9 @@ WS_BOLIMLARI = ("writing", "speaking")
 # yaqin bandlar (40 savoldan 28 ≈ 6.5, 20 ≈ 5.5).
 BAND_YASHIL = 6.5
 BAND_SARIQ = 5.5
+# Matn-TZ 945: CEFR darajasidagi guruh — o‘z rejimi: IELTS testlari ustun bo‘lmaydi (Listening,
+# Reading, Writing, Speaking vazifalari keyin biriktiriladi), faqat Listening trainer vazifalari.
+CEFR_KALITI = "cefr"
 
 KITOB_KALITLARI = ("students_book", "workbook")  # BR-4: Unit katagi elementlari
 TESTS_KALITI = "tests"
@@ -434,10 +437,23 @@ class DarajaTuzilmasi:
     vocab_tugunlari: dict = field(default_factory=dict)  # {unit_id: vocabulary tuguni id} (Matn-TZ 855)
     vocab_sozlar: dict = field(default_factory=dict)  # {vocabulary tuguni id: so‘zlar soni}
     mashq_tugunlari: dict = field(default_factory=dict)  # {mashq_id: tugun_id} (Matn-TZ 900: havola)
+    kalit: str = ""  # darajaning kaliti — faqat Unit’siz darajada olinadi (Matn-TZ 945: CEFR)
 
     @property
     def kurs_rejimi(self):
         return bool(self.unitlar)
+
+    @property
+    def ielts_rejimi(self):
+        """Unit’siz daraja (CEFR’dan boshqa) — ustunlar «IELTS testlari»dan (Matn-TZ 944)."""
+        return not self.unitlar and self.kalit != CEFR_KALITI
+
+    @property
+    def rejim(self):
+        """Javobdagi `guruh.rejim`: «kurs», «ielts» yoki «cefr» (Matn-TZ 945)."""
+        if self.unitlar:
+            return "kurs"
+        return "cefr" if self.kalit == CEFR_KALITI else "ielts"
 
     @property
     def mashq_idlari(self):
@@ -463,8 +479,9 @@ def daraja_tuzilmasi(daraja_id):
         .order_by("tartib", "id").values("id", "nomi", "tartib")
     )
     if not tuz.unitlar:
+        tuz.kalit = KursTugun.objects.filter(pk=daraja_id).values_list("kalit", flat=True).first() or ""
         return tuz
-    # tugun_id -> (unit_id, bo‘lim kaliti — Unit’ning bevosita farzandi kaliti, o‘z kaliti)
+    # tugun_id ->(unit_id, bo‘lim kaliti — Unit’ning bevosita farzandi kaliti, o‘z kaliti)
     tugunlar = {u["id"]: (u["id"], None, "") for u in tuz.unitlar}
     # Matn-TZ 900: tugunning daraxtdagi o‘rni ((tartib, id), ...) — mashqlar Kurslar sahifasidagi
     # ko‘rinish tartibida yig‘iladi (SB → WB), «birinchi bajarilmagan» havolasi shunga tayanadi.
@@ -886,7 +903,7 @@ def _ustunlar(guruh, tuz, kurs_ur, test_ur, testlar, davr, bolim, ielts_testlari
                 ustunlar.append({"id": f"unittest:{tugun}", "tur": "unit_test", "nomi": f"{u['nomi']} · Test",
                                  "kod": kod, "unit_id": u["id"], "elementlar": len(testel), "_elementlar": testel})
         return ustunlar
-    if bolim not in ("all", "ielts", "ws"):
+    if not tuz.ielts_rejimi or bolim not in ("all", "ielts", "ws"):  # CEFR — hozircha testsiz (Matn-TZ 945)
         return ustunlar
     for t in (ielts_testlari if ielts_testlari is not None else ielts_vazifa_testlari()):
         asos = {"nomi": t["nomi"], "bolim": t["bolim"], "papka": t["papka"], "_test": t["id"]}
@@ -1002,12 +1019,12 @@ def guruh_matritsasi(guruh, davr, bolim="all", holat="all", q=""):
     idlar = [h.azolik.talaba_id for h in hisoblar]
     xp = xp_yukla(idlar) if idlar else {}
     ielts_testlari = None
-    if not tuz.kurs_rejimi and bolim in ("all", "ielts", "ws"):  # Matn-TZ 944
+    if tuz.ielts_rejimi and bolim in ("all", "ielts", "ws"):  # Matn-TZ 944
         ielts_testlari = ielts_vazifa_testlari()
         ielts_ws_qosh(hisoblar, ielts_testlari, davr)
     ustunlar = _ustunlar(guruh, tuz, kurs_ur, test_ur, testlar, davr, bolim, ielts_testlari or [])
-    # Matn-TZ 901: Listening trainer vazifalari Kurs rejimida «Kurs» bo‘limiga, IELTS rejimida
-    # (Matn-TZ 944) «IELTS» bo‘limiga tegishli.
+    # Matn-TZ 901: Listening trainer vazifalari Kurs rejimida «Kurs» bo‘limiga, IELTS va CEFR rejimida
+    # (Matn-TZ 944, 945) «IELTS» bo‘limiga tegishli.
     if bolim in ("all", "kurs" if tuz.kurs_rejimi else "ielts"):
         ustunlar += lt_qosh(guruh, hisoblar, davr)
 
@@ -1030,7 +1047,7 @@ def guruh_matritsasi(guruh, davr, bolim="all", holat="all", q=""):
             "jami": jami_katagi(ustunlar, h),
         })
     return {
-        "guruh": {"id": guruh.id, "nomi": guruh.name, "rejim": "kurs" if tuz.kurs_rejimi else "ielts"},
+        "guruh": {"id": guruh.id, "nomi": guruh.name, "rejim": tuz.rejim},
         "davr": davr.dict(),
         "yangilangan": _mahalliy(davr.hozir),
         "kpi": kpi(hisoblar, bolim, davr),
@@ -1115,7 +1132,7 @@ def talaba_oz_matritsasi(guruh, azolik, davr):
     vocab_ur = vocab_urinishlari([t], list(tuz.vocab_sozlar), davr) if tuz.kurs_rejimi else {}
     h = talaba_hisobi(azolik, tuz, kurs_ur, test_ur, {}, davr, vocab_ur)
     ielts_testlari = []
-    if not tuz.kurs_rejimi:  # Matn-TZ 944
+    if tuz.ielts_rejimi:  # Matn-TZ 944
         ielts_testlari = ielts_vazifa_testlari()
         ielts_ws_qosh([h], ielts_testlari, davr)
     ustunlar = (_ustunlar(guruh, tuz, kurs_ur, test_ur, testlar, davr, "all", ielts_testlari)
@@ -1140,7 +1157,7 @@ def talaba_oz_matritsasi(guruh, azolik, davr):
             havola = None
         kataklar[u["id"]] = {**_katak(u, h), "qulflangan": qulf, "havola": havola}
     return {
-        "guruh": {"id": guruh.id, "nomi": guruh.name, "rejim": "kurs" if tuz.kurs_rejimi else "ielts"},
+        "guruh": {"id": guruh.id, "nomi": guruh.name, "rejim": tuz.rejim},
         "ustunlar": [{k: v for k, v in u.items() if not k.startswith("_")} for u in ustunlar],
         "kataklar": kataklar,
         "jami": jami_katagi(ustunlar, h),
@@ -1266,7 +1283,7 @@ def talaba_kartasi(guruh, azolik, davr):
             "badgelar": list(TalabaBadge.objects.filter(talaba_id=t).order_by("created_at", "id")
                              .values_list("kod", flat=True)),
         },
-        "guruh": {"id": guruh.id, "nomi": guruh.name, "rejim": "kurs" if tuz.kurs_rejimi else "ielts"},
+        "guruh": {"id": guruh.id, "nomi": guruh.name, "rejim": tuz.rejim},
         "davr": davr.dict(),
         "statistika": {
             "ortacha": ort,

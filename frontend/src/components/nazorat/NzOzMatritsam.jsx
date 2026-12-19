@@ -101,8 +101,9 @@ export default function NzOzMatritsam() {
   if (!guruhlar.length) return null;
   // O‘qituvchi matritsasidagi kabi: Kurs guruhida SB/WB, Vocabulary, Unit testlari, Listening trainer;
   // IELTS guruhida (Matn-TZ 944) Listening, Reading, Writing, Speaking, Listening Trainer. Talaba ikkala
-  // turdagi guruhda bo‘lsa — Kurs tugmalari (IELTS ustunlari «Hammasi»da ko‘rinadi).
-  const filtrlar = ustunFiltrlari(guruhlar.flatMap((g) => g.ustunlar));
+  // turdagi guruhda bo‘lsa — Kurs tugmalari (IELTS ustunlari «Hammasi»da ko‘rinadi). CEFR guruhida
+  // (Matn-TZ 945) — IELTS’dagi tugmalar, L/R/W/S hozircha bo‘sh.
+  const filtrlar = ustunFiltrlari(guruhlar.flatMap((g) => g.ustunlar), guruhlar.map((g) => g.guruh.rejim));
   const tanlangan = (filtrlar && filtrlar.find((f) => f.kalit === filtr)) || null;
   const faol = tanlangan?.kalit ?? "all";
   return (
