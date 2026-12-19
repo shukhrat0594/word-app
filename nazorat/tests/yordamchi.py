@@ -15,7 +15,7 @@ from accounts.tests import qurilmali_kalit
 from assessment.models import SpeakingTekshiruv, WritingTekshiruv
 from courses.models import KursMashq, KursMashqYechim, KursTugun
 from courses.unit_qurish import unit_ichki_tuzilmasini_yarat
-from exercises.models import ImtihonTest, TestYechim
+from exercises.models import ImtihonTest, TestPapkasi, TestYechim
 
 _raqam = count(1)
 
@@ -86,8 +86,13 @@ def yechim(talaba, mashq, ball, jami=None, vaqt=None, bosh=False):
     return vaqtni_qoy(y, vaqt or kun_oldin(1))
 
 
-def ielts_test_yarat(markaz, nomi="SINOV Reading", bolim="reading"):
-    return ImtihonTest.objects.create(name=nomi, bolim=bolim, markaz=markaz)
+def ielts_test_yarat(markaz, nomi="SINOV Reading", bolim="reading", papka=None):
+    return ImtihonTest.objects.create(name=nomi, bolim=bolim, markaz=markaz, papka=papka)
+
+
+def papka_yarat(markaz, nomi="Cambridge", parent=None, tartib=0):
+    """«IELTS testlari» papkasi (Matn-TZ 944: «Cambridge», «IELTS CDI full mock» — matritsa vazifalari)."""
+    return TestPapkasi.objects.create(markaz=markaz, nomi=nomi, parent=parent, tartib=tartib)
 
 
 def test_yechim(talaba, test, ball, jami=40, vaqt=None, bosh=False, band=None):

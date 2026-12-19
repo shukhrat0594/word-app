@@ -83,7 +83,47 @@ export function katakKlassi(katak) {
 export function ustunNomi(ustun, t) {
   if (ustun.tur === "unit_test") return `${ustun.nomi.replace(/ · Test$/, "")} · ${t("nazorat_test")}`;
   if (ustun.tur === "unit") return `${ustun.nomi} · Student's Book / Workbook`;
+  // Matn-TZ 944: IELTS testi — papka yo‘li bilan («Cambridge › Cambridge 17 › Test 1 · Reading»).
+  if ((ustun.tur === "test" || ustun.tur === "ws") && ustun.papka) return `${ustun.papka} · ${ustun.nomi}`;
   return ustun.nomi;
+}
+
+const bolimMi = (tur, bolim) => (u) => u.tur === tur && u.bolim === bolim;
+
+// Bo‘lim filtri (Matn-TZ 855 §4, 931, 937). `mos` — shu bo‘limga kiradigan ustun.
+export const KURS_FILTRLARI = [
+  { kalit: "all", matn: "nazorat_uf_all" },
+  { kalit: "unit", matn: "nazorat_uf_unit", mos: (u) => u.tur === "unit" },
+  { kalit: "vocab", matn: "nazorat_uf_vocab", mos: (u) => u.tur === "vocab" },
+  { kalit: "unit_test", matn: "nazorat_uf_unit_test", mos: (u) => u.tur === "unit_test" },
+  { kalit: "lt", matn: "nazorat_uf_lt", mos: (u) => u.tur === "lt" },
+];
+
+// Matn-TZ 944: IELTS guruhi — «IELTS testlari» bo‘limlari va Listening trainer (bo‘lim nomlari
+// inglizcha, tarjima qilinmaydi).
+export const IELTS_FILTRLARI = [
+  { kalit: "all", matn: "nazorat_uf_all" },
+  { kalit: "listening", nom: "Listening", mos: bolimMi("test", "listening") },
+  { kalit: "reading", nom: "Reading", mos: bolimMi("test", "reading") },
+  { kalit: "writing", nom: "Writing", mos: bolimMi("ws", "writing") },
+  { kalit: "speaking", nom: "Speaking", mos: bolimMi("ws", "speaking") },
+  { kalit: "lt", nom: "Listening Trainer", mos: (u) => u.tur === "lt" },
+];
+
+const KURS_TURLARI = ["unit", "vocab", "unit_test"];
+const IELTS_TURLARI = ["test", "ws"];
+
+/** Ustunlarga mos filtr tugmalari: Kurs rejimi (Unit ustunlari bor) yoki IELTS rejimi (test
+ * ustunlari bor); boshqa holatda — null (tugmalar chiqmaydi). */
+export function ustunFiltrlari(ustunlar) {
+  if (ustunlar.some((u) => KURS_TURLARI.includes(u.tur))) return KURS_FILTRLARI;
+  if (ustunlar.some((u) => IELTS_TURLARI.includes(u.tur))) return IELTS_FILTRLARI;
+  return null;
+}
+
+/** Matn-TZ 944: «IELTS testlari» sahifasida testni ochuvchi manzil (`ImtihonBoshqarish` o‘qiydi). */
+export function testManzil({ test, bolim }) {
+  return `/ielts-boshqarish?bolim=${encodeURIComponent(bolim)}&test=${test}`;
 }
 
 /** Sarlavhaning 1-qatori — qisqa kod va bo‘lim turi: «U2 · SB/WB», «U2 · Vocab», «U2 · Test» (Matn-TZ 855). */
@@ -109,6 +149,12 @@ export function ustunHajmi(ustun, t) {
   if (ustun.tur === "vocab") return toldir(t("nazorat_soz_soni"), { n: ustun.elementlar });
   if (ustun.tur === "unit_test") return toldir(t("nazorat_test_soni"), { n: ustun.elementlar });
   if (ustun.tur === "lt") return `${LT_QISQA[ustun.toplam] ?? ustun.toplam} #${ustun.n}`;
+  if (ustun.tur === "test" || ustun.tur === "ws") {
+    // Matn-TZ 944: test nomi bir xil bo‘lishi mumkin («Test 1») — bo‘lim oldida papka nomi.
+    const papka = (ustun.papka || "").split(" › ").pop();
+    const bolim = ustun.bolim ? ustun.bolim.charAt(0).toUpperCase() + ustun.bolim.slice(1) : "";
+    return [papka, bolim].filter(Boolean).join(" · ");
+  }
   return ustun.bolim ? ustun.bolim.charAt(0).toUpperCase() + ustun.bolim.slice(1) : "";
 }
 

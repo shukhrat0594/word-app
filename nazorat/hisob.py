@@ -32,7 +32,9 @@ from accounts.models import User
 from assessment.models import SpeakingTekshiruv, WritingTekshiruv
 from courses.models import KursMashq, KursMashqYechim, KursSoz, KursSozYechim, KursTestOchilishi, KursTugun
 from courses.views import OTISH_FOIZ, _talabaga_test_yopiqmi
-from exercises.models import ListeningNatija, ListeningVazifa, TestYechim, bosh_javoblarmi
+from exercises.models import (
+    ImtihonTest, ListeningNatija, ListeningVazifa, Manba, TestPapkasi, TestYechim, bosh_javoblarmi,
+)
 from gamification.models import TalabaBadge, XPYozuv
 
 # ── Konstantalar (BR-1, BR-7) ────────────────────────────────────────
@@ -44,7 +46,15 @@ E2_CHEGARA = 50  # BR-7 E2: 1-urinishlar o‘rtachasi shundan past bo‘lsa
 E2_QAYTA_OTISH = 70  # BR-7 E2: qayta urinishda shuncha olingan Kurs elementi chiqariladi
 FAOLSIZ_KUN = 7  # BR-7 E3: oxirgi natija shundan eski
 YANGI_AZO_KUN = 7  # BR-7 E3: guruhga qo‘shilganiga kamida shuncha kun
-IELTS_USTUN_MAKS = 12  # FT-2.2: IELTS rejimida ko‘pi bilan shuncha test ustuni
+# Matn-TZ 944: IELTS rejimida ustunlar — «IELTS testlari»dagi shu nomli asosiy papkalar (butun ichi)
+# testlari. Nom kichik harfda shu so‘zni o‘z ichiga olsa mos («Cambridge», «IELTS CDI full mock»).
+IELTS_VAZIFA_PAPKALARI = ("cambridge", "cdi")
+IELTS_BOLIM_TARTIBI = {"listening": 0, "reading": 1, "writing": 2, "speaking": 3}
+WS_BOLIMLARI = ("writing", "speaking")
+# Matn-TZ 944: Writing/Speaking test katagi rangi band bo‘yicha — L/R’dagi 70% / 50% chegaralariga
+# yaqin bandlar (40 savoldan 28 ≈ 6.5, 20 ≈ 5.5).
+BAND_YASHIL = 6.5
+BAND_SARIQ = 5.5
 
 KITOB_KALITLARI = ("students_book", "workbook")  # BR-4: Unit katagi elementlari
 TESTS_KALITI = "tests"
@@ -308,6 +318,41 @@ def test_katagi(n):
     }
 
 
+def _band_rang(band):
+    if band is None:
+        return "boshlangan"  # AI band qaytarmagan — rangsiz
+    if band >= BAND_YASHIL:
+        return "yashil"
+    if band >= BAND_SARIQ:
+        return "sariq"
+    return "qizil"
+
+
+def ws_katagi(qismlar, qism_soni):
+    """Matn-TZ 944: «IELTS testlari»dagi Writing/Speaking testi. `qismlar` — {qism_id: [(vaqt, id,
+    band)]} (vaqt bo‘yicha). Band — har qismning 1-tekshiruvi bandlari o‘rtachasi, 0.5 ga yaxlitlangan
+    (test sahifasidagi «umumiy band» kabi); hamma qism tekshirilmagan bo‘lsa — punktir (`chala`)."""
+    if not qismlar:
+        return {"holat": "boshlanmagan", "band": None, "eng_yaxshi_band": None, "bajarilgan": 0,
+                "jami": qism_soni, "urinishlar": 0, "chala": False}
+
+    def ortacha_band(bandlar):
+        bandlar = [b for b in bandlar if b is not None]
+        return round(sum(bandlar) / len(bandlar) * 2) / 2 if bandlar else None
+
+    birinchi = ortacha_band([ur[0][2] for ur in qismlar.values()])
+    eng_yaxshi = ortacha_band([max((b for _, _, b in ur if b is not None), default=None) for ur in qismlar.values()])
+    return {
+        "holat": _band_rang(birinchi),
+        "band": birinchi,
+        "eng_yaxshi_band": eng_yaxshi,
+        "bajarilgan": len(qismlar),
+        "jami": max(qism_soni, len(qismlar)),
+        "urinishlar": max(len(ur) for ur in qismlar.values()),
+        "chala": len(qismlar) < qism_soni,
+    }
+
+
 # ── Unit qulfi (BR-9.8 — sayt qoidasining nusxasi) ──────────────────
 
 
@@ -543,6 +588,58 @@ def test_urinishlari(talaba_idlar, davr):
     return urinishlar, testlar
 
 
+def ielts_vazifa_testlari():
+    """Matn-TZ 944: «IELTS testlari» (admin) bo‘limidagi «Cambridge» va «IELTS CDI full mock» asosiy
+    papkalari (ichki papkalari bilan) testlari — IELTS guruhlari matritsasidagi vazifalar. Tartib:
+    papkalar daraxti (sahifadagi kabi `tartib`, `nomi`), papka ichida Listening → Reading → Writing →
+    Speaking. Qaytaradi [{"id","nomi","bolim","papka","qismlar"}]; 2 ta so‘rov."""
+    bolalar = defaultdict(list)
+    for pid, nomi, ota, tartib in TestPapkasi.objects.filter(manba=Manba.ADMIN).values_list(
+            "id", "nomi", "parent_id", "tartib"):
+        bolalar[ota].append((tartib, nomi.casefold(), pid, nomi))
+    for v in bolalar.values():
+        v.sort()
+    yollar = {}  # papka_id -> ((o‘rni, ...), "Cambridge › Cambridge 17 › Test 1")
+
+    def yur(papka, orni, yol):
+        _, _, pid, nomi = papka
+        yollar[pid] = (orni, f"{yol} › {nomi}" if yol else nomi)
+        for i, bola in enumerate(bolalar.get(pid, ())):
+            if bola[2] not in yollar:  # sikldan himoya
+                yur(bola, orni + (i,), yollar[pid][1])
+
+    ildizlar = [p for p in bolalar.get(None, ()) if any(b in p[1] for b in IELTS_VAZIFA_PAPKALARI)]
+    for i, papka in enumerate(ildizlar):
+        yur(papka, (i,), "")
+    if not yollar:
+        return []
+    testlar = (
+        ImtihonTest.objects.filter(manba=Manba.ADMIN, papka_id__in=list(yollar))
+        .annotate(_qismlar=Count("qismlar")).values_list("id", "name", "bolim", "papka_id", "_qismlar")
+    )
+    testlar = sorted(testlar, key=lambda r: (yollar[r[3]][0], IELTS_BOLIM_TARTIBI.get(r[2], 9), r[1].casefold(), r[0]))
+    return [{"id": tid, "nomi": nomi, "bolim": bolim, "papka": yollar[pid][1], "qismlar": qsoni}
+            for tid, nomi, bolim, pid, qsoni in testlar]
+
+
+def ws_urinishlari(talaba_idlar, test_idlar, davr):
+    """Matn-TZ 944: {(talaba_id, test_id): {qism_id: [(vaqt, id, band)]}} — «IELTS testlari»dagi
+    Writing/Speaking tekshiruvlari (tayyorlari), `oxiri` gacha. 2 ta so‘rov."""
+    natija = defaultdict(dict)
+    if not talaba_idlar or not test_idlar:
+        return natija
+    for model in (WritingTekshiruv, SpeakingTekshiruv):
+        qs = (
+            model.objects.filter(talaba_id__in=talaba_idlar, holat=model.Holat.TAYYOR,
+                                 imtihon_qismi__test_id__in=test_idlar, created_at__lt=davr.oxiri)
+            .order_by("created_at", "id")
+            .values_list("talaba_id", "imtihon_qismi__test_id", "imtihon_qismi_id", "overall_band", "created_at", "id")
+        )
+        for t, test_id, qism_id, band, vaqt, pk in qs:
+            natija[(t, test_id)].setdefault(qism_id, []).append((vaqt, pk, band))
+    return natija
+
+
 @dataclass
 class Faollik:
     """Faollik (K-1, E3, `oxirgi_natija`): har qanday darajadagi bo‘sh bo‘lmagan Kurs mashqi,
@@ -637,6 +734,9 @@ class TalabaHisobi:
     # {ListeningVazifa id: ElementNatijasi} — Listening trainer vazifalari (Matn-TZ 901); faqat
     # matritsa ustuni va «Jami» uchun, vocab kabi KPI, holat va faollikka kirmaydi.
     lt: dict = field(default_factory=dict)
+    # {test_id: {qism_id: [(vaqt, id, band)]}} — IELTS rejimidagi Writing/Speaking test ustunlari
+    # (Matn-TZ 944); faqat matritsa uchun — KPI va holat avvalgidek WritingTekshiruv/SpeakingTekshiruv’dan.
+    ws: dict = field(default_factory=dict)
 
     @property
     def talaba(self):
@@ -753,11 +853,13 @@ def unit_kodi(nomi, tartib_raqami):
     return f"U{m.group(0) if m else tartib_raqami}"
 
 
-def _ustunlar(guruh, tuz, kurs_ur, test_ur, testlar, davr, bolim):
+def _ustunlar(guruh, tuz, kurs_ur, test_ur, testlar, davr, bolim, ielts_testlari=None):
     """FT-2.2. Kurs rejimida har Unit uchun: SB/WB, Vocabulary (so‘zlari bo‘lsa, Matn-TZ 855) va
     «Unit N · Test» (guruhga ochilgan yoki a’zolarda urinish bor bo‘lsa); `kod` — qisqa «U2».
-    IELTS rejimida: davrda a’zolar yechgan L/R testlar (oxirgi faollik bo‘yicha ko‘pi bilan 12 ta,
-    sana bo‘yicha tartibda). Vazifa ustunlari — PR-3."""
+    IELTS rejimida (Matn-TZ 944): «Cambridge» va «IELTS CDI full mock» papkalaridagi barcha testlar
+    vazifa sifatida (`ielts_vazifa_testlari`): Listening/Reading — «test», Writing/Speaking — «ws»
+    (`ielts` bo‘limida L/R, `ws` bo‘limida W/S). `testlar_ws` — oldindan olingan ro‘yxat (bo‘lmasa
+    shu yerda olinadi)."""
     ustunlar = []
     if tuz.kurs_rejimi:
         if bolim not in ("all", "kurs"):
@@ -784,19 +886,24 @@ def _ustunlar(guruh, tuz, kurs_ur, test_ur, testlar, davr, bolim):
                 ustunlar.append({"id": f"unittest:{tugun}", "tur": "unit_test", "nomi": f"{u['nomi']} · Test",
                                  "kod": kod, "unit_id": u["id"], "elementlar": len(testel), "_elementlar": testel})
         return ustunlar
-    if bolim not in ("all", "ielts"):
+    if bolim not in ("all", "ielts", "ws"):
         return ustunlar
-    oxirgi = {}
-    for (_, test_id), ur in test_ur.items():
-        for u in ur:
-            if not u.bosh and davr.ichida(u.vaqt) and (test_id not in oxirgi or u.vaqt > oxirgi[test_id]):
-                oxirgi[test_id] = u.vaqt
-    tanlangan = sorted(oxirgi, key=lambda t: (oxirgi[t], t), reverse=True)[:IELTS_USTUN_MAKS]
-    for test_id in sorted(tanlangan, key=lambda t: (oxirgi[t], t)):
-        nomi, bolim_nomi = testlar[test_id]
-        ustunlar.append({"id": f"test:{test_id}", "tur": "test", "nomi": nomi, "bolim": bolim_nomi,
-                         "_test": test_id})
+    for t in (ielts_testlari if ielts_testlari is not None else ielts_vazifa_testlari()):
+        asos = {"nomi": t["nomi"], "bolim": t["bolim"], "papka": t["papka"], "_test": t["id"]}
+        if t["bolim"] in LR_BOLIMLARI and bolim in ("all", "ielts"):
+            ustunlar.append({"id": f"test:{t['id']}", "tur": "test", **asos})
+        elif t["bolim"] in WS_BOLIMLARI and bolim in ("all", "ws"):
+            ustunlar.append({"id": f"ws:{t['id']}", "tur": "ws", "elementlar": t["qismlar"], **asos})
     return ustunlar
+
+
+def ielts_ws_qosh(hisoblar, ielts_testlari, davr):
+    """Matn-TZ 944: IELTS rejimida Writing/Speaking test natijalarini hisoblarga (`h.ws`) yuklaydi."""
+    ws_idlar = [t["id"] for t in ielts_testlari if t["bolim"] in WS_BOLIMLARI]
+    urinishlar = ws_urinishlari([h.azolik.talaba_id for h in hisoblar], ws_idlar, davr)
+    for h in hisoblar:
+        h.ws = {tid: urinishlar[(h.azolik.talaba_id, tid)] for tid in ws_idlar
+                if (h.azolik.talaba_id, tid) in urinishlar}
 
 
 def _katak(ustun, h):
@@ -808,6 +915,8 @@ def _katak(ustun, h):
         return vocab_katagi(h.vocab.get(ustun["_tugun"]))
     if ustun["tur"] == "lt":
         return vocab_katagi(h.lt.get(ustun["_vazifa"]))  # bitta element: 1-urinish foizi va gaplar soni
+    if ustun["tur"] == "ws":
+        return ws_katagi(h.ws.get(ustun["_test"]), ustun["elementlar"])
     return test_katagi(h.ielts.get(ustun["_test"]))
 
 
@@ -852,6 +961,10 @@ def jami_katagi(ustunlar, h):
     elementlarning 1-urinishlari Σball/Σjami; `bajarilgan`/`jami` — umumiy qamrov (49/61)."""
     jami = bajarilgan = b = j = 0
     for u in ustunlar:
+        if u["tur"] == "ws":  # Matn-TZ 944: Writing/Speaking testi — qamrovga kiradi, foiz (band) emas
+            jami += 1
+            bajarilgan += 1 if h.ws.get(u["_test"]) else 0
+            continue
         for n in _ustun_natijalari(u, h):
             jami += 1
             if n is not None and n.birinchi is not None:
@@ -888,8 +1001,14 @@ def guruh_matritsasi(guruh, davr, bolim="all", holat="all", q=""):
     hisoblar, tuz, kurs_ur, test_ur, testlar = _guruh_hisoblari(guruh, davr)
     idlar = [h.azolik.talaba_id for h in hisoblar]
     xp = xp_yukla(idlar) if idlar else {}
-    ustunlar = _ustunlar(guruh, tuz, kurs_ur, test_ur, testlar, davr, bolim)
-    if bolim in ("all", "kurs"):  # Matn-TZ 901: Listening trainer vazifalari «Kurs» bo‘limiga tegishli
+    ielts_testlari = None
+    if not tuz.kurs_rejimi and bolim in ("all", "ielts", "ws"):  # Matn-TZ 944
+        ielts_testlari = ielts_vazifa_testlari()
+        ielts_ws_qosh(hisoblar, ielts_testlari, davr)
+    ustunlar = _ustunlar(guruh, tuz, kurs_ur, test_ur, testlar, davr, bolim, ielts_testlari or [])
+    # Matn-TZ 901: Listening trainer vazifalari Kurs rejimida «Kurs» bo‘limiga, IELTS rejimida
+    # (Matn-TZ 944) «IELTS» bo‘limiga tegishli.
+    if bolim in ("all", "kurs" if tuz.kurs_rejimi else "ielts"):
         ustunlar += lt_qosh(guruh, hisoblar, davr)
 
     q = (q or "").strip()
@@ -958,8 +1077,8 @@ def hammasi_paneli(guruhlar, davr, bolim="all", q=""):
 def _havola(ustun, h, tuz):
     """Katakdagi birinchi bajarilmagan vazifa: `{"tugun": id, "mashq": id}` (Unit / Unit testi —
     ro‘yxatdagi birinchi 1-urinishsiz mashq), `{"tugun": id}` (Vocabulary) yoki `{"toplam", "n"}`
-    (Listening trainer vazifasi, Matn-TZ 901). Hammasi bajarilgan
-    yoki IELTS testi (Kurslar daraxtida emas) — None."""
+    (Listening trainer vazifasi, Matn-TZ 901) yoki `{"test", "bolim"}` (IELTS testi, Matn-TZ 944).
+    Hammasi bajarilgan — None."""
     if ustun["tur"] in ("unit", "unit_test"):
         natijalar = h.kitob if ustun["tur"] == "unit" else h.unit_test
         for m in ustun["_elementlar"]:
@@ -973,13 +1092,19 @@ def _havola(ustun, h, tuz):
     if ustun["tur"] == "lt":  # Matn-TZ 901: Listening trainer darsi (`/listening-trainer?toplam=&n=`)
         n = h.lt.get(ustun["_vazifa"])
         return {"toplam": ustun["toplam"], "n": ustun["n"]} if n is None or n.birinchi is None else None
+    if ustun["tur"] == "test":  # Matn-TZ 944: «IELTS testlari»da shu test (`/ielts-boshqarish?bolim=&test=`)
+        n = h.ielts.get(ustun["_test"])
+        return {"test": ustun["_test"], "bolim": ustun["bolim"]} if n is None or n.birinchi is None else None
+    if ustun["tur"] == "ws":
+        return None if h.ws.get(ustun["_test"]) else {"test": ustun["_test"], "bolim": ustun["bolim"]}
     return None
 
 
 def talaba_oz_matritsasi(guruh, azolik, davr):
     """Matn-TZ 900: guruh matritsasining shu o‘quvchiga tegishli qatori — o‘qituvchi panelidagi
     kataklar bilan bir xil qoidalar. Ustunlar faqat o‘quvchining o‘zidan (Unit testi — guruhga
-    ochilgan yoki o‘zi yechgan; IELTS — o‘zi yechgan testlar). Har katakda `havola` (birinchi
+    ochilgan yoki o‘zi yechgan; IELTS — «Cambridge» va «IELTS CDI full mock» testlari, Matn-TZ 944).
+    Har katakda `havola` (birinchi
     bajarilmagan vazifa) va `qulflangan` (Unit hali ochilmagan — saytdagi qulf qoidasi)."""
     talaba = azolik.talaba
     t = talaba.id
@@ -989,7 +1114,12 @@ def talaba_oz_matritsasi(guruh, azolik, davr):
     test_ur, testlar = test_urinishlari([t], davr)
     vocab_ur = vocab_urinishlari([t], list(tuz.vocab_sozlar), davr) if tuz.kurs_rejimi else {}
     h = talaba_hisobi(azolik, tuz, kurs_ur, test_ur, {}, davr, vocab_ur)
-    ustunlar = _ustunlar(guruh, tuz, kurs_ur, test_ur, testlar, davr, "all") + lt_qosh(guruh, [h], davr)
+    ielts_testlari = []
+    if not tuz.kurs_rejimi:  # Matn-TZ 944
+        ielts_testlari = ielts_vazifa_testlari()
+        ielts_ws_qosh([h], ielts_testlari, davr)
+    ustunlar = (_ustunlar(guruh, tuz, kurs_ur, test_ur, testlar, davr, "all", ielts_testlari)
+                + lt_qosh(guruh, [h], davr))
     qulflar = {}
     if tuz.kurs_rejimi:
         qulflar = unit_qulflari(

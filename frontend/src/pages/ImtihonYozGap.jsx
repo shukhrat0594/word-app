@@ -18,7 +18,7 @@ const TASK_NOMI = { task1: "Task 1", task2: "Task 2", part1: "Part 1", part2: "P
  * Mavjud "Mashqlar" bo'limidagi (AI-import, hammaga ochiq) Writing/
  * Speaking'ga MUSTAQIL — 2026-07-21'da ataylab ajratildi. Bitta test —
  * Task1+Task2 (yoki Part1/2/3) BIRGA, haqiqiy IELTS sessiyasi kabi. */
-export default function ImtihonYozGap({ bolim, manba = "admin", testId, mockYechimId, onYakunlandi }) {
+export default function ImtihonYozGap({ bolim, manba = "admin", testId, mockYechimId, onYakunlandi, boshlangichId }) {
   const { t } = useI18n();
   const [royxat, setRoyxat] = useState(null);
   const [test, setTest] = useState(null);
@@ -68,6 +68,15 @@ export default function ImtihonYozGap({ bolim, manba = "admin", testId, mockYech
     api(`/api/imtihon/testlar/?bolim=${bolim}&manba=${manba}`).then(setRoyxat).catch(() => {});
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [bolim, testId, manba]);
+
+  // Matn-TZ 944: matritsadagi katakdan kelinganda (`?test=`) test bir marta darhol ochiladi.
+  const boshlangichRef = useRef(null);
+  useEffect(() => {
+    if (!boshlangichId || testId || boshlangichRef.current === boshlangichId) return;
+    boshlangichRef.current = boshlangichId;
+    testniOch(boshlangichId).catch(() => {});
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [boshlangichId, testId]);
 
   useEffect(() => {
     if (!test || natijalar || !taymerliMi) return undefined;

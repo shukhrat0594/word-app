@@ -31,7 +31,14 @@ QOIDALAR = (
     ("conversations", "A1", "1-dan-boshqa", "elementary"),
     ("conversations", "A2", None, "pre_intermediate"),
     ("conversations", "B1", None, "intermediate"),
+    # Matn-TZ 944 (Isroil, 2026-12-19): IELTS guruhlariga — Short Stories’ning barcha C1 darslari,
+    # «Spelling names» va «Numbers» to‘plamlarining hamma darslari (ularda trainer darajasi yo‘q).
+    ("short-stories", "C1", None, "ielts"),
+    ("spelling-names", "*", None, "ielts"),
+    ("numbers", "*", None, "ielts"),
 )
+
+HAR_QANDAY_DARAJA = "*"  # QOIDALAR’da: trainer darajasidan qat’i nazar (null ham)
 
 FAN_KALITI = "ingliz_tili"  # kurs darajalarining ota-tuguni (`kurslar_urugla`)
 
@@ -42,7 +49,7 @@ def _royxat(toplam):
 
 
 def _mos(yozuv, daraja, bolimlar):
-    if yozuv.get("daraja") != daraja:
+    if daraja != HAR_QANDAY_DARAJA and yozuv.get("daraja") != daraja:
         return False
     if bolimlar is None:
         return True
@@ -66,15 +73,19 @@ def standart_taqsimot():
     return natija
 
 
-def taqsimla(kurs_tugun_model=None, vazifa_model=None, yaratgan=None):
+def taqsimla(kurs_tugun_model=None, vazifa_model=None, yaratgan=None, darajalar=None):
     """Har markazning Ingliz tili darajalariga standart vazifalarni biriktiradi (bor bo‘lsa
-    tegmaydi). Migratsiyadan tarixiy modellar bilan ham chaqiriladi. Qaytaradi: yaratilganlar soni."""
+    tegmaydi). Migratsiyadan tarixiy modellar bilan ham chaqiriladi. `darajalar` — faqat shu
+    kalitli darajalar (None — hammasi): keyingi migratsiyalar boshqa darajalarda admin o‘chirgan
+    vazifalarni qayta yaratmasligi uchun. Qaytaradi: yaratilganlar soni."""
     if kurs_tugun_model is None or vazifa_model is None:
         from courses.models import KursTugun
         from .models import ListeningVazifa
         kurs_tugun_model = kurs_tugun_model or KursTugun
         vazifa_model = vazifa_model or ListeningVazifa
     taqsimot = standart_taqsimot()
+    if darajalar is not None:
+        taqsimot = {k: v for k, v in taqsimot.items() if k in darajalar}
     darajalar = kurs_tugun_model.objects.filter(kalit__in=taqsimot, parent__kalit=FAN_KALITI).order_by("id")
     yangilar = []
     for daraja in darajalar:

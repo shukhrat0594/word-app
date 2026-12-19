@@ -14,6 +14,21 @@ export default function NzKatak({ katak, tur }) {
   if (!katak || katak.holat === "boshlanmagan") {
     return <span className="nz-k-asosiy">—</span>;
   }
+  if (tur === "ws") {
+    // Matn-TZ 944: IELTS Writing/Speaking testi — 1-tekshiruv bandi, ostida tekshirilgan qismlar.
+    const yaxshiroq = katak.eng_yaxshi_band != null && katak.band != null && katak.eng_yaxshi_band > katak.band;
+    const ost = [`${katak.bajarilgan}/${katak.jami}`, katak.urinishlar > 1 ? `×${katak.urinishlar}` : null]
+      .filter(Boolean).join(" · ");
+    return (
+      <>
+        <span className="nz-k-asosiy">
+          {bandMatn(katak.band)}
+          {yaxshiroq && <span className="nz-k-strelka">{" → "}{bandMatn(katak.eng_yaxshi_band)}</span>}
+        </span>
+        <span className="nz-k-ost">{ost}</span>
+      </>
+    );
+  }
   if (katak.holat === "bosh") {
     return (
       <>
