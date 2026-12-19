@@ -31,7 +31,14 @@ QOIDALAR = (
     ("conversations", "A1", "1-dan-boshqa", "elementary"),
     ("conversations", "A2", None, "pre_intermediate"),
     ("conversations", "B1", None, "intermediate"),
+    # Matn-TZ 944 (Isroil, 2026-12-19): IELTS guruhlariga — Short Stories’ning barcha C1 darslari,
+    # «Spelling names» va «Numbers» to‘plamlarining hamma darslari (ularda trainer darajasi yo‘q).
+    ("short-stories", "C1", None, "ielts"),
+    ("spelling-names", "*", None, "ielts"),
+    ("numbers", "*", None, "ielts"),
 )
+
+HAR_QANDAY_DARAJA = "*"  # QOIDALAR’da: trainer darajasidan qat’i nazar (null ham)
 
 FAN_KALITI = "ingliz_tili"  # kurs darajalarining ota-tuguni (`kurslar_urugla`)
 
@@ -42,7 +49,7 @@ def _royxat(toplam):
 
 
 def _mos(yozuv, daraja, bolimlar):
-    if yozuv.get("daraja") != daraja:
+    if daraja != HAR_QANDAY_DARAJA and yozuv.get("daraja") != daraja:
         return False
     if bolimlar is None:
         return True

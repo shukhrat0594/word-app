@@ -30,6 +30,12 @@ class WritingTekshiruv(models.Model):
     natija = models.JSONField(null=True, blank=True)
     task_type = models.CharField(max_length=10, blank=True)
     overall_band = models.FloatField(null=True, blank=True)
+    # Matn-TZ 944: «IELTS testlari»dagi Writing testining qaysi qismi (Task 1/2) tekshirilgani —
+    # «O‘zlashtirish matritsasi»da natija o‘sha test katagida ko‘rinadi. Mashqlar bo‘limidagi
+    # mustaqil tekshiruvlarda va 944 dan oldingi yozuvlarda bo‘sh.
+    imtihon_qismi = models.ForeignKey(
+        "exercises.TestQismi", on_delete=models.SET_NULL, null=True, blank=True, related_name="+",
+    )
     provider = models.CharField(max_length=10, blank=True)
     model = models.CharField(max_length=50, blank=True)
     input_tokens = models.PositiveIntegerField(default=0)
@@ -78,6 +84,11 @@ class SpeakingTekshiruv(models.Model):
     overall_band = models.FloatField(
         null=True, blank=True,
         help_text="Matn rejimida — Pronunciation'siz 3 mezon o'rtachasi",
+    )
+    # Matn-TZ 944: «IELTS testlari»dagi Speaking testining qaysi qismi (Part 1/2/3) — WritingTekshiruv
+    # dagi kabi.
+    imtihon_qismi = models.ForeignKey(
+        "exercises.TestQismi", on_delete=models.SET_NULL, null=True, blank=True, related_name="+",
     )
     provider = models.CharField(max_length=10, blank=True)
     model = models.CharField(max_length=50, blank=True)

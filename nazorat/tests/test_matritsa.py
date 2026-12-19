@@ -145,7 +145,7 @@ class IeltsKatakTest(_Asos):
         self.daraja.children.all().delete()  # Unit yo‘q — IELTS rejimi
         self.t = y.talaba_yarat()
         y.azo_qil(self.guruh, self.t)
-        self.test = y.ielts_test_yarat(self.markaz)
+        self.test = y.ielts_test_yarat(self.markaz, papka=y.papka_yarat(self.markaz))  # Matn-TZ 944
         y.test_yechim(self.t, self.test, 20, 40, vaqt=y.kun_oldin(3), band=5.0)
         y.test_yechim(self.t, self.test, 36, 40, vaqt=y.kun_oldin(2), band=8.0)
 
@@ -159,18 +159,11 @@ class IeltsKatakTest(_Asos):
         self.assertEqual((k["eng_yaxshi"], k["eng_yaxshi_band"], k["urinishlar"]), (90, 8.0, 2))
         self.assertTrue(k["javob_korsatilgan"])
 
-    def test_ustunlar_kopi_bilan_12_ta(self):
-        for i in range(13):
-            test = y.ielts_test_yarat(self.markaz, nomi=f"SINOV R{i}")
-            y.test_yechim(self.t, test, 10, 40, vaqt=y.kun_oldin(20 - i))
-        ustunlar = self.matritsa()["ustunlar"]
-        self.assertEqual(len(ustunlar), 12)
-        # Eng yangi 12 tasi: 2 kun oldingi asosiy test va R2..R12; R0, R1 tushib qoladi.
-        nomlar = [u["nomi"] for u in ustunlar]
-        self.assertNotIn("SINOV R0", nomlar)
-        self.assertNotIn("SINOV R1", nomlar)
-        self.assertEqual(nomlar[0], "SINOV R2")  # sana bo‘yicha tartib — eskisi chapda
-        self.assertEqual(nomlar[-1], "SINOV Reading")
+    def test_papkadan_tashqari_test_ustun_emas(self):
+        # Matn-TZ 944: ustunlar — faqat «Cambridge» / «IELTS CDI full mock» testlari (12 ta chegara yo‘q)
+        boshqa = y.ielts_test_yarat(self.markaz, nomi="SINOV boshqa")
+        y.test_yechim(self.t, boshqa, 10, 40, vaqt=y.kun_oldin(1))
+        self.assertEqual([u["id"] for u in self.matritsa()["ustunlar"]], [f"test:{self.test.id}"])
 
 
 class KpiTest(_Asos):

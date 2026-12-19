@@ -2549,6 +2549,7 @@ class ImtihonYozGapTekshirishView(AiCheklovli, APIView):
                     natija=natija,
                     task_type=str(natija.get("task_type", qism.tur)),
                     overall_band=natija.get("overall_band"),
+                    imtihon_qismi=qism,  # Matn-TZ 944: matritsadagi test katagi uchun
                     provider=baho["provider"],
                     model=baho["model"],
                     input_tokens=baho["input_tokens"],
@@ -2563,6 +2564,7 @@ class ImtihonYozGapTekshirishView(AiCheklovli, APIView):
                     natija=natija,
                     part_type=str(natija.get("part_type", qism.tur)),
                     overall_band=natija.get("overall_band_no_pronunciation"),
+                    imtihon_qismi=qism,  # Matn-TZ 944
                     provider=baho["provider"],
                     model=baho["model"],
                     input_tokens=baho["input_tokens"],

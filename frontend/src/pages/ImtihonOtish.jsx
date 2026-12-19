@@ -1110,7 +1110,9 @@ export function holatKaliti(bolim, testId, mockYechimId) {
 
 /** Cambridge-uslubidagi to'liq IELTS testi — ro'yxat, split-screen yechish
  * rejimi (chapda matn/audio, o'ngda savollar), pastki Part-navigatsiya. */
-export default function ImtihonOtish({ bolim, manba = "admin", testId, mockYechimId, onYakunlandi, ochirilganId }) {
+export default function ImtihonOtish({
+  bolim, manba = "admin", testId, mockYechimId, onYakunlandi, ochirilganId, boshlangichId,
+}) {
   const { t } = useI18n();
   const [royxat, setRoyxat] = useState([]);
   const [test, setTest] = useState(null);
@@ -1167,6 +1169,16 @@ export default function ImtihonOtish({ bolim, manba = "admin", testId, mockYechi
     api(`/api/imtihon/testlar/?bolim=${bolim}&manba=${manba}`).then(setRoyxat).catch(() => {});
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [bolim, testId, manba]);
+
+  // Matn-TZ 944: matritsadagi katakdan kelinganda (`?test=`) test bir marta darhol ochiladi;
+  // ro‘yxat ham yuklangan — «ro‘yxatga qaytish» odatdagidek ishlaydi.
+  const boshlangichRef = useRef(null);
+  useEffect(() => {
+    if (!boshlangichId || testId || boshlangichRef.current === boshlangichId) return;
+    boshlangichRef.current = boshlangichId;
+    ochish(boshlangichId);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [boshlangichId, testId]);
 
   // 2026-07-31: admin paneli (shu sahifaning TEPASIDA) testni o'chirsa,
   // pastda o'sha test ochiq qolib ketardi — "Testni yakunlash" bosilganda

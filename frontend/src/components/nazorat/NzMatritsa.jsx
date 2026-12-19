@@ -11,23 +11,31 @@ import Avatar from "../Avatar";
 import { useI18n } from "../../i18n";
 import NzKatak, { NzHolat } from "./NzKatak";
 import {
-  bandMatn, foizMatn, katakKlassi, kunFarqi, ltManzil, toldir, toshkentBugun, ustunHajmi, ustunKodi, ustunNomi,
+  bandMatn, foizMatn, katakKlassi, kunFarqi, ltManzil, testManzil, toldir, toshkentBugun, ustunFiltrlari, ustunHajmi,
+  ustunKodi, ustunNomi,
 } from "./yordamchi";
 
-// Bo‘lim filtri (Matn-TZ 855 §4). `turlar` — shu bo‘limga kiradigan ustun turlari.
+// Bo‘lim filtri (Matn-TZ 855 §4, 944): Kurs guruhida — SB/WB, Vocabulary, Unit testlari, Listening trainer;
+// IELTS guruhida — Listening, Reading, Writing, Speaking, Listening Trainer (`yordamchi.ustunFiltrlari`).
 // «Grammatika» bo‘limi olib tashlandi (Matn-TZ 937): natijalari saytda saqlanmaydi.
-const USTUN_FILTRLARI = [
-  { kalit: "all", matn: "nazorat_uf_all" },
-  { kalit: "unit", matn: "nazorat_uf_unit", turlar: ["unit"] },
-  { kalit: "vocab", matn: "nazorat_uf_vocab", turlar: ["vocab"] },
-  { kalit: "unit_test", matn: "nazorat_uf_unit_test", turlar: ["unit_test"] },
-  { kalit: "lt", matn: "nazorat_uf_lt", turlar: ["lt"] },
-];
-const KURS_TURLARI = ["unit", "vocab", "unit_test"];
+
+const boshmi = (katak) => !katak || katak.holat === "boshlanmagan";
 
 /** Matn-TZ 901: Listening trainer vazifasining bo‘sh katagi bosilsa — vazifa ochiladi. */
 function ltBoshmi(ustun, katak) {
-  return ustun.tur === "lt" && (!katak || katak.holat === "boshlanmagan");
+  return ustun.tur === "lt" && boshmi(katak);
+}
+
+/** Matn-TZ 944: IELTS testining bo‘sh katagi bosilsa — test «IELTS testlari»da ochiladi. */
+function testBoshmi(ustun, katak) {
+  return (ustun.tur === "test" || ustun.tur === "ws") && boshmi(katak);
+}
+
+/** Bo‘sh katak bosilganda ochiladigan manzil yoki null. */
+function boshKatakManzili(ustun, katak) {
+  if (ltBoshmi(ustun, katak)) return ltManzil(ustun);
+  if (testBoshmi(ustun, katak)) return testManzil({ test: ustun.id.split(":")[1], bolim: ustun.bolim });
+  return null;
 }
 
 function oxirgiMatn(sana, bugun, t) {
@@ -48,6 +56,13 @@ function tavsif(katak, ustun, t) {
     q.push([t("nazorat_tt_birinchi"), foizMatn(katak.foiz)]);
     q.push([t("nazorat_tt_eng_yaxshi"), foizMatn(katak.eng_yaxshi)]);
     q.push([t("nazorat_tt_gaplar"), `${katak.ball}/${katak.jami}`]);
+    q.push([t("nazorat_tt_urinishlar"), katak.urinishlar ?? 0]);
+    return q;
+  }
+  if (ustun.tur === "ws") {
+    q.push([t("nazorat_tt_birinchi"), `${t("nazorat_band")} ${bandMatn(katak.band)}`]);
+    q.push([t("nazorat_tt_eng_yaxshi"), `${t("nazorat_band")} ${bandMatn(katak.eng_yaxshi_band)}`]);
+    q.push([t("nazorat_tt_qismlar"), `${katak.bajarilgan}/${katak.jami}`]);
     q.push([t("nazorat_tt_urinishlar"), katak.urinishlar ?? 0]);
     return q;
   }
@@ -86,6 +101,7 @@ function Tooltip({ tt, t }) {
         <div key={k} className="nz-tooltip-qator"><span>{k}</span><b>{v}</b></div>
       ))}
       {ltBoshmi(tt.ustun, tt.katak) && <div className="nz-tooltip-izoh">🎧 {t("nazorat_lt_och")}</div>}
+      {testBoshmi(tt.ustun, tt.katak) && <div className="nz-tooltip-izoh">📝 {t("nazorat_test_och")}</div>}
       {ielts && <div className="nz-tooltip-izoh">👁 {t("nazorat_javob_korsatilgan")}</div>}
     </div>
   );
@@ -190,33 +206,31 @@ export default function NzMatritsa({ ustunlar, talabalar, onTalaba }) {
     setTt({ kalit, katak, ustun, ism, x: r.left + r.width / 2, past: r.bottom, tepa: r.top });
   }
 
-  // Bo‘lim filtri faqat Kurs rejimida (Unit ustunlari bor bo‘lsa) ko‘rinadi.
-  const kursli = ustunlar.some((u) => KURS_TURLARI.includes(u.tur));
-  const tanlangan = USTUN_FILTRLARI.find((f) => f.kalit === filtr) || USTUN_FILTRLARI[0];
-  const korinadigan = !kursli || !tanlangan.turlar
-    ? ustunlar
-    : ustunlar.filter((u) => tanlangan.turlar.includes(u.tur));
+  // Bo‘lim filtri Kurs rejimida (Unit ustunlari) va IELTS rejimida (test ustunlari) ko‘rinadi.
+  const filtrlar = ustunFiltrlari(ustunlar);
+  const tanlangan = (filtrlar && filtrlar.find((f) => f.kalit === filtr)) || null;
+  const korinadigan = tanlangan?.mos ? ustunlar.filter(tanlangan.mos) : ustunlar;
   const qatorlar = saralangan(talabalar, yonalish);
   const saralashBelgisi = yonalish === "kamayish" ? " ▼" : yonalish === "osish" ? " ▲" : "";
 
   return (
     <>
-      {kursli && (
+      {filtrlar && (
         <div className="nz-uf" role="group" aria-label={t("nazorat_ustun_filtri")}>
-          {USTUN_FILTRLARI.map((f) => (
+          {filtrlar.map((f) => (
             <button
               key={f.kalit}
               type="button"
-              className={"nz-tezkor-tugma" + (filtr === f.kalit ? " aktiv" : "")}
-              aria-pressed={filtr === f.kalit}
+              className={"nz-tezkor-tugma" + ((tanlangan?.kalit ?? "all") === f.kalit ? " aktiv" : "")}
+              aria-pressed={(tanlangan?.kalit ?? "all") === f.kalit}
               onClick={() => setFiltr(f.kalit)}
             >
-              {t(f.matn)}
+              {f.nom ?? t(f.matn)}
             </button>
           ))}
         </div>
       )}
-      {kursli && filtr === "lt" && korinadigan.length === 0 && (
+      {filtrlar && tanlangan?.kalit === "lt" && korinadigan.length === 0 && (
         <div className="nz-bosh-holat">{t("nazorat_lt_biriktirilmagan")}</div>
       )}
       <div className="nz-matritsa-wrap">
@@ -291,9 +305,10 @@ export default function NzMatritsa({ ustunlar, talabalar, onTalaba }) {
                           if (e.pointerType === "mouse") setTt(null);
                         }}
                         onClick={(e) => {
-                          if (ltBoshmi(u, katak)) {
+                          const manzil = boshKatakManzili(u, katak);
+                          if (manzil) {
                             setTt(null);
-                            navigate(ltManzil(u));
+                            navigate(manzil);
                           } else if (ishora.current !== "mouse" && tt?.kalit === kalit) setTt(null);
                           else korsat(e.currentTarget, kalit, katak, u, tl.ism);
                         }}

@@ -37,7 +37,8 @@ class SorovlarSoniTest(TestCase):
             cls.vocab = b["vocabulary"]
             cls.tests_tugun = b["tests"]
         cls.ielts_daraja = y.daraja_yarat(cls.markaz, "SINOV IELTS")
-        cls.testlar = [y.ielts_test_yarat(cls.markaz, f"SINOV T{i}", bolim) for i, bolim in
+        cambridge = y.papka_yarat(cls.markaz)  # Matn-TZ 944: IELTS ustunlari — shu papka testlari
+        cls.testlar = [y.ielts_test_yarat(cls.markaz, f"SINOV T{i}", bolim, papka=cambridge) for i, bolim in
                        enumerate(("reading", "listening", "reading"))]
         cls.guruhlar = {}
         for n in (5, 40):

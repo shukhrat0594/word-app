@@ -19,6 +19,14 @@ Format (qat'iy, parser shunga tayanadi):
 
 ---
 
+## 2026-12-19 — IELTS guruhlarining «O‘zlashtirish matritsasi» qayta tuzildi
+
+- IELTS guruhi matritsasida endi «IELTS testlari»dagi **«Cambridge» va «IELTS CDI full mock»** papkalarining barcha testlari vazifa bo‘lib turadi — o‘quvchi yechmagan bo‘lsa ham ustun bor. Sarlavha ustiga borsangiz papkasi bilan to‘liq nomi chiqadi.
+- Matritsa tepasida bo‘lim tugmalari: **Hammasi, Listening, Reading, Writing, Speaking, Listening Trainer** (o‘qituvchi panelida ham, o‘quvchining bosh sahifasida ham).
+- **Writing va Speaking** testlari natijasi ham katakda ko‘rinadi: band va tekshirilgan qismlar soni (masalan 6.5 · 2/2). Bu bugundan boshlab topshirilgan testlarga tegishli.
+- **Listening Trainer:** IELTS guruhlariga Short Stories’ning barcha C1 darslari, «Spelling names» va «Numbers» darslari vazifa qilib biriktirildi.
+- **Bo‘sh katakni bossangiz** o‘sha vazifa darhol ochiladi: test — «IELTS testlari»da, dars — Listening trainer’da. O‘quvchi bajargach natijasi shu katakda ko‘rinadi.
+
 ## 2026-12-18 — O‘zlashtirish matritsasidan «Grammatika» bo‘limi olib tashlandi
 
 - «O‘zlashtirish matritsasi» tepasidagi bo‘lim tugmalari orasida endi «Grammatika» yo‘q: uning natijalari saytda saqlanmagani uchun tugma bo‘sh jadval ko‘rsatardi.

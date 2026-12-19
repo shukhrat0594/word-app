@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { useSearchParams } from "react-router-dom";
 import { api, apiBlobUrl, apiFayluniYuklab, apiForm } from "../api";
 import { useI18n } from "../i18n";
 import { useProfil } from "../profilContext";
@@ -3100,7 +3101,15 @@ export default function ImtihonBoshqarish({ manba = "admin" }) {
   // qo'shiladi) — shuning uchun bosilganda "tez orada" ko'rsatiladi,
   // IELTS'ning "Mavjud testlar" paneli/bo'lim tugmalari yashiriladi.
   const [guruh, setGuruh] = useState("ielts");
-  const [bolim, setBolim] = useState("writing");
+  // Matn-TZ 944: «O‘zlashtirish matritsasi»dagi bo‘sh katakdan `?bolim=reading&test=12` bilan
+  // kelinadi — shu bo‘lim tanlanadi va test darhol ochiladi (ro‘yxatga qaytish odatdagidek ishlaydi).
+  const [params] = useSearchParams();
+  const urlBolim = params.get("bolim");
+  const [bolim, setBolim] = useState(
+    ["writing", "speaking", "reading", "listening"].includes(urlBolim) ? urlBolim : "writing",
+  );
+  const urlTest = Number(params.get("test")) || null;
+  const boshlangichId = urlTest && bolim === urlBolim ? urlTest : null;
   // Admin yuqorida testni o'chirsa, pastdagi yechish oynasi o'sha testni
   // ochib turgan bo'lishi mumkin — id shu yerdan pastga uzatiladi.
   const [ochirilganId, setOchirilganId] = useState(null);
@@ -3145,10 +3154,10 @@ export default function ImtihonBoshqarish({ manba = "admin" }) {
               </button>
             </div>
             {(bolim === "writing" || bolim === "speaking") && (
-              <ImtihonYozGap bolim={bolim} manba={manba} />
+              <ImtihonYozGap bolim={bolim} manba={manba} boshlangichId={boshlangichId} />
             )}
             {(bolim === "reading" || bolim === "listening") && (
-              <ImtihonOtish bolim={bolim} manba={manba} ochirilganId={ochirilganId} />
+              <ImtihonOtish bolim={bolim} manba={manba} ochirilganId={ochirilganId} boshlangichId={boshlangichId} />
             )}
             {bolim === "mock" && <ImtihonMock manba={manba} />}
           </div>
