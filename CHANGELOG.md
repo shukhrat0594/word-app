@@ -19,6 +19,13 @@ Format (qat'iy, parser shunga tayanadi):
 
 ---
 
+## 2026-12-19 — Listening trainer: to‘g‘ri bajarilgan dars matritsada 0% chiqmaydi
+
+- Avval gap faqat **birinchi «Tekshirish»da** xatosiz bo‘lsa to‘g‘ri sanalardi: o‘quvchi xatosini tuzatib, gapni to‘liq to‘g‘ri yozsa ham «O‘zlashtirish matritsasi»da 0% chiqardi.
+- Endi gap **javob ko‘rsatilmasdan** to‘g‘ri yozilgan bo‘lsa, to‘g‘ri sanaladi. «Javobni ko‘rsatish»dan keyin yozilgani hisobga olinmaydi.
+- Yozilib, «Tekshirish» bosilmay «Keyingi» yoki «Darsni tugatish»ga o‘tilgan gap ham endi avtomatik tekshiriladi (avval xato sanalardi).
+- Oldin saqlangan natijalarni qayta hisoblab bo‘lmaydi (o‘quvchi yozgan matn saqlanmagan): o‘quvchi darsni qayta o‘tsa, katakda «→ N%» bo‘lib yangi natija ko‘rinadi.
+
 ## 2026-12-19 — CEFR guruhlarining «O‘zlashtirish matritsasi» qayta tuzildi
 
 - CEFR guruhi matritsasi tepasida ham bo‘lim tugmalari: **Hammasi, Listening, Reading, Writing, Speaking, Listening Trainer** (o‘qituvchi panelida ham, o‘quvchining bosh sahifasida ham).

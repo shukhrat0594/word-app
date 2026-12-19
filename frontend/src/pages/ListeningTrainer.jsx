@@ -80,11 +80,18 @@ function ixchamTekshir(asl, yozilgan) {
   return [{ soz: asl, mos: ixchamTozala(asl) === ixchamTozala(yozilgan) }];
 }
 
+/** Matn-TZ 943: gap natijasini yozadi. `natijalar` — {gap: to'g'rimi}, `korildi` — javobi
+ * ko'rsatilgan gaplar. Javob ko'rsatilmasdan oldin bir marta to'g'ri yozilgan gap to'g'ri bo'lib
+ * qoladi; javob ko'rsatilgandan keyingi to'g'ri tekshiruv sanalmaydi. */
+export function gapNatijasiniYoz(natijalar, korildi, i, togrimi) {
+  natijalar[i] = Boolean(natijalar[i]) || (togrimi && !korildi.has(i));
+}
+
 /** Listening trainer (2026-11-12, TZ 712) — diktant: gap ovoz bilan
  * o'qiladi, talaba eshitganini yozadi va tekshiradi.
  *
- * Matn-TZ 901: talaba darsni «Darsni tugatish» bilan yakunlasa natijasi (birinchi tekshiruvda
- * to'g'ri yozilgan gaplar / jami) saqlanadi va «O'zlashtirish matritsasi»da, dars darajaga
+ * Matn-TZ 901: talaba darsni «Darsni tugatish» bilan yakunlasa natijasi (javob ko'rsatilmasdan
+ * to'g'ri yozilgan gaplar / jami, Matn-TZ 943) saqlanadi va «O'zlashtirish matritsasi»da, dars darajaga
  * biriktirilgan bo'lsa, o'z ustunida ko'rinadi. `?toplam=...&n=...` havolasi darsni darhol ochadi.
  *
  * Manbalar («Diktant» 2026-12-17 da, TZ 871, olib tashlangan):
@@ -404,9 +411,13 @@ function ToplamRoyxati({ toplam, boshXabar, xato, daraja, setDaraja, ochiqBolim,
 function DarsOynasi({ dars, ovozBor, ovozlar, tezlik, setTezlik, onYop, onNatija, biriktirish }) {
   const { t } = useI18n();
   const [gapI, setGapI] = useState(0);
-  // Matn-TZ 901: har gapning BIRINCHI tekshiruvi to'g'rimi (javob ko'rsatilgandan keyingisi — yo'q).
-  // Dars oxirida «Darsni tugatish» bosilganda natija (to'g'ri gaplar / jami gaplar) saqlanadi.
+  // Matn-TZ 901: har gap to'g'ri yozildimi (javob ko'rsatilgandan keyingisi — yo'q). Dars oxirida «Darsni tugatish» bosilganda natija (to'g'ri gaplar / jami gaplar) saqlanadi.
+  // Matn-TZ 943: gap «to'g'ri» — javob ko'rsatilmasdan OLDIN biror tekshiruvda xatosiz yozilgan
+  // bo'lsa (avval faqat birinchi tekshiruv sanalardi: talaba xatosini tuzatib, gapni to'liq
+  // to'g'ri yozsa ham 0% chiqardi). Yozilib, lekin «Tekshirish» bosilmay «Keyingi»/«Darsni
+  // tugatish»ga o'tilgan gap ham avtomatik tekshiriladi (avval umuman xato sanalardi).
   const birinchiRef = useRef({});
+  const korildiRef = useRef(new Set()); // javobi ko'rsatilgan gaplar
   // Birorta gap ham tekshirilmasa (faqat «Keyingi» bilan o'tib ketilsa) natija saqlanmaydi —
   // bo'sh o'tish 1-urinish 0% bo'lib qolmasin va katak bo'sh (vazifaga havolali) qolsin.
   const tekshirildiRef = useRef(false);
@@ -524,7 +535,20 @@ function DarsOynasi({ dars, ovozBor, ovozlar, tezlik, setTezlik, onYop, onNatija
     inputRef.current?.focus();
   }
 
+  function gapniTekshirVaYoz(i, yozilgan) {
+    const n = dars.tekshiruv === "ixcham" ? ixchamTekshir(dars.gaplar[i], yozilgan) : gapniTekshir(dars.gaplar[i], yozilgan);
+    tekshirildiRef.current = true;
+    gapNatijasiniYoz(birinchiRef.current, korildiRef.current, i, n.every((x) => x.mos));
+    return n;
+  }
+
+  // Yozilgan, lekin tekshirilmagan javob gapdan chiqishda (Keyingi/Oldingi/Tugatish) hisobga olinadi.
+  function tekshirilmaganiniYoz() {
+    if (matn.trim() && !natija) gapniTekshirVaYoz(gapI, matn);
+  }
+
   function gapgaOt(i) {
+    tekshirilmaganiniYoz();
     setGapI(i);
     setMatn("");
     setNatija(null);
@@ -534,18 +558,17 @@ function DarsOynasi({ dars, ovozBor, ovozlar, tezlik, setTezlik, onYop, onNatija
 
   function tekshir() {
     if (!matn.trim()) return;
-    const n = dars.tekshiruv === "ixcham" ? ixchamTekshir(gap, matn) : gapniTekshir(gap, matn);
-    tekshirildiRef.current = true;
-    if (!(gapI in birinchiRef.current)) birinchiRef.current[gapI] = !ochildi && n.every((x) => x.mos);
-    setNatija(n);
+    setNatija(gapniTekshirVaYoz(gapI, matn));
   }
 
   function javobniKorsat() {
+    korildiRef.current.add(gapI);
     if (!(gapI in birinchiRef.current)) birinchiRef.current[gapI] = false;
     setOchildi(true);
   }
 
   function tugat() {
+    tekshirilmaganiniYoz();
     if (onNatija && tekshirildiRef.current) onNatija(Object.values(birinchiRef.current).filter(Boolean).length, dars.gaplar.length);
     onYop();
   }

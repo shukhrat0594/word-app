@@ -1213,8 +1213,9 @@ class ListeningVazifa(models.Model):
 
 
 class ListeningNatija(models.Model):
-    """Listening trainer darsining bitta to‘liq o‘tilishi: `ball` — birinchi tekshiruvda
-    (javob ko‘rsatilmasdan) to‘g‘ri yozilgan gaplar, `jami` — darsdagi gaplar soni."""
+    """Listening trainer darsining bitta to‘liq o‘tilishi: `ball` — javob ko‘rsatilmasdan
+    to‘g‘ri yozilgan gaplar (bir necha tekshiruvdan keyin bo‘lsa ham, Matn-TZ 943), `jami` —
+    darsdagi gaplar soni. Ball brauzerda hisoblanadi (`ListeningTrainer.jsx`)."""
 
     talaba = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE,
                                related_name="listening_natijalari")
