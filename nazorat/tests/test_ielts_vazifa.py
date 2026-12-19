@@ -134,6 +134,21 @@ class IeltsListeningTrainerTest(_IeltsAsos):
         k = self.qator(self.matritsa(), self.t)["kataklar"][f"lt:{v.id}"]
         self.assertEqual((k["foiz"], k["ball"], k["jami"]), (70, 7, 10))
 
+    def test_migratsiya_faqat_ielts_darajasiga(self):
+        # 0019 dan keyin admin boshqa darajadan o‘chirgan vazifalar 0020 da qayta yaratilmasin
+        from importlib import import_module
+
+        from django.db import connection
+        from django.db.migrations.loader import MigrationLoader
+
+        beginner = KursTugun.objects.create(markaz=self.markaz, nomi="Beginner", kalit="beginner",
+                                            parent=self.daraja.parent)
+        nomi = "0020_listening_ielts_taqsimot"
+        apps = MigrationLoader(connection).project_state(("exercises", nomi)).apps
+        import_module(f"exercises.migrations.{nomi}").oldinga(apps, None)
+        self.assertFalse(ListeningVazifa.objects.filter(daraja=beginner).exists())
+        self.assertEqual(ListeningVazifa.objects.filter(daraja=self.daraja).count(), 19 + 6 + 9)
+
 
 class _SoxtaProvider:
     def speaking_matn_baholash(self, matn, savol_matni=None, tur=None):

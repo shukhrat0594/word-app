@@ -73,15 +73,19 @@ def standart_taqsimot():
     return natija
 
 
-def taqsimla(kurs_tugun_model=None, vazifa_model=None, yaratgan=None):
+def taqsimla(kurs_tugun_model=None, vazifa_model=None, yaratgan=None, darajalar=None):
     """Har markazning Ingliz tili darajalariga standart vazifalarni biriktiradi (bor bo‘lsa
-    tegmaydi). Migratsiyadan tarixiy modellar bilan ham chaqiriladi. Qaytaradi: yaratilganlar soni."""
+    tegmaydi). Migratsiyadan tarixiy modellar bilan ham chaqiriladi. `darajalar` — faqat shu
+    kalitli darajalar (None — hammasi): keyingi migratsiyalar boshqa darajalarda admin o‘chirgan
+    vazifalarni qayta yaratmasligi uchun. Qaytaradi: yaratilganlar soni."""
     if kurs_tugun_model is None or vazifa_model is None:
         from courses.models import KursTugun
         from .models import ListeningVazifa
         kurs_tugun_model = kurs_tugun_model or KursTugun
         vazifa_model = vazifa_model or ListeningVazifa
     taqsimot = standart_taqsimot()
+    if darajalar is not None:
+        taqsimot = {k: v for k, v in taqsimot.items() if k in darajalar}
     darajalar = kurs_tugun_model.objects.filter(kalit__in=taqsimot, parent__kalit=FAN_KALITI).order_by("id")
     yangilar = []
     for daraja in darajalar:
