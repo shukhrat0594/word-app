@@ -216,6 +216,7 @@ function NazoratPaneli({ oqituvchi }) {
               <NzMatritsa
                 ustunlar={d.ustunlar}
                 talabalar={d.talabalar}
+                rejim={d.guruh?.rejim}
                 onTalaba={(id) => ozgartir({ talaba: String(id) })}
               />
             )}

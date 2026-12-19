@@ -36,6 +36,12 @@ QOIDALAR = (
     ("short-stories", "C1", None, "ielts"),
     ("spelling-names", "*", None, "ielts"),
     ("numbers", "*", None, "ielts"),
+    # Matn-TZ 945 (Isroil, 2026-12-19): CEFR guruhlariga — Short Stories’ning B2 va C1 darslari,
+    # «Spelling names» va «Numbers» to‘plamlarining hamma darslari.
+    ("short-stories", "B2", None, "cefr"),
+    ("short-stories", "C1", None, "cefr"),
+    ("spelling-names", "*", None, "cefr"),
+    ("numbers", "*", None, "cefr"),
 )
 
 HAR_QANDAY_DARAJA = "*"  # QOIDALAR’da: trainer darajasidan qat’i nazar (null ham)

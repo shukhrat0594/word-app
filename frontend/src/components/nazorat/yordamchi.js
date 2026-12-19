@@ -114,10 +114,11 @@ const KURS_TURLARI = ["unit", "vocab", "unit_test"];
 const IELTS_TURLARI = ["test", "ws"];
 
 /** Ustunlarga mos filtr tugmalari: Kurs rejimi (Unit ustunlari bor) yoki IELTS rejimi (test
- * ustunlari bor); boshqa holatda — null (tugmalar chiqmaydi). */
-export function ustunFiltrlari(ustunlar) {
+ * ustunlari bor); boshqa holatda — null (tugmalar chiqmaydi). Matn-TZ 945: CEFR guruhi (`rejimlar`da
+ * «cefr») — IELTS’dagi tugmalar; Listening/Reading/Writing/Speaking vazifalari hozircha yo‘q. */
+export function ustunFiltrlari(ustunlar, rejimlar = []) {
   if (ustunlar.some((u) => KURS_TURLARI.includes(u.tur))) return KURS_FILTRLARI;
-  if (ustunlar.some((u) => IELTS_TURLARI.includes(u.tur))) return IELTS_FILTRLARI;
+  if (ustunlar.some((u) => IELTS_TURLARI.includes(u.tur)) || rejimlar.includes("cefr")) return IELTS_FILTRLARI;
   return null;
 }
 
