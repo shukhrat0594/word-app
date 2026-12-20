@@ -16,6 +16,7 @@ natijalar saqlanib qoladi, takror ishga tushirish yangi nusxa yaratmaydi.
 """
 
 import json
+from functools import lru_cache
 
 from .listening_short_stories import TOPLAMLAR
 
@@ -52,6 +53,20 @@ FAN_KALITI = "ingliz_tili"  # kurs darajalarining ota-tuguni (`kurslar_urugla`)
 def _royxat(toplam):
     with open(TOPLAMLAR[toplam]["papka"] / "index.json", encoding="utf-8") as f:
         return json.load(f)
+
+
+@lru_cache(maxsize=None)
+def darslar_malumoti(toplam):
+    """Matn-TZ 964: `{n: {"nom", "gaplar", "bolim", "daraja"}}` — matritsa sarlavhasi uchun (dars
+    nomi va gaplar soni). Fayl yo‘q yoki buzuq bo‘lsa — bo‘sh lug‘at."""
+    if toplam not in TOPLAMLAR:
+        return {}
+    try:
+        royxat = _royxat(toplam)
+    except (OSError, ValueError):
+        return {}
+    return {y["n"]: {"nom": y.get("nom"), "gaplar": y.get("qismlar_soni"), "bolim": y.get("bolim"),
+                     "daraja": y.get("daraja")} for y in royxat if "n" in y}
 
 
 def _mos(yozuv, daraja, bolimlar):

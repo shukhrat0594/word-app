@@ -7,7 +7,9 @@ import { bandMatn, foizMatn, toldir } from "./yordamchi";
  * katakning o‘zida (BR-2.1). Ostida — Unit’da `bajarilgan/jami`, testda band va `×k`,
  * Vocabulary’da to‘g‘ri so‘zlar (48/63).
  * Matn-TZ 855: qamrov < 50% («boshlangan») — yuqorida qamrov (1/15), pastida «o‘rtacha 100%»;
- * bo‘sh yuborilgan — «0%» va «bo‘sh · 1/13». */
+ * bo‘sh yuborilgan — «0%» va «bo‘sh · 1/13».
+ * Matn-TZ 964 (Listening trainer): jarayonda — «3/21 · jarayonda», bo‘sh tashlab ketilgan —
+ * «0% · bo‘sh · 0/15», javob ko‘p ko‘rilgan — «62% · 5 ko‘rilgan». */
 export default function NzKatak({ katak, tur }) {
   const { t } = useI18n();
   const unitli = tur === "unit" || tur === "unit_test";
@@ -36,7 +38,17 @@ export default function NzKatak({ katak, tur }) {
         <span className="nz-k-ost">
           {t("nazorat_katak_bosh")}
           {unitli ? ` · ${katak.bosh_elementlar ?? 0}/${katak.jami}` : ""}
+          {tur === "lt" && katak.jami ? ` · 0/${katak.jami}` : ""}
         </span>
+      </>
+    );
+  }
+  if (tur === "lt" && katak.jarayonda) {
+    // Matn-TZ 964: dars o'rtasida chiqib ketilgan — yozilgan gaplar / jami, ostida «jarayonda».
+    return (
+      <>
+        <span className="nz-k-asosiy">{katak.bajarilgan}/{katak.jami}</span>
+        <span className="nz-k-ost">{t("nazorat_katak_jarayonda")}</span>
       </>
     );
   }
@@ -56,7 +68,12 @@ export default function NzKatak({ katak, tur }) {
           {foizMatn(katak.foiz)}
           {yaxshiroq && <span className="nz-k-strelka">{" → "}{katak.eng_yaxshi}%</span>}
         </span>
-        <span className="nz-k-ost">{katak.ball}/{katak.jami}</span>
+        <span className="nz-k-ost">
+          {/* Matn-TZ 964: javob ko'p ko'rilgan bo'lsa — «5 ko'rilgan» (ogohlantirish). */}
+          {katak.korilgan_kop
+            ? toldir(t("nazorat_katak_korilgan"), { n: katak.korilgan })
+            : `${katak.ball}/${katak.jami}`}
+        </span>
       </>
     );
   }

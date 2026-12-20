@@ -75,7 +75,9 @@ export function bandMatn(v) {
 /** Katak klassi: rang, «bo‘sh», «boshlanmagan» va chala (punktir) holati. */
 export function katakKlassi(katak) {
   const holat = katak?.holat || "boshlanmagan";
-  return `nz-k nz-k-${holat}${katak?.chala ? " nz-k-chala" : ""}`;
+  // Matn-TZ 964: Listening trainer — javob ko'p ko'rilgan bo'lsa sariq punktir (ogohlantirish).
+  return `nz-k nz-k-${holat}${katak?.chala ? " nz-k-chala" : ""}${katak?.korilgan_kop ? " nz-k-korilgan" : ""}`
+    + (katak?.jarayonda ? " nz-k-jarayonda" : "");
 }
 
 /** Ustunning to‘liq nomi (sarlavha tooltipi, katak tooltipi). «Unit 3 · Test» → «Unit 3 · <tarjima>».
@@ -85,6 +87,8 @@ export function ustunNomi(ustun, t) {
   if (ustun.tur === "unit") return `${ustun.nomi} · Student's Book / Workbook`;
   // Matn-TZ 944: IELTS testi — papka yo‘li bilan («Cambridge › Cambridge 17 › Test 1 · Reading»).
   if ((ustun.tur === "test" || ustun.tur === "ws") && ustun.papka) return `${ustun.papka} · ${ustun.nomi}`;
+  // Matn-TZ 964: «SS #14 · First snowfall».
+  if (ustun.tur === "lt") return `${ltQisqa(ustun)} · ${ustun.dars ?? ustun.nomi}`;
   return ustun.nomi;
 }
 
@@ -132,12 +136,18 @@ export function ustunKodi(ustun, t) {
   if (ustun.tur === "unit") return `${ustun.kod} · SB/WB`;
   if (ustun.tur === "vocab") return `${ustun.kod} · Vocab`;
   if (ustun.tur === "unit_test") return `${ustun.kod} · ${t("nazorat_test")}`;
-  if (ustun.tur === "lt") return "Listening";
+  // Matn-TZ 964: har ustunda takrorlanadigan «Listening» o'rniga dars nomi (qisqa; to'liqi — title).
+  if (ustun.tur === "lt") return ustun.dars ?? ltQisqa(ustun);
   return ustun.nomi;
 }
 
 // Matn-TZ 901: Listening trainer to‘plamining qisqa nomi (ustun sarlavhasining 2-qatori).
 const LT_QISQA = { "short-stories": "SS", conversations: "Conv", "spelling-names": "Names", numbers: "Numbers" };
+
+/** «SS #14» — to'plamning qisqa nomi va dars raqami. */
+function ltQisqa(ustun) {
+  return `${LT_QISQA[ustun.toplam] ?? ustun.toplam} #${ustun.n}`;
+}
 
 /** Matn-TZ 901: Listening trainer darsini ochuvchi manzil (`ListeningTrainer` o‘qiydi). */
 export function ltManzil({ toplam, n }) {
@@ -149,7 +159,10 @@ export function ustunHajmi(ustun, t) {
   if (ustun.tur === "unit") return toldir(t("nazorat_mashq_soni"), { n: ustun.elementlar });
   if (ustun.tur === "vocab") return toldir(t("nazorat_soz_soni"), { n: ustun.elementlar });
   if (ustun.tur === "unit_test") return toldir(t("nazorat_test_soni"), { n: ustun.elementlar });
-  if (ustun.tur === "lt") return `${LT_QISQA[ustun.toplam] ?? ustun.toplam} #${ustun.n}`;
+  if (ustun.tur === "lt") {
+    // Matn-TZ 964: «SS #14 · 21 gap».
+    return ustun.gaplar ? `${ltQisqa(ustun)} · ${toldir(t("nazorat_gap_soni"), { n: ustun.gaplar })}` : ltQisqa(ustun);
+  }
   if (ustun.tur === "test" || ustun.tur === "ws") {
     // Matn-TZ 944: test nomi bir xil bo‘lishi mumkin («Test 1») — bo‘lim oldida papka nomi.
     const papka = (ustun.papka || "").split(" › ").pop();

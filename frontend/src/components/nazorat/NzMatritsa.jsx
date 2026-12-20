@@ -21,9 +21,20 @@ import {
 
 const boshmi = (katak) => !katak || katak.holat === "boshlanmagan";
 
-/** Matn-TZ 901: Listening trainer vazifasining bo‘sh katagi bosilsa — vazifa ochiladi. */
+/** Matn-TZ 901: Listening trainer vazifasining bo‘sh katagi bosilsa — vazifa ochiladi.
+ * Matn-TZ 964: «jarayonda» va «bo‘sh tashlab ketilgan» katak ham (tugallangan urinish yo‘q). */
 function ltBoshmi(ustun, katak) {
-  return ustun.tur === "lt" && boshmi(katak);
+  return ustun.tur === "lt" && (boshmi(katak) || katak.holat === "bosh" || Boolean(katak.jarayonda));
+}
+
+/** Matn-TZ 964: Listening trainer gap holatlari — «To‘g‘ri: 12 · Xato: 3 · Javob ko‘rilgan: 4 · O‘tkazilgan: 2». */
+function ltSonlari(katak, t) {
+  return [
+    ["nazorat_tt_togri", katak.togri],
+    ["nazorat_tt_xato", katak.xato],
+    ["nazorat_tt_korilgan", katak.korilgan],
+    ["nazorat_tt_otkazilgan", katak.otkazilgan],
+  ].filter(([, v]) => v != null).map(([k, v]) => [t(k), v]);
 }
 
 /** Matn-TZ 944: IELTS testining bo‘sh katagi bosilsa — test «IELTS testlari»da ochiladi. */
@@ -53,9 +64,16 @@ function tavsif(katak, ustun, t) {
     return q;
   }
   if (ustun.tur === "lt") {
-    q.push([t("nazorat_tt_birinchi"), foizMatn(katak.foiz)]);
-    q.push([t("nazorat_tt_eng_yaxshi"), foizMatn(katak.eng_yaxshi)]);
-    q.push([t("nazorat_tt_gaplar"), `${katak.ball}/${katak.jami}`]);
+    if (katak.jarayonda) {
+      q.push([t("nazorat_holati"), t("nazorat_katak_jarayonda")]);
+    } else if (katak.holat === "bosh") {
+      q.push([t("nazorat_holati"), t("nazorat_afsona_bosh_lt")]);
+    } else {
+      q.push([t("nazorat_tt_birinchi"), foizMatn(katak.foiz)]);
+      q.push([t("nazorat_tt_eng_yaxshi"), foizMatn(katak.eng_yaxshi)]);
+      q.push([t("nazorat_tt_gaplar"), `${katak.ball}/${katak.jami}`]);
+    }
+    if (katak.xato != null) q.push(...ltSonlari(katak, t)); // Matn-TZ 964 (eski natijalarda yo‘q)
     q.push([t("nazorat_tt_urinishlar"), katak.urinishlar ?? 0]);
     return q;
   }
@@ -121,7 +139,8 @@ function qamrovHisobla(kataklar, ustunlar) {
       bajarilgan += k?.bajarilgan ?? 0;
     } else {
       jami += 1;
-      if (k && k.holat !== "boshlanmagan" && k.holat !== "bosh") bajarilgan += 1;
+      // Matn-TZ 964: Listening trainer «jarayonda» (tugallanmagan) dars bajarilgan sanalmaydi.
+      if (k && k.holat !== "boshlanmagan" && k.holat !== "bosh" && !k.jarayonda) bajarilgan += 1;
     }
   }
   if (!jami) return null;
@@ -242,8 +261,13 @@ export default function NzMatritsa({ ustunlar, talabalar, onTalaba, rejim }) {
           <thead>
             <tr>
               <th className="nz-ism-ustun" scope="col">{t("nazorat_ustun_oquvchi")}</th>
+              {/* Matn-TZ 964: sarlavhada qaysi bo‘limga tegishli ekani — «Bajarildi» tanlangan filtr
+                  bo‘yicha, «Jami» esa doim barcha bo‘limlar bo‘yicha. */}
               <th className="nz-qamrov-ustun" scope="col" title={t("nazorat_qamrov_izoh")}>
-                {t("nazorat_ustun_qamrov")}
+                <span className="nz-ustun-nom">{t("nazorat_ustun_qamrov")}</span>
+                <span className="nz-ustun-ost nz-ustun-ost-qisqa">
+                  {tanlangan ? (tanlangan.nom ?? t(tanlangan.matn)) : t("nazorat_uf_all")}
+                </span>
               </th>
               <th
                 className="nz-jami-ustun"
@@ -258,6 +282,7 @@ export default function NzMatritsa({ ustunlar, talabalar, onTalaba, rejim }) {
                 >
                   {t("nazorat_ustun_jami")}{saralashBelgisi}
                 </button>
+                <span className="nz-ustun-ost nz-ustun-ost-qisqa">{t("nazorat_jami_barcha")}</span>
               </th>
               {korinadigan.map((u) => (
                 <th key={u.id} scope="col" className="nz-ustun" title={ustunNomi(u, t)}>

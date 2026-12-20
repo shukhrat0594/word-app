@@ -1215,7 +1215,13 @@ class ListeningVazifa(models.Model):
 class ListeningNatija(models.Model):
     """Listening trainer darsining bitta to‘liq o‘tilishi: `ball` — javob ko‘rsatilmasdan
     to‘g‘ri yozilgan gaplar (bir necha tekshiruvdan keyin bo‘lsa ham, Matn-TZ 943), `jami` —
-    darsdagi gaplar soni. Ball brauzerda hisoblanadi (`ListeningTrainer.jsx`)."""
+    darsdagi gaplar soni. Ball brauzerda hisoblanadi (`ListeningTrainer.jsx`).
+
+    Matn-TZ 964: `gaplar` — har gap holati (`GAP_HOLATLARI`, gap tartibida; eski yozuvlarda
+    null), `tugallangan` — «Darsni tugatish» bilan yakunlangan (False — dars o‘rtasida chiqib
+    ketilgan, matritsada «jarayonda»)."""
+
+    GAP_HOLATLARI = ("correct", "wrong", "revealed", "skipped")
 
     talaba = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE,
                                related_name="listening_natijalari")
@@ -1223,6 +1229,8 @@ class ListeningNatija(models.Model):
     dars_n = models.PositiveIntegerField()
     ball = models.PositiveIntegerField()
     jami = models.PositiveIntegerField()
+    gaplar = models.JSONField(null=True, blank=True)
+    tugallangan = models.BooleanField(default=True)
     created_at = models.DateTimeField(auto_now_add=True)
 
     class Meta:

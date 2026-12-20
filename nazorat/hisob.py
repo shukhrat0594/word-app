@@ -32,6 +32,7 @@ from accounts.models import User
 from assessment.models import SpeakingTekshiruv, WritingTekshiruv
 from courses.models import KursMashq, KursMashqYechim, KursSoz, KursSozYechim, KursTestOchilishi, KursTugun
 from courses.views import OTISH_FOIZ, _talabaga_test_yopiqmi
+from exercises.listening_taqsimot import darslar_malumoti
 from exercises.models import (
     ImtihonTest, ListeningNatija, ListeningVazifa, Manba, TestPapkasi, TestYechim, bosh_javoblarmi,
 )
@@ -190,6 +191,8 @@ class Urinish:
     jami: int
     bosh: bool
     band: object = None  # IELTS testi
+    tafsil: object = None  # Listening trainer (Matn-TZ 964): {"correct", "wrong", "revealed", "skipped"} soni
+    jarayonda: bool = False  # Listening trainer: dars o‘rtasida chiqib ketilgan (Matn-TZ 964)
 
     @property
     def foiz(self):
@@ -207,6 +210,8 @@ class ElementNatijasi:
     bosh_soni: int = 0  # bo‘sh urinishlar (`oxiri` gacha)
     bosh_davrda: int = 0  # bo‘sh urinishlar davr ichida (K-2 ostidagi «bo‘sh yuborilgan»)
     qayta_otdi: bool = False  # 1-urinishdan keyingi urinishlardan biri ≥ 70% (BR-7 E2)
+    jarayon: Urinish = None  # Listening trainer: oxirgi tugallanmagan urinish (Matn-TZ 964)
+    oxirgi_bosh: Urinish = None  # Listening trainer: oxirgi bo‘sh tashlab ketilgan urinish (Matn-TZ 964)
 
 
 def element_natijasi(urinishlar, davr):
@@ -296,6 +301,41 @@ def vocab_katagi(n):
         "urinishlar": n.soni,
         "bosh": 0,
     }
+
+
+LT_KORILGAN_CHEGARASI = 20  # % — shundan ko‘p gapda javob ko‘rilgan bo‘lsa katakda ogohlantirish (Matn-TZ 964)
+
+
+def _lt_sonlar(u):
+    """Gap holatlari soni (eski yozuvlarda faqat to‘g‘rilar soni ma’lum)."""
+    if u.tafsil is None:
+        return {"togri": u.ball, "xato": None, "korilgan": None, "otkazilgan": None}
+    return {"togri": u.tafsil["correct"], "xato": u.tafsil["wrong"], "korilgan": u.tafsil["revealed"],
+            "otkazilgan": u.tafsil["skipped"]}
+
+
+def lt_katagi(n):
+    """Matn-TZ 964: Listening trainer darsi katagi. Rang — 1-urinish (tugallangan) foizi bo‘yicha
+    (≥70 / 50–69 / <50, `_rang`). Tugallangan urinish yo‘q bo‘lsa: dars o‘rtasida chiqib ketilgan —
+    «boshlangan» (3/21 · jarayonda, punktir), hech narsa yozmay tugatilgan — «bosh» (0% · bo‘sh · 0/15).
+    `korilgan_kop` — 1-urinishda javobi ko‘rilgan gaplar ≥ `LT_KORILGAN_CHEGARASI` %."""
+    if n is None or (n.birinchi is None and n.jarayon is None and n.oxirgi_bosh is None):
+        return vocab_katagi(None)
+    if n.birinchi is not None:
+        k = vocab_katagi(n)
+        k.update(_lt_sonlar(n.birinchi))
+        k["korilgan_kop"] = bool(k["korilgan"]) and 100 * k["korilgan"] >= LT_KORILGAN_CHEGARASI * n.birinchi.jami
+        return k
+    if n.jarayon is not None:
+        u = n.jarayon
+        sonlar = _lt_sonlar(u)
+        bajarilgan = u.jami - sonlar["otkazilgan"] if sonlar["otkazilgan"] is not None else u.ball
+        return {"holat": "boshlangan", "jarayonda": True, "chala": True, "foiz": None, "ball": u.ball,
+                "jami": u.jami, "bajarilgan": bajarilgan, "eng_yaxshi": None, "urinishlar": 0,
+                "bosh": n.bosh_soni, **sonlar}
+    u = n.oxirgi_bosh
+    return {"holat": "bosh", "foiz": 0, "ball": 0, "jami": u.jami, "eng_yaxshi": None, "urinishlar": 0,
+            "bosh": n.bosh_soni, **_lt_sonlar(u)}
 
 
 def _band(u):
@@ -576,12 +616,28 @@ def lt_urinishlari(talaba_idlar, vazifalar, davr):
             talaba_id__in=talaba_idlar, toplam__in={v.toplam for v in vazifalar},
             dars_n__in={v.dars_n for v in vazifalar}, created_at__lt=davr.oxiri,
         )
-        .order_by("created_at", "id").values_list("talaba_id", "toplam", "dars_n", "ball", "jami", "created_at", "id")
+        .order_by("created_at", "id")
+        .values_list("talaba_id", "toplam", "dars_n", "ball", "jami", "created_at", "id", "gaplar", "tugallangan")
     )
-    for t, toplam, n, ball, jami, vaqt, pk in qs:
+    for t, toplam, n, ball, jami, vaqt, pk, gaplar, tugallangan in qs:
+        # Matn-TZ 964: gap holatlari soni; hech bir gap yozilmay/ko‘rilmay tugatilgan dars — bo‘sh urinish.
+        tafsil = ({h: gaplar.count(h) for h in ListeningNatija.GAP_HOLATLARI}
+                  if isinstance(gaplar, list) else None)
+        bosh = bool(tugallangan and tafsil and tafsil["skipped"] == len(gaplar))
+        u = Urinish(vaqt, pk, ball, jami, bosh, tafsil=tafsil, jarayonda=not tugallangan)
         for vid in darslar.get((toplam, n), ()):
-            natija[(t, vid)].append(Urinish(vaqt, pk, ball, jami, False))
+            natija[(t, vid)].append(u)
     return natija
+
+
+def lt_element_natijasi(urinishlar, davr):
+    """Matn-TZ 964: tugallangan urinishlar — `element_natijasi` qoidasi bilan (1-urinish, eng yaxshi);
+    tugallanmaganidan oxirgisi — `jarayon`, bo‘sh tashlab ketilganidan oxirgisi — `oxirgi_bosh`."""
+    davrdagi = [u for u in urinishlar if u.vaqt < davr.oxiri]
+    n = element_natijasi([u for u in davrdagi if not u.jarayonda], davr)
+    n.jarayon = next((u for u in reversed(davrdagi) if u.jarayonda), None)
+    n.oxirgi_bosh = next((u for u in reversed(davrdagi) if u.bosh), None)
+    return n
 
 
 def test_urinishlari(talaba_idlar, davr):
@@ -931,7 +987,7 @@ def _katak(ustun, h):
     if ustun["tur"] == "vocab":
         return vocab_katagi(h.vocab.get(ustun["_tugun"]))
     if ustun["tur"] == "lt":
-        return vocab_katagi(h.lt.get(ustun["_vazifa"]))  # bitta element: 1-urinish foizi va gaplar soni
+        return lt_katagi(h.lt.get(ustun["_vazifa"]))  # bitta element: 1-urinish foizi va gaplar soni
     if ustun["tur"] == "ws":
         return ws_katagi(h.ws.get(ustun["_test"]), ustun["elementlar"])
     return test_katagi(h.ielts.get(ustun["_test"]))
@@ -952,13 +1008,20 @@ def _ustun_natijalari(ustun, h):
 
 def lt_ustunlari(vazifalar):
     """Matn-TZ 901: har biriktirilgan Listening trainer vazifasi — alohida ustun. `toplam` va `n`
-    — bo‘sh katak bosilganda vazifani ochish uchun."""
+    — bo‘sh katak bosilganda vazifani ochish uchun.
+
+    Matn-TZ 964: `dars` — dars nomi (vazifa nomi), `gaplar` — darsdagi gaplar soni, `trainer_bolim` —
+    trainer ro‘yxatidagi bo‘lim (sarlavhada «SS #14 · 21 gap», «Listening» so‘zi takrorlanmaydi)."""
     nomlar = dict(ListeningVazifa._meta.get_field("toplam").choices)
-    return [
-        {"id": f"lt:{v.id}", "tur": "lt", "nomi": f"{nomlar.get(v.toplam, v.toplam)} · {v.nomi}", "kod": "LT",
-         "toplam": v.toplam, "n": v.dars_n, "_vazifa": v.id}
-        for v in vazifalar
-    ]
+    ustunlar = []
+    for v in vazifalar:
+        malumot = darslar_malumoti(v.toplam).get(v.dars_n, {})
+        ustunlar.append({
+            "id": f"lt:{v.id}", "tur": "lt", "nomi": f"{nomlar.get(v.toplam, v.toplam)} · {v.nomi}", "kod": "LT",
+            "toplam": v.toplam, "n": v.dars_n, "dars": v.nomi, "gaplar": malumot.get("gaplar"),
+            "trainer_bolim": malumot.get("bolim"), "_vazifa": v.id,
+        })
+    return ustunlar
 
 
 def lt_qosh(guruh, hisoblar, davr):
@@ -968,7 +1031,7 @@ def lt_qosh(guruh, hisoblar, davr):
     vazifalar = lt_vazifalari(guruh.daraja_id)
     urinishlar = lt_urinishlari([h.azolik.talaba_id for h in hisoblar], vazifalar, davr)
     for h in hisoblar:
-        h.lt = {v.id: element_natijasi(urinishlar.get((h.azolik.talaba_id, v.id), ()), davr) for v in vazifalar}
+        h.lt = {v.id: lt_element_natijasi(urinishlar.get((h.azolik.talaba_id, v.id), ()), davr) for v in vazifalar}
     return lt_ustunlari(vazifalar)
 
 
