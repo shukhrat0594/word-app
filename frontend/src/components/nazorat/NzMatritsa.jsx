@@ -22,9 +22,10 @@ import {
 const boshmi = (katak) => !katak || katak.holat === "boshlanmagan";
 
 /** Matn-TZ 901: Listening trainer vazifasining bo‘sh katagi bosilsa — vazifa ochiladi.
- * Matn-TZ 964: «jarayonda» va «bo‘sh tashlab ketilgan» katak ham (tugallangan urinish yo‘q). */
+ * Matn-TZ 964: «jarayonda» va «bo‘sh tashlab ketilgan» katak bosilganda — tooltip (gap holatlari
+ * soni), vazifa ochilmaydi (IELTS testining «bo‘sh» katagi bilan bir xil). */
 function ltBoshmi(ustun, katak) {
-  return ustun.tur === "lt" && (boshmi(katak) || katak.holat === "bosh" || Boolean(katak.jarayonda));
+  return ustun.tur === "lt" && boshmi(katak);
 }
 
 /** Matn-TZ 964: Listening trainer gap holatlari — «To‘g‘ri: 12 · Xato: 3 · Javob ko‘rilgan: 4 · O‘tkazilgan: 2». */

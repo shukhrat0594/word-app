@@ -89,6 +89,18 @@ class ListeningGapHolatiTest(TestCase):
         k = self.katak()
         self.assertEqual((k["holat"], k["foiz"], k["ball"], k["urinishlar"]), ("yashil", 86, 18, 1))
 
+    def test_jarayonda_va_bosh_eng_oxirgisi_korinadi(self):
+        jarayon = ListeningNatija.objects.create(talaba=self.t1, toplam="short-stories", dars_n=1, ball=1, jami=21,
+                                                 gaplar=[C, W, R] + [S] * 18, tugallangan=False)
+        bosh = ListeningNatija.objects.create(talaba=self.t1, toplam="short-stories", dars_n=1, ball=0, jami=21,
+                                              gaplar=[S] * 21)
+        y.vaqtni_qoy(jarayon, y.kun_oldin(2))
+        y.vaqtni_qoy(bosh, y.kun_oldin(1))
+        self.assertEqual((self.katak()["holat"], self.katak()["jami"]), ("bosh", 21))
+        y.vaqtni_qoy(jarayon, y.kun_oldin(0, soat=1))
+        k = self.katak()
+        self.assertEqual((k["holat"], k["jarayonda"], k["bajarilgan"]), ("boshlangan", True, 3))
+
     def test_eski_yozuv_gaplarsiz(self):
         ListeningNatija.objects.create(talaba=self.t1, toplam="short-stories", dars_n=1, ball=7, jami=10)
         k = self.katak()

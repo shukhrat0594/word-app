@@ -317,7 +317,8 @@ def _lt_sonlar(u):
 def lt_katagi(n):
     """Matn-TZ 964: Listening trainer darsi katagi. Rang — 1-urinish (tugallangan) foizi bo‘yicha
     (≥70 / 50–69 / <50, `_rang`). Tugallangan urinish yo‘q bo‘lsa: dars o‘rtasida chiqib ketilgan —
-    «boshlangan» (3/21 · jarayonda, punktir), hech narsa yozmay tugatilgan — «bosh» (0% · bo‘sh · 0/15).
+    «boshlangan» (3/21 · jarayonda, punktir), hech narsa yozmay tugatilgan — «bosh» (0% · bo‘sh · 0/15);
+    ikkalasi ham bo‘lsa — eng oxirgisi.
     `korilgan_kop` — 1-urinishda javobi ko‘rilgan gaplar ≥ `LT_KORILGAN_CHEGARASI` %."""
     if n is None or (n.birinchi is None and n.jarayon is None and n.oxirgi_bosh is None):
         return vocab_katagi(None)
@@ -326,7 +327,8 @@ def lt_katagi(n):
         k.update(_lt_sonlar(n.birinchi))
         k["korilgan_kop"] = bool(k["korilgan"]) and 100 * k["korilgan"] >= LT_KORILGAN_CHEGARASI * n.birinchi.jami
         return k
-    if n.jarayon is not None:
+    if n.jarayon is not None and (n.oxirgi_bosh is None
+                                  or (n.jarayon.vaqt, n.jarayon.id) > (n.oxirgi_bosh.vaqt, n.oxirgi_bosh.id)):
         u = n.jarayon
         sonlar = _lt_sonlar(u)
         bajarilgan = u.jami - sonlar["otkazilgan"] if sonlar["otkazilgan"] is not None else u.ball
