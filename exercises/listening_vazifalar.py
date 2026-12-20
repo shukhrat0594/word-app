@@ -107,7 +107,12 @@ class ListeningVazifaDetailView(APIView):
 
 
 class ListeningNatijaView(APIView):
-    """`POST /api/listening-natija/ {toplam, n, ball, jami}` — talaba darsni tugatdi."""
+    """`POST /api/listening-natija/ {toplam, n, ball, jami, gaplar?, tugallangan?}` — talaba darsni
+    tugatdi yoki (Matn-TZ 964) o‘rtasida chiqib ketdi (`tugallangan: false`).
+
+    Matn-TZ 964: `gaplar` — har gap holati (`correct` | `wrong` | `revealed` | `skipped`). Berilsa,
+    `jami` = gaplar soni, `ball` = `correct` lar soni (brauzer yuborgan `ball` e’tiborga olinmaydi):
+    javobi ko‘rsatilgan gap hech qachon ball bermaydi."""
 
     permission_classes = [IsAuthenticated]
 
@@ -119,9 +124,19 @@ class ListeningNatijaView(APIView):
         xato = _dars_xatosi(toplam, n)
         if xato:
             return Response(xato, status=400)
-        ball = _butun(request.data.get("ball"))
-        jami = _butun(request.data.get("jami"))
+        gaplar = request.data.get("gaplar")
+        if gaplar is not None:
+            if (not isinstance(gaplar, list) or not 1 <= len(gaplar) <= MAKS_GAP
+                    or any(g not in ListeningNatija.GAP_HOLATLARI for g in gaplar)):
+                return Response({"gaplar": f"Gap holatlari ro‘yxati: {', '.join(ListeningNatija.GAP_HOLATLARI)}"},
+                                status=400)
+            ball, jami = gaplar.count("correct"), len(gaplar)
+        else:
+            ball = _butun(request.data.get("ball"))
+            jami = _butun(request.data.get("jami"))
         if jami is None or ball is None or not 1 <= jami <= MAKS_GAP or not 0 <= ball <= jami:
             return Response({"ball": "0 ≤ ball ≤ jami, 1 ≤ jami bo‘lishi kerak"}, status=400)
-        r = ListeningNatija.objects.create(talaba=request.user, toplam=toplam, dars_n=n, ball=ball, jami=jami)
-        return Response({"id": r.id, "ball": ball, "jami": jami}, status=201)
+        tugallangan = request.data.get("tugallangan", True) is not False
+        r = ListeningNatija.objects.create(talaba=request.user, toplam=toplam, dars_n=n, ball=ball, jami=jami,
+                                           gaplar=gaplar, tugallangan=tugallangan)
+        return Response({"id": r.id, "ball": ball, "jami": jami, "tugallangan": tugallangan}, status=201)

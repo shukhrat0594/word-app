@@ -11,6 +11,9 @@ const BANDLAR = [
   { klass: "nz-k nz-k-boshlanmagan", belgi: "—", kalit: "nazorat_afsona_boshlanmagan" },
   { klass: "nz-k nz-k-sariq nz-k-chala", belgi: "7/10", kalit: "nazorat_afsona_chala" },
   { klass: "nz-k nz-k-boshlangan", belgi: "1/15", kalit: "nazorat_afsona_boshlangan" },
+  // Matn-TZ 964: Listening trainer holatlari.
+  { klass: "nz-k nz-k-boshlangan nz-k-chala nz-k-jarayonda", belgi: "3/21", kalit: "nazorat_afsona_jarayonda" },
+  { klass: "nz-k nz-k-sariq nz-k-korilgan", belgiKalit: "nazorat_afsona_korilgan_belgi", kalit: "nazorat_afsona_korilgan" },
 ];
 
 export default function NzAfsona() {

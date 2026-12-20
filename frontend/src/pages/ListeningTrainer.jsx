@@ -87,6 +87,18 @@ export function gapNatijasiniYoz(natijalar, korildi, i, togrimi) {
   natijalar[i] = Boolean(natijalar[i]) || (togrimi && !korildi.has(i));
 }
 
+/** Matn-TZ 964: har gap holati — `correct` (javob ko'rsatilmasdan to'g'ri yozilgan), `revealed`
+ * («Javobni ko'rsatish» bosilgan — qulflanadi, keyin ko'chirib yozilsa ham ball yo'q), `wrong`
+ * (tekshirildi, lekin xato), `skipped` (hech narsa yozilmagan). */
+export function gapHolatlari(soni, natijalar, korildi, tekshirilgan) {
+  return Array.from({ length: soni }, (_, i) => {
+    if (natijalar[i]) return "correct";
+    if (korildi.has(i)) return "revealed";
+    if (tekshirilgan.has(i)) return "wrong";
+    return "skipped";
+  });
+}
+
 /** Listening trainer (2026-11-12, TZ 712) — diktant: gap ovoz bilan
  * o'qiladi, talaba eshitganini yozadi va tekshiradi.
  *
@@ -241,11 +253,14 @@ export default function ListeningTrainer() {
         onYop={() => setDars(null)}
         onNatija={
           talabami
-            ? (ball, jami) => {
+            ? (gaplar, tugallangan) => {
+                // Matn-TZ 964: har gap holati yuboriladi; ball (to'g'rilar soni) serverda ham sanaladi.
+                const ball = gaplar.filter((h) => h === "correct").length;
+                const jami = gaplar.length;
                 setSaqlanganNatija({ ball, jami, holat: "saqlanmoqda" });
                 api("/api/listening-natija/", {
                   method: "POST",
-                  body: { toplam: dars.toplam, n: dars.n, ball, jami },
+                  body: { toplam: dars.toplam, n: dars.n, ball, jami, gaplar, tugallangan },
                 })
                   .then(() => setSaqlanganNatija({ ball, jami, holat: "saqlandi" }))
                   .catch(() => setSaqlanganNatija({ ball, jami, holat: "xato" }));
@@ -418,8 +433,10 @@ function DarsOynasi({ dars, ovozBor, ovozlar, tezlik, setTezlik, onYop, onNatija
   // tugatish»ga o'tilgan gap ham avtomatik tekshiriladi (avval umuman xato sanalardi).
   const birinchiRef = useRef({});
   const korildiRef = useRef(new Set()); // javobi ko'rsatilgan gaplar
-  // Birorta gap ham tekshirilmasa (faqat «Keyingi» bilan o'tib ketilsa) natija saqlanmaydi —
-  // bo'sh o'tish 1-urinish 0% bo'lib qolmasin va katak bo'sh (vazifaga havolali) qolsin.
+  const tekshirilganRef = useRef(new Set()); // Matn-TZ 964: kamida bir marta tekshirilgan gaplar
+  // Matn-TZ 964: «Darsni tugatish» — natija har doim saqlanadi (hech narsa yozilmagan bo'lsa matritsada
+  // «bo'sh · 0/15»). Dars o'rtasida «← Darslar» bilan chiqilsa — biror gap yozilgan/ko'rilgan bo'lsa
+  // tugallanmagan urinish («jarayonda») saqlanadi.
   const tekshirildiRef = useRef(false);
   const [matn, setMatn] = useState("");
   const [natija, setNatija] = useState(null);
@@ -538,6 +555,7 @@ function DarsOynasi({ dars, ovozBor, ovozlar, tezlik, setTezlik, onYop, onNatija
   function gapniTekshirVaYoz(i, yozilgan) {
     const n = dars.tekshiruv === "ixcham" ? ixchamTekshir(dars.gaplar[i], yozilgan) : gapniTekshir(dars.gaplar[i], yozilgan);
     tekshirildiRef.current = true;
+    tekshirilganRef.current.add(i);
     gapNatijasiniYoz(birinchiRef.current, korildiRef.current, i, n.every((x) => x.mos));
     return n;
   }
@@ -567,9 +585,20 @@ function DarsOynasi({ dars, ovozBor, ovozlar, tezlik, setTezlik, onYop, onNatija
     setOchildi(true);
   }
 
+  function holatlar() {
+    return gapHolatlari(dars.gaplar.length, birinchiRef.current, korildiRef.current, tekshirilganRef.current);
+  }
+
   function tugat() {
     tekshirilmaganiniYoz();
-    if (onNatija && tekshirildiRef.current) onNatija(Object.values(birinchiRef.current).filter(Boolean).length, dars.gaplar.length);
+    if (onNatija) onNatija(holatlar(), true);
+    onYop();
+  }
+
+  // Matn-TZ 964: dars o'rtasida chiqish — biror gap yozilgan yoki javobi ko'rilgan bo'lsa «jarayonda».
+  function chiq() {
+    tekshirilmaganiniYoz();
+    if (onNatija && (tekshirildiRef.current || korildiRef.current.size)) onNatija(holatlar(), false);
     onYop();
   }
 
@@ -580,7 +609,7 @@ function DarsOynasi({ dars, ovozBor, ovozlar, tezlik, setTezlik, onYop, onNatija
     <div className="karta">
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
         <h3 style={{ margin: 0 }}>🎧 {dars.sarlavha}</h3>
-        <button className="tugma ikkinchi kichik" onClick={onYop}>
+        <button className="tugma ikkinchi kichik" onClick={chiq}>
           ← {t("listening_darslar")}
         </button>
       </div>

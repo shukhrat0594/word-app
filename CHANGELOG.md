@@ -19,6 +19,15 @@ Format (qat'iy, parser shunga tayanadi):
 
 ---
 
+## 2026-12-20 — «O‘zlashtirish matritsasi»da Listening trainer natijalari aniqroq ko‘rinadi
+
+- Listening trainer har gapni alohida saqlaydi: **to‘g‘ri**, **xato yozilgan**, **javob ko‘rilgan** va **o‘tkazilgan**. «Javobni ko‘rsatish» bosilgan gap ko‘chirib yozilsa ham ball bermaydi.
+- Matritsa katagida: dars tugatilmagan bo‘lsa — «3/21 · jarayonda» (kulrang punktir); hech narsa yozmay tugatilgan bo‘lsa — «0% · bo‘sh · 0/15» (qizil punktir); javob ko‘p ko‘rilgan bo‘lsa — «62% · 5 ko‘rilgan» (sariq punktir). Ranglar avvalgidek: ≥70% yashil, 50–69% sariq, <50% qizil.
+- Katak ustiga bosilganda: to‘g‘ri, xato, javob ko‘rilgan va o‘tkazilgan gaplar soni.
+- Ustun sarlavhasida takrorlanadigan «Listening» o‘rniga dars nomi va «SS #14 · 21 gap».
+- «Bajarildi» sarlavhasi ostida tanlangan bo‘lim, «Jami» ostida «barcha bo‘limlar» yoziladi.
+- Jadvalning o‘ng va pastki skroll chizig‘i oxirgi ustun va qatorni yopib qo‘ymaydi; legendaga yangi holatlar qo‘shildi.
+
 ## 2026-12-19 — Listening trainer: to‘g‘ri bajarilgan dars matritsada 0% chiqmaydi
 
 - Avval gap faqat **birinchi «Tekshirish»da** xatosiz bo‘lsa to‘g‘ri sanalardi: o‘quvchi xatosini tuzatib, gapni to‘liq to‘g‘ri yozsa ham «O‘zlashtirish matritsasi»da 0% chiqardi.

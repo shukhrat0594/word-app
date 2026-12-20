@@ -33,7 +33,11 @@ function GuruhMatritsasi({ g, bittami, mos }) {
         <table className="nz-matritsa">
           <thead>
             <tr>
-              <th className="nz-jami-ustun" scope="col" title={t("nazorat_jami_izoh")}>{t("nazorat_ustun_jami")}</th>
+              <th className="nz-jami-ustun" scope="col" title={t("nazorat_jami_izoh")}>
+                {t("nazorat_ustun_jami")}
+                {/* Matn-TZ 964: «Jami» — filtrdan qat’i nazar barcha bo‘limlar bo‘yicha. */}
+                <span className="nz-ustun-ost nz-ustun-ost-qisqa">{t("nazorat_jami_barcha")}</span>
+              </th>
               {ustunlar.map((u) => (
                 <th key={u.id} scope="col" className="nz-ustun" title={ustunNomi(u, t)}>
                   <span className="nz-ustun-nom">{ustunKodi(u, t)}</span>
