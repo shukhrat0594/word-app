@@ -132,6 +132,23 @@ class VocabVaJamiTest(_Asos):
         # SB/WB: 1/2 = 50% qamrov, 60% — sariq
         self.assertEqual(r["kataklar"][f"unit:{self.unit.id}"]["holat"], "sariq")
 
+    def test_vocab_eng_yaxshi_soni_va_eski_royxat(self):
+        """Matn-TZ 970: qayta urinishda katak ostida eng yaxshi urinishdagi so‘zlar (60/63, 1-urinish
+        48/63 emas); urinish vaqtidagi so‘zlar soni (52) hozirgi ro‘yxatdan (63) farq qilsa — `sozlar`."""
+        from courses.models import KursSozYechim
+
+        k = self.qator(self.matritsa(), self.t)["kataklar"][f"vocab:{self.vocab.id}"]
+        self.assertEqual((k["eng_yaxshi_ball"], k["eng_yaxshi_jami"], k["sozlar"]), (60, 63, 63))
+
+        t2 = y.talaba_yarat("SINOV Bek")
+        y.azo_qil(self.guruh, t2)
+        for ball, kun in ((0, 4), (49, 2)):  # eski ro‘yxat: 52 so‘z
+            y.vaqtni_qoy(KursSozYechim.objects.create(talaba=t2, tugun=self.vocab, ball=ball, jami=52),
+                         y.kun_oldin(kun))
+        k = self.qator(self.matritsa(), t2)["kataklar"][f"vocab:{self.vocab.id}"]
+        self.assertEqual((k["foiz"], k["ball"], k["eng_yaxshi"]), (0, 0, 94))
+        self.assertEqual((k["eng_yaxshi_ball"], k["eng_yaxshi_jami"], k["sozlar"]), (49, 52, 63))
+
     def test_vocab_kpi_ga_kirmaydi(self):
         # Vocabulary KPI o‘rtachasiga qo‘shilmaydi: faqat m1 6/10
         self.assertEqual(self.matritsa()["kpi"]["ortacha"]["foiz"], 60)

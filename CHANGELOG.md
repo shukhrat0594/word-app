@@ -19,6 +19,15 @@ Format (qat'iy, parser shunga tayanadi):
 
 ---
 
+## 2026-12-21 — «O‘zlashtirish matritsasi»: Vocabulary soni va legenda ranglari tuzatildi
+
+- Qayta urinilgan Vocabulary katagida (masalan, «0% → 73%») pastdagi son endi eng yaxshi urinishdagi to‘g‘ri so‘zlar (46/63), 1-urinishdagi 0/63 emas.
+- Urinish vaqtidagi so‘zlar soni hozirgi ro‘yxatdan farq qilsa, katak ustiga bosilganda «eski ro‘yxat: 52 so‘z · hozir: 59 so‘z» yoziladi.
+- «Javob ko‘p ko‘rilgan» (5 ko‘r.) — binafsha punktir, «chala bajarilgan» (7/10) sariq punktiridan darhol ajraladi.
+- «Boshlangan» (1/15) va Listening trainer «jarayonda» (3/21) — bir xil och ko‘k punktir.
+- «Bajarildi» chizig‘i kataklar bilan bir xil ranglarda: ≥70% yashil, 50–69% sariq, <50% qizil (avval past foiz to‘q jigarrang edi).
+- Legenda «Belgilar (?)» tugmasi ostiga yig‘ildi — bir ekranda ko‘proq o‘quvchi ko‘rinadi.
+
 ## 2026-12-20 — «O‘zlashtirish matritsasi»da Listening trainer natijalari aniqroq ko‘rinadi
 
 - Listening trainer har gapni alohida saqlaydi: **to‘g‘ri**, **xato yozilgan**, **javob ko‘rilgan** va **o‘tkazilgan**. «Javobni ko‘rsatish» bosilgan gap ko‘chirib yozilsa ham ball bermaydi.

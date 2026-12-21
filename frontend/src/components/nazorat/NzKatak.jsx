@@ -62,6 +62,10 @@ export default function NzKatak({ katak, tur }) {
   }
   if (tur === "vocab" || tur === "lt") {
     const yaxshiroq = katak.eng_yaxshi != null && katak.foiz != null && katak.eng_yaxshi > katak.foiz;
+    // Matn-TZ 970: Vocabulary qayta urinilgan bo‘lsa — ostida eng yaxshi urinishdagi so‘zlar (46/63).
+    const sozlar = tur === "vocab" && yaxshiroq && katak.eng_yaxshi_ball != null
+      ? `${katak.eng_yaxshi_ball}/${katak.eng_yaxshi_jami}`
+      : `${katak.ball}/${katak.jami}`;
     return (
       <>
         <span className="nz-k-asosiy">
@@ -72,7 +76,7 @@ export default function NzKatak({ katak, tur }) {
           {/* Matn-TZ 964: javob ko'p ko'rilgan bo'lsa — «5 ko'rilgan» (ogohlantirish). */}
           {katak.korilgan_kop
             ? toldir(t("nazorat_katak_korilgan"), { n: katak.korilgan })
-            : `${katak.ball}/${katak.jami}`}
+            : sozlar}
         </span>
       </>
     );

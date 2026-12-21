@@ -1541,15 +1541,20 @@ button.nz-k:focus-visible { outline: 2px solid var(--sariq-toq); outline-offset:
 .nz-k-qizil { background: color-mix(in srgb, var(--xato) 16%, var(--sirt)); border-color: color-mix(in srgb, var(--xato) 55%, var(--sirt)); }
 .nz-k-bosh { background: var(--sirt); border: 2px dashed var(--xato); color: var(--xato); font-weight: 700; }
 .nz-k-bosh .nz-k-ost { color: var(--xato); }
-/* Matn-TZ 855: qamrov < 50% — rangsiz, och sariq «boshlangan». */
-.nz-k-boshlangan { background: color-mix(in srgb, var(--ogoh) 7%, var(--sirt)); border-color: var(--chiziq); }
+/* Matn-TZ 855: qamrov < 50% — «boshlangan». Matn-TZ 970: Listening trainer «jarayonda» (3/21) bilan
+   bir xil yengil uslub — och ko‘k punktir (sariq 7/10 «chala» va binafsha «5 ko‘r.» dan ajralib tursin). */
+.nz-k.nz-k-boshlangan, .nz-k.nz-k-jarayonda {
+  background: color-mix(in srgb, #3b82f6 6%, var(--sirt));
+  border: 2px dashed color-mix(in srgb, #3b82f6 45%, var(--sirt));
+}
 .nz-k-boshlanmagan { background: var(--sirt-2); color: var(--matn-sokin); }
 .nz-k-neytral { background: var(--sirt); }
 .nz-k-chala { border-style: dashed; border-width: 2px; }
-/* Matn-TZ 964: Listening trainer — javob ko‘p ko‘rilgan (ogohlantirish), «jarayonda» — kulrang punktir. */
-.nz-k.nz-k-korilgan { border: 2px dashed var(--ogoh); }
-.nz-k-korilgan .nz-k-ost { color: color-mix(in srgb, var(--ogoh) 70%, var(--matn)); font-weight: 600; }
-.nz-k.nz-k-jarayonda { background: var(--sirt-2); border-color: var(--matn-sokin); }
+/* Matn-TZ 964: Listening trainer — javob ko‘p ko‘rilgan (ogohlantirish). Matn-TZ 970: binafsha punktir
+   (#9333ea), sariq «chala» (7/10) punktiridan darhol ajralib tursin; fon — 1-urinish rangi. */
+.nz-k.nz-k-korilgan { border: 2px dashed #9333ea; }
+.nz-k-korilgan .nz-k-ost { color: color-mix(in srgb, #9333ea 85%, var(--matn)); font-weight: 600; }
+.nz-afsona-namuna.nz-k-korilgan { background: color-mix(in srgb, #9333ea 10%, var(--sirt)); color: #9333ea; }
 .nz-ustun-ost-qisqa { display: block; overflow: hidden; text-overflow: ellipsis; font-size: 10.5px; font-weight: 500; color: var(--matn-sokin); white-space: nowrap; }
 .nz-k-asosiy { font-weight: 700; white-space: nowrap; }
 .nz-k-strelka { font-weight: 600; font-size: 12px; }
@@ -1584,7 +1589,16 @@ button.nz-k:focus-visible { outline: 2px solid var(--sariq-toq); outline-offset:
 .nz-tooltip-qator span { color: var(--matn-sokin); }
 .nz-tooltip-izoh { margin-top: 6px; color: var(--matn-sokin); }
 
-.nz-afsona { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 16px; font-size: 12.5px; color: var(--matn-sokin); }
+/* Matn-TZ 970: legenda yig‘iladigan — sukut bo‘yicha faqat «Belgilar (?)» tugmasi. */
+.nz-afsona-tugma {
+  display: inline-block; cursor: pointer; font-size: 12.5px; font-weight: 600; color: var(--matn-sokin);
+  padding: 2px 8px; border: 1px solid var(--chiziq); border-radius: 8px; list-style: none; user-select: none;
+}
+.nz-afsona-tugma::-webkit-details-marker { display: none; }
+.nz-afsona-tugma:hover { color: var(--matn); }
+.nz-afsona-tugma:focus-visible { outline: 2px solid var(--sariq-toq); outline-offset: 2px; }
+.nz-afsona-blok[open] .nz-afsona { margin-top: 8px; }
+.nz-afsona { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12.5px; color: var(--matn-sokin); }
 .nz-afsona li { display: flex; align-items: center; gap: 6px; }
 .nz-afsona-namuna { min-width: 0; min-height: 26px; padding: 2px 8px; cursor: default; font-size: 12px; }
 

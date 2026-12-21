@@ -285,12 +285,15 @@ def unit_katagi(elementlar, natijalar):
     }
 
 
-def vocab_katagi(n):
+def vocab_katagi(n, sozlar=None):
     """Matn-TZ 855: Unit Vocabulary testi (`KursSozYechim`). Bitta element: 1-urinish foizi va
-    to‘g‘ri so‘zlar soni (48/63). Javoblar saqlanmaydi — bo‘sh urinishni ajratib bo‘lmaydi (TQ-9)."""
+    to‘g‘ri so‘zlar soni (48/63). Javoblar saqlanmaydi — bo‘sh urinishni ajratib bo‘lmaydi (TQ-9).
+    Matn-TZ 970: `eng_yaxshi_ball`/`eng_yaxshi_jami` — eng yaxshi urinishdagi to‘g‘ri so‘zlar
+    (qayta urinishda katak ostida shu ko‘rinadi); `sozlar` — ro‘yxatdagi hozirgi so‘zlar soni
+    (urinish vaqtidagi `jami` undan farq qilsa, tooltipda «eski ro‘yxat»)."""
     if n is None or n.birinchi is None:
         return {"holat": "boshlanmagan", "foiz": None, "ball": None, "jami": None, "eng_yaxshi": None,
-                "urinishlar": 0, "bosh": 0}
+                "eng_yaxshi_ball": None, "eng_yaxshi_jami": None, "sozlar": sozlar, "urinishlar": 0, "bosh": 0}
     f = n.birinchi.foiz
     return {
         "holat": _rang(f),
@@ -298,6 +301,9 @@ def vocab_katagi(n):
         "ball": n.birinchi.ball,
         "jami": n.birinchi.jami,
         "eng_yaxshi": n.eng_yaxshi.foiz,
+        "eng_yaxshi_ball": n.eng_yaxshi.ball,
+        "eng_yaxshi_jami": n.eng_yaxshi.jami,
+        "sozlar": sozlar,
         "urinishlar": n.soni,
         "bosh": 0,
     }
@@ -987,7 +993,7 @@ def _katak(ustun, h):
     if ustun["tur"] == "unit_test":
         return unit_katagi(ustun["_elementlar"], h.unit_test)
     if ustun["tur"] == "vocab":
-        return vocab_katagi(h.vocab.get(ustun["_tugun"]))
+        return vocab_katagi(h.vocab.get(ustun["_tugun"]), ustun["elementlar"])
     if ustun["tur"] == "lt":
         return lt_katagi(h.lt.get(ustun["_vazifa"]))  # bitta element: 1-urinish foizi va gaplar soni
     if ustun["tur"] == "ws":
