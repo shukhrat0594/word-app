@@ -63,12 +63,13 @@ function vocabEngYaxshimi(katak) {
     && katak.eng_yaxshi_ball != null;
 }
 
-/** Matn-TZ 970: katakda ko‘ringan urinishdagi so‘zlar soni hozirgi ro‘yxatdan farq qilsa — o‘sha son
- * («eski ro‘yxat: 52 so‘z»), aks holda null. */
+/** Matn-TZ 970: tooltipda ko‘ringan urinishlardagi (katakdagi, qayta urinishda 1-urinish ham) so‘zlar
+ * soni hozirgi ro‘yxatdan farq qilsa — o‘sha son («eski ro‘yxat: 52 so‘z»), aks holda null.
+ * Masalan, 1-urinish eski ro‘yxatda (0/52), eng yaxshisi yangisida (46/59) — izoh 0/52 ni tushuntiradi. */
 function vocabEskiRoyxat(katak, ustun) {
   if (ustun.tur !== "vocab" || !katak || katak.holat === "boshlanmagan" || katak.sozlar == null) return null;
-  const jami = vocabEngYaxshimi(katak) ? katak.eng_yaxshi_jami : katak.jami;
-  return jami != null && jami !== katak.sozlar ? jami : null;
+  const jamilar = vocabEngYaxshimi(katak) ? [katak.eng_yaxshi_jami, katak.jami] : [katak.jami];
+  return jamilar.find((j) => j != null && j !== katak.sozlar) ?? null;
 }
 
 /** Tooltip qatorlari: 1-urinish, eng yaxshi, urinishlar, bo‘sh urinishlar (FT-2.4). */
