@@ -75,7 +75,7 @@ export function bandMatn(v) {
 /** Katak klassi: rang, «bo‘sh», «boshlanmagan» va chala (punktir) holati. */
 export function katakKlassi(katak) {
   const holat = katak?.holat || "boshlanmagan";
-  // Matn-TZ 964: Listening trainer — javob ko'p ko'rilgan bo'lsa sariq punktir (ogohlantirish).
+  // Matn-TZ 964: Listening trainer — javob ko'p ko'rilgan bo'lsa punktir (ogohlantirish; 970 — binafsha).
   return `nz-k nz-k-${holat}${katak?.chala ? " nz-k-chala" : ""}${katak?.korilgan_kop ? " nz-k-korilgan" : ""}`
     + (katak?.jarayonda ? " nz-k-jarayonda" : "");
 }

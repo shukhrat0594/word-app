@@ -57,6 +57,21 @@ function oxirgiMatn(sana, bugun, t) {
   return toldir(t("nazorat_kun_oldin"), { n: farq });
 }
 
+/** Matn-TZ 970: Vocabulary katagida qayta urinishdagi eng yaxshi natija 1-urinishdan yuqori. */
+function vocabEngYaxshimi(katak) {
+  return katak.eng_yaxshi != null && katak.foiz != null && katak.eng_yaxshi > katak.foiz
+    && katak.eng_yaxshi_ball != null;
+}
+
+/** Matn-TZ 970: tooltipda ko‘ringan urinishlardagi (katakdagi, qayta urinishda 1-urinish ham) so‘zlar
+ * soni hozirgi ro‘yxatdan farq qilsa — o‘sha son («eski ro‘yxat: 52 so‘z»), aks holda null.
+ * Masalan, 1-urinish eski ro‘yxatda (0/52), eng yaxshisi yangisida (46/59) — izoh 0/52 ni tushuntiradi. */
+function vocabEskiRoyxat(katak, ustun) {
+  if (ustun.tur !== "vocab" || !katak || katak.holat === "boshlanmagan" || katak.sozlar == null) return null;
+  const jamilar = vocabEngYaxshimi(katak) ? [katak.eng_yaxshi_jami, katak.jami] : [katak.jami];
+  return jamilar.find((j) => j != null && j !== katak.sozlar) ?? null;
+}
+
 /** Tooltip qatorlari: 1-urinish, eng yaxshi, urinishlar, bo‘sh urinishlar (FT-2.4). */
 function tavsif(katak, ustun, t) {
   const q = [];
@@ -92,7 +107,11 @@ function tavsif(katak, ustun, t) {
   } else if (ustun.tur === "vocab") {
     q.push([t("nazorat_tt_birinchi"), foizMatn(katak.foiz)]);
     q.push([t("nazorat_tt_eng_yaxshi"), foizMatn(katak.eng_yaxshi)]);
-    q.push([t("nazorat_tt_sozlar"), `${katak.ball}/${katak.jami}`]);
+    // Matn-TZ 970: qayta urinishda — 1-urinish va eng yaxshi urinishdagi so‘zlar (0/52 → 49/52).
+    const sozlar = vocabEngYaxshimi(katak)
+      ? `${katak.ball}/${katak.jami} → ${katak.eng_yaxshi_ball}/${katak.eng_yaxshi_jami}`
+      : `${katak.ball}/${katak.jami}`;
+    q.push([t("nazorat_tt_sozlar"), sozlar]);
     q.push([t("nazorat_tt_urinishlar"), katak.urinishlar ?? 0]);
     return q;
   } else {
@@ -113,6 +132,7 @@ function Tooltip({ tt, t }) {
     ? { left: chap, top: tt.past + 6, width: kenglik }
     : { left: chap, top: tt.tepa - 6, width: kenglik, transform: "translateY(-100%)" };
   const ielts = tt.ustun.tur === "test" && tt.katak?.eng_yaxshi > tt.katak?.foiz;
+  const eski = vocabEskiRoyxat(tt.katak, tt.ustun);
   return (
     <div className="nz-tooltip" style={uslub} role="tooltip">
       <div className="nz-tooltip-sarlavha">{tt.ism} · {ustunNomi(tt.ustun, t)}</div>
@@ -122,6 +142,11 @@ function Tooltip({ tt, t }) {
       {ltBoshmi(tt.ustun, tt.katak) && <div className="nz-tooltip-izoh">🎧 {t("nazorat_lt_och")}</div>}
       {testBoshmi(tt.ustun, tt.katak) && <div className="nz-tooltip-izoh">📝 {t("nazorat_test_och")}</div>}
       {ielts && <div className="nz-tooltip-izoh">👁 {t("nazorat_javob_korsatilgan")}</div>}
+      {eski != null && (
+        <div className="nz-tooltip-izoh">
+          📋 {toldir(t("nazorat_eski_royxat"), { n: eski })} · {toldir(t("nazorat_hozirgi_royxat"), { n: tt.katak.sozlar })}
+        </div>
+      )}
     </div>
   );
 }
@@ -148,11 +173,12 @@ function qamrovHisobla(kataklar, ustunlar) {
   return { bajarilgan, jami, foiz: Math.floor((100 * bajarilgan) / jami) };
 }
 
-/** Matn-TZ 892: chiziq rangi foizga qarab silliq o‘zgaradi — 0% to‘q qizil (hue 0, och. 34%),
- * o‘rtada sariq-zaytun, 100% yam-yashil (hue 120, och. 40%). */
+/** Matn-TZ 970: chiziq rangi matritsa kataklari bilan bir tizimda — ≥70% yashil, 50–69% sariq,
+ * <50% yumshoq qizil (#ef4444; avvalgi silliq o‘tishda past foiz to‘q jigarrang bo‘lib qolardi). */
 function qamrovRang(foiz) {
-  const f = Math.min(100, Math.max(0, foiz));
-  return `hsl(${Math.round(f * 1.2)} 72% ${34 + Math.round(f * 0.06)}%)`;
+  if (foiz >= 70) return "var(--yaxshi)";
+  if (foiz >= 50) return "var(--ogoh)";
+  return "#ef4444";
 }
 
 /** Katak ichida chapdan to‘lib boruvchi chiziq, o‘rtada foiz. */
