@@ -63,8 +63,12 @@ class GuruhAzoligi(models.Model):
     undan keyingilari ODATDAGI tartibda (oldingi Unit'ning 60%+ natijasi
     bilan) ochiladi. Qo'shilganda standart qiymat — o'sha darajaning
     BIRINCHI Unit'i (ya'ni cheklovsiz, oddiy tartib) — admin keyin
-    o'zgartirishi mumkin (`courses.views._unit_qulflanganmi` shu
-    maydonni hisobga oladi)."""
+    o'zgartirishi mumkin.
+
+    Matn-TZ 985 (2026-12-23): bu amaliyot bekor qilindi — guruh
+    darajasining BARCHA Unit'lari a'zoga ochiq, `boshlanish_unit` qulfga
+    endi ta'sir qilmaydi (`courses.views._guruh_darajasidami`). Maydon
+    bazada qoldi."""
 
     guruh = models.ForeignKey(Guruh, on_delete=models.CASCADE)
     talaba = models.ForeignKey(
