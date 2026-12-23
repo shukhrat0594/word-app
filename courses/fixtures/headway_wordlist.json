@@ -7631,8 +7631,8 @@
    "en": "attendant",
    "turkum": "n",
    "misol": "The attendant gave me a map of the gallery.",
-   "uz": "xizmatchi, nazoratchi (galereya, muzey)",
-   "ru": "служитель, смотритель"
+   "uz": "xizmatchi, kuzatuvchi",
+   "ru": "сопровождающий, служитель"
   },
   {
    "unit": 1,
@@ -7647,7 +7647,7 @@
    "en": "beautiful",
    "turkum": "adj",
    "misol": "London parks are beautiful.",
-   "uz": "chiroyli, go'zal",
+   "uz": "go‘zal, chiroyli",
    "ru": "красивый"
   },
   {
@@ -7671,8 +7671,8 @@
    "en": "boyfriend",
    "turkum": "n",
    "misol": "My sister has a new boyfriend.",
-   "uz": "yigit (sevgilisi)",
-   "ru": "парень (бойфренд)"
+   "uz": "yigit (qiz bolaning do‘sti)",
+   "ru": "парень (возлюбленный)"
   },
   {
    "unit": 1,
@@ -7695,16 +7695,16 @@
    "en": "check out",
    "turkum": "phr v",
    "misol": "You can check out my photos on my blog.",
-   "uz": "ko'rib chiqmoq, tanishib chiqmoq",
-   "ru": "посмотреть, ознакомиться"
+   "uz": "tekshirib ko‘rmoq, ko‘zdan kechirmoq",
+   "ru": "проверять, посмотреть"
   },
   {
    "unit": 1,
    "en": "coke",
    "turkum": "n",
    "misol": "Can I have a coke, please?",
-   "uz": "kola",
-   "ru": "кола"
+   "uz": "koka-kola",
+   "ru": "кока-кола"
   },
   {
    "unit": 1,
@@ -7719,31 +7719,31 @@
    "en": "complete",
    "turkum": "v",
    "misol": "You can complete the exercise later.",
-   "uz": "bajarmoq, to'ldirmoq",
-   "ru": "выполнять, заполнять"
+   "uz": "to‘ldirmoq, yakunlamoq",
+   "ru": "завершать, заполнять"
   },
   {
    "unit": 1,
    "en": "conversation",
    "turkum": "n",
    "misol": "What is the conversation about?",
-   "uz": "suhbat, dialog",
-   "ru": "разговор, диалог"
+   "uz": "suhbat",
+   "ru": "разговор, беседа"
   },
   {
    "unit": 1,
    "en": "cousin",
    "turkum": "n",
    "misol": "My cousin is the same age as me.",
-   "uz": "amakivachcha, xolavachcha",
-   "ru": "двоюродный брат, двоюродная сестра"
+   "uz": "amakivachcha, tog‘avachcha, xolavachcha, ammavachcha",
+   "ru": "двоюродный брат/сестра"
   },
   {
    "unit": 1,
    "en": "darling",
    "turkum": "n",
    "misol": "Goodbye, darling! Have a good day!",
-   "uz": "azizim, jonim",
+   "uz": "azizim, qadrdonim",
    "ru": "дорогой, милый"
   },
   {
@@ -7768,7 +7768,7 @@
    "turkum": "adj",
    "misol": "It's easy to use the underground system.",
    "uz": "oson",
-   "ru": "лёгкий, простой"
+   "ru": "лёгкий"
   },
   {
    "unit": 1,
@@ -7776,14 +7776,14 @@
    "turkum": "adj",
    "misol": "That's an expensive restaurant.",
    "uz": "qimmat",
-   "ru": "дорогой"
+   "ru": "дорогой (о цене)"
   },
   {
    "unit": 1,
    "en": "friendly",
    "turkum": "adj",
    "misol": "My new neighbours are very friendly.",
-   "uz": "samimiy, do'stona",
+   "uz": "do‘stona, samimiy",
    "ru": "дружелюбный"
   },
   {
@@ -7791,8 +7791,8 @@
    "en": "girlfriend",
    "turkum": "n",
    "misol": "I think my brother has got a new girlfriend.",
-   "uz": "qiz (sevgilisi)",
-   "ru": "девушка (подруга)"
+   "uz": "qiz (yigit kishining qiz do‘sti)",
+   "ru": "девушка (возлюбленная)"
   },
   {
    "unit": 1,
@@ -7823,15 +7823,15 @@
    "en": "horrible",
    "turkum": "adj",
    "misol": "This coffee is horrible!",
-   "uz": "dahshatli, yomon",
-   "ru": "ужасный, отвратительный"
+   "uz": "dahshatli, juda yomon",
+   "ru": "ужасный"
   },
   {
    "unit": 1,
    "en": "husband",
    "turkum": "n",
    "misol": "Mike is my friend's husband.",
-   "uz": "er",
+   "uz": "er, turmush o‘rtoq",
    "ru": "муж"
   },
   {
@@ -7848,22 +7848,22 @@
    "turkum": "v",
    "misol": "Let me introduce you to my sister Anne.",
    "uz": "tanishtirmoq",
-   "ru": "знакомить, представлять"
+   "ru": "представлять, знакомить"
   },
   {
    "unit": 1,
    "en": "just",
    "turkum": "adv",
    "misol": "Don't worry about me – I'm just waiting for my brother.",
-   "uz": "shunchaki, faqat",
-   "ru": "просто, только"
+   "uz": "shunchaki, faqatgina",
+   "ru": "просто, только что"
   },
   {
    "unit": 1,
    "en": "lawyer",
    "turkum": "n",
    "misol": "My father works as a lawyer.",
-   "uz": "advokat, huquqshunos",
+   "uz": "huquqshunos, advokat",
    "ru": "юрист, адвокат"
   },
   {
@@ -7871,7 +7871,7 @@
    "en": "lovely",
    "turkum": "adj",
    "misol": "I like your girlfriend – she's lovely.",
-   "uz": "yoqimli, ajoyib",
+   "uz": "yoqimli, go‘zal",
    "ru": "милый, прекрасный"
   },
   {
@@ -7879,8 +7879,8 @@
    "en": "married",
    "turkum": "adj",
    "misol": "My sister Emily is married.",
-   "uz": "turmush qurgan",
-   "ru": "замужем, женат"
+   "uz": "uylangan, turmushga chiqqan",
+   "ru": "женатый, замужняя"
   },
   {
    "unit": 1,
@@ -7896,14 +7896,14 @@
    "turkum": "adv",
    "misol": "There's a café near my school.",
    "uz": "yaqinida",
-   "ru": "рядом, поблизости"
+   "ru": "рядом, близко"
   },
   {
    "unit": 1,
    "en": "nephew",
    "turkum": "n",
    "misol": "I only have one nephew.",
-   "uz": "jiyan (o'g'il)",
+   "uz": "jiyan (o‘g‘il bola)",
    "ru": "племянник"
   },
   {
@@ -7912,14 +7912,14 @@
    "turkum": "adj",
    "misol": "It's nice to meet new people.",
    "uz": "yoqimli, yaxshi",
-   "ru": "приятный"
+   "ru": "хороший, приятный"
   },
   {
    "unit": 1,
    "en": "niece",
    "turkum": "n",
    "misol": "Sheila is my niece.",
-   "uz": "jiyan (qiz)",
+   "uz": "jiyan (qiz bola)",
    "ru": "племянница"
   },
   {
@@ -7927,7 +7927,7 @@
    "en": "office",
    "turkum": "n",
    "misol": "Amelia works in an office in York.",
-   "uz": "ofis, idora",
+   "uz": "idora, ofis",
    "ru": "офис"
   },
   {
@@ -7935,15 +7935,15 @@
    "en": "old",
    "turkum": "adj",
    "misol": "How old are you?",
-   "uz": "qari, eski; yoshi",
-   "ru": "старый; (о возрасте)"
+   "uz": "eski, qari; yosh (yoshni aytishda)",
+   "ru": "старый; ... лет (о возрасте)"
   },
   {
    "unit": 1,
    "en": "opposite",
    "turkum": "adj",
    "misol": "The opposite of big is small.",
-   "uz": "qarama-qarshi",
+   "uz": "teskari, qarama-karshi",
    "ru": "противоположный"
   },
   {
@@ -7960,15 +7960,15 @@
    "turkum": "adj",
    "misol": "Please complete the form with your personal information.",
    "uz": "shaxsiy",
-   "ru": "личный"
+   "ru": "личный, персональный"
   },
   {
    "unit": 1,
    "en": "practise",
    "turkum": "v",
    "misol": "You need to practise your English.",
-   "uz": "mashq qilmoq",
-   "ru": "практиковаться, упражняться"
+   "uz": "mashq qilmoq, amalda qo‘llamoq",
+   "ru": "практиковать, тренироваться"
   },
   {
    "unit": 1,
@@ -7991,7 +7991,7 @@
    "en": "small",
    "turkum": "adj",
    "misol": "Maria is in a small school.",
-   "uz": "kichik",
+   "uz": "kichkina",
    "ru": "маленький"
   },
   {
@@ -7999,7 +7999,7 @@
    "en": "son",
    "turkum": "n",
    "misol": "My son is a university student.",
-   "uz": "o'g'il",
+   "uz": "o‘g‘il (farzand)",
    "ru": "сын"
   },
   {
@@ -8031,7 +8031,7 @@
    "en": "thank goodness",
    "turkum": "phr",
    "misol": "Thank goodness it's Friday!",
-   "uz": "Xudoga shukur",
+   "uz": "xudoga shukur",
    "ru": "слава богу"
   },
   {
@@ -8039,7 +8039,7 @@
    "en": "ticket",
    "turkum": "n",
    "misol": "You don't need a ticket for the museum, it's free.",
-   "uz": "chipta, bilet",
+   "uz": "chipta",
    "ru": "билет"
   },
   {
@@ -8055,7 +8055,7 @@
    "en": "uncle",
    "turkum": "n",
    "misol": "My uncle lives in Edinburgh.",
-   "uz": "amaki, tog'a",
+   "uz": "amaki, tog‘a",
    "ru": "дядя"
   },
   {
@@ -8063,7 +8063,7 @@
    "en": "waiter",
    "turkum": "n",
    "misol": "I work as a waiter at a café.",
-   "uz": "ofitsiant",
+   "uz": "ofitsiant (erkak)",
    "ru": "официант"
   },
   {
@@ -8079,7 +8079,7 @@
    "en": "weekend",
    "turkum": "n",
    "misol": "I only work at the weekend.",
-   "uz": "dam olish kunlari",
+   "uz": "hafta oxiri (shanba-yakshanba)",
    "ru": "выходные"
   },
   {
