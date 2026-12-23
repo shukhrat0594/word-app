@@ -8095,7 +8095,7 @@
    "en": "accountant",
    "turkum": "n",
    "misol": "He's an accountant. He likes working with money.",
-   "uz": "buxgalter, hisobchi",
+   "uz": "buxgalter",
    "ru": "бухгалтер"
   },
   {
@@ -8111,15 +8111,15 @@
    "en": "American",
    "turkum": "adj",
    "misol": "She was born in Philadelphia, so she's American.",
-   "uz": "amerikalik",
-   "ru": "американский, американка"
+   "uz": "Amerikalik",
+   "ru": "американец, американский"
   },
   {
    "unit": 2,
    "en": "architect",
    "turkum": "n",
    "misol": "She is an architect – she designs houses.",
-   "uz": "me'mor, arxitektor",
+   "uz": "arxitektor",
    "ru": "архитектор"
   },
   {
@@ -8127,7 +8127,7 @@
    "en": "arrow",
    "turkum": "n",
    "misol": "The Yanomani hunt animals with a bow and arrow.",
-   "uz": "o'q (kamon o'qi)",
+   "uz": "kamon o'qi",
    "ru": "стрела"
   },
   {
@@ -8159,8 +8159,8 @@
    "en": "Brazilian",
    "turkum": "adj",
    "misol": "The Yanomani live in the Brazilian rainforest.",
-   "uz": "braziliyalik, Braziliya",
-   "ru": "бразильский"
+   "uz": "Braziliyalik",
+   "ru": "бразилец, бразильский"
   },
   {
    "unit": 2,
@@ -8175,8 +8175,8 @@
    "en": "clean",
    "turkum": "v",
    "misol": "I clean the house every day.",
-   "uz": "tozalamoq",
-   "ru": "убирать, чистить"
+   "uz": "tozalash, tozalamoq",
+   "ru": "чистить, убирать"
   },
   {
    "unit": 2,
@@ -8184,14 +8184,14 @@
    "turkum": "n",
    "misol": "Maggie is interested in wildlife conservation.",
    "uz": "tabiatni muhofaza qilish",
-   "ru": "охрана природы"
+   "ru": "сохранение природы"
   },
   {
    "unit": 2,
    "en": "degree",
    "turkum": "n",
    "misol": "Natalie Portman has a degree in Psychology.",
-   "uz": "diplom, ilmiy daraja",
+   "uz": "ilmiy daraja, diplom",
    "ru": "учёная степень, диплом"
   },
   {
@@ -8199,7 +8199,7 @@
    "en": "dentist",
    "turkum": "n",
    "misol": "I need to go to the dentist because I've got toothache.",
-   "uz": "tish shifokori",
+   "uz": "stomatolog, tish shifokori",
    "ru": "стоматолог"
   },
   {
@@ -8207,16 +8207,16 @@
    "en": "design",
    "turkum": "v",
    "misol": "My parents design apartment buildings for a living.",
-   "uz": "loyihalashtirmoq",
-   "ru": "проектировать"
+   "uz": "loyihalashtirmoq, chizmoq",
+   "ru": "проектировать, создавать дизайн"
   },
   {
    "unit": 2,
    "en": "do the washing",
    "turkum": "v",
    "misol": "I do the washing in our house and my brother does the dishes.",
-   "uz": "kir yuvmoq",
-   "ru": "стирать (бельё)"
+   "uz": "kir yuvish",
+   "ru": "стирать бельё"
   },
   {
    "unit": 2,
@@ -8239,7 +8239,7 @@
    "en": "exactly",
    "turkum": "adv",
    "misol": "Where exactly in Peru do you live?",
-   "uz": "aynan, aniq",
+   "uz": "aniq, aynan",
    "ru": "точно, именно"
   },
   {
@@ -8279,32 +8279,32 @@
    "en": "fire station",
    "turkum": "n",
    "misol": "He works at a small fire station.",
-   "uz": "o't o'chirish bo'limi",
-   "ru": "пожарная часть"
+   "uz": "o't o'chirish binosi",
+   "ru": "пожарная станция"
   },
   {
    "unit": 2,
    "en": "firm",
    "turkum": "n",
    "misol": "Pete works at a law firm.",
-   "uz": "firma, kompaniya",
-   "ru": "фирма"
+   "uz": "firma, korxona",
+   "ru": "фирма, компания"
   },
   {
    "unit": 2,
    "en": "French",
    "turkum": "n",
    "misol": "My English teacher also teaches French.",
-   "uz": "fransuz tili",
-   "ru": "французский язык"
+   "uz": "fransuz tili, fransuzcha",
+   "ru": "французский язык, французский"
   },
   {
    "unit": 2,
    "en": "German",
    "turkum": "n",
    "misol": "I can't speak German.",
-   "uz": "nemis tili",
-   "ru": "немецкий язык"
+   "uz": "nemis tili, nemischa",
+   "ru": "немецкий язык, немецкий"
   },
   {
    "unit": 2,
@@ -8319,7 +8319,7 @@
    "en": "go ice-skating",
    "turkum": "v",
    "misol": "I sometimes go ice-skating in the winter.",
-   "uz": "konkida uchmoq",
+   "uz": "konkida uchishga bormoq",
    "ru": "кататься на коньках"
   },
   {
@@ -8327,15 +8327,15 @@
    "en": "gym",
    "turkum": "n",
    "misol": "What time does the gym close?",
-   "uz": "sport zali",
-   "ru": "спортзал"
+   "uz": "sport zal",
+   "ru": "тренажёрный зал"
   },
   {
    "unit": 2,
    "en": "hairdresser",
    "turkum": "n",
    "misol": "My hairdresser cut my hair too short last time.",
-   "uz": "sartarosh",
+   "uz": "sartarosh (ayollar uchun)",
    "ru": "парикмахер"
   },
   {
@@ -8343,7 +8343,7 @@
    "en": "Hebrew",
    "turkum": "n",
    "misol": "My uncle is Israeli, but he doesn't speak Hebrew.",
-   "uz": "ivrit tili",
+   "uz": "ibroniy tili (ivrit)",
    "ru": "иврит"
   },
   {
@@ -8375,8 +8375,8 @@
    "en": "Italian",
    "turkum": "adj",
    "misol": "My friend's mother is Italian.",
-   "uz": "italyan, italiyalik",
-   "ru": "итальянский, итальянец"
+   "uz": "Italiyalik, italyancha",
+   "ru": "итальянец, итальянский"
   },
   {
    "unit": 2,
@@ -8396,19 +8396,11 @@
   },
   {
    "unit": 2,
-   "en": "lawyer",
-   "turkum": "n",
-   "misol": "I have no problems with the law so I don't need a lawyer.",
-   "uz": "advokat, huquqshunos",
-   "ru": "юрист, адвокат"
-  },
-  {
-   "unit": 2,
    "en": "look after",
    "turkum": "phr v",
    "misol": "As a dentist, I look after people's teeth.",
-   "uz": "g'amxo'rlik qilmoq, qaramoq",
-   "ru": "заботиться, ухаживать"
+   "uz": "g'amxo'rlik qilmoq, qarab turmoq",
+   "ru": "присматривать, заботиться"
   },
   {
    "unit": 2,
@@ -8424,15 +8416,15 @@
    "turkum": "n",
    "misol": "Emily works as a nurse at City Hospital.",
    "uz": "hamshira",
-   "ru": "медсестра"
+   "ru": "медсестра, медбрат"
   },
   {
    "unit": 2,
    "en": "outside",
    "turkum": "adv",
    "misol": "I sometimes sleep outside in the garden when it's hot.",
-   "uz": "tashqarida",
-   "ru": "на улице, снаружи"
+   "uz": "tashqarida, ko'chada",
+   "ru": "снаружи, на улице"
   },
   {
    "unit": 2,
@@ -8456,7 +8448,7 @@
    "turkum": "n",
    "misol": "I want to be a pilot and fly a plane.",
    "uz": "uchuvchi",
-   "ru": "пилот, лётчик"
+   "ru": "пилот"
   },
   {
    "unit": 2,
@@ -8479,8 +8471,8 @@
    "en": "receptionist",
    "turkum": "n",
    "misol": "Could I speak to the hotel receptionist, please?",
-   "uz": "qabulxona xodimi, administrator",
-   "ru": "администратор"
+   "uz": "qabulxona xodimi",
+   "ru": "администратор (на ресепшене)"
   },
   {
    "unit": 2,
@@ -8495,7 +8487,7 @@
    "en": "smile",
    "turkum": "v",
    "misol": "Friendly people smile often.",
-   "uz": "jilmaymoq, tabassum qilmoq",
+   "uz": "tabassum qilmoq",
    "ru": "улыбаться"
   },
   {
@@ -8503,8 +8495,8 @@
    "en": "snooker",
    "turkum": "n",
    "misol": "I love playing snooker with my friend Ellie.",
-   "uz": "snuker (bilyard turi)",
-   "ru": "снукер"
+   "uz": "bilyard o'yini (snuker)",
+   "ru": "снукер (вид бильярда)"
   },
   {
    "unit": 2,
@@ -8519,8 +8511,8 @@
    "en": "Spanish",
    "turkum": "n",
    "misol": "She's English but she can speak Spanish fluently.",
-   "uz": "ispan tili",
-   "ru": "испанский язык"
+   "uz": "ispan tili, ispancha",
+   "ru": "испанский язык, испанский"
   },
   {
    "unit": 2,
@@ -8528,7 +8520,7 @@
    "turkum": "n",
    "misol": "My brother is a taxi driver. He loves driving in the city.",
    "uz": "taksi haydovchisi",
-   "ru": "таксист"
+   "ru": "водитель такси"
   },
   {
    "unit": 2,
@@ -8543,7 +8535,7 @@
    "en": "the USA",
    "turkum": "n",
    "misol": "The USA is a big country.",
-   "uz": "AQSH",
+   "uz": "AQSh",
    "ru": "США"
   },
   {
@@ -8567,7 +8559,7 @@
    "en": "walk your dog",
    "turkum": "v",
    "misol": "Do you walk your dog every day?",
-   "uz": "itni sayr qildirmoq",
+   "uz": "itni aylantirmoq",
    "ru": "выгуливать собаку"
   },
   {
@@ -8583,8 +8575,8 @@
    "en": "wrong",
    "turkum": "adj",
    "misol": "I arrived late because my watch is wrong.",
-   "uz": "noto'g'ri",
-   "ru": "неправильный"
+   "uz": "noto'g'ri, xato",
+   "ru": "неправильный, неверный"
   },
   {
    "unit": 2,
