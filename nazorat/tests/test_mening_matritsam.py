@@ -51,9 +51,11 @@ class MeningMatritsamTest(TestCase):
         self.assertFalse(k1["qulflangan"])
         kv = g["kataklar"][f"vocab:{self.vocab.id}"]
         self.assertEqual((kv["holat"], kv["havola"]), ("boshlanmagan", {"tugun": self.vocab.id}))
-        # Unit 2: Unit 1 hali o‘tilmagan (m2 yechilmagan) — qulflangan, havola yo‘q
+        # Unit 2: Unit 1 hali o‘tilmagan (m2 yechilmagan), lekin Matn-TZ 985 bo‘yicha guruh
+        # darajasining hamma Unit’i ochiq — qulf yo‘q, havola birinchi mashqqa.
         k2 = g["kataklar"][f"unit:{self.unit2.id}"]
-        self.assertEqual((k2["qulflangan"], k2["havola"], k2["bajarilgan"]), (True, None, 0))
+        self.assertEqual((k2["qulflangan"], k2["havola"], k2["bajarilgan"]),
+                         (False, {"tugun": self.m3.tugun_id, "mashq": self.m3.id}, 0))
         self.assertEqual(g["jami"], {"foiz": 80, "bajarilgan": 1, "jami": 4})
 
     def test_bajarilgan_katakda_havola_yoq_va_qulf_ochiladi(self):

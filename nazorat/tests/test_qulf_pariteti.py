@@ -62,9 +62,13 @@ class QulfParitetiTest(TestCase):
         self.vaqt += timedelta(minutes=1)  # vaqtlar har xil: sayt faqat `-created_at` bo‘yicha saralaydi
         y.yechim(talaba, mashq, ball, vaqt=self.vaqt, bosh=bosh)
 
-    def talaba(self, ism, rol=User.Role.STUDENT, **qoshimcha):
+    def talaba(self, ism, rol=User.Role.STUDENT, azo=False, **qoshimcha):
+        """Matn-TZ 985: shu darajadagi guruh a’zosiga hamma Unit ochiq — ketma-ket qulf faqat
+        o‘quvchining guruhi bo‘lmagan darajada qoladi. Shuning uchun qulf holatlari a’zo
+        bo‘lmagan o‘quvchilarda tekshiriladi (`azo=False`)."""
         t = y.user_yarat(rol, ism=ism, **qoshimcha)
-        y.azo_qil(self.guruh, t)
+        if azo:
+            y.azo_qil(self.guruh, t)
         self.talabalar.append(t)
         return t
 
@@ -84,7 +88,7 @@ class QulfParitetiTest(TestCase):
             [(u["id"], u["tartib"]) for u in tuz.unitlar],
             tuz.unit_mashqlari,
             hisob._oxirgi_urinishlar(kurs_ur),
-            hisob.boshlanish_tartiblari(idlar, self.daraja.id),
+            hisob.darajadagi_azolar(idlar, self.daraja.id),
         )
 
     def paritetni_tekshir(self):
@@ -142,13 +146,14 @@ class QulfParitetiTest(TestCase):
         chuqur = self.talaba("chuqur_yechilmagan")  # m22 (chuqur tugun) yechilmagan — U3 yopiq
         for m in (self.m11, self.m12, self.m21):
             self.yech(chuqur, m, 10)
-        # boshlanish_unit: arxiv guruhdagi a’zolik (pk kichik) — U3; faol guruhdagi (pk katta) — U5.
-        # Sayt `.first()` — pk bo‘yicha birinchisini oladi.
-        bosh_unit = y.user_yarat(User.Role.STUDENT, ism="boshlanish_U3")
-        y.azo_qil(self.arxiv, bosh_unit, boshlanish_unit=self.u[3])
-        y.azo_qil(self.guruh, bosh_unit, boshlanish_unit=self.u[5])
-        y.azo_qil(self.boshqa_guruh, bosh_unit, boshlanish_unit=self.boshqa_unit)  # boshqa daraja — e’tiborsiz
-        self.talabalar.append(bosh_unit)
+        # Matn-TZ 985: shu darajadagi guruh a’zosi — hech narsa yechmagan bo‘lsa ham hamma Unit ochiq;
+        # eski `boshlanish_unit` (U2) endi ta’sir qilmaydi.
+        azo = self.talaba("guruh_azosi", azo=True)
+        azo.guruhazoligi_set.update(boshlanish_unit=self.u[2])
+        arxiv_azo = self.talaba("arxiv_guruh_azosi")  # arxiv guruh ham shu daraja — hammasi ochiq
+        y.azo_qil(self.arxiv, arxiv_azo)
+        boshqa_azo = self.talaba("boshqa_daraja_azosi")  # boshqa daraja guruhi — bu darajada ketma-ket qulf
+        y.azo_qil(self.boshqa_guruh, boshqa_azo, boshlanish_unit=self.boshqa_unit)
         oqituvchi_azo = self.talaba("oqituvchi_roli", rol=User.Role.TEACHER)  # talaba emas — hammasi ochiq
         owner_azo = self.talaba("owner_talaba_roli", is_superuser=True)  # haqiqiy owner — hammasi ochiq
 
@@ -165,22 +170,22 @@ class QulfParitetiTest(TestCase):
         self.kutilgan(nusxa, uzoq, [O, O, O, O, Y])  # U4 mashqsiz — U5 yopiq
         self.kutilgan(nusxa, savolsiz, [O, O, O, Y, Y])
         self.kutilgan(nusxa, chuqur, [O, O, Y, Y, Y])
-        self.kutilgan(nusxa, bosh_unit, [O, O, O, Y, Y])  # U3 gacha ochiq; U4 — U3 o‘tilmagan
+        self.kutilgan(nusxa, azo, [O, O, O, O, O])
+        self.kutilgan(nusxa, arxiv_azo, [O, O, O, O, O])
+        self.kutilgan(nusxa, boshqa_azo, [O, Y, Y, Y, Y])
         self.kutilgan(nusxa, oqituvchi_azo, [O, O, O, O, O])
         self.kutilgan(nusxa, owner_azo, [O, O, O, O, O])
         self.assertEqual(soni, len(self.talabalar) * 16)
 
     def test_tasodifiy(self):
-        """Seed’li tasodifiy ma’lumot: 30 o‘quvchi, 0–3 urinish, bo‘sh urinishlar, `boshlanish_unit`."""
+        """Seed’li tasodifiy ma’lumot: 30 o‘quvchi, 0–3 urinish, bo‘sh urinishlar, guruh a’zoligi."""
         rnd = random.Random(SEED)
         mashqlar = [(self.m11, 10), (self.m12, 10), (self.t1, 10), (self.m21, 10), (self.m22, 10),
                     (self.t2, 5), (self.m31, 10), (self.m32, 0), (self.m51, 5)]
         for n in range(30):
             t = self.talaba(f"tasodifiy_{n}")
             if rnd.random() < 0.2:
-                azolik = t.guruhazoligi_set.first()
-                azolik.boshlanish_unit = self.u[rnd.randint(1, 5)]
-                azolik.save(update_fields=["boshlanish_unit"])
+                y.azo_qil(rnd.choice((self.guruh, self.arxiv, self.boshqa_guruh)), t)
             for m, savol in mashqlar:
                 for _ in range(rnd.choice((0, 0, 1, 1, 2, 3))):
                     if rnd.random() < 0.15:
@@ -210,10 +215,10 @@ class QulfParitetiTest(TestCase):
 
     def test_drawer_unit_qulfi_sayt_bilan_bir_xil(self):
         """QM-2.12: A-3 dagi `unit_qulfi_ochiq` = sayt qoidasi (`_talaba_tugun_qulflanganmi` inkori)."""
-        a = self.talaba("drawer_a")
+        a = self.talaba("drawer_a", azo=True)
         for m, ball in ((self.m11, 6), (self.m12, 6), (self.m21, 10), (self.m22, 2), (self.t2, 0)):
-            self.yech(a, m, ball)  # U1 60% ✓; U2 12/25 = 48% ✗
-        b = self.talaba("drawer_b")
+            self.yech(a, m, ball)  # U1 60% ✓; U2 12/25 = 48% ✗ — lekin guruh a’zosi, qulf yo‘q
+        b = self.talaba("drawer_b", azo=True)
         self.yech(b, self.m11, 10)
         c = y.mijoz(self.ustoz)
         for t in (a, b):
@@ -224,4 +229,4 @@ class QulfParitetiTest(TestCase):
                 unit = KursTugun.objects.get(pk=qator["id"])
                 self.assertEqual(qator["unit_qulfi_ochiq"], not _talaba_tugun_qulflanganmi(user, unit), qator)
         j = c.get(y.karta_url(self.guruh, a))
-        self.assertEqual([u["unit_qulfi_ochiq"] for u in j.data["unitlar"]], [True, True, False, False, False])
+        self.assertEqual([u["unit_qulfi_ochiq"] for u in j.data["unitlar"]], [True] * 5)

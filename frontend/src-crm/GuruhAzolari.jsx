@@ -27,10 +27,8 @@ export default function GuruhAzolari({ guruhId, guruhNomi, onOzgardi }) {
   const { t } = useI18n();
   const ruxsat = useRuxsat();
   const { malumot, yuklanmoqda, yangila } = useSorov(`/api/crm/guruhlar/${guruhId}/azoliklar/`);
-  // Boshlanish uniti (saytdagi Kurslar bo'limida qaysi Unit'dan boshlaydi).
-  // Guruhda daraja bo'lmasa ro'yxat bo'sh — ustun ko'rinmaydi.
-  const unitlar = useSorov(`/api/crm/guruhlar/${guruhId}/unitlar/`);
-  const unitRoyxati = unitlar.malumot || [];
+  // "Boshlanish uniti" ustuni olib tashlandi (Matn-TZ 985, 2026-12-23):
+  // guruh darajasining barcha Unit'lari talabaga avtomatik ochiq.
   // Qidiruv va tartiblash — mijoz tomonida: guruhda 4-8 kishi, server
   // so'rovi shart emas. SoffCRM'da ham shu ikkisi ro'yxat tepasida.
   const [qidiruv, setQidiruv] = useState("");
@@ -128,7 +126,6 @@ export default function GuruhAzolari({ guruhId, guruhNomi, onOzgardi }) {
             <th>{t("telefon")}</th>
             <th>{t("holat")}</th>
             {sanaKorsin && <th>{t("boshlanish_sana")}</th>}
-            {unitRoyxati.length > 0 && <th title={t("boshlanish_uniti_izoh")}>{t("boshlanish_uniti")}</th>}
             <th>{t("narx")}</th>
             {balansKorsin && <th className="ongga">{t("balans")}</th>}
             <th className="ongga">{t("harakatlar")}</th>
@@ -170,16 +167,6 @@ export default function GuruhAzolari({ guruhId, guruhNomi, onOzgardi }) {
                     disabled={!ruxsat("guruhlar.tahrirlash")}
                     onChange={(e) => ozgartir(a.id, "boshlanish_sana", e.target.value)}
                   />
-                </td>
-              )}
-              {unitRoyxati.length > 0 && (
-                <td>
-                  <select value={a.boshlanish_unit_id ?? ""} disabled={!ruxsat("guruhlar.tahrirlash")}
-                          title={t("boshlanish_uniti_izoh")} aria-label={t("boshlanish_uniti")}
-                          onChange={(e) => ozgartir(a.id, "boshlanish_unit_id", e.target.value || null)}>
-                    <option value="">{t("boshlanish_uniti_standart")}</option>
-                    {unitRoyxati.map((u) => <option key={u.id} value={u.id}>{u.nomi}</option>)}
-                  </select>
                 </td>
               )}
               <td>

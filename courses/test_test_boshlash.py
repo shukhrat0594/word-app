@@ -114,6 +114,10 @@ class TestBoshlashTest(KursApiAsos):
     def test_yopiq_test_keyingi_unitni_qulflamaydi(self):
         # Tests yopiq bo'lsa talaba uni yecha olmaydi — 60% qoidasi uni
         # kutib, keyingi Unit'ni abadiy qulflab qo'ymasligi kerak.
+        # Matn-TZ 985: guruh darajasining Unit'lari a'zoga doim ochiq — 60%
+        # qoidasi faqat talaba guruhi bo'lmagan darajada ishlaydi, shuning
+        # uchun bu yerda guruh darajasiz qilinadi.
+        Guruh.objects.filter(pk=self.guruh.pk).update(daraja=None)
         unit1 = KursTugun.objects.create(
             markaz=self.markaz, nomi="Unit 1", parent=self.daraja, unit_darsi=True, tartib=0,
         )
@@ -126,6 +130,8 @@ class TestBoshlashTest(KursApiAsos):
         )
         self.test.parent = unit1
         self.test.save(update_fields=["parent"])
+        # Oddiy mashq yechilmaguncha Unit 2 qulf — test haqiqatan qulfni tekshiradi.
+        self.assertEqual(self.mijoz(self.talaba).get(f"/api/kurslar/{unit2.id}/mashqlar/").status_code, 403)
         self.mijoz(self.talaba).post(f"/api/kurslar/mashq/{oddiy.id}/yechish/", {"javoblar": ["a"]}, format="json")
         j = self.mijoz(self.talaba).get(f"/api/kurslar/{unit2.id}/mashqlar/")
         self.assertNotEqual(j.status_code, 403, j.data)
