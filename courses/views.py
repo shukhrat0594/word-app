@@ -175,33 +175,26 @@ def _unit_otildimi(user, unit_tugun, yechim_map):
     return jami_savol > 0 and (jami_ball / jami_savol) >= OTISH_FOIZ
 
 
-def _boshlanish_unitdan_oldinmi(user, unit_tugun):
-    """Talaba biriktirilgan guruh(lar)dan birida shu Unit joylashgan daraja
-    uchun `boshlanish_unit` belgilangan bo'lsa va bu Unit shundan OLDIN
-    (yoki teng) bo'lsa — talaba uchun QULFSIZ (lekin "o'tilgan" emas,
-    _unit_otildimi'ga ta'sir qilmaydi). 2026-08-02, Guruh.talabalar
-    `through=GuruhAzoligi`ga o'tkazilgandan keyin qo'shilgan."""
+def _guruh_darajasidami(user, unit_tugun):
+    """Talaba shu Unit joylashgan darajadagi biror guruhga a'zomi — a'zo
+    bo'lsa o'sha darajaning BARCHA Unit'lari unga ochiq (lekin "o'tilgan"
+    emas, _unit_otildimi'ga ta'sir qilmaydi).
+
+    Matn-TZ 985 (2026-12-23): guruhga "boshlanish uniti" belgilash va
+    qolgan Unit'larni qulflash bekor qilindi — guruh yangi ochilganda yoki
+    boshqa darajaga o'tkazilganda (`Guruh.daraja` o'zgaradi) o'sha
+    darajaning hamma Unit'lari avtomatik ochiq. `GuruhAzoligi.boshlanish_unit`
+    maydoni bazada qoldi, lekin qulfga endi ta'sir qilmaydi."""
     from academics.models import GuruhAzoligi
 
-    azolik = (
-        GuruhAzoligi.objects.filter(
-            talaba=user,
-            guruh__daraja_id=unit_tugun.parent_id,
-            boshlanish_unit__isnull=False,
-        )
-        .select_related("boshlanish_unit")
-        .first()
-    )
-    if not azolik:
-        return False
-    return unit_tugun.tartib <= azolik.boshlanish_unit.tartib
+    return GuruhAzoligi.objects.filter(talaba=user, guruh__daraja_id=unit_tugun.parent_id).exists()
 
 
 def _unit_qulflanganmi(user, unit_tugun, yechim_map):
     """Faqat talaba uchun: shu Unit'dan oldingi (bir xil ota-tugun ostidagi,
-    tartibi kichikroq) Unit hali o'tilmagan bo'lsa — qulflangan. Guruhda
-    belgilangan `boshlanish_unit`gacha (unga qo'shilgan holda) — har doim
-    qulfsiz, oldingi Unit'lar o'tilganligiga qaramay.
+    tartibi kichikroq) Unit hali o'tilmagan bo'lsa — qulflangan. Talaba
+    a'zo bo'lgan guruh darajasining Unit'lari — har doim qulfsiz
+    (Matn-TZ 985); ketma-ket qulf faqat talaba guruhi bo'lmagan darajalarda.
 
     2026-08-16, foydalanuvchi talabi: owner "Ko'rish rejimi" orqali
     Talaba sifatida ko'rayotganda ham (`asl_owner_mi` — simulyatsiyadan
@@ -212,7 +205,7 @@ def _unit_qulflanganmi(user, unit_tugun, yechim_map):
         return False
     if user.role != User.Role.STUDENT:
         return False
-    if _boshlanish_unitdan_oldinmi(user, unit_tugun):
+    if _guruh_darajasidami(user, unit_tugun):
         return False
     oldingi = (
         KursTugun.objects.filter(

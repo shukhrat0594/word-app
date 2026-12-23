@@ -19,6 +19,12 @@ Format (qat'iy, parser shunga tayanadi):
 
 ---
 
+## 2026-12-23 — Guruh darajasining barcha Unit’lari talabalarga ochiq
+
+- Kurslar bo‘limida talaba o‘z guruhi darajasidagi hamma Unit’larni darhol ochib, mashqlarni erkin bajara oladi — oldingi Unit’ni 60% bilan o‘tish talabi bu daraja uchun olib tashlandi.
+- Guruh yangi ochilganda yoki boshqa darajaga o‘tkazilganda (masalan, Beginner’dan Elementary’ga) yangi darajaning Unit’lari o‘z-o‘zidan ochiladi.
+- CRM’dagi guruh a’zolari jadvalidan «Boshlanish uniti» ustuni olib tashlandi.
+
 ## 2026-12-23 — Elementary Unit 1: Vocabulary so‘zlari tarjimalari yangilandi
 
 - Kurslar → Elementary → Unit 1 Vocabulary’dagi 59 ta so‘zning o‘zbekcha va ruscha tarjimalari yangi ro‘yxat bo‘yicha almashtirildi (masalan, attendant — «xizmatchi, kuzatuvchi»).

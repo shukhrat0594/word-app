@@ -407,7 +407,7 @@ def ws_katagi(qismlar, qism_soni):
 # ── Unit qulfi (BR-9.8 — sayt qoidasining nusxasi) ──────────────────
 
 
-def unit_qulflari(talabalar, unitlar, unit_mashqlari, oxirgi_urinishlar, boshlanish_tartibi):
+def unit_qulflari(talabalar, unitlar, unit_mashqlari, oxirgi_urinishlar, darajadagilar):
     """`courses.views._talaba_tugun_qulflanganmi` ning siklsiz, xotiradagi nusxasi.
 
     - `talabalar` — [(talaba_id, role, is_superuser)];
@@ -416,8 +416,7 @@ def unit_qulflari(talabalar, unitlar, unit_mashqlari, oxirgi_urinishlar, boshlan
       ham), `tests_mi` — mashq tugunining o‘z kaliti `tests`;
     - `oxirgi_urinishlar` — {(talaba_id, mashq_id): (ball, jami)}: eng yangi urinish (bo‘shi ham), vaqt
       chegarasisiz — qulf «hozirgi» holat;
-    - `boshlanish_tartibi` — {talaba_id: tartib}: shu darajadagi guruh a’zoligining (eng kichik `pk`
-      lisi, arxiv guruh ham) `boshlanish_unit` tartibi.
+    - `darajadagilar` — {talaba_id}: shu darajadagi (arxiv ham) guruhga a’zo o‘quvchilar.
 
     Qaytaradi {(talaba_id, unit_id): qulflanganmi}.
 
@@ -425,7 +424,7 @@ def unit_qulflari(talabalar, unitlar, unit_mashqlari, oxirgi_urinishlar, boshlan
     (tartibi kichik eng kattasi; tenglikda eng kichik id) o‘tilmagan bo‘lsa — qulflangan; «o‘tilgan» —
     Tests’dan boshqa hamma mashq yechilgan va oxirgi urinishlar Σball/Σjami ≥ `OTISH_FOIZ`; yechilmagan
     Tests to‘smaydi; mashqsiz oldingi Unit — o‘tilmagan. Owner va talaba bo‘lmagan rol uchun hammasi
-    ochiq; `boshlanish_unit` gacha (unga teng) — ochiq."""
+    ochiq; shu darajadagi guruhga a’zo o‘quvchiga — hamma Unit ochiq (Matn-TZ 985)."""
     oldingi = {}
     for uid, tartib in unitlar:
         kichiklar = [(t, i) for i, t in unitlar if t < tartib]
@@ -455,11 +454,11 @@ def unit_qulflari(talabalar, unitlar, unit_mashqlari, oxirgi_urinishlar, boshlan
     natija = {}
     for talaba_id, role, superuser in talabalar:
         otish_keshi = {}
-        bt = boshlanish_tartibi.get(talaba_id)
+        azo = talaba_id in darajadagilar
         for uid, tartib in unitlar:
             if superuser or role != User.Role.STUDENT:
                 qulf = False
-            elif bt is not None and tartib <= bt:
+            elif azo:
                 qulf = False
             elif oldingi[uid] is None:
                 qulf = False
@@ -779,18 +778,13 @@ def xp_yukla(talaba_idlar):
     )
 
 
-def boshlanish_tartiblari(talaba_idlar, daraja_id):
-    """{talaba_id: boshlanish_unit tartibi} — `courses.views._boshlanish_unitdan_oldinmi` kabi:
-    shu darajadagi istalgan (arxiv ham) guruh a’zoligi, birinchisi `pk` bo‘yicha."""
-    natija = {}
-    qs = (
-        GuruhAzoligi.objects.filter(
-            talaba_id__in=talaba_idlar, guruh__daraja_id=daraja_id, boshlanish_unit__isnull=False)
-        .order_by("pk").values_list("talaba_id", "boshlanish_unit__tartib")
+def darajadagi_azolar(talaba_idlar, daraja_id):
+    """{talaba_id} — `courses.views._guruh_darajasidami` kabi: shu darajadagi istalgan (arxiv ham)
+    guruhga a’zo o‘quvchilar. Ularga darajaning barcha Unit’lari ochiq (Matn-TZ 985)."""
+    return set(
+        GuruhAzoligi.objects.filter(talaba_id__in=talaba_idlar, guruh__daraja_id=daraja_id)
+        .values_list("talaba_id", flat=True)
     )
-    for t, tartib in qs:
-        natija.setdefault(t, tartib)
-    return natija
 
 
 def _oxirgi_urinishlar(kurs_ur):
@@ -1215,7 +1209,7 @@ def talaba_oz_matritsasi(guruh, azolik, davr):
             [(u["id"], u["tartib"]) for u in tuz.unitlar],
             tuz.unit_mashqlari,
             _oxirgi_urinishlar(kurs_ur),
-            boshlanish_tartiblari([t], guruh.daraja_id),
+            darajadagi_azolar([t], guruh.daraja_id),
         )
     kataklar = {}
     for u in ustunlar:
@@ -1294,7 +1288,7 @@ def talaba_kartasi(guruh, azolik, davr):
             [(u["id"], u["tartib"]) for u in tuz.unitlar],
             tuz.unit_mashqlari,
             _oxirgi_urinishlar({k: v for k, v in kurs_ur.items() if k[1] in daraja_mashqlari}),
-            boshlanish_tartiblari([t], guruh.daraja_id),
+            darajadagi_azolar([t], guruh.daraja_id),
         )
     unitlar = []
     boshlanmagan = 0 if tuz.kurs_rejimi else None
