@@ -19,6 +19,11 @@ Format (qat'iy, parser shunga tayanadi):
 
 ---
 
+## 2026-12-23 — Elementary Unit 1: Vocabulary so‘zlari tarjimalari yangilandi
+
+- Kurslar → Elementary → Unit 1 Vocabulary’dagi 59 ta so‘zning o‘zbekcha va ruscha tarjimalari yangi ro‘yxat bo‘yicha almashtirildi (masalan, attendant — «xizmatchi, kuzatuvchi»).
+- Games bo‘limidagi o‘yinlar ham shu yangi tarjimalar bilan ishlaydi. Talabalarning avvalgi natijalari saqlanadi.
+
 ## 2026-12-21 — «O‘zlashtirish matritsasi»: Vocabulary soni va legenda ranglari tuzatildi
 
 - Qayta urinilgan Vocabulary katagida (masalan, «0% → 73%») pastdagi son endi eng yaxshi urinishdagi to‘g‘ri so‘zlar (46/63), 1-urinishdagi 0/63 emas.
